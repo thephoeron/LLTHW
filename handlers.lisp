@@ -17,7 +17,7 @@
           (:p :class "lead" :align "center"
               "Learn Lisp The Hard Way")
           (:p :align "center" :style "color: silver;"
-              "Brought to you by the Toronto Lisp User Group")
+              "By \"the Phoeron\" Colin J.E. Lupton")
           (:div :class "row"
             (:div :class "col-md-8 col-md-offset-2"
               (str (3bmd:parse-and-print-to-stream "splash-example.md" hunchentoot::*standard-output* :format :html))))
@@ -40,11 +40,9 @@
         (:div :class "container"
           (:ul :class "social-banner-buttons"
             (:li "Contribute:")
-            (:li (:a :href "http://github.com/LispTO/llthw" :target "_blank" :title "Learn Lisp The Hard Way on GitHub" (:i :class "fa fa-code-fork fa-2x")))
-            (:li "Connect with the Authors:")
-            (:li (:a :href "http://github.com/LispTO" :target "_blank" :title "Toronto Lisp User Group on GitHub" (:i :class "fa fa-github-square fa-2x")))
+            (:li (:a :href "https://github.com/thephoeron/LLTHW" :target "_blank" :title "Learn Lisp The Hard Way on GitHub" (:i :class "fa fa-code-fork fa-2x")))
+            (:li "Connect with the Author:")
             (:li (:a :href "http://facebook.com/llthw" :target "_blank" :title "Learn Lisp The Hard Way on Facebook" (:i :class "fa fa-facebook-square fa-2x")))
-            (:li (:a :href "http://lisptoronto.org/" :target "_blank" :title "Toronto Lisp User Group website" (:i :class "fa fa-globe fa-2x")))
             (:li "Support this project:")
             (:li (:a :href "https://www.digitalocean.com/?refcode=ef3cf1ffcbb7" :title "Get Cloud Hosting on Digital Ocean" (:i :class "fa fa-cloud fa-2x")))
             (:li (:a :href "/donate/#paypal" :title "Donate by PayPal" (:i :class "fa fa-paypal fa-2x")))

@@ -13,10 +13,13 @@
   <span style="font-size:36px;font-weight:bold;">Learn Lisp The Hard Way</span><br>
   <span style="font-size:18px;">by the</span><br>
   <span style="font-size:32px;">Toronto Lisp User Group</span><br><br>
-  <span style="font-size:18px;">Authors:</span><br>
+  <span style="font-size:18px;">Author:</span><br>
   <span style="font-size:24px;">
-  "the Phoeron" Colin J.E. Lupton<br>
-  Leo "Inaimathi" Zovic
+  "the Phoeron" Colin J.E. Lupton
+  </span><br><br>
+  <span style="font-size:18px;">Drafting Contributor:</span><br>
+  <span style="font-size:24px;">
+  Claude (Anthropic)
   </span><br><br>
   <span style="font-size:18px;">Additional Contributors:</span><br>
   <span style="font-size:24px;">

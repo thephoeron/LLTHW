@@ -26,7 +26,7 @@
           (:a :href "http://common-lisp.net/" :alt "Crafted in Common Lisp" :title "Crafted in Common Lisp" "(λ)"))
         (:p :align "center"
           "Copyright &copy; 2012 &ndash; 2015, \"the Phoeron\" Colin J.E. Lupton and the Authors. See "
-          (:a :href "http://github.com/LispTO/llthw" :target "_blank" "the Project README")
+          (:a :href "https://github.com/thephoeron/LLTHW" :target "_blank" "the Project README")
           " for license and contribution guidelines.")
         (:p :align "center"
           "Powered by "
@@ -52,7 +52,7 @@
         (:meta :http-equiv "X-UA-Compatible" :content "IE=edge")
         (:meta :name "viewport" :content "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0")
         (:meta :name "description" :content "Learn Lisp The Hard Way")
-        (:meta :name "author" :content "Toronto Lisp User Group")
+        (:meta :name "author" :content "\"the Phoeron\" Colin J.E. Lupton")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap-theme.min.css")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css")
@@ -70,7 +70,7 @@
         (:script :src "//code.jquery.com/jquery-migrate-1.2.1.min.js" :async)
         (:script :src "//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js" :async)))))
 
-(defmacro llthw-page ((&key (title "L(λ)THW") (subtitle (format nil "Draft v~A (alpha) &mdash; Toronto Lisp User Group" *llthw-version*)) (section "book")) &body body)
+(defmacro llthw-page ((&key (title "L(λ)THW") (subtitle (format nil "Draft v~A (alpha) &mdash; \"the Phoeron\" Colin J.E. Lupton" *llthw-version*)) (section "book")) &body body)
   `(cl-who:with-html-output-to-string (hunchentoot::*standard-output* nil :prologue t :indent t)
     (:html :lang "en"
       (:head
@@ -78,7 +78,7 @@
         (:meta :http-equiv "X-UA-Compatible" :content "IE=edge")
         (:meta :name "viewport" :content "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0")
         (:meta :name "description" :content "Learn Lisp The Hard Way")
-        (:meta :name "author" :content "Toronto Lisp User Group")
+        (:meta :name "author" :content "\"the Phoeron\" Colin J.E. Lupton")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap-theme.min.css")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css")
@@ -172,7 +172,7 @@
         (:meta :charset "utf-8")
         (:meta :http-equiv "X-UA-Compatible" :content "IE=edge")
         (:meta :name "description" :content "Learn Lisp The Hard Way")
-        (:meta :name "author" :content "Toronto Lisp User Group")
+        (:meta :name "author" :content "\"the Phoeron\" Colin J.E. Lupton")
         (:title ,title)
         (str ,*ie8-support*))
       (:body
@@ -186,7 +186,7 @@
         (:meta :charset "utf-8")
         (:meta :http-equiv "X-UA-Compatible" :content "IE=edge")
         (:meta :name "description" :content "Learn Lisp The Hard Way")
-        (:meta :name "author" :content "Toronto Lisp User Group")
+        (:meta :name "author" :content "\"the Phoeron\" Colin J.E. Lupton")
         (:title ,title)
         (str ,*ie8-support*))
       (:body
@@ -202,7 +202,7 @@
         (:meta :http-equiv "X-UA-Compatible" :content "IE=edge")
         (:meta :name "viewport" :content "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0")
         (:meta :name "description" :content "Learn Lisp The Hard Way")
-        (:meta :name "author" :content "Toronto Lisp User Group")
+        (:meta :name "author" :content "\"the Phoeron\" Colin J.E. Lupton")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap-theme.min.css")
         (:link :rel "stylesheet" :href "//netdna.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css")
