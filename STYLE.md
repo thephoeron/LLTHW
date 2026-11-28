@@ -103,7 +103,7 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 - **Title line:** the exercise title in bold on its own line, in Title Case. Use "More ...", "Even More ..." and "..., Revisited" for follow-up exercises on the same topic. *(observed)*
 - **Sub-headings:** `### In the REPL` and `### What You Should See`. *(decided: `###`; some older exercises use `####`.)*
 - **When the code belongs in a file** rather than the REPL, say so and give the file name, then use `### In the File` *(decided)* with the code block, followed by `### What You Should See` with the REPL session that loads and runs it.
-- **Show examples and counterexamples.** *(decided by the Phoeron)* Whenever possible, an exercise's code should show not only cases where a function or form succeeds or returns true, but also cases where it doesn't, so the reader sees the boundary of the idea. Exercise 1.4.1 tests `consp` on a list *and* on a number, a string and `nil`. Edge cases that sit on the boundary, like `nil` being both an atom and a list, deserve a mention in the explanation.
+- **Show examples and counterexamples.** *(decided by the Phoeron)* Whenever possible, an exercise's code should show not only cases where a function or form succeeds or returns true, but also cases where it doesn't, so the reader sees the boundary of the idea. Exercise 1.4.1 tests `consp` on a list *and* on a number, a string and `nil`. Edge cases that sit on the boundary, like `nil` being both an atom and a list, deserve a mention in the explanation.  When a counterexample's real output would overwhelm the transcript (a long compiler warning, say), describe it in the prose instead of showing it. *(decided by the Phoeron)*
 - **Extra Credit exercises** that go beyond the chapter use the heading `## Extra Credit Exercise 1.12.12`. *(observed)*
 - **Length:** an exercise is usually 150--500 words of prose plus code. Split anything longer into a follow-up exercise rather than letting one exercise run on. (Exercise 1.1.2 carries a note asking to be split for this reason.)
 
@@ -118,6 +118,13 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 - **Case:** write code in lower case; output shows symbols in upper case, as the printer returns them. *(observed)*
 - **Indentation** follows Exercise 1.1.7, *Style Guide*: spaces, never tabs; bodies indented two spaces from their parent form; closing parentheses gathered on the same line, never on lines of their own. *(observed)*
 - **The `=>` arrow** marks return values only in explanatory examples outside the In the REPL / What You Should See pair, where it aids clarity. *(observed, Exercise 1.1.2)*
+- **Errors are shown as one comment line.** *(decided by the Phoeron)* When a form signals an error, the transcript shows the prompt and form, then `;; Error (CONDITION-TYPE): message`, with the message as SBCL reports it, minus implementation-internal details such as "when binding ...". Don't paste the debugger banner or restart list; the first exercise that signals an error explains the debugger and how to abort, and notes that the wording varies between implementations:
+
+```lisp
+* (car 5)
+;; Error (TYPE-ERROR): The value 5 is not of type LIST
+```
+
 - **Random or time-dependent output** (`random`, `get-universal-time`, addresses in printed objects) must be flagged in the explanation: "your numbers will be different".
 - **Comments in code** use `;;` for full-line comments and `;` for end-of-line comments. *(observed)*
 
