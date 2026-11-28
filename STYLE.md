@@ -125,6 +125,8 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 ;; Error (TYPE-ERROR): The value 5 is not of type LIST
 ```
 
+- **Exception: exercises about the debugger itself** (Exercises 1.3.3 and 1.3.4) show the full debugger session, banner and all, captured from a real SBCL session in a terminal, because reading that output is the lesson. Mark what the reader types at the debugger prompt with `> ` in the In the REPL block. *(decided by the Phoeron)*
+- **Typed input in prompt transcripts.** *(decided by the Phoeron)* When a form waits for the reader to type something, the prose says exactly what to type, and the What You Should See block shows the typed text where it would appear on screen, right after the prompt. Verify it by feeding the same input to SBCL from a string stream.
 - **Random or time-dependent output** (`random`, `get-universal-time`, addresses in printed objects) must be flagged in the explanation: "your numbers will be different".
 - **Comments in code** use `;;` for full-line comments and `;` for end-of-line comments. *(observed)*
 

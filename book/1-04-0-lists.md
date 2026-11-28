@@ -269,7 +269,7 @@ As soon as cons-cells start holding other cons-cells in their car as well as the
 
 To get things back out of a cons-cell, you use the functions `car` and `cdr`, which return the contents of the slots with the same names.  Called on a list, `car` returns the first element, and `cdr` returns the rest of the list---everything after the first element.
 
-Some of the forms below are meant to fail.  When they do, your Lisp will drop you into the debugger with a message explaining what went wrong.  For now, just read the message and then choose the restart labelled `ABORT` to get back to the REPL: in SBCL, type the number shown next to it (usually `0`) and press Enter; in Emacs+SLIME, press `q`.  In the transcripts in this book, an error is shown as a comment with the type of error and its message; the exact wording varies between implementations.
+Some of the forms below are meant to fail.  When they do, read what the debugger tells you, and then choose the `ABORT` restart to get back to the REPL, just as you learned in Exercise 1.3.3.  In the transcripts, each error is shown as a single comment line with the type of error and its message; the exact wording varies between implementations.
 
 ### In the REPL
 
