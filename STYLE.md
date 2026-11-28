@@ -145,7 +145,7 @@ flowchart LR
 
 ## 6. Typography and Formatting
 
-- **Em-dashes are three hyphens with no spaces:** "This is by design---and whenever you use a symbol..." *(observed; `&mdash;` appears only in a few older lines and should not be used in new text.)*
+- **Em-dashes are three hyphens with no spaces:** "This is by design---and whenever you use a symbol..." *(observed)* Inside HTML blocks, such as an epigraph's blockquote and footer, `&mdash;` is fine, since the browser always renders it correctly *(decided by the Phoeron)*; in Markdown text, use `---`.
 - **Number ranges use two hyphens:** "John McCarthy (1927--2011)". *(observed)*
 - **Two spaces after each sentence** in Markdown source. *(observed, used consistently)* The rendered page collapses them, but keep them in the source for consistency.
 - **Inline code:** wrap Lisp symbols, forms and literals in backticks, in lower case (`defun`, `format`, `#\Space`). *(decided; this is the majority usage.)* Use upper case only when quoting printed output.
