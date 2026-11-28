@@ -247,7 +247,7 @@ Every Lisp has a debugger, but each one looks a little different.  If you use Em
 
 **Restarts**
 
-`ABORT` is always there when you need it, but it throws away whatever you were in the middle of.  Many errors offer you better options.  A restart is a way to *recover* from an error and let the computation carry on, as if the problem had never happened.
+`ABORT` is almost always there when you need it---the Standard encourages every implementation to provide it around any code you run---but it throws away whatever you were in the middle of.  Many errors offer you better options.  A restart is a way to *recover* from an error and let the computation carry on, as if the problem had never happened.
 
 When the debugger asks you for a value, it reads and evaluates what you type, so you can type any Lisp form.
 
@@ -365,7 +365,7 @@ NIL
 42
 ```
 
-Asking for the value of `*apples*`, which has never been defined, signals an `UNBOUND-VARIABLE` error, and this time the debugger offers four restarts.  `USE-VALUE` asks you for a value to use *just this once*: you typed `10`, and `(+ *apples* 1)` carried on and returned `11`.  But `*apples*` is still unbound, as the next form shows---`USE-VALUE` didn't store anything.
+Asking for the value of `*apples*`, which has never been defined, signals an `UNBOUND-VARIABLE` error, and this time SBCL's debugger offers four restarts; other Lisps may offer different ones.  `USE-VALUE` asks you for a value to use *just this once*: you typed `10`, and `(+ *apples* 1)` carried on and returned `11`.  But `*apples*` is still unbound, as the next form shows---`USE-VALUE` didn't store anything.
 
 `STORE-VALUE` is different: it uses the value you give it *and* stores it in the variable.  After choosing it and typing `5`, the addition returned `6`, and from then on `*apples*` is `5`.
 
@@ -444,11 +444,11 @@ NIL
 
 When you define `add-tax`, SBCL notices that `rate` is never defined anywhere and signals a `WARNING`.  The lines beginning with a single semicolon are SBCL's compiler telling you what it found and where.  But look at the last line: `ADD-TAX`.  The function was defined anyway.  It is only when you *call* it that the missing variable becomes a real problem, and you get an `UNBOUND-VARIABLE` error at run time.
 
-`shout` calls a function named `yell`, which doesn't exist yet.  This time you only get a `STYLE-WARNING`, because it is perfectly legal to define functions in any order, and `yell` might be defined later.  Style-warnings point out things that are legal but suspicious, like an argument you never use or a function nobody has defined yet.  If you never do define `yell`, though, calling `shout` signals an `UNDEFINED-FUNCTION` error.
+`shout` calls a function named `yell`, which doesn't exist yet.  This time SBCL only signals a `STYLE-WARNING`.  The Standard says that calling a function that isn't defined yet is not an error at compile time---it's perfectly legal to define functions in any order, and `yell` might be defined later.  Style-warnings are for code that is legal but suspicious: the Standard requires a warning about an unused variable to be a style-warning, and SBCL uses one for a call to a function nobody has defined yet.  If you never do define `yell`, though, calling `shout` signals an `UNDEFINED-FUNCTION` error.
 
-You can signal warnings and errors yourself.  `warn` prints its message, prefixed with `WARNING:`, and then returns `NIL` so that your program carries on.  `error` signals an error and enters the debugger.  Use `warn` when something is unusual but your program can continue, and `error` when it can't.
+You can signal warnings and errors yourself.  `warn` reports its message---SBCL prefixes it with `WARNING:`, but the Standard leaves the format to each implementation---and then returns `NIL` so that your program carries on.  `error` signals an error and enters the debugger.  Use `warn` when something is unusual but your program can continue, and `error` when it can't.
 
-The exact text of compiler warnings varies a lot between implementations, but every Lisp distinguishes between warnings at compile time and errors at run time.  Read your warnings; they are the cheapest bugs you will ever fix.
+The exact text of compiler warnings varies a lot between implementations, but the distinction itself is part of the Standard: a warning is advice, and your program carries on, while an error is a problem that must be dealt with before it can go any further.  Read your warnings; they are the cheapest bugs you will ever fix.
 
 ## Exercise 1.3.6
 
@@ -648,7 +648,7 @@ The first argument to `string-trim` is a sequence of the characters to remove---
 
 `string-upcase` accepts any *string designator*: a string, a symbol (which designates its name), or a character.  A number is not a string designator, so `(string-upcase 42)` signals an error.  If you need to turn a number into a string, you will see how in the next exercise.
 
-`remove` takes out every `#\-` from the phone number.  `remove-if` with `#'digit-char-p` removes all the digits from `"R2D2"`, and `remove-if-not` does the opposite, keeping only the digits---a quick way to pull a phone number out of a sentence.  None of these functions change the original string; they all return a new one.
+`remove` takes out every `#\-` from the phone number.  `remove-if` with `#'digit-char-p` removes all the digits from `"R2D2"`, and `remove-if-not` does the opposite, keeping only the digits---a quick way to pull a phone number out of a sentence.  None of these functions change the original string.  When there is something to change, they return a new string; when there isn't, the Standard allows them to hand back the original string itself.
 
 ## Exercise 1.3.9
 
@@ -976,7 +976,7 @@ NIL
 
 `format` with `*standard-output*` as its destination prints to the REPL, just like `format t`.  `input-stream-p` and `output-stream-p` confirm that `*query-io*` goes both ways: you can write a question to it and read the answer back from it.
 
-The last form is easy to overlook, but it matters.  Output streams are often *buffered*: the characters you write are collected and sent to the screen in batches, for efficiency.  If you write a question without a newline and then wait for input, your user might see nothing at all, because the question is still sitting in the buffer.  `finish-output` sends everything in the buffer to its destination right away.  At the REPL, you probably saw the question either way, but in a compiled program, or in another implementation, you might not---so always call `finish-output` after writing a prompt.
+The last form is easy to overlook, but it matters.  Output streams are often *buffered*: the characters you write are collected and sent to the screen in batches, for efficiency.  If you write a question without a newline and then wait for input, your user might see nothing at all, because the question is still sitting in the buffer.  `finish-output` does its best to make sure that everything in the buffer has reached its destination before your program carries on.  At the REPL, you probably saw the question either way, but in a compiled program, or in another implementation, you might not---so always call `finish-output` after writing a prompt.
 
 ## Exercise 1.3.14
 
@@ -1035,7 +1035,7 @@ T
 
 Did you notice what happened when you pressed Enter without typing anything?  `prompt` returned an empty string, `""`.  It didn't fail, but your program probably can't do much with an empty answer, so you'll need to check for it.
 
-The last form shows `y-or-n-p` again for comparison: it adds its own hint, `(y or n)`, and returns `T` or `NIL` instead of a string.  The exact hint it prints varies between implementations.
+The last form shows `y-or-n-p` again for comparison: it adds its own hint, `(y or n)`, and returns true or false---`T` or `NIL` in SBCL---instead of a string.  The exact hint it prints varies between implementations.
 
 ## Exercise 1.3.15
 

@@ -161,7 +161,7 @@ NIL
 
 The next three forms show why the default is more useful than it might look.  In `*settings*`, the value of `:verbose` really is `nil`, so `(getf *settings* :verbose)` returns `NIL`---but so would asking for a key that isn't there at all.  Passing a default that can't be a real value, like `:missing`, tells the two cases apart: `:verbose` is present with the value `NIL`, while `:debug` is absent.
 
-The last form is a counterexample.  Every key in a plist needs a value after it, so the length of a plist is always even; `(:name "Colin" :city)` is *malformed*, and `getf` signals an error when it reaches the key with nothing after it.
+The last form is a counterexample.  Every key in a plist needs a value after it, so the length of a plist is always even; `(:name "Colin" :city)` is *malformed*, and SBCL's `getf` signals an error when it reaches the key with nothing after it.  The Standard leaves the consequences of a malformed plist undefined, so never rely on that error to catch your mistakes.
 
 ## Exercise 1.5.3
 
@@ -355,7 +355,7 @@ NIL
 
 `acons` returns a new alist with `(JAPAN . "Tokyo")` on the front, but `*capitals*` itself hasn't changed---just like `cons` in Exercise 1.4.10.
 
-`pairlis` pairs up keys and values from two lists.  SBCL happened to put them in reverse order, but the Standard allows the new pairs to appear in any order, so don't depend on it.
+`pairlis` pairs up keys and values from two lists.  SBCL happened to put them in reverse order, but the Standard allows the new pairs to appear in either forward or backward order, so don't depend on either.
 
 Finally, the value in an alist doesn't have to be an atom.  In the last form, the cdr of the entry for Canada is a whole list of cities, so the entry prints as a proper list instead of a dotted pair.
 
@@ -632,7 +632,7 @@ T
 
 **More Trees**
 
-`subst` replaces every occurrence of one item with another, anywhere in a tree, and returns a new tree.  `sublis` does the same thing for several replacements at once, taking them from an alist---which shows how naturally alists and trees work together.
+`subst` replaces every occurrence of one item with another, anywhere in a tree, and returns a new tree, leaving the original unchanged---though the two may share any parts that didn't need changing.  `sublis` does the same thing for several replacements at once, taking them from an alist---which shows how naturally alists and trees work together.
 
 To do your own processing on a tree, you can write a function that handles a leaf directly, and handles a subtree by calling itself on the car and the cdr.  Like `split-string` in Exercise 1.3.10, such a function is *recursive*.  You will learn much more about writing recursive functions in Chapter 1.10; for now, read `count-leaves` carefully, line by line.
 

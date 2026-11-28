@@ -326,7 +326,7 @@ NIL
 
 On the list `(1 2 3)`, `car` gives you the first element, `1`, and `cdr` gives you the rest of the list, `(2 3)`.  On the dotted pair `(1 . 2)`, you can see what `car` and `cdr` really do: they just return what is in each slot, `1` and `2`.
 
-The cdr of a one-element list is `nil`, because that is what the last cell in a proper list holds.  And notice that `car` and `cdr` both return `NIL` when called on `nil`---the Standard defines them that way so that you can keep taking the `cdr` of a list without checking first whether you have run off the end.  You will make good use of that in the next exercise.
+The cdr of a one-element list is `nil`, because that is what the last cell in a proper list holds.  And notice that `car` and `cdr` both return `NIL` when called on `nil`---the Standard defines them that way, which means you can keep taking the `cdr` of a list without checking first whether you have run off the end.  You will make use of that in the next exercise.
 
 The last two forms are counterexamples.  `car` and `cdr` only work on lists, so calling them on a number or a string signals a `TYPE-ERROR`.  A string may *look* like a sequence of things, but it is not made of cons-cells.
 
@@ -1002,7 +1002,7 @@ NIL
 
 `append` joins `(1 2)` and `(3 4)` into `(1 2 3 4)`, and it is happy to take more than two lists, or empty ones; with no arguments at all, it returns `NIL`.  Compare `(append '(1 2) '((3 4)))` with `(cons '(1 2) '(3 4))` from Exercise 1.4.2: `append` splices in the *elements* of each list, so here the single element `(3 4)` becomes the last element of the result.
 
-The last two forms show what `append` expects of its arguments.  Every argument except the last must be a proper list, so `(append 1 '(2))` signals a `TYPE-ERROR`.  The last argument, however, isn't copied at all---`append` just stores it in the cdr of the final new cell.  That is why `(append '(1 2) 3)` gives you the dotted list `(1 2 . 3)` instead of an error.
+The last two forms show what `append` expects of its arguments.  Every argument except the last must be a proper list; the Standard doesn't say what happens when one isn't, but SBCL signals a `TYPE-ERROR` for `(append 1 '(2))`.  The last argument, however, isn't copied at all---`append` just stores it in the cdr of the final new cell.  That is why `(append '(1 2) 3)` gives you the dotted list `(1 2 . 3)` instead of an error.
 
 That detail matters: the result of `append` shares its tail with the last list you gave it.  You'll see why that can be important in the next exercise.
 
