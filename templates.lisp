@@ -161,6 +161,7 @@
         (:script :src "//code.jquery.com/jquery-migrate-1.2.1.min.js" :async)
         (:script :src "//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js" :async)
         (:script :src "//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=AM_HTMLorMML-full" :type "text/javascript" :async)
+        (:script :type "module" "import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs'; mermaid.initialize({ startOnLoad: true });")
         (:script :src "/static/js/select2-3.5.0/select2.min.js" :async)
         (:script :src "/llthw.js" :type "text/javascript" :async)))))
 

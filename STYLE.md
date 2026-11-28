@@ -103,12 +103,14 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 - **Title line:** the exercise title in bold on its own line, in Title Case. Use "More ...", "Even More ..." and "..., Revisited" for follow-up exercises on the same topic. *(observed)*
 - **Sub-headings:** `### In the REPL` and `### What You Should See`. *(decided: `###`; some older exercises use `####`.)*
 - **When the code belongs in a file** rather than the REPL, say so and give the file name, then use `### In the File` *(decided)* with the code block, followed by `### What You Should See` with the REPL session that loads and runs it.
+- **Show examples and counterexamples.** *(decided by the Phoeron)* Whenever possible, an exercise's code should show not only cases where a function or form succeeds or returns true, but also cases where it doesn't, so the reader sees the boundary of the idea. Exercise 1.4.1 tests `consp` on a list *and* on a number, a string and `nil`. Edge cases that sit on the boundary, like `nil` being both an atom and a list, deserve a mention in the explanation.
 - **Extra Credit exercises** that go beyond the chapter use the heading `## Extra Credit Exercise 1.12.12`. *(observed)*
 - **Length:** an exercise is usually 150--500 words of prose plus code. Split anything longer into a follow-up exercise rather than letting one exercise run on. (Exercise 1.1.2 carries a note asking to be split for this reason.)
 
 ## 4. Code and REPL Transcripts
 
 - **Write portable Common Lisp.** *(decided)* Use only what the ANSI Standard guarantees, plus well-known libraries loaded through Quicklisp when a chapter is explicitly about them. When behaviour is implementation-dependent (float printing, `type-of` results, prompt appearance, `inspect`), say so in the explanation rather than presenting one implementation's output as universal.
+- **Hedge where the Standard allows latitude.** *(decided by the Phoeron)* When the Standard leaves a behaviour to the implementation but common practice has settled on one result, show the common result and say briefly that the Standard permits others ("in practice, you should see `CONS` everywhere").
 - **Verify every transcript.** *(decided)* Every "What You Should See" block is pasted from a real session in the latest SBCL with Quicklisp, never written from memory.
 - **The "In the REPL" block has no prompts.** It contains exactly what the reader types, with a blank line between top-level forms. *(observed)*
 - **The "What You Should See" block uses the `*` prompt.** *(observed)* Each form is preceded by `* `, followed directly by its printed output and return values, with a blank line between interactions. Continuation lines of a multi-line form are indented two extra spaces to line up under the prompt. As Exercise 1.1.2 explains, `*` stands for any Lisp's prompt.
@@ -119,7 +121,20 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 - **Random or time-dependent output** (`random`, `get-universal-time`, addresses in printed objects) must be flagged in the explanation: "your numbers will be different".
 - **Comments in code** use `;;` for full-line comments and `;` for end-of-line comments. *(observed)*
 
-## 5. Typography and Formatting
+## 5. Diagrams
+
+- **Draw diagrams in Mermaid.** *(decided by the Phoeron)* Write them in a fenced ` ```mermaid ` block; the site renders them in the reader's browser, and GitHub renders them too.
+- **Use them where structure matters more than prose can show:** cons-cell chains, trees, package relationships, control flow.
+- **Draw cons-cells as left-to-right flowcharts**, one node per cell, labelled `car | cdr`, with `•` for a pointer to another cell:
+
+```mermaid
+flowchart LR
+    c1["1 | •"] --> c2["2 | •"] --> c3["3 | NIL"]
+```
+
+- **Introduce every diagram in the prose** ("If you were to draw the list `(1 2 3)` as boxes and arrows, it would look like this:"), and keep it small enough to take in at a glance.
+
+## 6. Typography and Formatting
 
 - **Em-dashes are three hyphens with no spaces:** "This is by design---and whenever you use a symbol..." *(observed; `&mdash;` appears only in a few older lines and should not be used in new text.)*
 - **Number ranges use two hyphens:** "John McCarthy (1927--2011)". *(observed)*
@@ -130,7 +145,7 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 - **Semicolons** join closely related clauses, and the book uses them often. *(observed)*
 - **Abbreviations:** *i.e.* and *e.g.* in italics, with periods. *(observed)*
 
-## 6. Spelling and Terminology
+## 7. Spelling and Terminology
 
 - **Canadian spelling:** *-our* endings (*behaviour*, *flavour*, *colour*) with *-ize* endings (*customize*, *optimize*, *recognize*, *organize*), and *center*. *(observed, majority usage)*
 - **Terms of art**, capitalized as shown *(observed)*:
@@ -143,7 +158,7 @@ One to three paragraphs explaining the result: what happened, why, and what to n
   - *Lisp-1*, *Lisp-2*
   - *Emacs*, *SLIME*, *SBCL*, *Quicklisp*, *ASDF*
 
-## 7. What Not to Do
+## 8. What Not to Do
 
 - Don't present a single implementation's quirks as the language's behaviour.
 - Don't write output you haven't run.
