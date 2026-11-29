@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-11-29):</strong> Cut in the Part Three rescoping: no Lisp brain-computer interface libraries were found. This file is no longer linked from the book. It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>

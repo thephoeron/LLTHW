@@ -5,12 +5,14 @@
   <li class="active">Build Your Own Lisp Machine</li>
 </ol>
 
-## Chapter 3.22
+## Chapter 3.18
 
 # Build Your Own Lisp Machine
 
 > "Revolution is an art that I pursue rather than a goal I expect to achieve. Nor is this a source of dismay; a lost cause can be as spiritually satisfying as a victory."
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Note:** *the exercises in this chapter will require specialized hardware components to complete, and due to the prohibitive cost and lack of availability for some readers, it should be considered optional*.
 
@@ -22,122 +24,66 @@ But over the past decade, there has been a shift back towards specialized hardwa
 
 As we have already covered in previous chapters, it's common knowledge that Lisp can be defined in Lisp---so it stands to reason to also implement the architecture of a Lisp Machine in Lisp, that can be output to the synthesizable Verilog code that will be written to the FPGA or used to fabricate an ASIC.  And by implementing the core constructs of the language as the machine language of a Lisp Machine, you eliminate one of the most troublesome aspects of compiler design and optimization.
 
-This chapter will contain a review of available FPGA-based boards and ASIC manufacturers; a brief primer on synthesizable Verilog, and a DSL for producing Verilog/VHDL from Common Lisp source-code; and a schema for a 64-bit Lisp Machine.  As an extra credit exercise, we will modify an existing Common Lisp implementation to run directly on this Lisp Machine and use it as the basis for a LispOS for your new Lisp Machine.
+<div class="alert alert-info">
+  <p><strong>Implementation:</strong> This chapter targets an FPGA CADR and the usim emulator. Hardware output is verified on the board named in the Tools section.</p>
+</div>
 
-## Exercise 3.22.1
+This chapter contains:
 
-**Hardware Prototyping and Fabrication**
+* Case Study 3.18.1: Hardware Built for Lisp
+* Project 3.18.1: An FPGA CADR That Boots Your LispOS
 
-```lisp
+## Case Study 3.18.1
 
-```
+**Hardware Built for Lisp**
 
-## Exercise 3.22.2
+* The problem: designing a processor around a language
+* The CADR, and the emulators usim (CADR) and LambdaDelta (LMI Lambda)
+* Existing FPGA work: a Verilog CADR and a VHDL model in progress
 
-**Field Programmable Gate Arrays**
+## Project 3.18.1
 
-```lisp
+**An FPGA CADR That Boots Your LispOS**
 
-```
+### Requirements
 
-## Exercise 3.22.3
+* Implements the CADR on an FPGA
+* Boots the LispOS from Chapter 3.17
 
-**Application-Specific Integrated Circuits**
+### Tools
 
-```lisp
+* Open source: Yosys and nextpnr
+* Proprietary, free of charge, or commercial: FPGA vendor toolchains
+* An FPGA development board (to be chosen)
 
-```
+### Building It
 
-## Exercise 3.22.4
+#### Hardware Prototyping and Fabrication
 
-**Prototyping CPUs**
+#### Field Programmable Gate Arrays
 
-```lisp
+#### Synthesizable Verilog
 
-```
+#### More Synthesizable Verilog
 
-## Exercise 3.22.5
+#### Generating Verilog from Common Lisp
 
-**Synthesizable Verilog**
+#### A DSL for Verilog
 
-```lisp
+#### The CADR's Microcode and Memory Model
 
-```
+#### Booting the LispOS on the FPGA
 
-## Exercise 3.22.6
+### Example Implementation
 
-**More Synthesizable Verilog**
+*To be written with the chapter.*
 
-```lisp
+### Alternate Path
 
-```
-
-## Exercise 3.22.7
-
-**Even More Synthesizable Verilog**
-
-```lisp
-
-```
-
-## Exercise 3.22.8
-
-**Generating Verilog/VHDL from Common Lisp**
-
-```lisp
-
-```
-
-## Project 3.22.9
-
-**A DSL for Verilog/VHDL**
-
-```lisp
-
-```
-
-## Exercise 3.22.10
-
-**Hardware Support for Common Lisp's Special Forms**
-
-```lisp
-
-```
-
-## Exercise 3.22.11
-
-**The Lisp Machine's Memory Model**
-
-```lisp
-
-```
-
-## Exercise 3.22.12
-
-**A 64-Bit Lisp Machine Architecture**
-
-```lisp
-
-```
-
-## Project 3.22.13
-
-**Common Lisp for the Lisp Machine**
-
-```lisp
-
-```
-
-## Project 3.22.14
-
-**Porting the LispOS to the Lisp Machine Architecture**
-
-```lisp
-
-```
+*Optional.* RISC-V as an alternate path: run the reader's operating system ideas on QEMU and an open RISC-V soft core instead of the CADR.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-21-00-lispos/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-17-00-lispos/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-23-00-gov-mil/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/">Next &raquo;</a><li>
 </ul>

@@ -12,151 +12,70 @@
 > "You don't pay back, you pay forward."
 > <footer>Robert A. Heinlein, <em>as quoted by Jerry Pournelle in Starswarm</em></footer>
 
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+
 The Web and Plain Text aren't the only document formats you can target with Common Lisp.  You can generate code for any other programming language, including the TeX Typesetting System, it's variants and extensions LaTeX, ConTeXt, and XeTeX, such as with the CL-Docutils library; or you can typeset your documents as PDF natively from within Lisp using the CL-Typesetting and CL-PDF libraries.
 
 In this chapter we will explore single-source documents with multiple output formats; structured text formats; native CL-Typesetting syntax; book design; fonts &amp; typography; in-line graphics; typesetting math; self-publishing your documents and books; and collect everything together in a library that will let you focus entirely on your writing while simultaneously publishing professional documents to every platform and medium.
 
-## Exercise 3.2.1
+This chapter contains:
 
-**CL-Typesetting Syntax**
+* Case Study 3.2.1: Publishing Without TeX
+* Project 3.2.1: Finishing cl-typesetting
 
-```lisp
+## Case Study 3.2.1
 
-```
+**Publishing Without TeX**
 
-## Exercise 3.2.2
+* The problem: producing book-quality documents from code, data and markup
+* How LaTeX and TeX solve it: Knuth-Plass line breaking, hyphenation, math, references, indexes, bibliographies
+* Open source: TeX and LaTeX; cl-pdf and cl-typesetting in Lisp
+* Commercial typesetting engines, identified when drafting
 
-**Markdown vs. reStructuredText**
+## Project 3.2.1
 
-(and thus, CL-Typesetting vs. CL-Docutils)
+**Finishing cl-typesetting**
 
-Note: we will prefer CL-Typesetting integrated with 3bmd for a Lispier solution; but CL-Docutils is useful for outputting LaTeX.
+### Requirements
 
-```lisp
+* Typesets a book-length document with coverage comparable to LaTeX
+* Adds the features cl-typesetting lacks, as listed in the writing plan's comparison
+* Reads a markup syntax, not only Lisp forms
+* Published as the reader's own fork of cl-typesetting (BSD-style licence)
 
-```
+### Tools
 
-## Exercise 3.2.3
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: cl-pdf, cl-typesetting, 3bmd
 
-**Integrating 3bmd with CL-Typesetting**
+### Building It
 
-```lisp
+#### Stage 1: The Box-and-Glue Model in cl-typesetting
 
-```
+#### Stage 2: Knuth-Plass Line Breaking
 
-## Exercise 3.2.4
+#### Stage 3: Hyphenation, Revisited
 
-**Target Templates**
+#### Stage 4: Fonts and Typography
 
-Highlight unique considerations for:
+#### Stage 5: Document Structure, Headers, Footers and Margins
 
-* LaTeX
-* PDF/Print
-* Ebook
-* Web
-* Screen Readers
+#### Stage 6: Footnotes, Floats and Multi-Column Layout
 
-```lisp
+#### Stage 7: Typesetting Mathematical Notation
 
-```
+#### Stage 8: Contents, Indexes, Citations and Bibliographies
 
-## Exercise 3.2.5
+#### Stage 9: A Markup Front End with 3bmd
 
-**Book Design**
+#### Stage 10: Book Design and Self-Publishing
 
-```lisp
+### Example Implementation
 
-```
-
-## Exercise 3.2.6
-
-**Fonts &amp; Typography**
-
-```lisp
-
-```
-
-## Exercise 3.2.7
-
-**Document Structure**
-
-```lisp
-
-```
-
-## Exercise 3.2.8
-
-**White-space and Black-space**
-
-```lisp
-
-```
-
-## Exercise 3.2.9
-
-**Headers, Footers, and Margins**
-
-```lisp
-
-```
-
-## Exercise 3.2.10
-
-**Footnotes, Citations, Bibliographies**
-
-```lisp
-
-```
-
-## Exercise 3.2.11
-
-**Contents and Indices**
-
-```lisp
-
-```
-
-## Exercise 3.2.12
-
-**In-Line Graphics and Plots**
-
-```lisp
-
-```
-
-## Exercise 3.2.13
-
-**Typesetting Mathematical Notation**
-
-```lisp
-
-```
-
-## Exercise 3.2.14
-
-**Self-Publishing Services**
-
-```lisp
-
-```
-
-## Project 3.2.15
-
-**CL-BookKit: A Single-Source Publishing Library for Typesetting in Common Lisp**
-
-Output to:
-
-* PDF/Print
-* Ebook
-* Web
-* Plain-Text
-
-```lisp
-
-```
+*To be written with the chapter.*
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-01-00-web-apps/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-03-00-mobile/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-03-00-literate-programming/">Next &raquo;</a><li>
 </ul>

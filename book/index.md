@@ -283,7 +283,7 @@
     <a href="3-00-00-overview/">Lisp So(u)rcery</a>
     <ul>
       <li>
-        <a href="3-01-00-web-apps/">Real-world Web Apps</a>
+        <a href="3-01-00-web-apps/">Real-World Web Applications</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
@@ -291,87 +291,67 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-03-00-mobile/">Native Mobile Applications</a>
+        <a href="3-03-00-literate-programming/">Literate Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-04-00-gui/">Cross-platform Desktop Applications</a>
+        <a href="3-04-00-gui/">Cross-Platform Desktop Applications</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-05-00-system-utils/">Drivers, Daemons, and System-Utilities</a>
+        <a href="3-05-00-mobile/">Native Mobile Applications</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-06-00-reverse-engineering/">Reverse Engineering</a>
+        <a href="3-06-00-cli-deployment/">Command-Line Utilities and Deployment</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-07-00-graphics/">Graphics Rendering</a>
+        <a href="3-07-00-binary-analysis/">Binary Analysis and Emulation</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-08-00-gaming/">OpenGL, SDL, and 3D Game Development</a>
+        <a href="3-08-00-graphics/">Graphics Rendering</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-09-00-audio/">Audio Generation and Manipulation</a>
+        <a href="3-09-00-gaming/">Game Development</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-10-00-data/">Data Aggregation and Analysis</a>
+        <a href="3-10-00-audio/">Audio and Music</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-11-00-cryptosec/">Cryptography and Security</a>
+        <a href="3-11-00-data/">Data Analysis and Statistics</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-12-00-fintech/">Financial Software and Crypto-Currencies</a>
+        <a href="3-12-00-scientific-computing/">Scientific and Numerical Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-13-00-scientific-computing/">Scientific Computing</a>
+        <a href="3-13-00-quantum-computing/">Quantum Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-14-00-computational-physics/">Computational Physics</a>
+        <a href="3-14-00-cryptosec/">Cryptography and Security</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-15-00-quantum-computing/">Quantum Computing</a>
+        <a href="3-15-00-ai/">Artificial Intelligence and Language</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-16-00-nlp/">Natural Language Processing</a>
+        <a href="3-16-00-planning-scheduling/">Planning and Scheduling: Lisp in Space</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-17-00-ai/">Artificial Intelligence</a>
+        <a href="3-17-00-lispos/">A Simple LispOS</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-18-00-robotics/">Robotics</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-19-00-space-tech/">Space Tech</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-20-00-neurotech/">Neuroscience and Thought-Controlled Computing</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-21-00-lispos/">A Simple LispOS</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-22-00-lisp-machine/">Build Your Own Lisp Machine</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-23-00-gov-mil/">Government and Military Grade Systems</a>
+        <a href="3-18-00-lisp-machine/">Build Your Own Lisp Machine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>

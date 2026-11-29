@@ -5,12 +5,14 @@
   <li class="active">Native Mobile Applications</li>
 </ol>
 
-## Chapter 3.3
+## Chapter 3.5
 
 # Native Mobile Applications
 
 > "Progress doesn't come from early risers---progress is made by lazy men looking for easier ways to do things."
 > <footer>Robert A. Heinlein, <em>Time Enough For Love</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 Mobile devices are ubiquitous---there are nearly 7 Billion mobile devices in use around the world [according to the ITU](http://www.itu.int/en/ITU-D/Statistics/Documents/facts/ICTFactsFigures2014-e.pdf), which is almost as many people as there are on the planet; thus, the importance of developing native applications to target mobile devices cannot be overstated.
 
@@ -20,42 +22,57 @@ The most popular library for native mobile development in Common Lisp is [MOCL](
 
 That being said, mobile development is primarily a commercial endeavour, so in this chapter we will emphasize the commercial solutions to native mobile Common Lisp development, with MOCL and LispWorks.
 
-TO-DO: Profile CLASP, ECL, SBCL, and CCL native app development.
+<div class="alert alert-info">
+  <p><strong>Implementation:</strong> This chapter uses ECL for the open-source path, because LQML is built on ECL, and LispWorks for Mobile Runtime for the commercial path. The versions used are given in the Tools section.</p>
+</div>
 
-## Exercise 3.3.1
+This chapter contains:
 
-**Getting Started with MOCL**
+* Case Study 3.5.1: Lisp on the Phone
+* Project 3.5.1: A Cross-Platform Mobile App, for iOS and Android
 
-```lisp
+## Case Study 3.5.1
 
-```
+**Lisp on the Phone**
 
-## Exercise 3.3.2
+* The problem: one codebase for iOS and Android apps
+* Open source: ECL with LQML (QML for Qt5 and Qt6)
+* Commercial: LispWorks for Android Runtime and LispWorks for iOS Runtime, which build non-GUI libraries for native apps
 
-**iOS Development with MOCL**
+## Project 3.5.1
 
-```lisp
+**A Cross-Platform Mobile App, for iOS and Android**
 
-```
+### Requirements
 
-## Exercise 3.3.3
+* Business logic in Common Lisp
+* Runs on Android and iOS
+* Native or QML user interface
 
-**Android Development with MOCL**
+### Tools
 
-```lisp
+* Open source: ECL, LQML, Qt
+* Commercial: LispWorks with the Android and iOS runtimes
+* Android SDK; Xcode on macOS for iOS
 
-```
+### Building It
 
-## Project 3.3.4
+#### Cross-Compiling ECL for Android and iOS
 
-**Cross-Platform Mobile App, for iOS and Android**
+#### Getting Started with LQML
 
-```lisp
+#### Android Development with LQML
 
-```
+#### iOS Development with LQML
+
+#### LispWorks for Mobile Runtime: a Lisp Library in a Native App
+
+### Example Implementation
+
+*To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-02-00-typesetting/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-04-00-gui/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-04-00-gui/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-06-00-cli-deployment/">Next &raquo;</a><li>
 </ul>

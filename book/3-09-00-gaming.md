@@ -2,15 +2,17 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/3-00-00-overview/">Part Three: Lisp So(u)rcery</a></li>
-  <li class="active">OpenGL, SDL, and 3D Game Development</li>
+  <li class="active">Game Development</li>
 </ol>
 
-## Chapter 3.8
+## Chapter 3.9
 
-# OpenGL, SDL, and 3D Game Development
+# Game Development
 
 > "For modern man one of the most troubling aspects of eternity lies in getting used to the slippery quality of time."
 > <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Revision Note:** *Chapter 2.18 already includes an FFI library for the Oculus Rift, so this chapter can focus on integration into a Lisp game engine.*
 
@@ -22,80 +24,54 @@ To create the immersive worlds of today's platformer games, you will have to sta
 
 In this chapter, we will be modelling a basic 3+1n Spacetime, to get you thinking in terms of the environments you will be building for your games, and transforming objects within them over time; reviewing the available libraries in Quicklisp for 3D game development; and creating a couple simple games---first, programmatically with procedurally generated environments and assets, and second, using assets created with the open-source 3D artwork platform, Blender.  As an extra credit exercise, we will also be writing a bridge to the Oculus Rift VR headset, so that you can create fully immersive virtual reality games.
 
-## Exercise 3.8.1
+This chapter contains:
 
-**Blackthorn 3D: OpenGL, SDL and Lisp**
+* Case Study 3.9.1: Commercial Games in Lisp
+* Project 3.9.1: A 3D Game
 
-```lisp
+## Case Study 3.9.1
 
-```
+**Commercial Games in Lisp**
 
-## Exercise 3.8.2
+* The problem: building and shipping a commercial game
+* Kandria and Eternia: Pet Whisperer, commercial games built on the Trial engine
+* Open source: Trial; cl-sdl2
 
-**More Blackthorn 3D**
+## Project 3.9.1
 
-```lisp
+**A 3D Game**
 
-```
+### Requirements
 
-## Exercise 3.8.3
+* A playable 3D game with input, physics and audio
+* Assets imported from standard formats
+* Shipped as a standalone binary
 
-**Even More Blackthorn 3D**
+### Tools
 
-```lisp
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: Trial, cl-sdl2, Harmony
 
-```
+### Building It
 
-## Exercise 3.8.4
+#### OpenGL and SDL from Lisp
 
-**Physics Modelling in Lisp**
+#### Getting Started with Trial
 
-```lisp
+#### Physics Modelling in Lisp
 
-```
+#### Importing 3D Assets
 
-## Exercise 3.8.5
+#### Procedurally Generated 3D Environments
 
-**Importing 3D Assets**
+#### Shipping the Game
 
-```lisp
+### Example Implementation
 
-```
-
-## Exercise 3.8.6
-
-**Procedurally Generated 3D Environments**
-
-```lisp
-
-```
-
-## Exercise 3.8.7
-
-**More Procedural Generation**
-
-```lisp
-
-```
-
-## Exercise 3.8.8
-
-**Integrating Oculus Rift**
-
-```lisp
-
-```
-
-## Project 3.8.9
-
-**Build a 3D Platform Game**
-
-```lisp
-
-```
+*To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-07-00-graphics/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-08-00-graphics/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-09-00-audio/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-10-00-audio/">Next &raquo;</a><li>
 </ul>

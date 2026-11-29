@@ -2,15 +2,17 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/3-00-00-overview/">Part Three: Lisp So(u)rcery</a></li>
-  <li class="active">Reverse Engineering</li>
+  <li class="active">Binary Analysis and Emulation</li>
 </ol>
 
-## Chapter 3.6
+## Chapter 3.7
 
-# Reverse Engineering
+# Binary Analysis and Emulation
 
 > "Aside from a cold appreciation of my own genius I felt that I was a modest man."
 > <footer>Robert A. Heinlein, <em>Double Star</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Disclaimer:** *Reverse engineering commercially licensed software may subject you to criminal prosecution. The material in this chapter is presented for informational purposes only, to aid in the authorized porting of software to the Common Lisp language, and the recovery of lost source code by the owners of the software; its use for criminal activities, including but not limited to, intellectual property theft, and circumvention of software authorization and digital-rights management protocols, in violation of the license agreements of commercial software and other digital assets is strictly prohibited.*
 
@@ -18,96 +20,53 @@ Reverse Engineering is an art, more than a science---that being said, it is also
 
 In this chapter we will explore the structure of binary applications as output by various compilers, the features available across the most popular reverse engineering tools, and what Lisp offers that other tools don't.  We will then tackle the specific reverse engineering tasks to progressively migrate a closed-source application to Lisp by parsing `objdump` files, generating header files (for software compiled from C/C++), parsing common patterns in Assembly Language to create low-level Lisp code, and then wrapping up everything together to generate high-level Lisp code that can be used to maintain and compile a new version of the reverse engineered software.
 
-## Exercise 3.6.1
+This chapter contains:
 
-**OBJDUMP: Dumping Binaries as Assembly**
+* Case Study 3.7.1: Understanding Software Without Its Source
+* Project 3.7.1: An Emulator and Disassembler
 
-```lisp
+## Case Study 3.7.1
 
-```
+**Understanding Software Without Its Source**
 
-## Exercise 3.6.2
+* The problem: analysing compiled programs and preserving old software
+* Open source: Capstone and its Common Lisp bindings; emulators written in Lisp
 
-**Operating System Kernels**
+## Project 3.7.1
 
-```lisp
+**An Emulator and Disassembler**
 
-```
+### Requirements
 
-## Exercise 3.6.3
+* Emulates a small machine such as the CHIP-8 or the MOS 6502
+* Disassembles its programs
+* Includes a debugger view
 
-**x86 Assembly**
+### Tools
 
-```lisp
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: Capstone bindings, cl-6502 for comparison
 
-```
+### Building It
 
-## Exercise 3.6.4
+#### Reading Binary Formats
 
-**x86-64 Assembly**
+#### Disassembling with Capstone
 
-```lisp
+#### Decoding Instructions
 
-```
+#### Emulating a CPU
 
-## Exercise 3.6.5
+#### Finding Compiler Patterns
 
-**Stripped Binaries**
+#### A Debugger View
 
-```lisp
+### Example Implementation
 
-```
-
-## Exercise 3.6.6
-
-**(Re)Generating Header Files**
-
-```lisp
-
-```
-
-## Exercise 3.6.7
-
-**Obfuscation and Deobfuscation**
-
-```lisp
-
-```
-
-## Exercise 3.6.8
-
-**Finding Compiler Patterns**
-
-```lisp
-
-```
-
-## Exercise 3.6.9
-
-**Transforming Assembly to Low-Level Lisp**
-
-```lisp
-
-```
-
-## Exercise 3.6.10
-
-**High-Level Transformations**
-
-```lisp
-
-```
-
-## Project 3.6.11
-
-**A Reverse Engineering Toolkit**
-
-```lisp
-
-```
+*To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-05-00-system-utils/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-06-00-cli-deployment/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-07-00-graphics/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-08-00-graphics/">Next &raquo;</a><li>
 </ul>

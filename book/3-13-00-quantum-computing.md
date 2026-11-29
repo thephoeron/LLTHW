@@ -5,12 +5,14 @@
   <li class="active">Quantum Computing</li>
 </ol>
 
-## Chapter 3.15
+## Chapter 3.13
 
 # Quantum Computing
 
 > "Who taught me that the world is not only stranger than we imagine but stranger than we <em>can</em> imagine? Who has already taken me into two universes that are <em>not</em> this one... and brought me safely home?"
 > <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 Quantum Computing is built on functional programming.  Since the release of Selinger's seminal paper on the Quantum Lambda Calculus in 2007, the progress within the field shifted suddenly from puttering along like the earliest steam-engines, to a rocket blasting off into space; and along with it, the *circuit* model of quantum computation, that reformulates the gate model in terms of the actual quantum circuits that would be needed to build these gates, has allowed for concise expression and simulation of quantum hardware in a classical computer program.
 
@@ -24,132 +26,57 @@ With that aim in mind, in this chapter we will review the basic theory of quantu
 
 Additional material for specialization in Quantum Computer Science will be listed under the Resources section of this site.
 
-## Exercise 3.15.1
+This chapter contains:
 
-**The Qubit**
+* Case Study 3.13.1: Lisp in the Quantum Computing Industry
+* Project 3.13.1: A Quantum Computer Simulator
 
-```lisp
+## Case Study 3.13.1
 
-```
+**Lisp in the Quantum Computing Industry**
 
-## Exercise 3.15.2
+* The problem: compiling quantum programs for real, noisy hardware
+* Open source: quilc, the optimizing Quil compiler, and the QVM, both written in Common Lisp; MAGICL; Coalton
 
-**State Preparation**
-
-```lisp
-
-```
-
-## Exercise 3.15.3
-
-**Measurement**
-
-```lisp
-
-```
-
-## Exercise 3.15.4
-
-**Probability and Superposition**
-
-```lisp
-
-```
-
-## Exercise 3.15.5
-
-**Entanglement**
-
-```lisp
-
-```
-
-## Exercise 3.15.6
-
-**Quantum Registers**
-
-```lisp
-
-```
-
-## Exercise 3.15.7
-
-**Quantum Gates**
-
-```lisp
-
-```
-
-## Exercise 3.15.8
-
-**The Hadamard Gate**
-
-```lisp
-
-```
-
-## Exercise 3.15.9
-
-**The CNOT Gate**
-
-```lisp
-
-```
-
-## Exercise 3.15.10
-
-**Single-Qubit T-Gates**
-
-```lisp
-
-```
-
-## Exercise 3.15.11
-
-**Additional Quantum Gates**
-
-```lisp
-
-```
-
-## Exercise 3.15.12
-
-**Quantum Memory**
-
-Storing Unmeasured Quantum States
-
-```lisp
-
-```
-
-## Exercise 3.15.13
-
-**Universal Quantum Computers**
-
-Quantum Turing Completeness
-
-```lisp
-
-```
-
-## Exercise 3.15.14
-
-**Outputting Circuit Diagrams with LaTeX**
-
-```lisp
-
-```
-
-## Project 3.15.15
+## Project 3.13.1
 
 **A Quantum Computer Simulator**
 
-```lisp
+### Requirements
 
-```
+* Simulates qubits, gates and measurement
+* Runs standard circuits
+* Outputs circuit diagrams
+
+### Tools
+
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: MAGICL; quilc and the QVM for comparison
+
+### Building It
+
+#### The Qubit
+
+#### State Preparation and Measurement
+
+#### Probability and Superposition
+
+#### Entanglement
+
+#### Quantum Registers
+
+#### Quantum Gates: Hadamard, CNOT and T
+
+#### Running Your Programs Through quilc
+
+#### Outputting Circuit Diagrams with LaTeX
+
+### Example Implementation
+
+*To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-14-00-computational-physics/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-12-00-scientific-computing/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-16-00-nlp/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-14-00-cryptosec/">Next &raquo;</a><li>
 </ul>

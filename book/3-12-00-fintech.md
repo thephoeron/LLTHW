@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-11-29):</strong> Removed in the Part Three rescoping. The crypto-currency material is cut; exact financial arithmetic moves into Chapter 3.11, Data Analysis and Statistics. This file is no longer linked from the book. It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>

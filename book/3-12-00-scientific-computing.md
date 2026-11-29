@@ -2,15 +2,17 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/3-00-00-overview/">Part Three: Lisp So(u)rcery</a></li>
-  <li class="active">Scientific Computing</li>
+  <li class="active">Scientific and Numerical Computing</li>
 </ol>
 
-## Chapter 3.13
+## Chapter 3.12
 
-# Scientific Computing
+# Scientific and Numerical Computing
 
 > "In this complex world, science, the scientific method, and the consequences of the scientific method are central to everything the human race is doing and to wherever we are going."
 > <footer>Robert A. Heinlein, <em>The Pragmatics of Patriotism</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 Scientific computing, also known as Computational Science, is now considered a third mode of science in addition to the traditional two modes of observation/experimentation and theory, and is thus an essential basic skill for researchers of every scientific field.  Typically, computational scientists favour R, Mathematica, MATLAB, Python's SciPy and PDL libraries, C, or Fortran to implement highly optimized numerical simulations; but Common Lisp has significant advantages over all these technologies for implementing robust, optimized, distributed algorithms for modelling scientific problems, running simulations, and further optimizing scenarios.
 
@@ -18,72 +20,57 @@ At the most basic level, computational science requires featureful and fast alge
 
 In this chapter we will review the Lisp syntax of the math necessary to model problems in computational science, translate a selection of problems in computational science from pseudo-code to Common Lisp, work heavily from the REPL to model systems interactively in real-time, graph and plot our results, and run exhaustive tests and benchmarks against other platforms as part of the optimization process, to prove to yourself and others that Common Lisp is the ideal platform for Scientific Computing.
 
-## Exercise 3.13.1
+This chapter contains:
 
-**The Math of Scientific Computing**
+* Case Study 3.12.1: Numerical Work in Lisp
+* Project 3.12.1: A Physics Simulation
 
-```lisp
+## Case Study 3.12.1
 
-```
+**Numerical Work in Lisp**
 
-## Exercise 3.13.2
+* The problem: fast, correct numerical computation for science and engineering
+* Open source: MAGICL; Petalisp; numcl; GSLL (check status)
 
-**GSLL**
+## Project 3.12.1
 
-```lisp
+**A Physics Simulation**
 
-```
+### Requirements
 
-## Exercise 3.13.3
+* Simulates a physical system, such as the n-body problem or the Ising model
+* Performance measured and optimized
+* Results checked and plotted
 
-**Leveraging Massive Concurrency**
+### Tools
 
-```lisp
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: MAGICL, Petalisp, numcl
 
-```
+### Building It
 
-## Exercise 3.13.4
+#### The Math of Scientific Computing
 
-**Floating-Point Calculations using CL-GPU**
+#### Linear Algebra with MAGICL
 
-```lisp
+#### Array Programming with Petalisp
 
-```
+#### The Ising Model
 
-## Exercise 3.13.5
+#### An n-body Problem
 
-**Plotting Your Results**
+#### Performance Testing and Optimization
 
-```lisp
+#### Proofing Results
 
-```
+#### Plotting Your Results
 
-## Exercise 3.13.6
+### Example Implementation
 
-**Performance Testing and Optimization**
-
-```lisp
-
-```
-
-## Exercise 3.13.7
-
-**Proofing Results**
-
-```lisp
-
-```
-
-## Project 3.13.8
-
-**A Scientific Computing Application**
-
-```lisp
-
-```
+*To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-12-00-fintech/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-11-00-data/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-14-00-computational-physics/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-13-00-quantum-computing/">Next &raquo;</a><li>
 </ul>

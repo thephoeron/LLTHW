@@ -5,12 +5,14 @@
   <li class="active">Graphics Rendering</li>
 </ol>
 
-## Chapter 3.7
+## Chapter 3.8
 
 # Graphics Rendering
 
 > "If you happen to be one of the fretful minority who can do creative work, never force an idea... Be patient and you'll give birth to it when the time is ripe. Learn to wait."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 Graphics rendering and generation is a fairly popular topic in Lisp, and as such there are a number of libraries already available to assist the developer, from vector art to procedurally generated 3D worlds.  Naturally, there are also libraries available for manipulating bitmap image formats, and converting between vector and bitmap images, so that you can process your images in a number of ways, such as with photo filters.
 
@@ -18,96 +20,54 @@ A natural extension to this topic is the visualization of data---you could simpl
 
 In this chapter we will explore various methods for generating both vector and bitmap image files; plotting complex data; and creating a simple paint application with a GUI.
 
-## Exercise 3.7.1
+This chapter contains:
 
-**Vector Graphics with VECTO**
+* Case Study 3.8.1: Charts, Images and Generative Art
+* Project 3.8.1: A Web-Based Data Plotting Service
 
-```lisp
+## Case Study 3.8.1
 
-```
+**Charts, Images and Generative Art**
 
-## Exercise 3.7.2
+* The problem: generating graphics from code and data
+* Open source: Vecto; cl-cairo2; Sketch
 
-**More VECTO**
-
-```lisp
-
-```
-
-## Exercise 3.7.3
-
-**Even More VECTO**
-
-```lisp
-
-```
-
-## Exercise 3.7.4
-
-**Raster Graphics with CL-PNG**
-
-```lisp
-
-```
-
-## Exercise 3.7.5
-
-**More CL-PNG**
-
-```lisp
-
-```
-
-## Exercise 3.7.6
-
-**Even More CL-PNG**
-
-```lisp
-
-```
-
-## Exercise 3.7.7
-
-**Plotting Data with VECTO**
-
-```lisp
-
-```
-
-## Exercise 3.7.8
-
-**Plotting Data with CL-PLplot**
-
-```lisp
-
-```
-
-## Exercise 3.7.9
-
-**Plotting Data for the Web**
-
-```lisp
-
-```
-
-## Project 3.7.10
+## Project 3.8.1
 
 **A Web-Based Data Plotting Service**
 
-```lisp
+### Requirements
 
-```
+* Renders charts from data as PNG and vector output
+* Served over HTTP
 
-## Project 3.7.11
+### Tools
 
-**A Simple Paint Application with VECTO and Qtools**
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: Vecto, cl-cairo2, Sketch, a web server from Chapter 3.1
 
-```lisp
+### Building It
 
-```
+#### Vector Graphics with Vecto
+
+#### More Vecto
+
+#### Raster Graphics
+
+#### Cairo with cl-cairo2
+
+#### Plotting Data
+
+#### Plotting Data for the Web
+
+#### Creative Coding with Sketch
+
+### Example Implementation
+
+*To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-06-00-reverse-engineering/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-07-00-binary-analysis/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-08-00-gaming/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-09-00-gaming/">Next &raquo;</a><li>
 </ul>

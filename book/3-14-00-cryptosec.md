@@ -5,12 +5,14 @@
   <li class="active">Cryptography and Security</li>
 </ol>
 
-## Chapter 3.11
+## Chapter 3.14
 
 # Cryptography and Security
 
 > "An armed society is a polite society."
 > <footer>Robert A. Heinlein, <em>Beyond This Horizon</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Revision Note:** *Update chapter intro text to support more in-depth cryptography discussion.*
 
@@ -20,80 +22,57 @@ In this chapter we will review again the mathematics of cryptography, alongside 
 
 For a list of further readings on cryptography, please consult the Resources section of this site.
 
-## Exercise 3.11.1
+This chapter contains:
 
-**The Math of Modern Cryptography**
+* Case Study 3.14.1: Getting Cryptography Right
+* Project 3.14.1: An Encrypted File Vault
 
-```lisp
+## Case Study 3.14.1
 
-```
+**Getting Cryptography Right**
 
-## Exercise 3.11.2
+* The problem: protecting data in transit and at rest without rolling your own primitives
+* Open source: Ironclad; cl+ssl
 
-**Post-Quantum Cryptography**
+## Project 3.14.1
 
-```lisp
+**An Encrypted File Vault**
 
-```
+### Requirements
 
-## Exercise 3.11.3
+* Encrypts and authenticates files
+* Derives keys from passwords
+* Follows secure coding principles
 
-**Cryptographically Strong (Pseudo)-Random Number Generators**
+### Tools
 
-```lisp
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: Ironclad, cl+ssl
 
-```
+### Building It
 
-## Exercise 3.11.4
+#### The Math of Modern Cryptography
 
-**A One-Time Pad using CL-ISAAC**
+#### Cryptographically Strong Random Numbers
 
-```lisp
+#### Ironclad: Hashing
 
-```
+#### Ironclad: Encryption
 
-## Exercise 3.11.5
+#### Ironclad: Authentication
 
-**Ironclad: Authentication**
+#### Key Derivation
 
-```lisp
+#### Secure Coding Principles
 
-```
+#### Post-Quantum Cryptography
 
-## Exercise 3.11.6
+### Example Implementation
 
-**Ironclad: Hashing**
-
-```lisp
-
-```
-
-## Exercise 3.11.7
-
-**Ironclad: Encryption**
-
-```lisp
-
-```
-
-## Exercise 3.11.8
-
-**Secure Coding Principles**
-
-```lisp
-
-```
-
-## Project 3.11.9
-
-**Extending Ironclad: Elliptical Curve Cryptography**
-
-```lisp
-
-```
+*To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-10-00-data/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-13-00-quantum-computing/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-12-00-fintech/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-15-00-ai/">Next &raquo;</a><li>
 </ul>

@@ -5,12 +5,14 @@
   <li class="active">A Simple LispOS</li>
 </ol>
 
-## Chapter 3.21
+## Chapter 3.17
 
 # A Simple LispOS
 
 > "The difference between science and the fuzzy subjects is that science requires reasoning, while those other subjects merely require scholarship."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Revision Note:** *rewrite this chapter as a case-study on Mezzano.*
 
@@ -22,88 +24,75 @@ If you already run a Linux-based Operating System, you can start by just replaci
 
 In this chapter, we will review the basic organization of operating systems, and what software they typically need to contain; take a brief tour of the available open-source Common Lisp software for building an Operating System; and assemble a basic Lisp-based operating system which can be run on a virtual machine or installed on a spare computer for testing.
 
-## Exercise 3.21.1
+<div class="alert alert-info">
+  <p><strong>Implementation:</strong> This chapter's Project is written in Lisp Machine Lisp and runs on the usim CADR emulator, because it reconstructs the MIT Lisp Machine system. The Extra Credit Project returns to Common Lisp.</p>
+</div>
 
-**The Scope of Operating Systems**
+This chapter contains:
 
-```lisp
+* Case Study 3.17.1: The MIT Lisp Machine System
+* Project 3.17.1: A Simplified Lisp Machine System for the CADR
+* Extra Credit Project 3.17.2: A Common Lisp to Lisp Machine Compiler
 
-```
+## Case Study 3.17.1
 
-## Exercise 3.21.2
+**The MIT Lisp Machine System**
 
-**The Kernel**
+* The problem: an operating system written in Lisp from the ground up
+* The MIT Lisp Machine system, recovered and maintained by the LM-3 project
+* Lisp Machine Lisp's place in the design of Common Lisp
+* Mezzano: a modern operating system in Common Lisp for x86-64, and how it differs from the reader's LispOS
 
-```lisp
+## Project 3.17.1
 
-```
+**A Simplified Lisp Machine System for the CADR**
 
-## Exercise 3.21.3
+### Requirements
 
-**The Shell**
+* Written in Lisp Machine Lisp
+* Boots on the usim CADR emulator
+* Provides a kernel, a shell, I/O and a file system
 
-```lisp
+### Tools
 
-```
+* Open source: usim and the LM-3 system sources
+* A host computer that runs usim
 
-## Exercise 3.21.4
+### Building It
 
-**I/O**
+#### The Scope of Operating Systems
 
-```lisp
+#### The CADR Architecture
 
-```
+#### Lisp Machine Lisp
 
-## Exercise 3.21.5
+#### The Kernel
 
-**File Systems**
+#### The Shell
 
-```lisp
+#### I/O
 
-```
+#### File Systems
 
-## Exercise 3.21.6
+#### Memory Management
 
-**Memory Management**
+#### Processes
 
-```lisp
+#### Window Managers and Graphical User Interfaces
 
-```
+### Example Implementation
 
-## Exercise 3.21.7
+*To be written with the chapter.*
 
-**Processes and Threads**
+## Extra Credit Project 3.17.2
 
-```lisp
+**A Common Lisp to Lisp Machine Compiler**
 
-```
-
-## Exercise 3.21.8
-
-**Sandboxing**
-
-```lisp
-
-```
-
-## Exercise 3.21.9
-
-**Window Managers and Graphical User Interfaces**
-
-```lisp
-
-```
-
-## Project 3.21.10
-
-**A Basic LispOS for Virtual Machines**
-
-```lisp
-
-```
+* Compiles a subset of Common Lisp to CADR macrocode
+* Builds on Chapter 2.13, The Compiler
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-20-00-neurotech/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-16-00-planning-scheduling/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-22-00-lisp-machine/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-18-00-lisp-machine/">Next &raquo;</a><li>
 </ul>
