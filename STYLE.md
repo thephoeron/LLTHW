@@ -64,6 +64,7 @@ This chapter will contain exercises on:
 - **"--- Extra Credit"** is appended to the chapter heading in Part One chapters 1.3 onward, which extend the core material of 1.1 and 1.2. *(observed)*
 - **Every chapter and front-matter page opens with a Robert A. Heinlein epigraph** in the blockquote-and-footer form above, with the book title in `<em>`. *(observed)* Choose a quotation that comments on the chapter's subject, often with a wry angle (Chapter 1.12 on namespaces: "Every law that was ever written opened up a new way to graft.").
 - **Keep the topic list in step with the exercises.** If an exercise is added, removed or renamed, update the list.
+- **Part Three chapters use a different body.** The breadcrumb, headings, epigraph, introduction and pager stay as above, but Case Studies and Projects take the place of exercises; see Section 9. *(decided by the Phoeron)*
 
 ## 3. Exercise Anatomy
 
@@ -109,9 +110,9 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 
 ## 4. Code and REPL Transcripts
 
-- **Write portable Common Lisp.** *(decided)* Use only what the ANSI Standard guarantees, plus well-known libraries loaded through Quicklisp when a chapter is explicitly about them. When behaviour is implementation-dependent (float printing, `type-of` results, prompt appearance, `inspect`), say so in the explanation rather than presenting one implementation's output as universal.
+- **Write portable Common Lisp.** *(decided)* Use only what the ANSI Standard guarantees, plus well-known libraries loaded through Quicklisp when a chapter is explicitly about them. Where a library is distributed through ocicl or Ultralisp as well as, or instead of, Quicklisp, give the install steps for each. Exercises 1.12.17 and 2.20 introduce all three. *(decided by the Phoeron)* When behaviour is implementation-dependent (float printing, `type-of` results, prompt appearance, `inspect`), say so in the explanation rather than presenting one implementation's output as universal.
 - **Hedge where the Standard allows latitude.** *(decided by the Phoeron)* When the Standard leaves a behaviour to the implementation but common practice has settled on one result, show the common result and say briefly that the Standard permits others ("in practice, you should see `CONS` everywhere").
-- **Verify every transcript.** *(decided)* Every "What You Should See" block is pasted from a real session in the latest SBCL with Quicklisp, never written from memory.
+- **Verify every transcript.** *(decided)* Every "What You Should See" block is pasted from a real session in the latest SBCL with Quicklisp, never written from memory. The one exception is a Part Three chapter that names another implementation; its transcripts come from that implementation instead (Section 9).
 - **Validate every claim about the language against the Common Lisp HyperSpec.** *(decided by the Phoeron)* Any statement about what a function, macro, variable or type does, what it returns, or what the Standard requires, permits or leaves undefined must be checked against its HyperSpec entry, not written from memory or inferred from one implementation's behaviour. Where SBCL's behaviour goes beyond what the HyperSpec promises, say so, following the hedging rule above.
 - **The "In the REPL" block has no prompts.** It contains exactly what the reader types, with a blank line between top-level forms. *(observed)*
 - **The "What You Should See" block uses the `*` prompt.** *(observed)* Each form is preceded by `* `, followed directly by its printed output and return values, with a blank line between interactions. Continuation lines of a multi-line form are indented two extra spaces to line up under the prompt. As Exercise 1.1.2 explains, `*` stands for any Lisp's prompt.
@@ -175,3 +176,75 @@ flowchart LR
 - Don't pad exercises with "Note that..." asides or restate the transcript line by line; explain what is surprising or important.
 - Don't use emoji, exclamation-heavy enthusiasm or internet slang in book text. A well-placed exclamation is fine, used sparingly.
 - Don't name contributors or groups inside exercises; credits belong on the title page and in the acknowledgements.
+
+## 9. Part Three: Case Studies and Projects
+
+Part Three is practical work rather than language instruction. Each chapter pairs a **Case Study** of a real-world problem with a guided **Project** that has the reader solve it, followed by an example implementation that proves it can be done and gives the reader a baseline to improve on. *(decided by the Phoeron)*
+
+### Chapter Body
+
+After the breadcrumb, headings, epigraph and introduction from Section 2, a Part Three chapter has this shape *(decided)*:
+
+````markdown
+This chapter contains:
+
+* Case Study 3.2.1: Title
+* Project 3.2.1: Title
+
+## Case Study 3.2.1
+
+**Title**
+
+The industry problem: who has it, what it costs them, and why it is hard. How it is solved today, naming the tools in use and labelling each as open source or commercial.
+
+## Project 3.2.1
+
+**Title**
+
+### Requirements
+
+What the finished project must do, as a short list the reader can check their work against.
+
+### Tools
+
+Everything the reader needs: implementation, libraries and how to install them, and any hardware.
+
+### Building It
+
+The guided steps, each with its own `####` sub-heading, code and explanation.
+
+### Example Implementation
+
+A complete, working solution, followed by suggestions for improving it.
+````
+
+- **One or more pairs per chapter.** Most chapters have a single Case Study and Project. A chapter may add more pairs, numbered 3.N.2, 3.N.3 and so on; each Case Study and its Project share a number.
+- **Extra Credit Projects** go after the last pair, under `## Extra Credit Project 3.17.2`, and need no Case Study of their own. *(decided by the Phoeron)*
+- **Alternate paths** that the reader may take instead, such as RISC-V in place of the CADR in Chapter 3.18, go in a final `### Alternate Path` section inside the Project, kept short and marked optional.
+- **Large Projects may be built in stages.** Within `### Building It`, use `#### Stage 1: ...`, `#### Stage 2: ...` so the reader has a working result at the end of each stage.
+- **The Example Implementation comes after the guided steps,** never before, so readers attempt the work first. It must run as printed, and its output follows the transcript rules in Section 4.
+- **Guided steps still follow the house transcript form.** Where a step has the reader type at the REPL, use `### In the REPL` / `### What You Should See` at the next heading level down (`#####`), or `In the File` for code that belongs in a file.
+
+### Implementations Other Than SBCL
+
+- **A chapter may use another implementation when its subject requires one,** such as ECL for mobile targets or LispWorks for its mobile runtimes. *(decided by the Phoeron)*
+- **Say so at the top of the chapter,** directly after the introduction, in an alert box that names the implementation, the version used for the transcripts, and why it is needed:
+
+```html
+<div class="alert alert-info">
+  <p><strong>Implementation:</strong> This chapter uses ECL 24.5.10, because LQML, the mobile toolkit it builds on, runs on ECL.</p>
+</div>
+```
+
+- **Transcripts come from the named implementation,** under the same rules as Section 4. Output that depends on hardware, such as an FPGA board, is verified on the hardware named in the chapter's Tools section before the chapter is published.
+- **Keep to portable Common Lisp where the chapter allows it,** and mark implementation-specific code as such in the explanation.
+
+### Open-Source and Commercial Solutions
+
+- **When both kinds of solution exist, cover both.** *(decided by the Phoeron)* Neither is presented as the only way.
+- **Label every tool at its first mention in a chapter,** in bold, with its licence or terms:
+  - **Open source:** McCLIM (LGPL)
+  - **Commercial:** LispWorks CAPI (part of LispWorks; licensed per user)
+  - **Proprietary, free of charge:** for tools that cost nothing but are not open source, such as some FPGA vendor toolchains
+- **Prices and licence terms go stale.** Give them with the date they were checked, or leave them out and link to the vendor's page.
+- **The Example Implementation uses the open-source option** where one exists, so every reader can run it; commercial alternatives are discussed in the Case Study and, where useful, in the improvement suggestions.
