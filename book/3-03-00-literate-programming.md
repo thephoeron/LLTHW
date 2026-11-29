@@ -9,8 +9,8 @@
 
 # Literate Programming
 
-> "TODO: choose a Robert A. Heinlein epigraph for this chapter."
-> <footer>Robert A. Heinlein, <em>TODO</em></footer>
+> "Language itself shapes a man's basic ideas."
+> <footer>Robert A. Heinlein, <em>Stranger in a Strange Land</em></footer>
 
 <!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
