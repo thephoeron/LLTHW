@@ -9,8 +9,8 @@
 
 # Scientific and Numerical Computing
 
-> "In this complex world, science, the scientific method, and the consequences of the scientific method are central to everything the human race is doing and to wherever we are going."
-> <footer>Robert A. Heinlein, <em>The Pragmatics of Patriotism</em></footer>
+> "Behind every mystery lies another mystery. Infinite recession. But you don't need to know final answers---if there be such---and neither do I."
+> <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
 <!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 

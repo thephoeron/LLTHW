@@ -9,8 +9,8 @@
 
 # Typesetting
 
-> "You don't pay back, you pay forward."
-> <footer>Robert A. Heinlein, <em>as quoted by Jerry Pournelle in Starswarm</em></footer>
+> "Engineering is the art of the practical and depends more on the total state of the art than it does on the individual engineer."
+> <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
 
 <!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
