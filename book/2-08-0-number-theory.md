@@ -10,7 +10,7 @@
 # Number Theory
 
 > "Some people insist that 'mediocre' is better than 'best.' They delight in clipping wings because they themselves can't fly. They despise brains because they have none. Pfah!"
-> <footer>Robert A. Heinlein, <em>Have Space Suit---Will Travel</em></footer>
+> <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
 Number Theory is a fun, but challenging domain for computer scientists---many aspects of it pose intractable problems for classical computation, forcing us to look to novel technologies for solutions, such as Quantum Computation.  But in the age of concurrency, there are some minor tweaks and adjustments that can be made to the established algorithms, so that while we still cannot efficiently factorize the multiplication of two large primes, we can at least push classical computing to its absolute limit.
 

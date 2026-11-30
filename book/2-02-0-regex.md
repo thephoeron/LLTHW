@@ -10,7 +10,7 @@
 # Regular Expressions and Pattern Matching
 
 > "Paymasters come in only two sizes: one sort shows you where the book says that you can't have what you've got coming to you; the second sort digs through the book until he finds a paragraph that lets you have what you need even if you don't rate it."
-> <footer>Robert A. Heinlein, <em>The Door Into Summer</em></footer>
+> <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
 
 Regular Expressions and Pattern Matching are important features in any programming language; but surprisingly few come with robust support for high-level pattern matching out of the box.  Lisp comes with all the low-level building blocks necessary for high-level pattern matching, but high-level pattern matching was not included in the ANSI Standard.
 

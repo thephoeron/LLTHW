@@ -10,7 +10,7 @@
 # Native Mobile Applications
 
 > "Progress doesn't come from early risers---progress is made by lazy men looking for easier ways to do things."
-> <footer>Robert A. Heinlein, <em>Time Enough For Love</em></footer>
+> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
 <!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 

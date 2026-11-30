@@ -10,7 +10,7 @@
 # Variables, Parameters, and Constants
 
 > "In a dilemma, it is helpful to change any variable, then reexamine the problem."
-> <footer>Robert A. Heinlein, <em>Have Space Suit---Will Travel</em></footer>
+> <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
 By this point, you may be pretty tired of having to manually re-type all your data every time you want to use them---but don't worry, you won't have to do that anymore.  Whenever you want to use or re-use data---say, a string, number, list, or whatever else your program might need to pass around---you can *bind* a symbol and *assign* a value to it.
 

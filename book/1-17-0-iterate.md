@@ -10,7 +10,7 @@
 # Revisiting Loops with Iterate
 
 > "People do what they want to, every time.  If it pains them to make a choice---if the choice looks like a 'sacrifice'---you can be sure that it is no nobler than the discomfort caused by greediness... the necessity of deciding between two things you want when you can't have both."
-> <footer>Robert A. Heinlein, <em>Stranger In a Strange Land</em></footer>
+> <footer>Robert A. Heinlein, <em>Stranger in a Strange Land</em></footer>
 
 Despite the power and expressiveness of the Loop Macro, a lot of Lisp Hackers simply hate it---naturally, in the roll-your-own-solution spirit of the Lisp community, many alternatives to the Loop Macro exist.  The most popular and Lispy of these is the ITERATE package.  It's aim is to provide all the power and expressiveness of the Loop Macro, without changing the fundamental syntax of the language for its own internal use---this implies, among other things of course, that you can build macros on top of Iterate and expand S-Expression code the way you normally would, instead of having to use strange hacks and bad style to achieve your desired effect with Loop.
 

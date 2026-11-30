@@ -10,7 +10,7 @@
 # Binary Streams, Octet-Vectors, and Bit-Vectors
 
 > "I counted to ten slowly, using binary notation."
-> <footer>Robert A. Heinlein, <em>The Door Into Summer</em></footer>
+> <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
 
 Everything that happens inside a computer, happens as binary-encoded instruction sequences---and everything that is stored in memory or on your filesystem, is also stored in binary.  When people think of "machine language", they often think in terms of assembly language---but even that is a transliteration for the benefit of humans.  The machine---your computer---only understands 1's and 0's.
 

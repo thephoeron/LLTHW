@@ -10,7 +10,7 @@
 # Functions and Macros
 
 > "The greatest productive force is human selfishness."
-> <footer>Robert A. Heinlein, <em>Time Enough For Love</em></footer>
+> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
 At the end of the day, most of the Lisp code you write will probably be Function or Macro definitions; after all, not only will they finally enable you to start doing some interesting programming, they are---arguably---the core of Lambda Calculus, Functional Programming, and the Lisp-family of programming languages.  Even if you choose to favor Object-Oriented Programming as your go-to paradigm, you'll be using what you've learned here in this chapter.
 

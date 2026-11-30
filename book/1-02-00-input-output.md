@@ -10,7 +10,7 @@
 # Printing, Strings, and Streams
 
 > "There is no such thing as luck; there is only adequate or inadequate preparation to cope with a statistical universe."
-> <footer>Robert A. Heinlein, <em>Have Space Suit---Will Travel</em></footer>
+> <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
 Now that you've got an idea of what Lisp is all about and you have your development environment configured to your liking, we can get moving on some real, practical code.
 
