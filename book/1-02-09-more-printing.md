@@ -3,68 +3,70 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
   <li><a href="/book/1-02-00-input-output/">Printing, Strings, and Streams</a></li>
-  <li class="active">Exercise 9: More Printing</li>
+  <li class="active">More Printing</li>
 </ol>
 
 ## Exercise 1.2.9
 
 # More Printing
 
-As I said in the previous exercise, Common Lisp has a lot of functions for printing, including one named `print`, which you'll see here in this exercise.  I'll also show you how the same functionality can be implemented with `write`, so you can get a feel for specializing a very general interface---a common development pattern in Common Lisp.
+As you saw in the previous exercise, Common Lisp has a lot of functions for printing, including one named `print`, which you'll see in this exercise.  You'll also see how the same output can be produced with `write`, so you can get a feel for how a general interface is specialized---a common development pattern in Common Lisp.
 
-`print` works exactly as you would expect a print function to work.  You pass it an object to print and a stream to print it to. It prints the object between a new-line character and a space---note: `print` prints the object *readably*, in other words, in a format suitable to be read by the Lisp reader, escaping special characters.
+`print` works exactly as you would expect a print function to work.  You pass it an object to print and, optionally, a stream to print it to.  It prints a newline, then the object, then a space---and it prints the object *readably*, in other words, in a format suitable to be read by the Lisp reader, escaping special characters.
 
-Let's see it in action, along with an equivalent version using `write`:
+### In the REPL
 
 ```lisp
-(print "hello, multiverse!")
-(print "hello again, multiverse!" t)
-(print "hello, multiverse, are you there?" nil)
-(progn (terpri t)
-       (write "hello, multiverse!" :stream t :escape t)
-       (write-char #\Space t))
+(print "hello, Mother Thing!")
+
+(print "hello again, Mother Thing!" t)
+
+(print "hello, Mother Thing, are you there?" nil)
+
+(progn (terpri)
+       (write "hello, Mother Thing!" :escape t)
+       (write-char #\Space))
+```
+
+### What You Should See
+
+```lisp
+* (print "hello, Mother Thing!")
+
+"hello, Mother Thing!"
+"hello, Mother Thing!"
+
+* (print "hello again, Mother Thing!" t)
+
+"hello again, Mother Thing!"
+"hello again, Mother Thing!"
+
+* (print "hello, Mother Thing, are you there?" nil)
+
+"hello, Mother Thing, are you there?"
+"hello, Mother Thing, are you there?"
+
+* (progn (terpri)
+         (write "hello, Mother Thing!" :escape t)
+         (write-char #\Space))
+
+"hello, Mother Thing!"
+#\ 
 ```
 
 There are a few new things here, which we can go over quickly for now.  They will be explained in more detail later.
 
-First, notice that the `print` function takes two arguments: the *object* you want to print, and then the *stream* you want to print the object to.  You can use the boolean truth symbol `t` as shorthand for `*standard-output*`.  You don't have to pass the second argument---the default is `nil`, so the first line of code is the same in principle as the third.
+First, notice that `print` takes an optional second argument: the *stream* you want to print the object to.  It is a *stream designator*, which means it can be a stream itself, or one of two symbols that stand for a stream: `nil` stands for `*standard-output*`, and `t` stands for `*terminal-io*`, the stream connected to the user's terminal.  If you leave the second argument out, `print` uses `*standard-output*`, so the first line of code does the same as the third.  At the REPL, `*standard-output*` and `*terminal-io*` usually lead to the same place, so the second line looks the same too.
 
-`progn`, one of the special operators, tells Lisp to evaluate each expression in its body sequentially, in the order they appear.
+`progn`, one of the special operators, tells Lisp to evaluate each expression in its body sequentially, in the order they appear, and returns the value of the last one.
 
-`terpri` stands for "terminate printing".  It's used to send a new-line character to a stream.  It seems slightly illogical to use it at the *beginning* of a printing sequence, but that is how the `print` function is implemented.
+`terpri` stands for "terminate print line".  It sends a newline character to a stream.  It seems slightly illogical to use it at the *beginning* of a printing sequence, but that is how the Standard defines `print`: a newline, the object, then a space.
 
-For the `write` function, I've introduced two new keyword parameters, `:stream` and `:escape`, which tell `write` where to print the *object* parameter, and whether or not what's printed should be escaped, respectively.
-
-Lastly, there is `write-char`, which is like `write`, but only prints a single character object to a stream.
-
-#### What You Should See
-
-```lisp
-* (print "hello, multiverse!")
-
-"hello, multiverse!"
-"hello, multiverse!"
-* (print "hello again, multiverse!" t)
-
-"hello again, multiverse!"
-"hello again, multiverse!"
-* (print "hello, multiverse, are you there?" nil)
-
-"hello, multiverse, are you there?"
-"hello, multiverse, are you there?"
-* (progn (terpri t)
-         (write "hello, multiverse!" :stream t :escape t)
-         (write-char #\Space t))
-
-"hello, multiverse!" 
-#\
-```
+The `:escape` keyword parameter tells `write` whether what it prints should be escaped so the Lisp reader could read it back; `print` always sets it to `t`.  Lastly, there is `write-char`, which is like `write`, but only prints a single character object to a stream.
 
 Everything make sense?
 
-A little word on the last example---notice how the return value of the whole `progn` form is different from `print`?  In Lisp, if you don't specify a return value (and in so doing, leave the expression early, before evaluation reaches the end), the return value of the last evaluated form in the expression is returned from the top-most expression.  In this case, `write-char` is the last expression in the `progn`, so *its* return value, `#\Space`, is returned by the `progn`.
-
-Obviously, you'll notice, the `print` function is doing something different---but we'll get to that soon.
+A little word on the last example---notice how the return value of the whole `progn` form is different from `print`?  The `progn` returns the value of the last form in its body, and in this case, `write-char` is the last form, so *its* return value, `#\Space`, is what the REPL prints.  `print`, like `write`, returns the object it printed.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-02-08-printing/">&laquo; Previous</a></li>
