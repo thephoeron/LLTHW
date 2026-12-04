@@ -91,6 +91,64 @@ Typically the expression in the operator position of a form is a symbol that rep
 
 There are also *reader macros*, which let you define convenient forms for expressing, among other things, new data types.  You've seen some reader macros already---like the short form of `quote`, represented by the single quotation mark prepending an expression to prevent it from being evaluated.
 
+### Extra Credit: From M-Expressions to S-Expressions
+
+S-Expressions weren't meant to be the syntax of Lisp programs at all.  In his 1960 paper, McCarthy wrote functions in a second notation, *M-Expressions* (meta-expressions), which looked more like the mathematical notation of FORTRAN and ALGOL: function names in lower case, arguments in square brackets separated by semicolons, and a bracketed form for conditional expressions.  S-Expressions were only the *data*---an S-Expression written inside an M-Expression simply stood for itself.
+
+Here is one of McCarthy's own examples from that paper, a function `ff` whose value is the first atomic symbol of an S-Expression, with the parentheses ignored:
+
+```
+ff[x] = [atom[x] → x; T → ff[car[x]]]
+```
+
+The same paper gives a mechanical translation from M-Expressions into S-Expressions, so that Lisp functions can be handed to other Lisp functions as data.  Translated, and written as you would write it in Common Lisp today, `ff` becomes the `defun` below.
+
+#### In the REPL
+
+```lisp
+(defun ff (x)
+  (cond ((atom x) x)
+        (t (ff (car x)))))
+
+(ff '((rico . zim) . currie))
+
+(ff 'currie)
+
+(defparameter *drill* '(ff '((rico . zim) . currie)))
+
+(car *drill*)
+
+(eval *drill*)
+```
+
+#### What You Should See
+
+```lisp
+* (defun ff (x)
+    (cond ((atom x) x)
+          (t (ff (car x)))))
+FF
+
+* (ff '((rico . zim) . currie))
+RICO
+
+* (ff 'currie)
+CURRIE
+
+* (defparameter *drill* '(ff '((rico . zim) . currie)))
+*DRILL*
+
+* (car *drill*)
+FF
+
+* (eval *drill*)
+RICO
+```
+
+Look closely at `*drill*`.  It's a quoted list---data---whose `car` is the symbol `FF`, and yet `eval` runs that very same list as code.  That is the property McCarthy needed: to define his universal function `eval`, which can interpret any Lisp function, the functions themselves had to be written as S-Expressions.  S.R. Russell, a programmer on McCarthy's team, noticed that `eval` could serve as an interpreter for Lisp, and hand-coded it for the IBM 704.  Once there was an interpreter that ran S-Expressions, programmers wrote their programs in S-Expressions directly; the plan to define M-Expressions precisely, McCarthy later wrote in his *History of Lisp*, was "neither finalized nor explicitly abandoned."
+
+S-Expressions didn't win by being more powerful---every M-Expression translates into an S-Expression, so both notations describe exactly the same functions.  They won because they are uniform: a program written as S-Expressions is ordinary Lisp data, which other Lisp programs can build, take apart, and evaluate.  Every macro you write later in this book depends on that.
+
 From this amazingly simple syntax, you can express any program you can imagine, using any programming paradigm you choose.
 
 <ul class="pager">
