@@ -24,7 +24,8 @@ There is a reason, after all, the military uses this methodology for training---
 * [Prefix Notation](/book/1-01-06-prefix-notation/)
 * [Common Lisp Style Guide](/book/1-01-07-style-guide/)
 * [Configuring Your Development Environment](/book/1-01-08-configuration/)
-* Extra Credit: [Set up and Learn Emacs Live](/book/1-01-09-emacs-live/)
+* [Common Lisp in VS Code](/book/1-01-09-vscode/)
+* Extra Credit: [Emacs and SLIME](/book/1-01-10-emacs-slime/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-0-0-overview/">&laquo; Previous</a></li>
