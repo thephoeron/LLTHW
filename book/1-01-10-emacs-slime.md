@@ -27,9 +27,9 @@ To complete this exercise, you will need SBCL and Quicklisp installed, as descri
 
 You need Emacs 28 or later, whose default settings include both NonGNU ELPA, the package archive SLIME is installed from, and GNU ELPA, which supplies the packages SLIME depends on.  If Emacs is already on your computer, check its version with <kbd>M-x</kbd> `emacs-version`.
 
-* **Windows:** download the latest installer, `emacs-VERSION-installer.exe`, from a GNU mirror listed at [gnu.org/software/emacs/download.html](https://www.gnu.org/software/emacs/download.html), and run it.
-* **macOS:** install it with Homebrew: `brew install --cask emacs`.
-* **Linux:** install the `emacs` package with your distribution's package manager.
+* *Windows:* download the latest installer, `emacs-VERSION-installer.exe`, from a GNU mirror listed at [gnu.org/software/emacs/download.html](https://www.gnu.org/software/emacs/download.html), and run it.
+* *macOS:* install it with Homebrew: `brew install --cask emacs`.
+* *Linux:* install the `emacs` package with your distribution's package manager.
 
 A word about Emacs key notation before you go on: `C-x` means hold <kbd>Ctrl</kbd> and press <kbd>x</kbd>; `M-x` means hold <kbd>Alt</kbd> (the *Meta* key; <kbd>Option</kbd> on a Mac, depending on how your terminal or Emacs is set up) and press <kbd>x</kbd>.  `C-c C-k` means press `C-c`, let go, then press `C-k`.
 

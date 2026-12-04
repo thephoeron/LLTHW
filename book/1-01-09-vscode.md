@@ -12,7 +12,7 @@
 
 If you already write code in Visual Studio Code, you don't have to give it up to learn Lisp.  With the right extension, VS Code gives you most of the interactive workflow Lispers know from Emacs and SLIME: a REPL inside the editor, evaluating a single form with one keystroke, and loading a whole file into your running Lisp image without leaving the window where you write it.
 
-The extension this exercise uses is **Alive**, which is free and open source.  Alive works with SBCL only for now, so you'll need SBCL and Quicklisp installed exactly as described in the previous exercise, including the step that loads Quicklisp from your init file.
+The extension this exercise uses is Alive, which is free and open source.  Alive works with SBCL only for now, so you'll need SBCL and Quicklisp installed exactly as described in the previous exercise, including the step that loads Quicklisp from your init file.
 
 <div class="alert alert-warning">
   <p><strong>Note:</strong> Alive is still a work in progress, and its authors haven't tagged a formal release yet, although it's under active development.  One difference from SBCL's own REPL matters for this book: Alive runs every form you evaluate in its own thread, which changes how a few REPL interactions behave.  If something in a later exercise doesn't match what the book shows, try it at the command-line REPL from the previous exercise.</p>
@@ -65,7 +65,7 @@ To load "flexi-streams":
 
 ## Installing Alive
 
-In VS Code, open the Extensions view from the Activity Bar on the left, search for **Alive**, and install the extension published by `rheller` (its identifier is `rheller.alive`).  Alternatively, press <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>P</kbd> on macOS), type the following, and press <kbd>Enter</kbd>:
+In VS Code, open the Extensions view from the Activity Bar on the left, search for Alive, and install the extension published by `rheller` (its identifier is `rheller.alive`).  Alternatively, press <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>P</kbd> on macOS), type the following, and press <kbd>Enter</kbd>:
 
 ```
 ext install rheller.alive
@@ -82,7 +82,7 @@ The first re-indents each new line as you press <kbd>Enter</kbd>, following Lisp
 
 ## Using Alive
 
-Open the folder you made for this book in VS Code, with <kbd>File</kbd> &rarr; <kbd>Open Folder...</kbd>, and open `roll-call.lisp` from the previous exercise.  The first time you open a Lisp file, Alive downloads its language server and starts SBCL in the background, which takes a moment.  A **REPL** view appears in the panel at the bottom of the window, with an input area where you can type forms, just as at the command line.
+Open the folder you made for this book in VS Code, with <kbd>File</kbd> &rarr; <kbd>Open Folder...</kbd>, and open `roll-call.lisp` from the previous exercise.  The first time you open a Lisp file, Alive downloads its language server and starts SBCL in the background, which takes a moment.  A REPL view appears in the panel at the bottom of the window, with an input area where you can type forms, just as at the command line.
 
 These are the keyboard shortcuts you'll use most.  On macOS, <kbd>Alt</kbd> is the <kbd>Option</kbd> key:
 

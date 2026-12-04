@@ -173,9 +173,9 @@ If you ask any Lisp programmer what editor you should be using, a lot of them wi
 
 All you really need at the moment is a plain-text editor---one that saves exactly the characters you type, with no formatting.  A word processor won't do.  The features worth looking for are:
 
-* **Parenthesis matching**, which highlights the partner of the parenthesis next to your cursor.  This is the one feature you'll miss most if you don't have it.
-* **Syntax highlighting** for Lisp, which colours strings, comments and symbols differently.
-* **Automatic indentation**, so that your code follows the style in Exercise 1.1.7 without you counting spaces.
+* *Parenthesis matching*, which highlights the partner of the parenthesis next to your cursor.  This is the one feature you'll miss most if you don't have it.
+* *Syntax highlighting* for Lisp, which colours strings, comments and symbols differently.
+* *Automatic indentation*, so that your code follows the style in Exercise 1.1.7 without you counting spaces.
 
 Notepad++ on Windows and Sublime Text on Windows, macOS and Linux both highlight Lisp out of the box; Sublime Text is free to evaluate, but needs a paid licence for continued use.  If you already use Vim, Slimv and Vlime both bring most of SLIME's features to it.
 
