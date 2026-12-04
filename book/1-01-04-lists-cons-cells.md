@@ -57,7 +57,7 @@ A list of dot-notation pairs like this is called an association list, or `alist`
 
 So then, just what is this "Cons-Cell" I keep talking about, you ask?
 
-A Cons-Cell is a pair of pointers, the `car` and the `cdr`---acronyms for "Contents of Address Register" and "Contents of Decrement Register", respectively.  The `car` is usually a pointer to a value, while the `cdr` can be a pointer to the `car` of another cons-cell, a pointer to `NIL`, or in the case of a dotted-pair, another pointer to a value.
+A Cons-Cell is a pair of pointers, the `car` and the `cdr`---acronyms for "Contents of Address Register" and "Contents of Decrement Register", respectively.  The `car` is usually a pointer to a value, while the `cdr` can be a pointer to another cons-cell, a pointer to `NIL`, or in the case of a dotted-pair, another pointer to a value.
 
 Consider again the examples above. Now you can more clearly see how lists are built on top of Cons-Cell chains, and what is happening when you work with Cons-Cells directly:
 
@@ -74,7 +74,7 @@ Consider again the examples above. Now you can more clearly see how lists are bu
 '(a b c)
 ```
 
-A common focal-point of Lisp source code optimization centers on minimizing the number of conses performed by your application.  Note how a dotted-pair only conses once, while a two item list that contains the same information conses twice; so by using an `alist` instead of other list-based data structures such as `plists`, you are already eliminating half the memory and processing requirements.
+A common focal-point of Lisp source code optimization centers on minimizing the number of conses performed by your application.  Note how a dotted-pair only conses once, while a two item list that contains the same information conses twice.  That saving doesn't carry over to whole tables, though: each entry in an `alist` takes two conses---one for the dotted pair, and one to hold that pair in the list---and each entry in a `plist` takes two as well, one for the key and one for the value.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-01-03-expressions/">&laquo; Previous</a></li>

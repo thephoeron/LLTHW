@@ -49,7 +49,7 @@ This is because in addition to having separate namespaces for Functions and Vari
 
 The "earmuffs" distinguish *special* variables from lexical.  Even though this is "just a convention", it's one you should be certain to follow.  The combination of separate namespaces for functions and variables, with both dynamic and lexical scoping of symbols, is extremely powerful---but it can easily get out of hand.  Distinguishing your special dynamic variables with the earmuffs will make a big difference.
 
-Another excellent feature for taming the raw power of Common Lisp is its *package* system, which allow you to specify custom read-tables for your environment.  When you define a package, you have to explicitly import symbols you want available in the package namespace---even the symbols of the Common Lisp language itself; you can import all of a package's exported symbols into your new package at once with the `:use` keyword expression in the body of your package definition.
+Another excellent feature for taming the raw power of Common Lisp is its *package* system, which gives each program or library its own namespace for symbols.  Packages are not read-tables---a read-table controls how the Lisp reader turns text into objects, and is a separate mechanism.  When you define a package, you can make all of another package's exported symbols available in it at once with the `:use` keyword expression in the body of your package definition.  Always list the packages you want to use, even the COMMON-LISP package itself: if you leave `:use` out, the ANSI Standard leaves the default up to the implementation.
 
 To fully explore the package system, go ahead and create a file called `ex1-1-5.lisp`, and enter the following code:
 
@@ -58,7 +58,7 @@ To fully explore the package system, go ahead and create a file called `ex1-1-5.
 
 (defpackage #:my-new-package
   (:nicknames #:newpack)
-  (:use :cl :cl-user)
+  (:use :cl)
   (:export #:mad-adder))
 
 (in-package :my-new-package)
@@ -70,7 +70,7 @@ To fully explore the package system, go ahead and create a file called `ex1-1-5.
   (apply #'+ n rest))
 ```
 
-You could then continue defining your functions, variables, classes, methods, and other code in your new package, and specifically list the symbols you want to export as the package's public interface in the package definition's `:export` keyword expression. Notice that in this package definition, we've also given the package a nickname, `newpack`, and told it to `use` all the exported symbols from the COMMON-LISP and COMMON-LISP-USER packages in the MY-NEW-PACKAGE local read-table.
+You could then continue defining your functions, variables, classes, methods, and other code in your new package, and specifically list the symbols you want to export as the package's public interface in the package definition's `:export` keyword expression. Notice that in this package definition, we've also given the package a nickname, `newpack`, and told it to `use` all the exported symbols from the COMMON-LISP package.  You might be tempted to use COMMON-LISP-USER as well, but which symbols it exports is implementation-dependent, and in most implementations it exports none.
 
 Now back at the command line, navigate to the folder where you saved this file and, on Linux and OS X, run:
 
@@ -99,7 +99,7 @@ Given that you have now defined the `mad-adder` function in `my-new-package` and
 newpack::*my-private-var*
 ```
 
-There are some symbol names you can't use, however---at least not without trickery.  As a general rule, you cannot use any of the 978 external symbols in the COMMON-LISP package for either a function or a variable, even if that binding does not exist in the Common Lisp standard.  All the names of symbols exported by the COMMON-LISP package are *reserved*.
+There are some symbol names you can't use, however---at least not without trickery.  As a general rule, you must not define any of the 978 external symbols in the COMMON-LISP package as a function or a global variable, or change their bindings, even if that binding does not exist in the Common Lisp standard; the consequences are undefined.  The Standard does allow a few lexical exceptions: for example, you can bind `list` as a lexical variable with `let`, because `list` is not a standard variable.  But all the names of symbols exported by the COMMON-LISP package are, in effect, *reserved*, so choose other names for your own definitions.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-01-04-lists-cons-cells/">&laquo; Previous</a></li>

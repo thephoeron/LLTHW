@@ -14,7 +14,7 @@ What makes the Lisp family of languages so simple, expressive, and concise, is t
 
 While other programming languages generally have unique syntactic forms for *statements*, which change a value in memory and return nothing, and for *expressions* which return a value, Lisp uses the S-Expression to represent all objects---all code and data, a property known as 'homoiconicity'.  As a result, all objects in Lisp have a return value when evaluated.
 
-S-Expressions come from the Lambda Calculus, where they are formally defined to be either an *Atom* or a *List*.  In Lisp, lists of one or more elements are implemented as Cons-Cells, and atoms are thus any object which is not a cons.  Cons-Cells will be discussed more in [Exercise 1.1.2](/book/1-01-02-more-detail/).
+S-Expressions come from John McCarthy's 1960 paper on LISP, *Recursive Functions of Symbolic Expressions and Their Computation by Machine*, where they are defined to be either an *atomic symbol* or a dotted pair of two S-Expressions.  McCarthy borrowed the `lambda` notation for functions from Alonzo Church's Lambda Calculus---but not the S-Expression.  In Common Lisp, an S-Expression is either an *Atom* or a *Cons*; lists of one or more elements are implemented as Cons-Cells, and atoms are thus any object which is not a cons.  Cons-Cells will be discussed more in [Exercise 1.1.4](/book/1-01-04-lists-cons-cells/).
 
 Below are some examples of atoms---try them out at the REPL yourself!  And remember, type *exactly* what I've typed (even if you think it's wrong), pressing <kbd>Enter</kbd> at the end of each line.  This tells the Lisp REPL to evaluate the expression you've entered.
 
@@ -23,7 +23,7 @@ Below are some examples of atoms---try them out at the REPL yourself!  And remem
 
 'a-quoted-symbol
 
-#\greek_small_letter_lamda
+#\a
 
 "This is a string"
 
@@ -82,8 +82,8 @@ NIL
 Take a look at what you've typed and ponder it for a moment.  You should notice a few things right away:
 
 * A form starts off with a function, macro, or special operator, typically represented by a symbol.
-* The rest of the form is made up of parameters passed to that function, macro, or special operator.
-* You can have other forms as parameters, and the innermost seem to get evaluated first; their *results* are then used as parameters to the form the next level up the hierarchy.
+* The rest of the form is made up of arguments passed to that function, macro, or special operator.
+* You can have other forms as arguments, and the innermost seem to get evaluated first; their *results* are then used as arguments to the form the next level up the hierarchy.
 
 This syntax is called "Polish prefix-notation"---the operator comes first.  In the first example, `(+ 10 20 (* 30 2))`, it's pretty clear what's happening: you pass an arbitrary set of numbers to the addition function, and you get back the sum.  In this case, you also passed the *return result* of `(* 30 2)`, which is 30 multiplied by 2.  So instead of having to write something like `10 + 20 + 30 * 2` as you would in the algebraic notation of other programming languages, you just have to type the addition symbol once, and order of operation is clear.  For a simple example like this, it may not seem like a big deal yet, but for real-world applications, it greatly simplifies your code.
 

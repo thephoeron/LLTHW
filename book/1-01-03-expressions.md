@@ -16,7 +16,8 @@ In the pedantic spirit of programming, it is worth reminding you that *everythin
 * (+ 1 1)
 => 2 ;; as expected, because it's a valid S-Expression
 * {+ 1 1}
-;; this won't evaluate, because the Lisp reader doesn't recognize braces
+;; this won't evaluate: braces aren't part of standard Lisp syntax, so the
+;; reader reads {+ as an ordinary symbol, and that symbol has no value
 ```
 
 Common Lisp only has S-Expressions; imperative programming languages, for example, differentiate between 'statements' and 'expressions', by ruling that statements cause changes to the environment and return nothing, while expressions are used for their return values.  In the tradition of the Lisp-family of programming languages, the syntax is minimalist by design---so in Lisp, even a destructive, in-place operation is represented as an S-Expression. Destructive, in-place operations are by convention named with a prepended "N", to make it obvious that they have side-effects:
@@ -66,14 +67,14 @@ Expressions, in an abstract sense, are *expected to* return a value; S-Expressio
 
 As was introduced in the previous exercise, an S-Expression can either be an *Atom* or a *Cons-Cell*.  Cons-Cells are represented by Lists to the Reader and by the Printer---but the empty list is treated as an Atom because it requires no consing.
 
-A subset of Atoms are called *self-evaluating objects*.  Since expressions are expected to return a value, these particular objects simply return themselves.  By quoting an expression, you are effectively turning the quoted expression into a self-evaluating object.
+A subset of Atoms are called *self-evaluating objects*.  Since expressions are expected to return a value, these particular objects simply return themselves.  Quoting has a similar effect on any expression: `(quote x)` returns `x` itself, unevaluated.
 
 ```lisp
 ;; these are some self-evaluating objects:
 ;; strings---
 * "a string"
 ;; characters---
-* #\greek_small_letter_lamda
+* #\a
 ;; numbers
 * 42
 * #x2A
@@ -81,7 +82,7 @@ A subset of Atoms are called *self-evaluating objects*.  Since expressions are e
 * #*1001
 ```
 
-Note: `#x2A` looks like it returns something different, but it doesn't---the underlying integer of both the decimal representation `42` and the hexadecimal representation `#x2A` are the same number.  This can be proved with `(eq 42 #x2A)`.
+Note: `#x2A` looks like it returns something different, but it doesn't---the underlying integer of both the decimal representation `42` and the hexadecimal representation `#x2A` are the same number.  This can be proved with `(eql 42 #x2A)`, which returns `T`.  Use `eql` rather than `eq` to compare numbers: the ANSI Standard doesn't guarantee that two numbers of the same value are `eq`.
 
 Lists are ordered collections of S-Expressions surrounded in a pair of parentheses, with the items separated by whitespace---the *amount* of whitespace does not matter to the Lisp reader, but there are fairly strict style conventions on how to format your code which will be detailed in the next exercise.  Again, non-empty lists are read as cons-cells, and cons-cells are printed as lists.  But lists are also a proper data type in Lisp, so it's important to remember the distinction between *representation* and the actual *implementation*.
 

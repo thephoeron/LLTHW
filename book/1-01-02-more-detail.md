@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-04):</strong> This is the old, unsplit version of Exercise 1.1.2.  It repeats Exercises 1.1.2--1.1.6 nearly word for word, and Exercise 1.1.1 now links to Exercise 1.1.4 instead.  This file is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
