@@ -27,14 +27,19 @@ The book speaks to the reader directly, as an enthusiastic and knowledgeable gui
 
 ## 2. Chapter Anatomy
 
-Every chapter file follows the same frame *(observed)*:
+**Each chapter is a set of files: one chapter page, and one file for each exercise.** *(decided by the Phoeron)* The site serves every file at `/book/<file name without .md>/`, so each exercise has its own page and URL.
+
+- **File names** follow the pattern `P-CC-EE-slug.md`: the part, the chapter in two digits, the exercise in two digits, and a short slug.  The chapter page is exercise `00`, as in `1-01-00-lisp-bootcamp.md`, and the exercises follow it, Extra Credit exercises included, as in `1-01-01-syntax-overview.md`.
+- **Chapters that still keep their exercises in a single file are split when the chapter is revised or drafted.** *(decided by the Phoeron)* The new chapter page and exercise files replace the single file, every link to it is updated, and the old file is marked for the author's review rather than deleted.
+
+The chapter page follows this frame *(observed)*:
 
 ```markdown
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Chapter Title</li>
+  <li class="active">Arrays and Vectors</li>
 </ol>
 
 ## Chapter 1.7 --- Extra Credit
@@ -46,25 +51,47 @@ Every chapter file follows the same frame *(observed)*:
 
 Two or three paragraphs introducing the chapter: why the topic matters, how it relates to earlier chapters, and what the reader will be able to do afterwards.
 
-This chapter will contain exercises on:
+This chapter contains:
 
-* Topic One
-* Topic Two
+* [Exercise Title](/book/1-07-01-slug/)
+* [Another Exercise Title](/book/1-07-02-slug/)
+* Extra Credit: [Extra Credit Exercise Title](/book/1-07-14-slug/)
+
+<ul class="pager">
+  <li class="previous"><a href="/book/previous-page/">&laquo; Previous</a></li>
+  <li><a href="/book/">Table of Contents</a></li>
+  <li class="next"><a href="/book/1-07-01-slug/">Next &raquo;</a><li>
+</ul>
+```
+
+Each exercise file follows this frame, with the body described in Section 3 *(observed)*:
+
+```markdown
+<ol class="breadcrumb">
+  <li><a href="/">Home</a></li>
+  <li><a href="/book/">Book</a></li>
+  <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
+  <li><a href="/book/1-07-00-arrays-vectors/">Arrays and Vectors</a></li>
+  <li class="active">Exercise Title</li>
+</ol>
 
 ## Exercise 1.7.1
+
+# Exercise Title
 
 ...
 
 <ul class="pager">
-  <li class="previous"><a href="/book/previous-chapter/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-07-00-arrays-vectors/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/next-chapter/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-07-02-slug/">Next &raquo;</a><li>
 </ul>
 ```
 
+- **The pager links every page in reading order:** the chapter page to its first exercise, each exercise to the next, and the last exercise to the next chapter page.
 - **"--- Extra Credit"** is appended to the chapter heading in Part One chapters 1.3 onward, which extend the core material of 1.1 and 1.2. *(observed)*
 - **Every chapter and front-matter page opens with a Robert A. Heinlein epigraph** in the blockquote-and-footer form above, with the book title in `<em>`. *(observed)* Choose a quotation that comments on the chapter's subject, often with a wry angle (Chapter 1.12 on namespaces: "Every law that was ever written opened up a new way to graft.").
-- **Keep the topic list in step with the exercises.** If an exercise is added, removed or renamed, update the list.
+- **Keep the chapter page's list of exercises in step with the exercise files.** If an exercise is added, removed or renamed, update the list and the pager links on either side of it.
 - **Part Three chapters use a different body.** The breadcrumb, headings, epigraph, introduction and pager stay as above, but Case Studies and Projects take the place of exercises; see Section 9. *(decided by the Phoeron)*
 
 ## 3. Exercise Anatomy
@@ -74,7 +101,7 @@ Each exercise follows this pattern *(observed; heading levels decided)*:
 ````markdown
 ## Exercise 1.12.1
 
-**Dynamic and Lexical Scope, Revisited**
+# Dynamic and Lexical Scope, Revisited
 
 One or two paragraphs introducing the idea, defining any new terms in *italics*.
 
@@ -102,12 +129,12 @@ NIL
 One to three paragraphs explaining the result: what happened, why, and what to notice.
 ````
 
-- **Title line:** the exercise title in bold on its own line, in Title Case. Use "More ...", "Even More ..." and "..., Revisited" for follow-up exercises on the same topic. *(observed)*
+- **Title line:** the exercise title as a level-one heading under the exercise number, in Title Case. Use "More ...", "Even More ..." and "..., Revisited" for follow-up exercises on the same topic. *(observed)*
 - **Sub-headings:** `### In the REPL` and `### What You Should See`. *(decided: `###`; some older exercises use `####`.)*
 - **When the code belongs in a file** rather than the REPL, say so and give the file name, then use `### In the File` *(decided)* with the code block, followed by `### What You Should See` with the REPL session that loads and runs it.
 - **Show examples and counterexamples.** *(decided by the Phoeron)* Whenever possible, an exercise's code should show not only cases where a function or form succeeds or returns true, but also cases where it doesn't, so the reader sees the boundary of the idea. Exercise 1.4.1 tests `consp` on a list *and* on a number, a string and `nil`. Edge cases that sit on the boundary, like `nil` being both an atom and a list, deserve a mention in the explanation.  When a counterexample's real output would overwhelm the transcript (a long compiler warning, say), describe it in the prose instead of showing it. *(decided by the Phoeron)*
 - **Extra Credit exercises** that go beyond the chapter use the heading `## Extra Credit Exercise 1.12.12`. *(observed)*
-- **Length:** an exercise is usually 150--500 words of prose plus code. Split anything longer into a follow-up exercise rather than letting one exercise run on. (Exercise 1.1.2 carries a note asking to be split for this reason.)
+- **Length:** aim for 150--500 words of prose plus code.  This is a soft limit, meant to keep each exercise small enough for the reader to master before moving on to the next. *(decided by the Phoeron)* When an exercise runs much longer, consider splitting it into a follow-up exercise, but an exercise may run longer when its material belongs together, as in the reference-style Exercise 1.1.7.
 
 ## 4. Code and REPL Transcripts
 
@@ -155,7 +182,7 @@ flowchart LR
 - **Two spaces after each sentence** in Markdown source. *(observed, used consistently)* The rendered page collapses them, but keep them in the source for consistency.
 - **Inline code:** wrap Lisp symbols, forms and literals in backticks, in lower case (`defun`, `format`, `#\Space`). *(decided; this is the majority usage.)* Use upper case only when quoting printed output.
 - **Italics** introduce a term at its first use (*scope*, *specialized vectors*) and give light emphasis. *(observed)*
-- **Bold** is reserved for exercise titles. *(decided)*
+- **Bold** is reserved for the titles of Case Studies and Projects in Part Three (Section 9) and the labels in alert boxes, such as **Note:**. *(decided)*
 - **Semicolons** join closely related clauses, and the book uses them often. *(observed)*
 - **Abbreviations:** *i.e.* and *e.g.* in italics, with periods. *(observed)*
 
