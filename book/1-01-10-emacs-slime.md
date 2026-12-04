@@ -25,7 +25,7 @@ To complete this exercise, you will need SBCL and Quicklisp installed, as descri
 
 ## Installing Emacs
 
-You need Emacs 28 or later, which includes NonGNU ELPA, the package archive SLIME is installed from, in its default settings.  If Emacs is already on your computer, check its version with <kbd>M-x</kbd> `emacs-version`.
+You need Emacs 28 or later, whose default settings include both NonGNU ELPA, the package archive SLIME is installed from, and GNU ELPA, which supplies the packages SLIME depends on.  If Emacs is already on your computer, check its version with <kbd>M-x</kbd> `emacs-version`.
 
 * **Windows:** download the latest installer, `emacs-VERSION-installer.exe`, from a GNU mirror listed at [gnu.org/software/emacs/download.html](https://www.gnu.org/software/emacs/download.html), and run it.
 * **macOS:** install it with Homebrew: `brew install --cask emacs`.
@@ -52,7 +52,7 @@ Create the file `init.el` in the folder `.emacs.d` in your home folder.  On Wind
 (setq inferior-lisp-program "sbcl")
 ```
 
-Save the file and restart Emacs.  The first time, Emacs downloads the list of available packages and installs SLIME, which takes a moment; after that, it starts as fast as ever.  If `sbcl` isn't on your `PATH`, give its full path in `inferior-lisp-program` instead.
+Save the file and restart Emacs.  The first time, Emacs downloads the list of available packages and installs SLIME, along with two small packages it depends on, which takes a moment; after that, it starts as fast as ever.  If `sbcl` isn't on your `PATH`, give its full path in `inferior-lisp-program` instead.
 
 Look at the shape of that code: `unless`, `setq` and quoted symbols all work in Emacs Lisp much as they do in Common Lisp.  The ideas you learn in this book carry over to Emacs Lisp, and Emacs Lisp is how you customize every part of Emacs.
 
