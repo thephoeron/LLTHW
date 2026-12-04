@@ -92,7 +92,7 @@ Each exercise file follows this frame, with the body described in Section 3 *(ob
 - **"--- Extra Credit"** is appended to the chapter heading in Part One chapters 1.3 onward, which extend the core material of 1.1 and 1.2. *(observed)*
 - **Every chapter and front-matter page opens with a Robert A. Heinlein epigraph** in the blockquote-and-footer form above, with the book title in `<em>`. *(observed)* Choose a quotation that comments on the chapter's subject, often with a wry angle (Chapter 1.12 on namespaces: "Every law that was ever written opened up a new way to graft.").
 - **Keep the chapter page's list of exercises in step with the exercise files.** If an exercise is added, removed or renamed, update the list and the pager links on either side of it.
-- **Part Three chapters use a different body.** The breadcrumb, headings, epigraph, introduction and pager stay as above, but Case Studies and Projects take the place of exercises; see Section 9. *(decided by the Phoeron)*
+- **Part Three chapters use different sections.** The same layout applies, but Case Studies, Projects, Example Implementations and Extra Credit Projects take the place of exercises, each in its own file; see Section 9. *(decided by the Phoeron)*
 
 ## 3. Exercise Anatomy
 
@@ -182,7 +182,7 @@ flowchart LR
 - **Two spaces after each sentence** in Markdown source. *(observed, used consistently)* The rendered page collapses them, but keep them in the source for consistency.
 - **Inline code:** wrap Lisp symbols, forms and literals in backticks, in lower case (`defun`, `format`, `#\Space`). *(decided; this is the majority usage.)* Use upper case only when quoting printed output.
 - **Italics** introduce a term at its first use (*scope*, *specialized vectors*) and give light emphasis. *(observed)*
-- **Bold** is reserved for the titles of Case Studies and Projects in Part Three (Section 9) and the labels in alert boxes, such as **Note:**. *(decided)*
+- **Bold** is reserved for the labels in alert boxes, such as **Note:**. *(decided)*
 - **Semicolons** join closely related clauses, and the book uses them often. *(observed)*
 - **Abbreviations:** *i.e.* and *e.g.* in italics, with periods. *(observed)*
 
@@ -209,27 +209,34 @@ flowchart LR
 
 ## 9. Part Three: Case Studies and Projects
 
-Part Three is practical work rather than language instruction. Each chapter pairs a **Case Study** of a real-world problem with a guided **Project** that has the reader solve it, followed by an example implementation that proves it can be done and gives the reader a baseline to improve on. *(decided by the Phoeron)*
+Part Three is practical work rather than language instruction. Each chapter pairs a *Case Study* of a real-world problem with a guided *Project* that has the reader solve it, followed by an *Example Implementation* that proves it can be done and gives the reader a baseline to improve on. *(decided by the Phoeron)*
 
-### Chapter Body
+### Chapter Files
 
-After the breadcrumb, headings, epigraph and introduction from Section 2, a Part Three chapter has this shape *(decided)*:
+A Part Three chapter follows Section 2's layout, with its sections taking the place of exercises: the chapter page, then one file for each Case Study, Project, Example Implementation and Extra Credit Project, numbered in reading order. *(decided by the Phoeron)* For Chapter 3.2:
+
+| File | Heading |
+| --- | --- |
+| `3-02-00-typesetting.md` | the chapter page: `## Chapter 3.2`, title, epigraph, introduction, list of sections |
+| `3-02-01-slug.md` | `## Case Study 3.2.1` |
+| `3-02-02-slug.md` | `## Project 3.2.1` |
+| `3-02-03-slug.md` | `## Example Implementation 3.2.1` |
+| `3-02-04-slug.md` | `## Extra Credit Project 3.2.2` |
+
+Each file has the breadcrumb and pager of an exercise file, and its title as a level-one heading under the section heading.  The chapter page lists the sections under "This chapter contains:", with links, as in Section 2.  The bodies follow this shape *(decided)*:
 
 ````markdown
-This chapter contains:
-
-* Case Study 3.2.1: Title
-* Project 3.2.1: Title
-
 ## Case Study 3.2.1
 
-**Title**
+# Title
 
 The industry problem: who has it, what it costs them, and why it is hard. How it is solved today, naming the tools in use and labelling each as open source or commercial.
+````
 
+````markdown
 ## Project 3.2.1
 
-**Title**
+# Title
 
 ### Requirements
 
@@ -242,18 +249,22 @@ Everything the reader needs: implementation, libraries and how to install them, 
 ### Building It
 
 The guided steps, each with its own `####` sub-heading, code and explanation.
-
-### Example Implementation
-
-A complete, working solution, followed by suggestions for improving it.
 ````
 
-- **One or more pairs per chapter.** Most chapters have a single Case Study and Project. A chapter may add more pairs, numbered 3.N.2, 3.N.3 and so on; each Case Study and its Project share a number.
-- **Extra Credit Projects** go after the last pair, under `## Extra Credit Project 3.17.2`, and need no Case Study of their own. *(decided by the Phoeron)*
+````markdown
+## Example Implementation 3.2.1
+
+# Title
+
+A walkthrough of a complete, working solution to Project 3.2.1, followed by suggestions for improving it.
+````
+
+- **One or more sets per chapter.** Most chapters have a single Case Study, Project and Example Implementation.  A chapter may add more sets, numbered 3.N.2, 3.N.3 and so on; a Case Study, its Project and its Example Implementation share a number.
+- **Extra Credit Projects** come after the last set, each in its own file under `## Extra Credit Project 3.17.2`, and need no Case Study of their own. *(decided by the Phoeron)* An Extra Credit Project may have its own Example Implementation file, sharing its number.
 - **Alternate paths** that the reader may take instead, such as RISC-V in place of the CADR in Chapter 3.18, go in a final `### Alternate Path` section inside the Project, kept short and marked optional.
 - **Large Projects may be built in stages.** Within `### Building It`, use `#### Stage 1: ...`, `#### Stage 2: ...` so the reader has a working result at the end of each stage.
-- **The Example Implementation comes after the guided steps,** never before, so readers attempt the work first. It must run as printed, and its output follows the transcript rules in Section 4.
-- **Guided steps still follow the house transcript form.** Where a step has the reader type at the REPL, use `### In the REPL` / `### What You Should See` at the next heading level down (`#####`), or `In the File` for code that belongs in a file.
+- **The Example Implementation comes after its Project,** never before, so readers attempt the work first.  It must run as printed, and its output follows the transcript rules in Section 4.
+- **Guided steps still follow the house transcript form.** Where a step under a `####` heading has the reader type at the REPL, use `##### In the REPL` and `##### What You Should See`, or `##### In the File` for code that belongs in a file.
 
 ### Implementations Other Than SBCL
 
