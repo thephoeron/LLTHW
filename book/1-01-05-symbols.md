@@ -153,14 +153,14 @@ T
 ;; Error (UNDEFINED-FUNCTION): The function COMMON-LISP-USER::MAD-ADDER is undefined.
 
 * newpack:*my-private-var*
-;; Error (SB-INT:SIMPLE-READER-PACKAGE-ERROR): The symbol "*MY-PRIVATE-VAR*" is not external in the MY-NEW-PACKAGE package.
+;; Error (READER-ERROR): The symbol "*MY-PRIVATE-VAR*" is not external in the MY-NEW-PACKAGE package.
 ```
 
 Even though the file switched to `my-new-package` with `in-package`, you are still in the `COMMON-LISP-USER` package when it finishes loading: `load` puts `*package*` back the way it found it.  If you ever need to check what package you're in, you can evaluate `*package*`.
 
 You can refer to any symbol in the current Lisp image by using its full name---normally, when you type in a symbol name, you don't have to type the package it's in as well.  Lisp assumes that a symbol you enter exists in the current package, unless you specifically tell it otherwise.  So when you call `mad-adder` without a package prefix, Lisp looks for `common-lisp-user::mad-adder`, which doesn't exist, and signals an error; SBCL also prints a short warning about the undefined function first.  The *full name* of the function you defined is `my-new-package:mad-adder`, and the package nickname works just as well, which is a convenient way to save typing and still be explicit.
 
-If a symbol isn't exported, you have to use two colons between the package and the symbol, as with `newpack::*my-private-var*`; with only one colon, the Lisp reader refuses to read it at all, which is why the last error is a reader error.  SBCL names its own subclass of the standard `reader-error` condition in that line.  You *can* access any symbol in a package this way, even if it's not exported, but generally speaking you should obey the implicit agreement you make with the developers of a library to use their package's exported interface instead of meddling with the internals.
+If a symbol isn't exported, you have to use two colons between the package and the symbol, as with `newpack::*my-private-var*`; with only one colon, the Lisp reader refuses to read it at all, which is why the last error is a reader error.  You *can* access any symbol in a package this way, even if it's not exported, but generally speaking you should obey the implicit agreement you make with the developers of a library to use their package's exported interface instead of meddling with the internals.
 
 There are some symbol names you can't use, however---at least not without trickery.  As a general rule, you must not define any of the 978 external symbols in the COMMON-LISP package as a function or a global variable, or change their bindings, even if that binding does not exist in the Common Lisp standard; the consequences are undefined.  The Standard does allow a few lexical exceptions: for example, you can bind `list` as a lexical variable with `let`, because `list` is not a standard variable.  But all the names of symbols exported by the COMMON-LISP package are, in effect, *reserved*, so choose other names for your own definitions.
 

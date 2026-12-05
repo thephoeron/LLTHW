@@ -53,7 +53,7 @@ When you call `ask-for-number`, answer `a dozen`, and then `12`.
 PROMPT
 
 * (parse-integer "a dozen")
-;; Error (SB-INT:SIMPLE-PARSE-ERROR): junk in string "a dozen"
+;; Error (PARSE-ERROR): junk in string "a dozen"
 
 * (defun ask-for-number (message)
     (handler-case (parse-integer (prompt message))

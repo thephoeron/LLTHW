@@ -60,7 +60,7 @@ For other kinds of numbers, like floats, you can use the reader---as long as you
 6
 
 * (parse-integer "42 waldoes")
-;; Error (SB-INT:SIMPLE-PARSE-ERROR): junk in string "42 waldoes"
+;; Error (PARSE-ERROR): junk in string "42 waldoes"
 
 * (parse-integer "42 waldoes" :junk-allowed t)
 42
@@ -71,7 +71,7 @@ NIL
 0
 
 * (parse-integer "3.14")
-;; Error (SB-INT:SIMPLE-PARSE-ERROR): junk in string "3.14"
+;; Error (PARSE-ERROR): junk in string "3.14"
 
 * (let ((*read-eval* nil))
     (read-from-string "3.14"))
@@ -85,7 +85,7 @@ NIL
 
 `parse-integer` happily reads `"42"`, and `"  -17  "` with its spaces and minus sign, returning the number and the position where it stopped.  With `:radix 16`, `"ff"` is `255`, and with `:radix 2`, `"101010"` is `42`.
 
-But by default, `parse-integer` is strict: the whole string, apart from whitespace, must be an integer.  `"42 waldoes"` signals a `PARSE-ERROR`---SBCL names its own subclass of it in the error line.  With `:junk-allowed t`, it reads as much as it can instead and stops at the first character that doesn't belong; and if there's no number at all, it returns `NIL` rather than signalling an error.  `"3.14"` isn't an integer, so `parse-integer` rejects it too.
+But by default, `parse-integer` is strict: the whole string, apart from whitespace, must be an integer.  `"42 waldoes"` signals a `PARSE-ERROR`.  With `:junk-allowed t`, it reads as much as it can instead and stops at the first character that doesn't belong; and if there's no number at all, it returns `NIL` rather than signalling an error.  `"3.14"` isn't an integer, so `parse-integer` rejects it too.
 
 To read a float, use `read-from-string` with `*read-eval*` bound to `nil`.  But the reader will read *any* object, so always check that you got a number: reading `"hello"` gives you a symbol, and `numberp` tells you it isn't a number.
 

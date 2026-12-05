@@ -61,15 +61,15 @@ Strings, as you learned in Chapter 1.2, are vectors of characters---and vectors 
 3
 
 * (elt "abc" 3)
-;; Error (SB-KERNEL:INDEX-TOO-LARGE-ERROR): Invalid index 3 for (SIMPLE-ARRAY CHARACTER (3)), should be a non-negative integer below 3.
+;; Error (TYPE-ERROR): Invalid index 3 for (SIMPLE-ARRAY CHARACTER (3)), should be a non-negative integer below 3.
 
 * (subseq "abc" 2 5)
-;; Error (SB-KERNEL:BOUNDING-INDICES-BAD-ERROR): The bounding indices 2 and 5 are bad for a sequence of length 3.
+;; Error (TYPE-ERROR): The bounding indices 2 and 5 are bad for a sequence of length 3.
 ```
 
 `length`, `elt`, `subseq`, and `reverse` all work on the string `"waldoes"` just as you would expect, returning characters when you ask for one element and strings when you ask for several.  `subseq` takes a start index and an optional end index; the end index is *exclusive*, so `(subseq "waldoes" 0 5)` gives you the five characters from index 0 up to, but not including, index 5.  The same functions work on any vector, like `#(1 2 3)`.  A *waldo*, by the way, is a remotely controlled mechanical hand, named after the inventor in Heinlein's *Waldo*; engineers still use the word.
 
-The last two forms are counterexamples.  Asking for an element or a subsequence beyond the end of a sequence signals an error---SBCL reports its own, more specific kinds of the standard `TYPE-ERROR`; unlike `nth`, a list function you will meet in the next chapter, these don't quietly return `NIL`.  When you are working with user input, you never know how long it will be, so check the length first.
+The last two forms are counterexamples.  Asking for an element or a subsequence beyond the end of a sequence signals a `TYPE-ERROR`; unlike `nth`, a list function you will meet in the next chapter, these don't quietly return `NIL`.  When you are working with user input, you never know how long it will be, so check the length first.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-03-05-warnings-errors/">&laquo; Previous</a></li>

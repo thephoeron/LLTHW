@@ -51,7 +51,7 @@ NIL
 NIL
 
 * (truename "llthw-ex-1-2-14.lisp")
-;; Error (SB-INT:SIMPLE-FILE-ERROR): Failed to find the TRUENAME of /home/kip/llthw-ex-1-2-14.lisp: No such file or directory
+;; Error (FILE-ERROR): Failed to find the TRUENAME of /home/kip/llthw-ex-1-2-14.lisp: No such file or directory
 ```
 
 `truename` gives you the full pathname of the folder you started Lisp from, and the other functions take that pathname apart: its directory, as a list; its host, which SBCL prints as one of its own objects, with an address that will be different on your computer; and its name and type, which are both `NIL` because this pathname names a folder, not a file.  The last form fails, because `truename` only works for files that exist, and `llthw-ex-1-2-14.lisp` doesn't---yet.
