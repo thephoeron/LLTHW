@@ -345,7 +345,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-17-00-pathfinding/">Pathfinding</a>
+        <a href="3-17-00-pathfinding/">Pathfinding: Routing on Real Roads</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
