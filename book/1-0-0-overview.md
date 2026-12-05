@@ -29,7 +29,7 @@ Then we'll build our first application, a straight-forward text-adventure, using
 4. [Lists and List Operations](/book/1-04-00-lists/)
 5. [Look-up Lists and Trees](/book/1-05-00-lookups-trees/)
 6. [Numbers and Math](/book/1-06-00-math/)
-7. [Arrays and Vectors](/book/1-07-0-arrays/)
+7. [Arrays and Vectors](/book/1-07-00-arrays-vectors/)
 8. [Variables, Parameters, and Constants](/book/1-08-0-variables/)
 9. [Closures](/book/1-09-0-closures/)
 10. [Functions and Macros](/book/1-10-0-functions/)

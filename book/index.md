@@ -110,7 +110,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="1-07-0-arrays/">Arrays and Vectors</a>
+        <a href="1-07-00-arrays-vectors/">Arrays and Vectors</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

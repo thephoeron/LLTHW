@@ -71,5 +71,5 @@ The last form is a counterexample.  The limit must be a positive integer or a po
 <ul class="pager">
   <li class="previous"><a href="/book/1-06-15-trigonometry/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-07-0-arrays/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-07-00-arrays-vectors/">Next &raquo;</a><li>
 </ul>
