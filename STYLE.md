@@ -32,14 +32,14 @@ The book speaks to the reader directly, as an enthusiastic and knowledgeable gui
 - **File names** follow the pattern `P-CC-EE-slug.md`: the part, the chapter in two digits, the exercise in two digits, and a short slug.  The chapter page is exercise `00`, as in `1-01-00-lisp-bootcamp.md`, and the exercises follow it, Extra Credit exercises included, as in `1-01-01-syntax-overview.md`.
 - **Chapters that still keep their exercises in a single file are split when the chapter is revised or drafted.** *(decided by the Phoeron)* The new chapter page and exercise files replace the single file, every link to it is updated, and the old file is marked for the author's review rather than deleted.
 
-The chapter page follows this frame *(observed)*:
+The chapter page follows this frame *(observed)*.  The example is Chapter 1.7, which the author has marked as Extra Credit; an unmarked chapter has no "Extra Credit" in its breadcrumb or heading:
 
 ```markdown
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Arrays and Vectors</li>
+  <li class="active">Extra Credit: Arrays and Vectors</li>
 </ol>
 
 ## Chapter 1.7 --- Extra Credit
@@ -89,7 +89,7 @@ Each exercise file follows this frame, with the body described in Section 3 *(ob
 ```
 
 - **The pager links every page in reading order:** the chapter page to its first exercise, each exercise to the next, and the last exercise to the next chapter page.
-- **"--- Extra Credit"** is appended to the chapter heading in Part One chapters 1.3 onward, which extend the core material of 1.1 and 1.2. *(observed)*
+- **Only what the author has explicitly marked as Extra Credit is treated as Extra Credit.** *(decided by the Phoeron)* Never mark a chapter, exercise or other section as Extra Credit because of its position or a pattern.  A marked chapter has "--- Extra Credit" appended to its chapter heading, "Extra Credit: " before its title in the breadcrumb, and "Extra Credit:" before its entry in the table of contents in `book/index.md`.  The marked chapters are currently 1.3, 1.5, 1.7, 1.9, 1.11, 1.13, 1.15, 1.17, 1.19, 2.2, 2.4, 2.6, 2.8, 2.10, 2.12, 2.14, 2.16, 2.18 and 2.20.  Marked exercises and sections use the Extra Credit headings in Section 3 and Section 9.
 - **Every chapter and front-matter page opens with a Robert A. Heinlein epigraph** in the blockquote-and-footer form above, with the book title in `<em>`. *(observed)* Choose a quotation that comments on the chapter's subject, often with a wry angle (Chapter 1.12 on namespaces: "Every law that was ever written opened up a new way to graft.").
 - **Keep the chapter page's list of exercises in step with the exercise files.** If an exercise is added, removed or renamed, update the list and the pager links on either side of it.
 - **Part Three chapters use different sections.** The same layout applies, but Case Studies, Projects, Example Implementations and Extra Credit Projects take the place of exercises, each in its own file; see Section 9. *(decided by the Phoeron)*
