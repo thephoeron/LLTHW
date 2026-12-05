@@ -5,7 +5,7 @@
   <li class="active">Scientific and Numerical Computing</li>
 </ol>
 
-## Chapter 3.12
+## Chapter 3.13
 
 # Scientific and Numerical Computing
 
@@ -22,17 +22,17 @@ In this chapter we will review the Lisp syntax of the math necessary to model pr
 
 This chapter contains:
 
-* Case Study 3.12.1: Numerical Work in Lisp
-* Project 3.12.1: A Physics Simulation
+* Case Study 3.13.1: Numerical Work in Lisp
+* Project 3.13.1: A Physics Simulation
 
-## Case Study 3.12.1
+## Case Study 3.13.1
 
 **Numerical Work in Lisp**
 
 * The problem: fast, correct numerical computation for science and engineering
 * Open source: MAGICL; Petalisp; numcl; GSLL (check status)
 
-## Project 3.12.1
+## Project 3.13.1
 
 **A Physics Simulation**
 
@@ -70,7 +70,7 @@ This chapter contains:
 *To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-11-00-data/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-12-00-information-retrieval/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-13-00-quantum-computing/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-14-00-quantum-computing/">Next &raquo;</a><li>
 </ul>

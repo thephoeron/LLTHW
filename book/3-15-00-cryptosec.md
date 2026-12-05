@@ -5,7 +5,7 @@
   <li class="active">Cryptography and Security</li>
 </ol>
 
-## Chapter 3.14
+## Chapter 3.15
 
 # Cryptography and Security
 
@@ -24,17 +24,17 @@ For a list of further readings on cryptography, please consult the Resources sec
 
 This chapter contains:
 
-* Case Study 3.14.1: Getting Cryptography Right
-* Project 3.14.1: An Encrypted File Vault
+* Case Study 3.15.1: Getting Cryptography Right
+* Project 3.15.1: An Encrypted File Vault
 
-## Case Study 3.14.1
+## Case Study 3.15.1
 
 **Getting Cryptography Right**
 
 * The problem: protecting data in transit and at rest without rolling your own primitives
 * Open source: Ironclad; cl+ssl
 
-## Project 3.14.1
+## Project 3.15.1
 
 **An Encrypted File Vault**
 
@@ -72,7 +72,7 @@ This chapter contains:
 *To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-13-00-quantum-computing/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-14-00-quantum-computing/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-15-00-logic-programming/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-16-00-state-space-search/">Next &raquo;</a><li>
 </ul>

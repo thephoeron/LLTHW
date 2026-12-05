@@ -1,5 +1,5 @@
 <div class="alert alert-danger">
-  <p><strong>Marked for the author's review (2026-11-29):</strong> Merged into Chapter 3.12, Scientific and Numerical Computing, where it becomes the Project. This file is no longer linked from the book. It has not been deleted.</p>
+  <p><strong>Marked for the author's review (2026-11-29):</strong> Merged into Chapter 3.13, Scientific and Numerical Computing, where it becomes the Project. This file is no longer linked from the book. It has not been deleted.</p>
 </div>
 
 <ol class="breadcrumb">

@@ -167,7 +167,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="1-19-0-dsl/">Domain Specific Languages</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
@@ -196,7 +195,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="2-04-0-data-persistence/">Persistence and Databases</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -327,35 +325,51 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-12-00-scientific-computing/">Scientific and Numerical Computing</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-13-00-quantum-computing/">Quantum Computing</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-14-00-cryptosec/">Cryptography and Security</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-15-00-logic-programming/">Logic Programming</a>
+        <a href="3-12-00-information-retrieval/">Information Retrieval</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-16-00-ai/">Artificial Intelligence and Language</a>
+        <a href="3-13-00-scientific-computing/">Scientific and Numerical Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-17-00-planning-scheduling/">Planning and Scheduling: Lisp in Space</a>
+        <a href="3-14-00-quantum-computing/">Quantum Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-18-00-lispos/">A Simple LispOS</a>
+        <a href="3-15-00-cryptosec/">Cryptography and Security</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-19-00-lisp-machine/">Build Your Own Lisp Machine</a>
+        <a href="3-16-00-state-space-search/">State-Space Search</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-17-00-pathfinding/">Pathfinding</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-18-00-logic-programming/">Logic Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-19-00-planning/">Planning</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-20-00-scheduling/">Scheduling: Lisp in Space</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-21-00-ai/">Artificial Intelligence and Language</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-22-00-lispos/">A Simple LispOS</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-23-00-lisp-machine/">Build Your Own Lisp Machine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>

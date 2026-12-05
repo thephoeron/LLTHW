@@ -5,7 +5,7 @@
   <li class="active">Quantum Computing</li>
 </ol>
 
-## Chapter 3.13
+## Chapter 3.14
 
 # Quantum Computing
 
@@ -28,17 +28,17 @@ Additional material for specialization in Quantum Computer Science will be liste
 
 This chapter contains:
 
-* Case Study 3.13.1: Lisp in the Quantum Computing Industry
-* Project 3.13.1: A Quantum Computer Simulator
+* Case Study 3.14.1: Lisp in the Quantum Computing Industry
+* Project 3.14.1: A Quantum Computer Simulator
 
-## Case Study 3.13.1
+## Case Study 3.14.1
 
 **Lisp in the Quantum Computing Industry**
 
 * The problem: compiling quantum programs for real, noisy hardware
 * Open source: quilc, the optimizing Quil compiler, and the QVM, both written in Common Lisp; MAGICL; Coalton
 
-## Project 3.13.1
+## Project 3.14.1
 
 **A Quantum Computer Simulator**
 
@@ -76,7 +76,7 @@ This chapter contains:
 *To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-12-00-scientific-computing/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-13-00-scientific-computing/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-14-00-cryptosec/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-15-00-cryptosec/">Next &raquo;</a><li>
 </ul>
