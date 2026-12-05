@@ -31,10 +31,11 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 12. [Scientific and Numerical Computing](/book/3-12-00-scientific-computing/)
 13. [Quantum Computing](/book/3-13-00-quantum-computing/)
 14. [Cryptography and Security](/book/3-14-00-cryptosec/)
-15. [Artificial Intelligence and Language](/book/3-15-00-ai/)
-16. [Planning and Scheduling: Lisp in Space](/book/3-16-00-planning-scheduling/)
-17. [A Simple LispOS](/book/3-17-00-lispos/)
-18. [Build Your Own Lisp Machine](/book/3-18-00-lisp-machine/)
+15. [Logic Programming](/book/3-15-00-logic-programming/)
+16. [Artificial Intelligence and Language](/book/3-16-00-ai/)
+17. [Planning and Scheduling: Lisp in Space](/book/3-17-00-planning-scheduling/)
+18. [A Simple LispOS](/book/3-18-00-lispos/)
+19. [Build Your Own Lisp Machine](/book/3-19-00-lisp-machine/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-21-0-review/">&laquo; Previous</a></li>

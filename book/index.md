@@ -339,19 +339,23 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-15-00-ai/">Artificial Intelligence and Language</a>
+        <a href="3-15-00-logic-programming/">Logic Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-16-00-ai/">Artificial Intelligence and Language</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-16-00-planning-scheduling/">Planning and Scheduling: Lisp in Space</a>
+        <a href="3-17-00-planning-scheduling/">Planning and Scheduling: Lisp in Space</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-17-00-lispos/">A Simple LispOS</a>
+        <a href="3-18-00-lispos/">A Simple LispOS</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-18-00-lisp-machine/">Build Your Own Lisp Machine</a>
+        <a href="3-19-00-lisp-machine/">Build Your Own Lisp Machine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>

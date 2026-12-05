@@ -5,7 +5,7 @@
   <li class="active">Planning and Scheduling: Lisp in Space</li>
 </ol>
 
-## Chapter 3.16
+## Chapter 3.17
 
 # Planning and Scheduling: Lisp in Space
 
@@ -26,10 +26,10 @@ In this chapter, we will explore a very high-level overview of a selection of th
 
 This chapter contains:
 
-* Case Study 3.16.1: Lisp in Space
-* Project 3.16.1: A Constraint-Based Scheduler
+* Case Study 3.17.1: Lisp in Space
+* Project 3.17.1: A Constraint-Based Scheduler
 
-## Case Study 3.16.1
+## Case Study 3.17.1
 
 **Lisp in Space**
 
@@ -37,7 +37,7 @@ This chapter contains:
 * Remote Agent, written in Common Lisp, flew on Deep Space 1 in 1999
 * SPIKE scheduled Hubble Space Telescope observations
 
-## Project 3.16.1
+## Project 3.17.1
 
 **A Constraint-Based Scheduler**
 
@@ -68,7 +68,7 @@ This chapter contains:
 *To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-15-00-ai/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-16-00-ai/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-17-00-lispos/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-18-00-lispos/">Next &raquo;</a><li>
 </ul>

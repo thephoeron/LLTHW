@@ -260,8 +260,8 @@ A walkthrough of a complete, working solution to Project 3.2.1, followed by sugg
 ````
 
 - **One or more sets per chapter.** Most chapters have a single Case Study, Project and Example Implementation.  A chapter may add more sets, numbered 3.N.2, 3.N.3 and so on; a Case Study, its Project and its Example Implementation share a number.
-- **Extra Credit Projects** come after the last set, each in its own file under `## Extra Credit Project 3.17.2`, and need no Case Study of their own. *(decided by the Phoeron)* An Extra Credit Project may have its own Example Implementation file, sharing its number.
-- **Alternate paths** that the reader may take instead, such as RISC-V in place of the CADR in Chapter 3.18, go in a final `### Alternate Path` section inside the Project, kept short and marked optional.
+- **Extra Credit Projects** come after the last set, each in its own file under `## Extra Credit Project 3.18.2`, and need no Case Study of their own. *(decided by the Phoeron)* An Extra Credit Project may have its own Example Implementation file, sharing its number.
+- **Alternate paths** that the reader may take instead, such as RISC-V in place of the CADR in Chapter 3.19, go in a final `### Alternate Path` section inside the Project, kept short and marked optional.
 - **Large Projects may be built in stages.** Within `### Building It`, use `#### Stage 1: ...`, `#### Stage 2: ...` so the reader has a working result at the end of each stage.
 - **The Example Implementation comes after its Project,** never before, so readers attempt the work first.  It must run as printed, and its output follows the transcript rules in Section 4.
 - **Guided steps still follow the house transcript form.** Where a step under a `####` heading has the reader type at the REPL, use `##### In the REPL` and `##### What You Should See`, or `##### In the File` for code that belongs in a file.

@@ -5,7 +5,7 @@
   <li class="active">A Simple LispOS</li>
 </ol>
 
-## Chapter 3.17
+## Chapter 3.18
 
 # A Simple LispOS
 
@@ -30,11 +30,11 @@ In this chapter, we will review the basic organization of operating systems, and
 
 This chapter contains:
 
-* Case Study 3.17.1: The MIT Lisp Machine System
-* Project 3.17.1: A Simplified Lisp Machine System for the CADR
-* Extra Credit Project 3.17.2: A Common Lisp to Lisp Machine Compiler
+* Case Study 3.18.1: The MIT Lisp Machine System
+* Project 3.18.1: A Simplified Lisp Machine System for the CADR
+* Extra Credit Project 3.18.2: A Common Lisp to Lisp Machine Compiler
 
-## Case Study 3.17.1
+## Case Study 3.18.1
 
 **The MIT Lisp Machine System**
 
@@ -43,7 +43,7 @@ This chapter contains:
 * Lisp Machine Lisp's place in the design of Common Lisp
 * Mezzano: a modern operating system in Common Lisp for x86-64, and how it differs from the reader's LispOS
 
-## Project 3.17.1
+## Project 3.18.1
 
 **A Simplified Lisp Machine System for the CADR**
 
@@ -84,7 +84,7 @@ This chapter contains:
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.17.2
+## Extra Credit Project 3.18.2
 
 **A Common Lisp to Lisp Machine Compiler**
 
@@ -92,7 +92,7 @@ This chapter contains:
 * Builds on Chapter 2.13, The Compiler
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-16-00-planning-scheduling/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-17-00-planning-scheduling/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-18-00-lisp-machine/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-19-00-lisp-machine/">Next &raquo;</a><li>
 </ul>
