@@ -325,7 +325,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-12-00-information-retrieval/">Information Retrieval</a>
+        <a href="3-12-00-information-retrieval/">Information Retrieval: Building a Search Engine</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
