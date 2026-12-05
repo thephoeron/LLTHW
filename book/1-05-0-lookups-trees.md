@@ -1389,7 +1389,7 @@ flowchart TD
 As an extra challenge, try writing a function that returns every word in the trie that starts with a given prefix---the heart of an autocompletion feature.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-04-0-lists/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-04-20-more-quoting/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-06-0-math/">Next &raquo;</a><li>
 </ul>

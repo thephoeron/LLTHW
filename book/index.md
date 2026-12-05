@@ -93,7 +93,7 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
-        <a href="1-04-0-lists/">Lists and List-Operations</a>
+        <a href="1-04-00-lists/">Lists and List Operations</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>

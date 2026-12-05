@@ -85,5 +85,5 @@ Did you notice what happened in the last form?  `handler-case` only handles the 
 <ul class="pager">
   <li class="previous"><a href="/book/1-03-15-custom-prompts/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-04-0-lists/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-04-00-lists/">Next &raquo;</a><li>
 </ul>
