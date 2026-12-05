@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Getting Input From Users</li>
+  <li class="active">Extra Credit: Getting Input From Users</li>
 </ol>
 
 ## Chapter 1.3 --- Extra Credit
