@@ -1361,7 +1361,7 @@ The next two forms show the difference between `,` and `,@`.  A plain comma inse
 The last form shows that you can put any expression after a comma, not just a variable.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-03-0-getting-input-from-users/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-03-16-handling-input/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-05-0-lookups-trees/">Next &raquo;</a><li>
 </ul>

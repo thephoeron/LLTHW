@@ -88,7 +88,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="1-03-0-getting-input-from-users/">Getting Input from Users</a>
+        <a href="1-03-00-getting-input/">Getting Input from Users</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>

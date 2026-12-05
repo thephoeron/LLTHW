@@ -25,7 +25,7 @@ Then we'll build our first application, a straight-forward text-adventure, using
 
 1. [Common Lisp Bootcamp](/book/1-01-00-lisp-bootcamp/)
 2. [Printing, Strings and Streams](/book/1-02-00-input-output/)
-3. [Getting Input From Users](/book/1-03-0-getting-input-from-users/)
+3. [Getting Input From Users](/book/1-03-00-getting-input/)
 4. [Lists and List-Operations](/book/1-04-0-lists/)
 5. [Look-up Lists and Trees](/book/1-05-0-lookups-trees/)
 6. [Numbers and Math](/book/1-06-0-math/)
