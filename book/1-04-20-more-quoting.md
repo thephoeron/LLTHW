@@ -71,5 +71,5 @@ The last form shows that you can put any expression after a comma, not just a va
 <ul class="pager">
   <li class="previous"><a href="/book/1-04-19-quoting/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-05-0-lookups-trees/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-05-00-lookups-trees/">Next &raquo;</a><li>
 </ul>
