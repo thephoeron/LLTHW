@@ -135,7 +135,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-12-0-namespaces/">Namespaces, Symbols, Packages, and Systems</a>
+        <a href="1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>
