@@ -349,7 +349,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-18-00-logic-programming/">Logic Programming</a>
+        <a href="3-18-00-logic-programming/">Logic Programming: Explaining What Went Wrong</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
