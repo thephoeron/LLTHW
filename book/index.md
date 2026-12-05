@@ -361,7 +361,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-21-00-ai/">Artificial Intelligence and Language</a>
+        <a href="3-21-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
