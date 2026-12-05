@@ -32,7 +32,7 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 13. [Scientific and Numerical Computing](/book/3-13-00-scientific-computing/)
 14. [Quantum Computing](/book/3-14-00-quantum-computing/)
 15. [Cryptography and Security](/book/3-15-00-cryptosec/)
-16. [State-Space Search](/book/3-16-00-state-space-search/)
+16. [State-Space Search: Finding the Bug Testing Missed](/book/3-16-00-state-space-search/)
 17. [Pathfinding](/book/3-17-00-pathfinding/)
 18. [Logic Programming](/book/3-18-00-logic-programming/)
 19. [Planning](/book/3-19-00-planning/)

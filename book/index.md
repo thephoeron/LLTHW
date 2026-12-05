@@ -341,7 +341,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-16-00-state-space-search/">State-Space Search</a>
+        <a href="3-16-00-state-space-search/">State-Space Search: Finding the Bug Testing Missed</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
