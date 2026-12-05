@@ -35,7 +35,7 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 16. [State-Space Search: Finding the Bug Testing Missed](/book/3-16-00-state-space-search/)
 17. [Pathfinding: Routing on Real Roads](/book/3-17-00-pathfinding/)
 18. [Logic Programming: Explaining What Went Wrong](/book/3-18-00-logic-programming/)
-19. [Planning](/book/3-19-00-planning/)
+19. [Planning: A Day on Mars](/book/3-19-00-planning/)
 20. [Scheduling: Lisp in Space](/book/3-20-00-scheduling/)
 21. [Artificial Intelligence and Language](/book/3-21-00-ai/)
 22. [A Simple LispOS](/book/3-22-00-lispos/)

@@ -353,7 +353,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-19-00-planning/">Planning</a>
+        <a href="3-19-00-planning/">Planning: A Day on Mars</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
