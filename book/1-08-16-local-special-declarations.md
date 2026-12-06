@@ -65,7 +65,7 @@ NIL
 ("Kip" "Peewee")
 ```
 
-`radio-check` doesn't bind `call-sign`; its declaration only says that its reference to `call-sign` means the dynamic variable.  The first `let` declares its binding special, so the binding is dynamic, and `radio-check` sees `"Junebug"`.  But nothing proclaimed `call-sign` special globally, so outside that `let` the symbol has no value, as `boundp` shows.  The second `let` has no declaration, so its binding is an ordinary lexical one, invisible to `radio-check`, which finds no dynamic binding at all.
+`radio-check` doesn't bind `call-sign`; its declaration only says that its reference to `call-sign` means the dynamic variable.  The first `let` declares its binding special, so the binding is dynamic, and `radio-check` sees `"Junebug"`.  But nothing proclaimed `call-sign` special globally, so outside that `let` the symbol has no value, as `boundp` shows.  The second `let` has no declaration, so its binding is an ordinary lexical one, invisible to `radio-check`, which finds no dynamic binding at all.  SBCL even warns, when it compiles that `let`, that its `call-sign` is defined but never used---nothing written inside the `let` refers to it, and `radio-check` can't see it.
 
 In the last form, the outer `let` makes a dynamic binding of `call-sign` to `"Peewee"`.  The inner `let` binds `call-sign` again, and the Standard says a new binding like this shadows the special declaration: unless it is declared special itself, it is lexical.  So the plain reference sees the lexical `"Kip"`, while the reference inside `locally` is declared special and sees the dynamic `"Peewee"`---two different variables with the same name, in the same expression.
 

@@ -29,11 +29,11 @@ A parameter is a binding, and a special variable's bindings are always dynamic, 
 
 (defvar suit "Oscar")
 
-(defun wear (suit)
-  (report-plain))
-
 (defun report-plain ()
   suit)
+
+(defun wear (suit)
+  (report-plain))
 
 (wear "a borrowed suit")
 ```
@@ -61,13 +61,13 @@ TRY-ON
 * (defvar suit "Oscar")
 SUIT
 
-* (defun wear (suit)
-    (report-plain))
-WEAR
-
 * (defun report-plain ()
     suit)
 REPORT-PLAIN
+
+* (defun wear (suit)
+    (report-plain))
+WEAR
 
 * (wear "a borrowed suit")
 "a borrowed suit"
