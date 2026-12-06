@@ -12,38 +12,36 @@
 > "In a dilemma, it is helpful to change any variable, then reexamine the problem."
 > <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
-By this point, you may be pretty tired of having to manually re-type all your data every time you want to use them---but don't worry, you won't have to do that anymore.  Whenever you want to use or re-use data---say, a string, number, list, or whatever else your program might need to pass around---you can *bind* a symbol and *assign* a value to it.
+By this point, you've been binding and assigning variables for quite a while---`defparameter` and `let` have turned up in nearly every chapter since Chapter 1.1---without looking too closely at what they actually do.  Whenever you want to use or re-use data---say, a string, number, list, or whatever else your program might need to pass around---you *bind* a symbol and *assign* a value to it.  Now it's time to find out exactly what that means.
 
-In keeping with the idea that "Lisp is different," variables are very different in Lisp from other programming languages.  Some Lisp Hackers like to compare them to pointers in C and C++, but I have found that such a comparison overcomplicates a much simpler system.  Once you know that the variable's *symbol* is not the variable itself, it is easy to see that the variable's *assignment* is a literal pointer to a memory address, without worrying about the extra complications that come with pointers in C or C++.
+In keeping with the idea that "Lisp is different," variables are very different in Lisp from other programming languages.  Some Lispers like to compare them to pointers in C and C++, but I have found that such a comparison overcomplicates a much simpler system.  Once you know that the variable's *symbol* is not the variable itself, it is easy to see that a variable simply *refers* to an object---and that two variables can refer to the same object---without worrying about memory addresses, pointer arithmetic, or any of the other complications that come with pointers in C or C++.
 
-You may have also heard that Common Lisp is a "Lisp-2"; while all Lisp-family languages have lexical scope---a neat feature that we will cover in this chapter's exercises as well as extend upon in the following chapter---other Lisps such as Clojure, Scheme, Racket, and Emacs Lisp don't have separate namespaces for variables and functions within the same lexical scope.  So, for example, in Common Lisp you can have both a function and a variable with the same name in the same scope; context tells the Lisp reader which definition to use.
+You may have also heard that Common Lisp is a "Lisp-2": it keeps separate namespaces for variables and functions, so you can have both a function and a variable with the same name in the same scope, and the position of the symbol in a form tells Lisp which one you mean.  Emacs Lisp is a Lisp-2 as well, while Scheme, Racket, and Clojure are each a "Lisp-1," with a single namespace for both.  Common Lisp also gives you both lexical and dynamic scope---a neat feature that we will cover in this chapter's exercises as well as extend upon in the chapters on Lambda Lists and Closures.  Not every Lisp has always had both: Emacs Lisp, for example, used dynamic binding alone for most of its history.
 
 This chapter will contain exercises on:
 
-* Symbols
+* Symbols and Variables
+* Inspecting Objects
 * Binding and Assignment
-* (Global) Dynamic Variables
-* (Local) Lexical Variables
-* Re-assigning Values to Variables
-* Parameters
+* Variable and Function Namespaces
+* (Global) Special Variables: DEFVAR and DEFPARAMETER
+* (Local) Lexical Variables: LET
+* Function Parameters as Variables
+* Rebinding Special Variables
+* Assignment with SETQ, SETF, INCF, and DECF
 * Constants
 
 ## Exercise 1.8.1
 
-**Symbols**
+**Symbols and Variables**
 
 ```lisp
-
-(intern "FOO")
-FOO
-NIL
-
 
 ```
 
 ## Exercise 1.8.2
 
-**Symbol Tables and Inspecting Objects**
+**Inspecting Objects: DESCRIBE and INSPECT**
 
 ```lisp
 
@@ -51,7 +49,7 @@ NIL
 
 ## Exercise 1.8.3
 
-**More Symbols: Binding and Assignment**
+**Binding and Assignment**
 
 ```lisp
 
@@ -59,7 +57,7 @@ NIL
 
 ## Exercise 1.8.4
 
-**Even More Symbols: Namespaces**
+**Variable and Function Namespaces**
 
 ```lisp
 
@@ -67,7 +65,7 @@ NIL
 
 ## Exercise 1.8.5
 
-**DEFVAR: Dynamic Binding of Variables**
+**DEFVAR: Global Special Variables**
 
 ```lisp
 
@@ -75,7 +73,7 @@ NIL
 
 ## Exercise 1.8.6
 
-**LET: Lexical Binding of Variables**
+**DEFPARAMETER: Dynamic Binding Revisited**
 
 ```lisp
 
@@ -83,7 +81,7 @@ NIL
 
 ## Exercise 1.8.7
 
-**SETQ vs SETF**
+**LET: Lexical Binding of Variables**
 
 ```lisp
 
@@ -91,7 +89,7 @@ NIL
 
 ## Exercise 1.8.8
 
-**DEFPARAMETER: Dynamic Binding Revisited**
+**Parameters Are Bindings**
 
 ```lisp
 
@@ -99,7 +97,7 @@ NIL
 
 ## Exercise 1.8.9
 
-**DEFCONSTANT**
+**Parameters Share Objects**
 
 ```lisp
 
@@ -107,7 +105,47 @@ NIL
 
 ## Exercise 1.8.10
 
-**Function Parameters**
+**Rebinding Special Variables**
+
+```lisp
+
+```
+
+## Exercise 1.8.11
+
+**Special Variables as Parameters**
+
+```lisp
+
+```
+
+## Exercise 1.8.12
+
+**SETQ vs SETF**
+
+```lisp
+
+```
+
+## Exercise 1.8.13
+
+**INCF and DECF**
+
+```lisp
+
+```
+
+## Exercise 1.8.14
+
+**DEFCONSTANT**
+
+```lisp
+
+```
+
+## Exercise 1.8.15
+
+**Constants Can't Be Parameters**
 
 ```lisp
 
