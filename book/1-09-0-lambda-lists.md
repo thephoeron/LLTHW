@@ -5,26 +5,165 @@
   <li class="active">Lambda Lists</li>
 </ol>
 
-<!-- Placeholder added on 2026-12-06, when this chapter was inserted as 1.9 and Chapters 1.9-1.20 became 1.10-1.21.  The epigraph, introduction and exercise stubs are written in this chapter's Step A outline review.  Scope as approved: anonymous functions with the lambda form ground a discussion of what it means to be callable in Lisp, in the Standard's everyday sense (function designators, FUNCALL and APPLY), and why the syntax of lambda lists matters to it.  It takes the three LAMBDA stubs from Functions and Macros (now 1.11), and First-Class Functions in Closures (now 1.10) and Exercise 1.13.4 become revisits.  A short Extra Credit exercise near the end points to funcallable objects in the Metaobject Protocol, without going far beyond the chapter's scope.  Not marked Extra Credit: later chapters depend on it. -->
-
 ## Chapter 1.9
 
 # Lambda Lists
 
+> "We are all free---to walk our appointed paths.  Just as a stone is free to fall when you toss it into the air."
+> <footer>Robert A. Heinlein, <em>Farnham's Freehold</em></footer>
+
+In the last chapter, you learned that a function's parameters are variables, bound afresh on every call.  Now it's time to look at the other half of that bargain: the *lambda list*, the list of parameters that says exactly what a function will accept---how many arguments, in what order, which ones are optional, which ones are named---and what it will do with them.
+
+To see a lambda list on its own, without a name getting in the way, we'll start with *anonymous functions*.  The `lambda` form is as old as Lisp itself; John McCarthy borrowed the notation from Alonzo Church's lambda calculus: a function with no name, just a lambda list and a body.  From there, you'll learn what it means to be callable in Common Lisp---what `funcall` and `apply` will accept, and why `#'car` and `'car` aren't quite the same thing---and then every keyword a lambda list can hold, and the rules for combining them.
+
+Lambda lists turn up everywhere in Common Lisp: in `defun` and `defmacro`, in the methods of the Common Lisp Object System, and in `destructuring-bind`.  Learn them well here, and you'll recognize them every time you meet them.
+
 This chapter will contain exercises on:
 
-* The Lambda Form: Anonymous Functions
+* LAMBDA: Anonymous Functions
 * Lambda Expressions in the Operator Position
-* FUNCTION, #', and Function Designators
-* FUNCALL and APPLY
+* FUNCTION and #'
+* Function Designators
+* FUNCALL
+* APPLY
 * Required Parameters
 * Optional Parameters: &OPTIONAL
+* Default Values and Supplied-P Parameters
 * Rest Parameters: &REST
 * Keyword Parameters: &KEY
-* Default Values and Supplied-P Parameters
+* More Keywords: Names and Other Keys
 * Auxiliary Variables: &AUX
 * Combining Lambda-List Keywords
-* Extra Credit: Funcallable Objects in the Metaobject Protocol
+* Lambda Lists Everywhere
+* Extra Credit: Funcallable Objects
+
+## Exercise 1.9.1
+
+**LAMBDA: Anonymous Functions**
+
+```lisp
+
+```
+
+## Exercise 1.9.2
+
+**Lambda Expressions in the Operator Position**
+
+```lisp
+
+```
+
+## Exercise 1.9.3
+
+**FUNCTION and #'**
+
+```lisp
+
+```
+
+## Exercise 1.9.4
+
+**Function Designators**
+
+```lisp
+
+```
+
+## Exercise 1.9.5
+
+**FUNCALL**
+
+```lisp
+
+```
+
+## Exercise 1.9.6
+
+**APPLY**
+
+```lisp
+
+```
+
+## Exercise 1.9.7
+
+**Required Parameters**
+
+```lisp
+
+```
+
+## Exercise 1.9.8
+
+**Optional Parameters: &OPTIONAL**
+
+```lisp
+
+```
+
+## Exercise 1.9.9
+
+**Default Values and Supplied-P Parameters**
+
+```lisp
+
+```
+
+## Exercise 1.9.10
+
+**Rest Parameters: &REST**
+
+```lisp
+
+```
+
+## Exercise 1.9.11
+
+**Keyword Parameters: &KEY**
+
+```lisp
+
+```
+
+## Exercise 1.9.12
+
+**More Keywords: Names and Other Keys**
+
+```lisp
+
+```
+
+## Exercise 1.9.13
+
+**Auxiliary Variables: &AUX**
+
+```lisp
+
+```
+
+## Exercise 1.9.14
+
+**Combining Lambda-List Keywords**
+
+```lisp
+
+```
+
+## Exercise 1.9.15
+
+**Lambda Lists Everywhere**
+
+```lisp
+
+```
+
+## Extra Credit Exercise 1.9.16
+
+**Funcallable Objects**
+
+```lisp
+
+```
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-08-17-parallel-assignment/">&laquo; Previous</a></li>
