@@ -12,56 +12,56 @@
 > "Everything is theoretically impossible, until it is done."
 > <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
 
-One of the neater features of Lisp that result from lexical scope are *Closures*---you may have even heard of them before, since "closure" has been a big buzz-word in the tech world lately---particularly in the Node.js community.  In the jargon of Computer Science, a Closure is a lambda expression (or, anonymous function), which has its open bindings bound in the lexical environment where it was defined.  For now, you can think of them as a means to preserve state in functional programming.
+One of the neater features of Lisp that result from lexical scope is the *closure*.  You may well have met closures before, since many other languages have borrowed them, but they have always felt most at home in Lisp.  A closure is a function together with the lexical bindings of its *free variables*---the variables it uses but doesn't bind itself---captured at the moment the function is created.  For now, you can think of closures as a means to preserve state in functional programming.
 
-Closures were first developed to manually evaluate expressions in Lambda Calculus, and included as a language feature in the first version of Scheme. The feature was added to Common Lisp during the ANSI standardization process, and nowadays can be found in all Lisp-family languages.  Naturally, they are also fully supported in Erlang and Haskell.  This feature has become so popular in recent years that it has been adopted and shimmied into many other programming and scripting languages, including C++11, Java 8, JavaScript, EcmaScript, Smalltalk, ML, Ruby, Perl, Objective-C (and the Apple extensions to C and C++), C#, D, Swift, and to a limited extent, Python---although the S-Expression syntax of Lisp-family languages makes Closures far more natural to express than with the syntaxes of other languages.
+The idea is older than Common Lisp.  The word *closure* comes from Peter Landin's SECD machine of 1964, which evaluated expressions in the lambda calculus mechanically, and Scheme, in 1975, was the first Lisp built around lexical closures.  Common Lisp has had them since its first published description, *Common Lisp the Language*, in 1984, and nowadays nearly every Lisp has them---as do Erlang, Haskell and ML, and most of the mainstream languages, which have adopted them one after another---although the S-Expression syntax of Lisp-family languages makes closures far more natural to express than the syntaxes of other languages.
 
-In this chapter we will further explore the concepts of dynamic and lexical scope, introduce the concept of first-class functions, and walk through a number of interesting examples of Closures to make sure you have a good understanding of their use and potential.  You'll also get a sneak peak at functions, giving you more confidence in the material before you tackle the next chapter!
+In this chapter we will build on the first-class functions you met in Chapter 1.9, take a closer look at lexical environments and `let*`, and walk through a number of interesting examples of closures to make sure you have a good understanding of their use and potential: closures that keep state, closures that share it, the traps waiting for the unwary, and closures that stand in for objects.  You'll also get a sneak peek at `defun`, giving you more confidence in the material before you tackle the next chapter!
+
+This chapter will contain exercises on:
+
+* Lexical Environments
+* LET\*: Sequential Binding
+* Pure Functions
+* Functions as Values, Revisited
+* Higher-Order Functions
+* Your First Closure
+* Closures Sharing State
+* Closures Capture Bindings, Not Values
+* Closures and Special Variables
+* DEFUN and Closures
+* Closures and Objects
+* Partial Application
+* Extra Credit: Continuation-Passing Style
+* Extra Credit: The Y Combinator
 
 ## Exercise 1.10.1
 
-**Lexical Environments and Scope**
+**Lexical Environments**
 
 ```lisp
-;; let's look at lexical scoping
-(let ((one 1))
-  (let ((two (+ one one)))
-    (let ((three (+ one two)))
-      (let ((one 1.0))
-        (+ one two three)))))
-6.0
+
 ```
 
 ## Exercise 1.10.2
 
-**LET Revisited**
+**LET\*: Sequential Binding**
 
 ```lisp
-(let ((one 1)
-      (two 2)
-      (three 3))
-  (- three two one))
 
 ```
 
 ## Exercise 1.10.3
 
-**LET\*: Nested Lexical Scope**
+**Pure Functions**
 
 ```lisp
-(let* ((one 1)
-       (two (+ one one))
-       (three (+ two one)))
-  (* three three))
+
 ```
 
 ## Exercise 1.10.4
 
-**Pure Functions**
-
-* No side-effects
-* No reliance on external state
-* Same input => same output, every time
+**Functions as Values, Revisited**
 
 ```lisp
 
@@ -69,39 +69,13 @@ In this chapter we will further explore the concepts of dynamic and lexical scop
 
 ## Exercise 1.10.5
 
-**First-Class Functions**
-
-Functions can be passed as an argument to another function.
+**Higher-Order Functions**
 
 ```lisp
-(map 'vector #'+ '(1 2 3 4) '(10 20 30 40))
+
 ```
 
 ## Exercise 1.10.6
-
-**Functors: Function Objects**
-
-```lisp
-
-```
-
-## Exercise 1.10.7
-
-**LABEL and BLOCK**
-
-```lisp
-
-```
-
-## Exercise 1.10.8
-
-**Functions as Arguments**
-
-```lisp
-
-```
-
-## Exercise 1.10.9
 
 **Your First Closure**
 
@@ -109,9 +83,33 @@ Functions can be passed as an argument to another function.
 
 ```
 
+## Exercise 1.10.7
+
+**Closures Sharing State**
+
+```lisp
+
+```
+
+## Exercise 1.10.8
+
+**Closures Capture Bindings, Not Values**
+
+```lisp
+
+```
+
+## Exercise 1.10.9
+
+**Closures and Special Variables**
+
+```lisp
+
+```
+
 ## Exercise 1.10.10
 
-**Dancing Closures**
+**DEFUN and Closures**
 
 ```lisp
 
@@ -119,7 +117,7 @@ Functions can be passed as an argument to another function.
 
 ## Exercise 1.10.11
 
-**The Macroexpansion of DEFUN**
+**Closures and Objects**
 
 ```lisp
 
@@ -127,15 +125,23 @@ Functions can be passed as an argument to another function.
 
 ## Exercise 1.10.12
 
-**Extending Closures: Continuations**
+**Partial Application**
 
 ```lisp
 
 ```
 
-## Exercise 1.10.13
+## Extra Credit Exercise 1.10.13
 
-**Extending Closures: Partials**
+**Continuation-Passing Style**
+
+```lisp
+
+```
+
+## Extra Credit Exercise 1.10.14
+
+**The Y Combinator**
 
 ```lisp
 
