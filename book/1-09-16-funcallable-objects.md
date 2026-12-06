@@ -91,5 +91,5 @@ From then on, `*score*` is both things at once.  Calling it with `funcall` or `a
 <ul class="pager">
   <li class="previous"><a href="/book/1-09-15-lambda-lists-everywhere/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-10-0-closures/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-10-00-closures/">Next &raquo;</a><li>
 </ul>

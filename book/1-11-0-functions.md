@@ -171,7 +171,7 @@ This chapter will contain exercises on:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-10-0-closures/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-10-14-y-combinator/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-12-0-text-adventure/">Next &raquo;</a><li>
 </ul>

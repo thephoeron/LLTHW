@@ -32,7 +32,7 @@ Then we'll build our first application, a straight-forward text-adventure, using
 7. [Arrays and Vectors](/book/1-07-00-arrays-vectors/)
 8. [Variables, Parameters, and Constants](/book/1-08-00-variables/)
 9. [Lambda Lists](/book/1-09-00-lambda-lists/)
-10. [Closures](/book/1-10-0-closures/)
+10. [Closures](/book/1-10-00-closures/)
 11. [Functions and Macros](/book/1-11-0-functions/)
 12. [A Simple Text Adventure](/book/1-12-0-text-adventure/)
 13. [Namespaces, Symbols, Packages, and Systems](/book/1-13-00-namespaces/)

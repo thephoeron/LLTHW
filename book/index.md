@@ -124,7 +124,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="1-10-0-closures/">Closures</a>
+        <a href="1-10-00-closures/">Closures</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>
