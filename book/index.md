@@ -129,7 +129,7 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
-        <a href="1-11-0-functions/">Functions and Macros</a>
+        <a href="1-11-00-functions/">Functions and Macros</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>

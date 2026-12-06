@@ -117,7 +117,7 @@ This chapter will contain exercises on:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-11-0-functions/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-11-20-macros-combinators/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-13-00-namespaces/">Next &raquo;</a><li>
 </ul>

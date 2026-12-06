@@ -115,5 +115,5 @@ The first form is a lambda form, from Exercise 1.9.2.  It passes the anonymous f
 <ul class="pager">
   <li class="previous"><a href="/book/1-10-13-continuation-passing-style/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-11-0-functions/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-11-00-functions/">Next &raquo;</a><li>
 </ul>
