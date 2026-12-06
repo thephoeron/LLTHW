@@ -114,7 +114,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-08-0-variables/">Variables, Parameters, and Constants</a>
+        <a href="1-08-00-variables/">Variables, Parameters, and Constants</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>

@@ -27,7 +27,7 @@ This chapter will contain exercises on:
 * Extra Credit: Funcallable Objects in the Metaobject Protocol
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-08-0-variables/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-08-17-parallel-assignment/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-10-0-closures/">Next &raquo;</a><li>
 </ul>

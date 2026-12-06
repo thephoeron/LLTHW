@@ -74,5 +74,5 @@ Don't mistake this trick for a way to store text in binary.  It works here only 
 <ul class="pager">
   <li class="previous"><a href="/book/1-07-12-matrix-multiplication/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-08-0-variables/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-08-00-variables/">Next &raquo;</a><li>
 </ul>
