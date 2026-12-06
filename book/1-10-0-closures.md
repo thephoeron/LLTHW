@@ -142,7 +142,7 @@ Functions can be passed as an argument to another function.
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-09-0-lambda-lists/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-09-16-funcallable-objects/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-11-0-functions/">Next &raquo;</a><li>
 </ul>

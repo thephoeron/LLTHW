@@ -119,7 +119,7 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
-        <a href="1-09-0-lambda-lists/">Lambda Lists</a>
+        <a href="1-09-00-lambda-lists/">Lambda Lists</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

@@ -91,5 +91,5 @@ Trying to swap with `setf` goes wrong: by the time the second pair is assigned, 
 <ul class="pager">
   <li class="previous"><a href="/book/1-08-16-local-special-declarations/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-09-0-lambda-lists/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-09-00-lambda-lists/">Next &raquo;</a><li>
 </ul>
