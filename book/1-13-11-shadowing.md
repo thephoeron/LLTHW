@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">More Packages: Shadowing</li>
 </ol>
 
-## Exercise 1.12.11
+## Exercise 1.13.11
 
 # More Packages: Shadowing
 
@@ -97,7 +97,7 @@ MR-HOWE::RULES
 `FRANK-SUTTON` settles it in favour of the colonists: `:shadowing-import-from` imports `COLONISTS:RULES` and makes it a shadowing symbol, so `rules` written in that package means the colonists' rules, and `package-shadowing-symbols` lists it.  `MR-HOWE` takes neither side.  `:shadow` creates a brand-new symbol, `MR-HOWE::RULES`, that hides both inherited ones, so the package can define its own `rules` and still reach the others as `mars-company:rules` and `colonists:rules`.  You will often see `:shadow` used to replace a symbol from `COMMON-LISP` itself with a package's own version.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-10-importing/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-10-importing/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-12-asdf/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-12-asdf/">Next &raquo;</a><li>
 </ul>

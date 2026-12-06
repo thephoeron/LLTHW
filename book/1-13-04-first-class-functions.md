@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">First-Class Functions</li>
 </ol>
 
-## Exercise 1.12.4
+## Exercise 1.13.4
 
 # First-Class Functions
 
@@ -71,7 +71,7 @@ The last form is a counterexample.  Without the `#'`, `scale` in the argument po
 When you pass any argument to a function, Lisp evaluates the argument form and passes the resulting object itself, not a copy of it.  For numbers and characters, the difference rarely matters.  But a function object, a list or a string that you pass to a function is the very same object the caller has, so if the function changes it destructively, the caller sees the change---just as you saw with shared structure in Exercise 1.4.18.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-03-namespaces/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-03-namespaces/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-05-symbol-names/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-05-symbol-names/">Next &raquo;</a><li>
 </ul>

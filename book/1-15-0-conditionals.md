@@ -5,7 +5,7 @@
   <li class="active">Conditionals</li>
 </ol>
 
-## Chapter 1.14
+## Chapter 1.15
 
 # Conditionals
 
@@ -35,80 +35,80 @@ Extra Credit exercises (mostly from Alexandria):
 * Conditional lexical variable binding
 * DESTRUCTURING-CASE
 
-## Exercise 1.14.1
+## Exercise 1.15.1
 
 **Predicate Functions**
 
-## Exercise 1.14.2
+## Exercise 1.15.2
 
 **Equality Predicates**
 
-## Exercise 1.14.3
+## Exercise 1.15.3
 
 **Equality Predicates: EQ**
 
-## Exercise 1.14.4
+## Exercise 1.15.4
 
 **Equality Predicates: EQL**
 
-## Exercise 1.14.5
+## Exercise 1.15.5
 
 **Equality Predicates: EQUAL**
 
-## Exercise 1.14.6
+## Exercise 1.15.6
 
 **Equality Predicates: EQUALP**
 
-## Exercise 1.14.7
+## Exercise 1.15.7
 
 **Numerical Equality**
 
-## Exercise 1.14.8
+## Exercise 1.15.8
 
 **IF Special Forms**
 
-## Exercise 1.14.9
+## Exercise 1.15.9
 
 **WHEN Macro**
 
-## Exercise 1.14.10
+## Exercise 1.15.10
 
 **UNLESS Macro**
 
-## Exercise 1.14.11
+## Exercise 1.15.11
 
 **COND**
 
-## Exercise 1.14.12
+## Exercise 1.15.12
 
 **CASE**
 
-## Extra Credit Exercise 1.14.13
+## Extra Credit Exercise 1.15.13
 
 **Additional Conditional Forms in Alexandria**
 
-## Extra Credit Exercise 1.14.14
+## Extra Credit Exercise 1.15.14
 
 **XOR Predicate**
 
-## Extra Credit Exercise 1.14.15
+## Extra Credit Exercise 1.15.15
 
 **WHILE**
 
-## Extra Credit Exercise 1.14.16
+## Extra Credit Exercise 1.15.16
 
 **Switches**
 
-## Extra Credit Exercise 1.14.17
+## Extra Credit Exercise 1.15.17
 
 **Conditional Bindings**
 
-## Extra Credit Exercise 1.14.18
+## Extra Credit Exercise 1.15.18
 
 **DESTRUCTURING-CASE**
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-13-0-simple-web-app/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-14-0-simple-web-app/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-15-0-command-line-utility/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-16-0-command-line-utility/">Next &raquo;</a><li>
 </ul>

@@ -1,5 +1,5 @@
 <div class="alert alert-danger">
-  <p><strong>Marked for the author's review (2026-12-05):</strong> Chapter 1.12 has been split into one file per exercise, starting at <code>1-12-00-namespaces.md</code>.  This single-file version is no longer linked from the book.  It has not been deleted.</p>
+  <p><strong>Marked for the author's review (2026-12-05):</strong> Chapter 1.13 has been split into one file per exercise, starting at <code>1-13-00-namespaces.md</code>.  This single-file version is no longer linked from the book.  It has not been deleted.</p>
 </div>
 
 <ol class="breadcrumb">
@@ -9,7 +9,7 @@
   <li class="active">Namespaces, Symbols, Packages, and Systems</li>
 </ol>
 
-## Chapter 1.12
+## Chapter 1.13
 
 # Namespaces, Symbols, Packages, and Systems
 
@@ -24,7 +24,7 @@ So, as you can see, what a symbol happens to mean is highly contextual---and for
 
 We will also cover some basic aspects of packaging your Lisp code for the wild, and working with ASDF and the Quicklisp package manager built on top of it.
 
-## Exercise 1.12.1
+## Exercise 1.13.1
 
 **Dynamic and Lexical Scope, Revisited**
 
@@ -71,7 +71,7 @@ There are two flavours of scope---dynamic and lexical.  Lexical scope is tightly
 
 Remember that Lexical Scope *shadows* Dynamic scope, as well as surrounding lexical scopes.  Unless you specify otherwise, the innermost binding of a symbol is the one that is found by the Lisp reader.
 
-## Exercise 1.12.2
+## Exercise 1.13.2
 
 **Implicit Lexical Scope**
 
@@ -102,7 +102,7 @@ Many forms in Common Lisp introduce an *implicit* lexical scope.  That is, you d
 T
 ```
 
-## Exercise 1.12.3
+## Exercise 1.13.3
 
 **Function and Variable Namespaces, Revisited**
 
@@ -174,7 +174,7 @@ The object is a proper list of length 3.
 > q
 ```
 
-## Exercise 1.12.4
+## Exercise 1.13.4
 
 **First-Class Functions**
 
@@ -197,7 +197,7 @@ This is the reader macro `#'`.  Prepend it to a symbol, and the Lisp reader will
 
 First-class functions are very different than a function application that happens to be in parameter position.  Lisp code is evaluated innermost-form first, so a form in source-code can almost always be replaced by its return value---and as far as Lisp is concerned, it is.  This is known in Comp-Sci parlance as "pass-by-value" or "call-by-value", which is to say that a form is actually evaluated to a result, and the result itself is passed to the parent form and copied---anything done to that value has no effect on the original.  For a function application, this doesn't mean much because the evaluation usually *computes* this original value in the first place---but for first-class function objects and variables, this is quite important.
 
-## Exercise 1.12.5
+## Exercise 1.13.5
 
 **Symbol Names**
 
@@ -247,7 +247,7 @@ T
 
 Symbols exist within packages, so their full name is prefixed with their package.  When your working package is the same namespace as where the symbol was interned, you can omit the package prefix---but it is still there.
 
-## Exercise 1.12.6
+## Exercise 1.13.6
 
 **Packages**
 
@@ -297,7 +297,7 @@ my-new-package:*hello-world*
 
 Note how in your new package, you have to explicitly namespace-resolve symbols from the Common Lisp package now in order to use them.  This can be both useful and irritating, so we will introduce how to use another package's exported symbols as if they were local symbols in a few exercises.
 
-## Exercise 1.12.7
+## Exercise 1.13.7
 
 **More Packages: Nicknames**
 
@@ -352,7 +352,7 @@ newpack::*hello-world*
 "Hello MULTIVERSE!"
 ```
 
-## Exercise 1.12.8
+## Exercise 1.13.8
 
 **More Packages: Exporting Symbols**
 
@@ -409,7 +409,7 @@ newpack:*hello-world*
 
 You can export your defined units of code either with the `export` form, or specifying symbols to export in your package definition; if you try to export the same symbol twice, once from the package definition and again with `export` form, you'll trigger a condition.  Generally speaking it's considered best practice to export all your symbols from the package definition form, so that your library's API is clear and together in one place.
 
-## Exercise 1.12.9
+## Exercise 1.13.9
 
 **More Packages: Using Other Packages**
 
@@ -465,7 +465,7 @@ While you develop your library, it can be useful to call out units of code from 
 
 Once development is complete, you will want to remove the `COMMON-LISP-USER` package from your packages before release unless you explicitly need it.
 
-## Exercise 1.12.10
+## Exercise 1.13.10
 
 **More Packages: Importing Specific Symbols**
 
@@ -483,7 +483,7 @@ You won't always need to *use* a full library; more often than not, you will onl
 
 ```
 
-## Exercise 1.12.11
+## Exercise 1.13.11
 
 **More Packages: Shadowing-Imports**
 
@@ -501,7 +501,7 @@ Sometimes, you will come across naming collisions between libraries you need to 
 
 ```
 
-## Extra Credit Exercise 1.12.12
+## Extra Credit Exercise 1.13.12
 
 **ASDF and Systems**
 
@@ -536,7 +536,7 @@ In your `~/quicklisp/local-projects/` directory, create a subdirectory called `m
 
 ```
 
-## Extra Credit Exercise 1.12.13
+## Extra Credit Exercise 1.13.13
 
 **ASDF Systems: Dependencies**
 
@@ -570,7 +570,7 @@ Revise `my-new-project.asd` to look like the following:
 
 ```
 
-## Extra Credit Exercise 1.12.14
+## Extra Credit Exercise 1.13.14
 
 **ASDF Systems: Files**
 
@@ -607,7 +607,7 @@ Revise `my-new-project.asd` to look like the following:
 
 ```
 
-## Extra Credit Exercise 1.12.15
+## Extra Credit Exercise 1.13.15
 
 **ASDF Systems: Modules**
 
@@ -648,7 +648,7 @@ Revise `my-new-project.asd` to look like the following:
 
 The important thing to remember about ASDF is that it has no bearing on your project's namespace and organization.  It exists to collect metadata and compilation instructions---and it doesn't care about what packages you use, or how many.  It only needs to know where to find your source-code to compile it, in the right order.
 
-## Extra Credit Exercise 1.12.16
+## Extra Credit Exercise 1.13.16
 
 **ASDF Systems: Serial mode vs. Dependency Tree**
 
@@ -668,7 +668,7 @@ You do not *have* to serialize the compilation, however; and in some cases, you 
 
 ```
 
-## Extra Credit Exercise 1.12.17
+## Extra Credit Exercise 1.13.17
 
 **The Quicklisp Package Manager**
 
@@ -710,7 +710,7 @@ To load "my-new-project":
 It is considered best practice to not call Quicklisp inside your Lisp source-code, but to rely on ASDF and portable Common Lisp; for deploying executables, tools such as `BUILDAPP` will use Quicklisp automatically to retrieve dependencies and include them in your binary, without adding the overhead of the Quicklisp system to your binary.  The Lisp API to Quicklisp, however, is very useful for testing, exploring, and interactively programming with Lisp libraries from the REPL.  For example, you can now automatically load the library you've created in this chapter into a new Lisp image, and start playing with it right away.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-11-0-text-adventure/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-12-0-text-adventure/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-13-0-simple-web-app/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-14-0-simple-web-app/">Next &raquo;</a><li>
 </ul>

@@ -12,7 +12,7 @@
 
 Pretty much every programming language has some way to insert arbitrary data into a string.  Lisp is no exception.  One difference, perhaps, is that in Lisp, the `format` function is a part of the language standard, and must be fully supported for the implementation to call itself Common Lisp; in many other languages, formatting strings is left to a library.
 
-The `format` function in Lisp is so powerful, however, that this exercise can only introduce you to a little bit of it.  The full treatment of this surprising core ANSI Common Lisp functionality will appear in Chapter 1.18, once you have a better grasp on key features of the language.
+The `format` function in Lisp is so powerful, however, that this exercise can only introduce you to a little bit of it.  The full treatment of this surprising core ANSI Common Lisp functionality will appear in Chapter 1.19, once you have a better grasp on key features of the language.
 
 The second argument to `format` is a *control string*: a string with its own internal syntax of *directives*.  A directive is made up of the *tilde* (`~`) character and a *directive character*, and may also include *prefix parameters* between the two, which customize what the directive does.
 

@@ -72,8 +72,8 @@ This chapter contains:
 
 #### Stage 2: A Modelling Language for Concurrent Processes
 
-* A `define-model` macro for shared variables, processes and guarded actions (pointing back to macros in Chapter 1.10 and to domain-specific languages in Chapter 1.19)
-* Compiling guards and actions into closures (Chapter 1.9)
+* A `define-model` macro for shared variables, processes and guarded actions (pointing back to macros in Chapter 1.11 and to domain-specific languages in Chapter 1.20)
+* Compiling guards and actions into closures (Chapter 1.10)
 * Small test models: a mutual-exclusion protocol, the dining philosophers, a bounded buffer
 
 #### Stage 3: Uninformed Search

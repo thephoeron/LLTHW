@@ -638,7 +638,7 @@ T
 
 `subst` replaces every occurrence of one item with another, anywhere in a tree, and returns a new tree, leaving the original unchanged---though the two may share any parts that didn't need changing.  `sublis` does the same thing for several replacements at once, taking them from an alist---which shows how naturally alists and trees work together.
 
-To do your own processing on a tree, you can write a function that handles a leaf directly, and handles a subtree by calling itself on the car and the cdr.  Like `split-string` in Exercise 1.3.10, such a function is *recursive*.  You will learn much more about writing recursive functions in Chapter 1.10; for now, read `count-leaves` carefully, line by line.
+To do your own processing on a tree, you can write a function that handles a leaf directly, and handles a subtree by calling itself on the car and the cdr.  Like `split-string` in Exercise 1.3.10, such a function is *recursive*.  You will learn much more about writing recursive functions in Chapter 1.11; for now, read `count-leaves` carefully, line by line.
 
 ### In the REPL
 
@@ -718,7 +718,7 @@ Did you notice that `count-leaves` also works on a single atom, `dog`, and on `n
 
 A *binary search tree* keeps its elements in order as you add them, so you can find them again quickly.  Each node holds a value, a left subtree, and a right subtree.  Everything in the left subtree is smaller than the node's value, and everything in the right subtree is greater or equal.  To find a value, you start at the top and go left or right at each node, so you only ever look at one path through the tree.
 
-In this exercise, a node is a list of three elements, `(value left right)`, and an empty tree is `nil`.  `tree-insert` returns a new tree with a value added, and `tree-member` checks whether a value is in a tree.  Both are recursive; Chapter 1.10 covers recursion in detail.
+In this exercise, a node is a list of three elements, `(value left right)`, and an empty tree is `nil`.  `tree-insert` returns a new tree with a value added, and `tree-member` checks whether a value is in a tree.  Both are recursive; Chapter 1.11 covers recursion in detail.
 
 ### In the REPL
 
@@ -1076,7 +1076,7 @@ Each entry in `*flights*` is a proper list like `(TORONTO MONTREAL VANCOUVER)`, 
 
 To find out whether you can get from one node to another, possibly with stops along the way, you need to search the graph.  A *depth-first search* tries the first neighbour, and everything reachable from it, before trying the next neighbour.
 
-`find-path` below returns a list of the nodes on a path from one node to another, or `NIL` if there isn't one.  It uses a helper function, `find-path-via`, to try each neighbour in turn, and the two functions call each other.  Chapter 1.10 has much more to say about functions that call each other like this.  This exercise uses `*flights*` and `neighbours` from the last exercise, so if you're starting a fresh session, define them again first.
+`find-path` below returns a list of the nodes on a path from one node to another, or `NIL` if there isn't one.  It uses a helper function, `find-path-via`, to try each neighbour in turn, and the two functions call each other.  Chapter 1.11 has much more to say about functions that call each other like this.  This exercise uses `*flights*` and `neighbours` from the last exercise, so if you're starting a fresh session, define them again first.
 
 ### In the REPL
 
@@ -1159,7 +1159,7 @@ But now try `(find-path 'vancouver 'winnipeg *flights*)` yourself.  Winnipeg isn
 
 **Acyclic Graphs**
 
-A *directed acyclic graph*, or DAG, is a directed graph with no cycles.  DAGs turn up whenever things depend on other things: the steps of a recipe, the order you should take courses in, or the order a program's files need to be loaded in---which is exactly what ASDF does with Lisp systems, as you'll see in Chapter 1.12.
+A *directed acyclic graph*, or DAG, is a directed graph with no cycles.  DAGs turn up whenever things depend on other things: the steps of a recipe, the order you should take courses in, or the order a program's files need to be loaded in---which is exactly what ASDF does with Lisp systems, as you'll see in Chapter 1.13.
 
 In this exercise, each step of a recipe lists the steps that must be done before it.  `task-order` returns all the steps needed for a task, prerequisites first.  `visit` keeps two lists as it goes: `done`, the steps already put in order, so that no step is repeated; and `path`, the steps it is in the middle of visiting, so that it can detect a cycle and signal an error instead of searching forever.
 
@@ -1269,7 +1269,7 @@ A *trie*, or *prefix tree*, stores a set of words by sharing their common beginn
 
 Tries are very good at a question that's hard to answer with an ordinary list: is there any word that *starts with* these letters?  That's exactly what you need to offer completions as a user types, which ties together the input handling of Chapter 1.3 with the lookup lists and trees of this chapter.
 
-This exercise is longer than the others, and its functions are all recursive.  Type them in carefully; Chapter 1.10 will explain the techniques behind them in detail.  `coerce` turns a string into a list of characters, as you saw in Exercise 1.2.4.
+This exercise is longer than the others, and its functions are all recursive.  Type them in carefully; Chapter 1.11 will explain the techniques behind them in detail.  `coerce` turns a string into a list of characters, as you saw in Exercise 1.2.4.
 
 ### In the REPL
 

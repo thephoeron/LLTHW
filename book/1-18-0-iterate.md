@@ -5,7 +5,7 @@
   <li class="active">Extra Credit: Revisiting Loops with Iterate</li>
 </ol>
 
-## Chapter 1.17 --- Extra Credit
+## Chapter 1.18 --- Extra Credit
 
 # Revisiting Loops with Iterate
 
@@ -30,60 +30,60 @@ This chapter will contain exercises on:
 * Parallel Binding and Stepping
 * Types and Declarations
 
-## Exercise 1.17.1
+## Exercise 1.18.1
 
 **Configuring Packages for Iterate**
 
-## Exercise 1.17.2
+## Exercise 1.18.2
 
 **Iterate vs. Loop**
 
-## Exercise 1.17.3
+## Exercise 1.18.3
 
 **Clauses**
 
-## Exercise 1.17.4
+## Exercise 1.18.4
 
 **More Clauses**
 
-## Exercise 1.17.5
+## Exercise 1.18.5
 
 **Even More Clauses**
 
-## Exercise 1.17.6
+## Exercise 1.18.6
 
 **Drivers**
 
-## Exercise 1.17.7
+## Exercise 1.18.7
 
 **More Drivers**
 
-## Exercise 1.17.8
+## Exercise 1.18.8
 
 **Binding and Assignment**
 
-## Exercise 1.17.9
+## Exercise 1.18.9
 
 **Accumulation**
 
-## Exercise 1.17.10
+## Exercise 1.18.10
 
 **Multiple Accumulation**
 
-## Exercise 1.17.11
+## Exercise 1.18.11
 
 **Parallel Binding**
 
-## Exercise 1.17.12
+## Exercise 1.18.12
 
 **Stepping**
 
-## Exercise 1.17.13
+## Exercise 1.18.13
 
 **Types and Declarations**
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-16-0-map-loop/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-17-0-map-loop/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-18-0-format/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-19-0-format/">Next &raquo;</a><li>
 </ul>

@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">Implicit Lexical Scope</li>
 </ol>
 
-## Exercise 1.12.2
+## Exercise 1.13.2
 
 # Implicit Lexical Scope
 
@@ -93,7 +93,7 @@ LEAVE-EARLY
 The last two forms are counterexamples.  Outside `area`, `width` has no binding at all, so asking for its value signals an `UNBOUND-VARIABLE` error.  And `leave-early` tries to `return-from` a block it isn't written inside.  The name `ta-da!` only exists inside the `block` form, so SBCL reports an error while compiling the function.  It still defines `leave-early`, but calling it would only signal another error.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-01-scope/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-01-scope/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-03-namespaces/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-03-namespaces/">Next &raquo;</a><li>
 </ul>

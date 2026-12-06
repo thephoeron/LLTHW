@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">Packages</li>
 </ol>
 
-## Exercise 1.12.6
+## Exercise 1.13.6
 
 # Packages
 
@@ -76,14 +76,14 @@ COMMON-LISP:T
 "Hello JIM!"
 ```
 
-`package-use-list` shows the packages whose exported symbols a package can use without a prefix.  In SBCL, a package defined without a `:use` option uses no packages at all, so not even the Common Lisp language is available in `LOWELL-ACADEMY` without the `cl:` prefix.  The Standard leaves this default to the implementation, which is why you should always say which packages you want, as you'll see in Exercise 1.12.9.  Did you notice that the printer started adding `COMMON-LISP:` to things too?  It shows a symbol's package whenever the symbol isn't accessible in the current package.
+`package-use-list` shows the packages whose exported symbols a package can use without a prefix.  In SBCL, a package defined without a `:use` option uses no packages at all, so not even the Common Lisp language is available in `LOWELL-ACADEMY` without the `cl:` prefix.  The Standard leaves this default to the implementation, which is why you should always say which packages you want, as you'll see in Exercise 1.13.9.  Did you notice that the printer started adding `COMMON-LISP:` to things too?  It shows a symbol's package whenever the symbol isn't accessible in the current package.
 
 The `format` form is the counterexample.  Without prefixes, the reader created new symbols `LOWELL-ACADEMY::FORMAT` and even `LOWELL-ACADEMY::NIL`, which have nothing to do with the real `format` and `nil`.  SBCL warns about both while compiling the form, then signals an `UNBOUND-VARIABLE` error for the impostor `nil`.
 
 Back in `COMMON-LISP-USER`, you can get at the exported variable with the package prefix and a single colon.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-05-symbol-names/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-05-symbol-names/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-07-nicknames/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-07-nicknames/">Next &raquo;</a><li>
 </ul>

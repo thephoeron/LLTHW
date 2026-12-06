@@ -10,7 +10,7 @@
 
 # Matrices
 
-A two-dimensional array of numbers is a *matrix*, and matrices are where multi-dimensional arrays earn their keep.  To work through every element of one, you need to loop over its rows and columns.  You'll learn Lisp's looping constructs properly in Chapter 1.16, but one of them is too useful to wait for: `dotimes` runs its body once for each integer from 0 up to, but not including, a count, binding a variable to each integer in turn.  An optional third element is the result form, which `dotimes` returns when it finishes.
+A two-dimensional array of numbers is a *matrix*, and matrices are where multi-dimensional arrays earn their keep.  To work through every element of one, you need to loop over its rows and columns.  You'll learn Lisp's looping constructs properly in Chapter 1.17, but one of them is too useful to wait for: `dotimes` runs its body once for each integer from 0 up to, but not including, a count, binding a variable to each integer in turn.  An optional third element is the result form, which `dotimes` returns when it finishes.
 
 ### In the REPL
 

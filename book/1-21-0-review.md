@@ -5,7 +5,7 @@
   <li class="active">Part One in Review</li>
 </ol>
 
-## Chapter 1.20
+## Chapter 1.21
 
 # Part One in Review
 
@@ -27,7 +27,7 @@ Also be sure to save your notes from these three challenges, and take a week off
 See you in Part Two!
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-19-0-dsl/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-20-0-dsl/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-0-0-overview/">Next &raquo;</a><li>
 </ul>

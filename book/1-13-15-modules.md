@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">ASDF Systems: Modules</li>
 </ol>
 
-## Extra Credit Exercise 1.12.15
+## Extra Credit Exercise 1.13.15
 
 # ASDF Systems: Modules
 
@@ -88,7 +88,7 @@ The last two forms ask ASDF about the module.  `asdf:find-component` finds a com
 In the same spirit as the rest of this chapter: ASDF doesn't care about your packages, only about where your files are and in what order to build them.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-14-files/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-14-files/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-16-serial/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-16-serial/">Next &raquo;</a><li>
 </ul>

@@ -12,7 +12,7 @@
 > "'Two bodies attract each other directly as the product of their masses and inversely as the square of their distance.' It sounds like a rule for simple physical facts, does it not? But you were seeking some deep meaning for it."
 > <footer>Robert A. Heinlein, <em>Orphans of the Sky</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: information retrieval, as a search engine does it. It is kept separate from Chapter 3.16, State-Space Search, which shares the word "search" but none of its techniques. It builds on S-SQL from Chapter 1.19, databases from Chapter 2.4, and HTTP clients, scraping and parsing from Chapter 3.11. The commercial variant stores its index with LispWorks Common SQL (decided by the Phoeron). -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: information retrieval, as a search engine does it. It is kept separate from Chapter 3.16, State-Space Search, which shares the word "search" but none of its techniques. It builds on S-SQL from Chapter 1.20, databases from Chapter 2.4, and HTTP clients, scraping and parsing from Chapter 3.11. The commercial variant stores its index with LispWorks Common SQL (decided by the Phoeron). -->
 
 <!-- Epigraph to verify against the book: the wording is taken from Goodreads's quotations for Orphans of the Sky, not from the book, and the chapter and speaker have not been checked. Code examples take their names from Orphans of the Sky (STYLE.md, Section 4), for example Hugh Hoyland and Joe-Jim; the names are confirmed against the book when the chapter is drafted. -->
 
@@ -20,7 +20,7 @@ You use a search engine dozens of times a day, and it answers in a fraction of a
 
 Don't confuse it with the state-space search of Chapter 3.16.  State-space search builds its world one move at a time, looking for a path to a goal.  A search engine looks things up in an index of documents it already has, and its hard problem is relevance: deciding which documents best answer a question, when the words in the question and the words in the answer aren't always the same.
 
-In this chapter you'll build a search engine for a website of your choice.  You'll crawl the site politely, turn its pages into text and its text into terms, store an inverted index in a relational database through the SQL DSLs you met in Chapters 1.19 and 2.4, rank results with TF-IDF and BM25, parse queries with Boolean operators and phrases, and measure how good your results are.  Then you'll compare your engine with the full-text search built into the database itself.
+In this chapter you'll build a search engine for a website of your choice.  You'll crawl the site politely, turn its pages into text and its text into terms, store an inverted index in a relational database through the SQL DSLs you met in Chapters 1.20 and 2.4, rank results with TF-IDF and BM25, parse queries with Boolean operators and phrases, and measure how good your results are.  Then you'll compare your engine with the full-text search built into the database itself.
 
 This chapter contains:
 
@@ -92,7 +92,7 @@ This chapter contains:
 #### Stage 5: Storing the Index
 
 * A relational schema for documents, terms and postings (pointing back to relational databases in Chapter 2.4)
-* Open source: creating tables and querying them with S-SQL (pointing back to Exercise 1.19.3) through Postmodern
+* Open source: creating tables and querying them with S-SQL (pointing back to Exercise 1.20.3) through Postmodern
 * Commercial: the same schema through Common SQL's functional interface and its `[...]` symbolic syntax, on SQLite
 * Updating the index incrementally when pages change or disappear
 

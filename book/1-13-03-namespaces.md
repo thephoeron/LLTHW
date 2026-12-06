@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">Function and Variable Namespaces, Revisited</li>
 </ol>
 
-## Exercise 1.12.3
+## Exercise 1.13.3
 
 # Function and Variable Namespaces, Revisited
 
@@ -83,7 +83,7 @@ The object is a FUNCTION named NONCE.
 In `(nonce nonce)`, the first `nonce` is in the function position and the second isn't, so Lisp calls the function with the variable's value.  Your result will be different, because it's random.  What `inspect` shows, and how you move around in it, is left to each implementation by the Standard; this transcript is SBCL's.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-02-implicit-scope/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-02-implicit-scope/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-04-first-class-functions/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-04-first-class-functions/">Next &raquo;</a><li>
 </ul>

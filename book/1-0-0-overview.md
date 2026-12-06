@@ -17,7 +17,7 @@ In Part One, we focus on the core of the Common Lisp language, features that you
 
 We'll start with a high-level overview of the whole language, working through the details of syntax, semantics, style, and configuration of your development environment.
 
-From there we'll move on to strings, characters, writing, and printing; prompting for user input; lists, trees, and special lists like alists and plists; math, vectors and arrays; lexical scope and variables; and functions.
+From there we'll move on to strings, characters, writing, and printing; prompting for user input; lists, trees, and special lists like alists and plists; math, vectors and arrays; lexical scope and variables; lambda lists; and functions.
 
 Then we'll build our first application, a straight-forward text-adventure, using everything you've learned up to that point; extend this knowlege to a simple web application and command-line utilities, explore more advanced features of the language, and writing domain-specific languages for even more control over syntax.
 
@@ -31,18 +31,19 @@ Then we'll build our first application, a straight-forward text-adventure, using
 6. [Numbers and Math](/book/1-06-00-math/)
 7. [Arrays and Vectors](/book/1-07-00-arrays-vectors/)
 8. [Variables, Parameters, and Constants](/book/1-08-0-variables/)
-9. [Closures](/book/1-09-0-closures/)
-10. [Functions and Macros](/book/1-10-0-functions/)
-11. [A Simple Text Adventure](/book/1-11-0-text-adventure/)
-12. [Namespaces, Symbols, Packages, and Systems](/book/1-12-00-namespaces/)
-13. [A Simple Web Application](/book/1-13-0-simple-web-app/)
-14. [Conditionals](/book/1-14-0-conditionals/)
-15. [Command-Line Utilities](/book/1-15-0-command-line-utility/)
-16. [Mapping and Looping](/book/1-16-0-map-loop/)
-17. [Revisiting Loops with Iterate](/book/1-17-0-iterate/)
-18. [Format Strings](/book/1-18-0-format/)
-19. [Domain Specific Languages](/book/1-19-0-dsl/)
-20. [Part One in Review](/book/1-20-0-review/)
+9. [Lambda Lists](/book/1-09-0-lambda-lists/)
+10. [Closures](/book/1-10-0-closures/)
+11. [Functions and Macros](/book/1-11-0-functions/)
+12. [A Simple Text Adventure](/book/1-12-0-text-adventure/)
+13. [Namespaces, Symbols, Packages, and Systems](/book/1-13-00-namespaces/)
+14. [A Simple Web Application](/book/1-14-0-simple-web-app/)
+15. [Conditionals](/book/1-15-0-conditionals/)
+16. [Command-Line Utilities](/book/1-16-0-command-line-utility/)
+17. [Mapping and Looping](/book/1-17-0-map-loop/)
+18. [Revisiting Loops with Iterate](/book/1-18-0-iterate/)
+19. [Format Strings](/book/1-19-0-format/)
+20. [Domain Specific Languages](/book/1-20-0-dsl/)
+21. [Part One in Review](/book/1-21-0-review/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/acknowledgements/">&laquo; Previous</a></li>

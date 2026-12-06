@@ -12,7 +12,7 @@
 
 `subst` replaces every occurrence of one item with another, anywhere in a tree, and returns a new tree, leaving the original unchanged---though the two may share any parts that didn't need changing.  `sublis` does the same thing for several replacements at once, taking them from an alist---which shows how naturally alists and trees work together.
 
-To do your own processing on a tree, you can write a function that handles a leaf directly, and handles a subtree by calling itself on the car and the cdr.  Like `split-string` in Exercise 1.3.10, such a function is *recursive*.  You will learn much more about writing recursive functions in Chapter 1.10; for now, read `count-leaves` carefully, line by line.
+To do your own processing on a tree, you can write a function that handles a leaf directly, and handles a subtree by calling itself on the car and the cdr.  Like `split-string` in Exercise 1.3.10, such a function is *recursive*.  You will learn much more about writing recursive functions in Chapter 1.11; for now, read `count-leaves` carefully, line by line.
 
 ### In the REPL
 

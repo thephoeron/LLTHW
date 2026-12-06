@@ -119,60 +119,64 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
+        <a href="1-09-0-lambda-lists/">Lambda Lists</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
         Extra Credit:
-        <a href="1-09-0-closures/">Closures</a>
+        <a href="1-10-0-closures/">Closures</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>
       <li>
-        <a href="1-10-0-functions/">Functions and Macros</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-        <i class="fa fa-code"></i>
-      </li>
-      <li>
-        Extra Credit:
-        <a href="1-11-0-text-adventure/">A Simple Text Adventure</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a>
+        <a href="1-11-0-functions/">Functions and Macros</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>
       <li>
         Extra Credit:
-        <a href="1-13-0-simple-web-app/">A Simple Web Application</a>
+        <a href="1-12-0-text-adventure/">A Simple Text Adventure</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-14-0-conditionals/">Conditionals</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        Extra Credit:
-        <a href="1-15-0-command-line-utility/">Command-Line Utilities</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="1-16-0-map-loop/">Mapping and Looping</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        Extra Credit:
-        <a href="1-17-0-iterate/">Revisiting Loops with Iterate</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="1-18-0-format/">Format Strings</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="1-19-0-dsl/">Domain Specific Languages</a>
+        <a href="1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>
       <li>
-        <a href="1-20-0-review/">Part One in Review</a>
+        Extra Credit:
+        <a href="1-14-0-simple-web-app/">A Simple Web Application</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-15-0-conditionals/">Conditionals</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        Extra Credit:
+        <a href="1-16-0-command-line-utility/">Command-Line Utilities</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-17-0-map-loop/">Mapping and Looping</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        Extra Credit:
+        <a href="1-18-0-iterate/">Revisiting Loops with Iterate</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-19-0-format/">Format Strings</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-20-0-dsl/">Domain Specific Languages</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+        <i class="fa fa-code"></i>
+      </li>
+      <li>
+        <a href="1-21-0-review/">Part One in Review</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>

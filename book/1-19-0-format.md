@@ -5,7 +5,7 @@
   <li class="active">Format Strings</li>
 </ol>
 
-## Chapter 1.18
+## Chapter 1.19
 
 # Format Strings
 
@@ -27,77 +27,77 @@ This chapter will contain exercises on:
 * Unprintable Objects
 * Etc.
 
-## Exercise 1.18.1
+## Exercise 1.19.1
 
 **The FORMAT Function**
 
-## Exercise 1.18.2
+## Exercise 1.19.2
 
 **The Stream Parameter**
 
-## Exercise 1.18.3
+## Exercise 1.19.3
 
 **Format Strings**
 
-## Exercise 1.18.4
+## Exercise 1.19.4
 
 **Format Directives**
 
-## Exercise 1.18.5
+## Exercise 1.19.5
 
 **Consuming and Non-Consuming Directives**
 
-## Exercise 1.18.6
+## Exercise 1.19.6
 
 **Arguments to Format Strings**
 
-## Exercise 1.18.7
+## Exercise 1.19.7
 
 **Numbers**
 
-## Exercise 1.18.8
+## Exercise 1.19.8
 
 **Printing**
 
-## Exercise 1.18.9
+## Exercise 1.19.9
 
 **Case Conversion**
 
-## Exercise 1.18.10
+## Exercise 1.19.10
 
 **Layout**
 
-## Exercise 1.18.11
+## Exercise 1.19.11
 
 **Conditionals**
 
-## Exercise 1.18.12
+## Exercise 1.19.12
 
 **Iteration**
 
-## Exercise 1.18.13
+## Exercise 1.19.13
 
 **Control Flow**
 
-## Exercise 1.18.14
+## Exercise 1.19.14
 
 **Pretty-Printing**
 
-## Exercise 1.18.15
+## Exercise 1.19.15
 
 **Unprintable Objects**
 
-## Exercise 1.18.16
+## Exercise 1.19.16
 
 **Recursive Processing**
 
-## Exercise 1.18.17
+## Exercise 1.19.17
 
 **Function Calls**
 
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-17-0-iterate/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-18-0-iterate/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-19-0-dsl/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-20-0-dsl/">Next &raquo;</a><li>
 </ul>

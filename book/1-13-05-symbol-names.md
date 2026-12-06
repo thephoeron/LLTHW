@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">Symbol Names</li>
 </ol>
 
-## Exercise 1.12.5
+## Exercise 1.13.5
 
 # Symbol Names
 
@@ -68,7 +68,7 @@ Every symbol also belongs to a *package*, and its full name includes the package
 The last form is the counterexample.  Typing `mycamelcasesymbol` without bars gives you the symbol named `"MYCAMELCASESYMBOL"`, which is a different symbol, so `eq` returns `NIL`.  The reader's case conversion is controlled by the current *readtable*; upper case is only the default.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-04-first-class-functions/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-04-first-class-functions/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-06-packages/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-06-packages/">Next &raquo;</a><li>
 </ul>

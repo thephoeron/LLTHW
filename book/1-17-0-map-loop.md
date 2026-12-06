@@ -5,7 +5,7 @@
   <li class="active">Mapping and Looping</li>
 </ol>
 
-## Chapter 1.16
+## Chapter 1.17
 
 # Mapping and Looping
 
@@ -31,92 +31,92 @@ This chapter will contain exercises on:
 * `APPLY` and `REDUCE`
 * The `LOOP` Macro
 
-## Exercise 1.16.1
+## Exercise 1.17.1
 
 **Iteration**
 
-## Exercise 1.16.2
+## Exercise 1.17.2
 
 **DO**
 
-## Exercise 1.16.3
+## Exercise 1.17.3
 
 **DO\***
 
-## Exercise 1.16.4
+## Exercise 1.17.4
 
 **DOTIMES**
 
-## Exercise 1.16.5
+## Exercise 1.17.5
 
 **DOLIST**
 
-## Exercise 1.16.6
+## Exercise 1.17.6
 
 **Mapping**
 
-## Exercise 1.16.7
+## Exercise 1.17.7
 
 **MAP**
 
-## Exercise 1.16.8
+## Exercise 1.17.8
 
 **MAPC**
 
-## Exercise 1.16.9
+## Exercise 1.17.9
 
 **MAPL**
 
-## Exercise 1.16.10
+## Exercise 1.17.10
 
 **MAPCAR**
 
-## Exercise 1.16.11
+## Exercise 1.17.11
 
 **MAPCAN**
 
-## Exercise 1.16.12
+## Exercise 1.17.12
 
 **MAPHASH**
 
-## Exercise 1.16.13
+## Exercise 1.17.13
 
 **MAPCON**
 
-## Exercise 1.16.14
+## Exercise 1.17.14
 
 **MAP-INTO**
 
-## Exercise 1.16.15
+## Exercise 1.17.15
 
 **APPLY**
 
-## Exercise 1.16.16
+## Exercise 1.17.16
 
 **More APPLY**
 
-## Exercise 1.16.17
+## Exercise 1.17.17
 
 **REDUCE**
 
-## Exercise 1.16.18
+## Exercise 1.17.18
 
 **More REDUCE**
 
-## Exercise 1.16.19
+## Exercise 1.17.19
 
 **The LOOP Macro**
 
-## Exercise 1.16.20
+## Exercise 1.17.20
 
 **More LOOP**
 
-## Exercise 1.16.21
+## Exercise 1.17.21
 
 **Even More LOOP**
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-15-0-command-line-utility/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-16-0-command-line-utility/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-17-0-iterate/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-18-0-iterate/">Next &raquo;</a><li>
 </ul>

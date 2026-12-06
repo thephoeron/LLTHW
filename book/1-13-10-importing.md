@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">More Packages: Importing Specific Symbols</li>
 </ol>
 
-## Exercise 1.12.10
+## Exercise 1.13.10
 
 # More Packages: Importing Specific Symbols
 
@@ -97,7 +97,7 @@ After `(import 'south-colony:migrate)`, the symbol `MIGRATE` from `SOUTH-COLONY`
 The last two forms are a counterexample with a twist.  Typing `*season*` in `COMMON-LISP-USER`, before importing it, made the reader create a new symbol, `COMMON-LISP-USER::*SEASON*`, which has no value.  Now `import` can't bring in `SOUTH-COLONY:*SEASON*`, because two different symbols with the same name can't both be accessible in one package.  The Standard calls this a *name conflict*, and requires `import` to signal a correctable `PACKAGE-ERROR`.  SBCL's debugger offers restarts that let you choose which symbol to keep; the next exercise shows how to settle such conflicts in your package definition instead.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-09-using/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-09-using/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-11-shadowing/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-11-shadowing/">Next &raquo;</a><li>
 </ul>

@@ -165,7 +165,7 @@ Press Enter to continue.
 
 Press <kbd>Enter</kbd> when it asks.  Your path will show your own home folder.  Notice the download progress lines, too: the installer itself came over HTTPS, but the Quicklisp client still fetches libraries over plain HTTP.
 
-That's it!  You can now use `ql:system-apropos` to search for libraries, and `ql:quickload` to download and load them.  You can put your own Lisp projects under `~/quicklisp/local-projects/` so that Quicklisp can find them automatically; then you will be able to quickload your own projects just like the libraries distributed with Quicklisp.  Quicklisp isn't the only way to get Lisp libraries---Exercise 1.12.17 introduces two others, ocicl and Ultralisp---but it's the one this book uses by default.
+That's it!  You can now use `ql:system-apropos` to search for libraries, and `ql:quickload` to download and load them.  You can put your own Lisp projects under `~/quicklisp/local-projects/` so that Quicklisp can find them automatically; then you will be able to quickload your own projects just like the libraries distributed with Quicklisp.  Quicklisp isn't the only way to get Lisp libraries---Exercise 1.13.17 introduces two others, ocicl and Ultralisp---but it's the one this book uses by default.
 
 ## Choosing a Text Editor
 

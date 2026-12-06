@@ -10,7 +10,7 @@
 
 # Acyclic Graphs
 
-A *directed acyclic graph*, or DAG, is a directed graph with no cycles.  DAGs turn up whenever things depend on other things: the steps of a recipe, the order you should take courses in, or the order a program's files need to be loaded in---which is exactly what ASDF does with Lisp systems, as you'll see in Chapter 1.12.
+A *directed acyclic graph*, or DAG, is a directed graph with no cycles.  DAGs turn up whenever things depend on other things: the steps of a recipe, the order you should take courses in, or the order a program's files need to be loaded in---which is exactly what ASDF does with Lisp systems, as you'll see in Chapter 1.13.
 
 In this exercise, each step of a recipe lists the steps that must be done before it.  `task-order` returns all the steps needed for a task, prerequisites first.  `visit` keeps two lists as it goes: `done`, the steps already put in order, so that no step is repeated; and `path`, the steps it is in the middle of visiting, so that it can detect a cycle and signal an error instead of searching forever.  This exercise uses `neighbours` from Exercise 1.5.14, so if you're starting a fresh session, define it again first.
 

@@ -332,7 +332,7 @@ Be certain to test your code on every platform you have access to, and in multip
 
 ## Libraries
 
-As well as learning the Common Lisp language, it is important to familiarize yourself and keep up to date with the wide variety of Lisp libraries available on-line, particularly those distributed through Quicklisp, and through ocicl and Ultralisp, which Exercise 1.12.17 introduces.  There are two important reasons for this:
+As well as learning the Common Lisp language, it is important to familiarize yourself and keep up to date with the wide variety of Lisp libraries available on-line, particularly those distributed through Quicklisp, and through ocicl and Ultralisp, which Exercise 1.13.17 introduces.  There are two important reasons for this:
 
 * Instead of reinventing the wheel, you can use a feature-complete, dedicated library to implement your functionality.
 * When you know what libraries are freely available, you can dedicate more of your time to writing and testing new code.

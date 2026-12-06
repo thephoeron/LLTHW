@@ -5,7 +5,7 @@
   <li class="active">Functions and Macros</li>
 </ol>
 
-## Chapter 1.10
+## Chapter 1.11
 
 # Functions and Macros
 
@@ -18,7 +18,7 @@ You've already seen some functions and macros in action; other than the low-leve
 
 You can think of Functions as lexically closed blocks of code.  You write functions to extend the vocabulary of Lisp.
 
-Macros are, at least on the surface, very similar to functions; however, they also allow the programmer to use *backtick syntax*, a highly expressive notation for marking-up code transformation.  Due to the expressive power of macros in Common Lisp, you can say that Lisp macros not only allow you to extend the vocabulary, but also modify the syntax of Lisp to your heart's desire.  Macros are often used to reduce repetitive, predictable code to a single line; combine related functionality into a simple call that expands into Lisp procedurally based on input; and for writing Domain-Specific Languages, a topic we will cover exclusively in Chapter 1.19.
+Macros are, at least on the surface, very similar to functions; however, they also allow the programmer to use *backtick syntax*, a highly expressive notation for marking-up code transformation.  Due to the expressive power of macros in Common Lisp, you can say that Lisp macros not only allow you to extend the vocabulary, but also modify the syntax of Lisp to your heart's desire.  Macros are often used to reduce repetitive, predictable code to a single line; combine related functionality into a simple call that expands into Lisp procedurally based on input; and for writing Domain-Specific Languages, a topic we will cover exclusively in Chapter 1.20.
 
 For now, we will focus on the core of writing anonymous and named functions with dynamic and lexical scope, writing recursive functions, tail-call optimization, and writing your first macros to keep your code tidy and expressive.
 
@@ -32,7 +32,7 @@ This chapter will contain exercises on:
 * Defining Macros
 * Backtick syntax
 
-## Exercise 1.10.1
+## Exercise 1.11.1
 
 **LAMBDA: Anonymous Functions**
 
@@ -42,7 +42,7 @@ This chapter will contain exercises on:
 ((lambda (x) (+ x x)) 2)
 ```
 
-## Exercise 1.10.2
+## Exercise 1.11.2
 
 **More LAMBDA**
 
@@ -50,7 +50,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.3
+## Exercise 1.11.3
 
 **Even More Lambda**
 
@@ -58,7 +58,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.4
+## Exercise 1.11.4
 
 **DEFUN: Function Definitions**
 
@@ -66,7 +66,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.5
+## Exercise 1.11.5
 
 **More DEFUN**
 
@@ -74,7 +74,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.6
+## Exercise 1.11.6
 
 **Even More DEFUN**
 
@@ -82,7 +82,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.7
+## Exercise 1.11.7
 
 **FLET: Lexical Function Definitions**
 
@@ -90,7 +90,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.8
+## Exercise 1.11.8
 
 **Recursive Functions**
 
@@ -98,7 +98,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.9
+## Exercise 1.11.9
 
 **More Recursive Functions**
 
@@ -106,7 +106,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.10
+## Exercise 1.11.10
 
 **The Y-Combinator: Recursive Anonymous Functions**
 
@@ -114,7 +114,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.11
+## Exercise 1.11.11
 
 **Tail-Call Optimization**
 
@@ -122,7 +122,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.12
+## Exercise 1.11.12
 
 **Defining Macros**
 
@@ -130,7 +130,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.13
+## Exercise 1.11.13
 
 **Macro Expansion**
 
@@ -138,7 +138,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.14
+## Exercise 1.11.14
 
 **Backtick Syntax**
 
@@ -146,7 +146,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.15
+## Exercise 1.11.15
 
 **Unquoting**
 
@@ -154,7 +154,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.16
+## Exercise 1.11.16
 
 **Splicing**
 
@@ -162,7 +162,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.10.17
+## Exercise 1.11.17
 
 **Nested Expansions**
 
@@ -171,7 +171,7 @@ This chapter will contain exercises on:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-09-0-closures/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-10-0-closures/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-11-0-text-adventure/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-12-0-text-adventure/">Next &raquo;</a><li>
 </ul>

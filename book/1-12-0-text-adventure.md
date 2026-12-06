@@ -5,7 +5,7 @@
   <li class="active">Extra Credit: A Simple Text Adventure</li>
 </ol>
 
-## Chapter 1.11 --- Extra Credit
+## Chapter 1.12 --- Extra Credit
 
 # A Simple Text Adventure
 
@@ -36,7 +36,7 @@ This chapter will contain exercises on:
 * Quick and Dirty AI enemies
 * Packaging and Running your game
 
-## Exercise 1.11.1
+## Exercise 1.12.1
 
 **ASCII-Art and ANSI Escape Codes**
 
@@ -44,7 +44,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.2
+## Exercise 1.12.2
 
 **The Game Interface**
 
@@ -52,7 +52,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.3
+## Exercise 1.12.3
 
 **Theme, Story, and Characters**
 
@@ -60,7 +60,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.4
+## Exercise 1.12.4
 
 **The Game World**
 
@@ -68,7 +68,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.5
+## Exercise 1.12.5
 
 **Movement in the Game World**
 
@@ -76,7 +76,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.6
+## Exercise 1.12.6
 
 **Interacting with the Game World**
 
@@ -84,7 +84,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.7
+## Exercise 1.12.7
 
 **Collecting and Using Items in the Game World**
 
@@ -92,7 +92,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.8
+## Exercise 1.12.8
 
 **Non-Player Characters**
 
@@ -100,7 +100,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.9
+## Exercise 1.12.9
 
 **Quick and Dirty AI Enemies**
 
@@ -108,7 +108,7 @@ This chapter will contain exercises on:
 
 ```
 
-## Exercise 1.11.10
+## Exercise 1.12.10
 
 **Packaging and Running Your Game**
 
@@ -117,7 +117,7 @@ This chapter will contain exercises on:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-10-0-functions/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-11-0-functions/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-00-namespaces/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-00-namespaces/">Next &raquo;</a><li>
 </ul>

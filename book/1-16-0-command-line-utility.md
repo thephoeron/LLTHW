@@ -5,7 +5,7 @@
   <li class="active">Extra Credit: Command-Line Utilities</li>
 </ol>
 
-## Chapter 1.15 --- Extra Credit
+## Chapter 1.16 --- Extra Credit
 
 # Command-Line Utilities
 
@@ -33,36 +33,36 @@ This chapter will contain exercises on:
 * Distributing your Text-Adventure as a Binary
 * Deploying your Web App as a Daemon
 
-## Exercise 1.15.1
+## Exercise 1.16.1
 
 **Manually parsing arguments from the command-line**
 
-## Exercise 1.15.2
+## Exercise 1.16.2
 
 **Introducing CLON: The Command-Line Options Nuker**
 
-## Exercise 1.15.3
+## Exercise 1.16.3
 
 **CLON: Synopsis**
 
-## Exercise 1.15.4
+## Exercise 1.16.4
 
 **CLON: Event Loop**
 
-## Exercise 1.15.5
+## Exercise 1.16.5
 
 **Introducing Buildapp**
 
-## Exercise 1.15.6
+## Exercise 1.16.6
 
 **Rewrite Your Text-Adventure to Use CLON and Buildapp**
 
-## Exercise 1.15.7
+## Exercise 1.16.7
 
 **Rewrite Your Web App as a Daemon**
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-14-0-conditionals/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-15-0-conditionals/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-16-0-map-loop/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-17-0-map-loop/">Next &raquo;</a><li>
 </ul>

@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">ASDF Systems: Dependencies</li>
 </ol>
 
-## Extra Credit Exercise 1.12.13
+## Extra Credit Exercise 1.13.13
 
 # ASDF Systems: Dependencies
 
@@ -48,10 +48,10 @@ Now change the dependency list to `("uiop" "uoip")`, save the file, and in a fre
 
 UIOP is always available wherever ASDF is, so the system loads, and `asdf:system-depends-on` returns the list of dependencies you declared.  You'll use UIOP in your own code in the next exercise.
 
-The counterexample is a typing mistake.  ASDF can't find a system named `uoip`, so it refuses to load your system at all, and the error tells you which system needed the missing one.  You get the same error for a real library you simply haven't downloaded yet: ASDF only loads what is already on your computer.  Downloading dependencies is Quicklisp's job, as you'll see in Exercise 1.12.17.  Change the list back to `("uiop")` before you go on.
+The counterexample is a typing mistake.  ASDF can't find a system named `uoip`, so it refuses to load your system at all, and the error tells you which system needed the missing one.  You get the same error for a real library you simply haven't downloaded yet: ASDF only loads what is already on your computer.  Downloading dependencies is Quicklisp's job, as you'll see in Exercise 1.13.17.  Change the list back to `("uiop")` before you go on.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-12-asdf/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-12-asdf/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-14-files/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-14-files/">Next &raquo;</a><li>
 </ul>

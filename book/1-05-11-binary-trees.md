@@ -12,7 +12,7 @@
 
 A *binary search tree* keeps its elements in order as you add them, so you can find them again quickly.  Each node holds a value, a left subtree, and a right subtree.  Everything in the left subtree is smaller than the node's value, and everything in the right subtree is greater or equal.  To find a value, you start at the top and go left or right at each node, so you only ever look at one path through the tree.
 
-In this exercise, a node is a list of three elements, `(value left right)`, and an empty tree is `nil`.  `tree-insert` returns a new tree with a value added, and `tree-member` checks whether a value is in a tree.  Both are recursive; Chapter 1.10 covers recursion in detail.
+In this exercise, a node is a list of three elements, `(value left right)`, and an empty tree is `nil`.  `tree-insert` returns a new tree with a value added, and `tree-member` checks whether a value is in a tree.  Both are recursive; Chapter 1.11 covers recursion in detail.
 
 ### In the REPL
 

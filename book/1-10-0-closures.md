@@ -5,7 +5,7 @@
   <li class="active">Extra Credit: Closures</li>
 </ol>
 
-## Chapter 1.9 --- Extra Credit
+## Chapter 1.10 --- Extra Credit
 
 # Closures
 
@@ -18,7 +18,7 @@ Closures were first developed to manually evaluate expressions in Lambda Calculu
 
 In this chapter we will further explore the concepts of dynamic and lexical scope, introduce the concept of first-class functions, and walk through a number of interesting examples of Closures to make sure you have a good understanding of their use and potential.  You'll also get a sneak peak at functions, giving you more confidence in the material before you tackle the next chapter!
 
-## Exercise 1.9.1
+## Exercise 1.10.1
 
 **Lexical Environments and Scope**
 
@@ -32,7 +32,7 @@ In this chapter we will further explore the concepts of dynamic and lexical scop
 6.0
 ```
 
-## Exercise 1.9.2
+## Exercise 1.10.2
 
 **LET Revisited**
 
@@ -44,7 +44,7 @@ In this chapter we will further explore the concepts of dynamic and lexical scop
 
 ```
 
-## Exercise 1.9.3
+## Exercise 1.10.3
 
 **LET\*: Nested Lexical Scope**
 
@@ -55,7 +55,7 @@ In this chapter we will further explore the concepts of dynamic and lexical scop
   (* three three))
 ```
 
-## Exercise 1.9.4
+## Exercise 1.10.4
 
 **Pure Functions**
 
@@ -67,7 +67,7 @@ In this chapter we will further explore the concepts of dynamic and lexical scop
 
 ```
 
-## Exercise 1.9.5
+## Exercise 1.10.5
 
 **First-Class Functions**
 
@@ -77,7 +77,7 @@ Functions can be passed as an argument to another function.
 (map 'vector #'+ '(1 2 3 4) '(10 20 30 40))
 ```
 
-## Exercise 1.9.6
+## Exercise 1.10.6
 
 **Functors: Function Objects**
 
@@ -85,7 +85,7 @@ Functions can be passed as an argument to another function.
 
 ```
 
-## Exercise 1.9.7
+## Exercise 1.10.7
 
 **LABEL and BLOCK**
 
@@ -93,7 +93,7 @@ Functions can be passed as an argument to another function.
 
 ```
 
-## Exercise 1.9.8
+## Exercise 1.10.8
 
 **Functions as Arguments**
 
@@ -101,7 +101,7 @@ Functions can be passed as an argument to another function.
 
 ```
 
-## Exercise 1.9.9
+## Exercise 1.10.9
 
 **Your First Closure**
 
@@ -109,7 +109,7 @@ Functions can be passed as an argument to another function.
 
 ```
 
-## Exercise 1.9.10
+## Exercise 1.10.10
 
 **Dancing Closures**
 
@@ -117,7 +117,7 @@ Functions can be passed as an argument to another function.
 
 ```
 
-## Exercise 1.9.11
+## Exercise 1.10.11
 
 **The Macroexpansion of DEFUN**
 
@@ -125,7 +125,7 @@ Functions can be passed as an argument to another function.
 
 ```
 
-## Exercise 1.9.12
+## Exercise 1.10.12
 
 **Extending Closures: Continuations**
 
@@ -133,7 +133,7 @@ Functions can be passed as an argument to another function.
 
 ```
 
-## Exercise 1.9.13
+## Exercise 1.10.13
 
 **Extending Closures: Partials**
 
@@ -142,7 +142,7 @@ Functions can be passed as an argument to another function.
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-08-0-variables/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-09-0-lambda-lists/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-10-0-functions/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-11-0-functions/">Next &raquo;</a><li>
 </ul>

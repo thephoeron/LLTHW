@@ -5,7 +5,7 @@
   <li class="active">Extra Credit: A Simple Web Application</li>
 </ol>
 
-## Chapter 1.13 --- Extra Credit
+## Chapter 1.14 --- Extra Credit
 
 # A Simple Web Application
 
@@ -29,73 +29,73 @@ This chapter will contain exercises on:
 * Hunchentoot's Easy-Handler framework
 * Serving Static Files
 * REGEX Dispatchers
-* Intro to Domain-Specific Languages (more in Ch. 1.19)
+* Intro to Domain-Specific Languages (more in Ch. 1.20)
 * Coding HTML5, CSS3, and JavaScript in Lisp
 * Parsing Markdown
 * Writing a simple web-app with Hunchentoot, CL-WHO, CL-CSS, Parenscript, and 3bmd
 
-## Exercise 1.13.1
+## Exercise 1.14.1
 
 **Sockets and Streams**
 
-## Exercise 1.13.2
+## Exercise 1.14.2
 
 **More Sockets**
 
-## Exercise 1.13.3
+## Exercise 1.14.3
 
 **More Sockets: A Simple Echo Server**
 
-## Exercise 1.13.4
+## Exercise 1.14.4
 
 **Introducing Hunchentoot**
 
-## Exercise 1.13.5
+## Exercise 1.14.5
 
 **Hunchentoot's Easy-Handler Framework**
 
-## Exercise 1.13.6
+## Exercise 1.14.6
 
 **Serving Static Files**
 
-## Exercise 1.13.7
+## Exercise 1.14.7
 
 **REGEX Dispatchers**
 
-## Exercise 1.13.8
+## Exercise 1.14.8
 
 **A Brief Introduction to Domain-Specific Languages**
 
-## Exercise 1.13.9
+## Exercise 1.14.9
 
 **CL-WHO: HTML5 in Lisp**
 
-## Exercise 1.13.10
+## Exercise 1.14.10
 
 **CL-CSS: CSS3 in Lisp**
 
-## Exercise 1.13.11
+## Exercise 1.14.11
 
 **Parenscript: JavaScript in Lisp**
 
-## Exercise 1.13.12
+## Exercise 1.14.12
 
 **3bmd: Parsing Markdown in Lisp**
 
-## Exercise 1.13.13
+## Exercise 1.14.13
 
 **Your First Web Application**
 
-## Extra Credit Exercise 1.13.14
+## Extra Credit Exercise 1.14.14
 
 **Configuring NGINX for Your Lisp Web App**
 
-## Extra Credit Exercise 1.13.15
+## Extra Credit Exercise 1.14.15
 
 **A Distributed Lisp Web Application**
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-17-quicklisp/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-17-quicklisp/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-14-0-conditionals/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-15-0-conditionals/">Next &raquo;</a><li>
 </ul>

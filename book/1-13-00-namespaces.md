@@ -5,7 +5,7 @@
   <li class="active">Namespaces, Symbols, Packages, and Systems</li>
 </ol>
 
-## Chapter 1.12
+## Chapter 1.13
 
 # Namespaces, Symbols, Packages, and Systems
 
@@ -24,26 +24,26 @@ We will also cover some basic aspects of packaging your Lisp code for the wild: 
 
 This chapter contains:
 
-* [Dynamic and Lexical Scope, Revisited](/book/1-12-01-scope/)
-* [Implicit Lexical Scope](/book/1-12-02-implicit-scope/)
-* [Function and Variable Namespaces, Revisited](/book/1-12-03-namespaces/)
-* [First-Class Functions](/book/1-12-04-first-class-functions/)
-* [Symbol Names](/book/1-12-05-symbol-names/)
-* [Packages](/book/1-12-06-packages/)
-* [More Packages: Nicknames](/book/1-12-07-nicknames/)
-* [More Packages: Exporting Symbols](/book/1-12-08-exporting/)
-* [More Packages: Using Other Packages](/book/1-12-09-using/)
-* [More Packages: Importing Specific Symbols](/book/1-12-10-importing/)
-* [More Packages: Shadowing](/book/1-12-11-shadowing/)
-* Extra Credit: [ASDF and Systems](/book/1-12-12-asdf/)
-* Extra Credit: [ASDF Systems: Dependencies](/book/1-12-13-dependencies/)
-* Extra Credit: [ASDF Systems: Files](/book/1-12-14-files/)
-* Extra Credit: [ASDF Systems: Modules](/book/1-12-15-modules/)
-* Extra Credit: [ASDF Systems: Serial Mode vs. Dependency Tree](/book/1-12-16-serial/)
-* Extra Credit: [The Quicklisp Package Manager](/book/1-12-17-quicklisp/)
+* [Dynamic and Lexical Scope, Revisited](/book/1-13-01-scope/)
+* [Implicit Lexical Scope](/book/1-13-02-implicit-scope/)
+* [Function and Variable Namespaces, Revisited](/book/1-13-03-namespaces/)
+* [First-Class Functions](/book/1-13-04-first-class-functions/)
+* [Symbol Names](/book/1-13-05-symbol-names/)
+* [Packages](/book/1-13-06-packages/)
+* [More Packages: Nicknames](/book/1-13-07-nicknames/)
+* [More Packages: Exporting Symbols](/book/1-13-08-exporting/)
+* [More Packages: Using Other Packages](/book/1-13-09-using/)
+* [More Packages: Importing Specific Symbols](/book/1-13-10-importing/)
+* [More Packages: Shadowing](/book/1-13-11-shadowing/)
+* Extra Credit: [ASDF and Systems](/book/1-13-12-asdf/)
+* Extra Credit: [ASDF Systems: Dependencies](/book/1-13-13-dependencies/)
+* Extra Credit: [ASDF Systems: Files](/book/1-13-14-files/)
+* Extra Credit: [ASDF Systems: Modules](/book/1-13-15-modules/)
+* Extra Credit: [ASDF Systems: Serial Mode vs. Dependency Tree](/book/1-13-16-serial/)
+* Extra Credit: [The Quicklisp Package Manager](/book/1-13-17-quicklisp/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-11-0-text-adventure/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-12-0-text-adventure/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-01-scope/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-01-scope/">Next &raquo;</a><li>
 </ul>

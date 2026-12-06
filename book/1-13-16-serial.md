@@ -2,11 +2,11 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li><a href="/book/1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
+  <li><a href="/book/1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a></li>
   <li class="active">ASDF Systems: Serial Mode vs. Dependency Tree</li>
 </ol>
 
-## Extra Credit Exercise 1.12.16
+## Extra Credit Exercise 1.13.16
 
 # ASDF Systems: Serial Mode vs. Dependency Tree
 
@@ -66,7 +66,7 @@ The counterexample shows what the dependencies were for.  With no dependency to 
 Which style should you choose?  For a small project, `:serial t` is easy to read and hard to get wrong.  As a project grows, explicit dependencies document how its parts fit together, and let ASDF rebuild only what it has to.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-15-modules/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-13-15-modules/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-17-quicklisp/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-13-17-quicklisp/">Next &raquo;</a><li>
 </ul>
