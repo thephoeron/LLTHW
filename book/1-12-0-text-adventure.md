@@ -12,11 +12,15 @@
 > "Morals&mdash;all correct moral laws&mdash;derive from the instinct to survive. Moral behavior is survival behavior above the individual level."
 > <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
 
+<!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Starship Troopers have not been checked against the book. -->
+
 Now that you're about half-way through Part One, it's time to have a little fun and write a game.  You now know how to write your own functions to extend the Lisp language, write macros that expand into the code you need at compile-time, store your data in variables, prompt your users for input, and do some fun stuff with math and strings---so now it's time to put it all together to write a classic console text-based Adventure game that you can share with your friends, family, and other L(&lambda;)THW students.
 
-A really important aspect of this chapter is to write a game of your very own---but first you need to understand the steps required to write a game of any kind.  As such, you'll have to go through this chapter at least twice---the first time, follow along with me and implement the game exactly as I have, and stick to the five steps of the Hard Way methodology as normal; the second time, replace my game's theme, story, characters, and world with your own, and get creative with the code---experiment, innovate, and don't be afraid to break the program, take this as an opportunity to practice your debugging skills too.
+A really important aspect of this chapter is to write a game of your very own---but first you need to understand the steps required to write a game of any kind.  So this chapter builds two games at once.  In each exercise, follow along with me and implement one step of my game exactly as I have, sticking to the five steps of the Hard Way methodology as normal; then, at the end of the exercise, do the same step for your own game, with your own theme, story, characters, and world.  Get creative with the code---experiment, innovate, and don't be afraid to break the program; take this as an opportunity to practice your debugging skills too.  Once your game works, you may want to go through the chapter a second time to polish it.
 
-Once you're done working through this chapter for the second time and you get your own unique game to run, and you can play through it from beginning to end, feel free to create a repo or gist and share it in the comments below.  But remember, no cheating!  Make sure you've gone through this chapter at least twice, and successfully played through your own game, before you poke around through other people's code for ideas.
+My game is a homage to the novel this chapter's epigraph comes from: troopers in powered armour, dropping from orbit onto a planet held by giant bugs.  Its story, characters, and places are all original, though, and borrow only the spirit of the book---it's just a fun, practical example to build on.  Your game should be an original story too, rather than a retelling of a book, film, or game you love.  Not only is that more rewarding, it means your game is truly yours to share.
+
+Once you can play through your own game from beginning to end, share it: with your friends and family, on social media, or in a repository on GitHub or a similar site.  But remember, no cheating!  Make sure you've finished your own game, and played it through successfully, before you poke around in other people's code for ideas.
 
 <div class="alert alert-info">
   <strong>Note:</strong>
@@ -25,20 +29,22 @@ Once you're done working through this chapter for the second time and you get yo
 
 This chapter will contain exercises on:
 
-* ASCII-art and Text Adventure Aesthetics
-* Building your game interface
-* Your game's theme, story, and characters
-* Your game's world
-* Movement through the game world
-* Interacting with the game world
-* Collecting and using items in the game world
-* Non-player Characters
-* Quick and Dirty AI enemies
-* Packaging and Running your game
+* ASCII Art and Title Screens
+* The Game Loop
+* Theme, Story, and Characters
+* The Game World
+* Movement in the Game World
+* Looking and Examining
+* Defining Commands with a Macro
+* Collecting and Using Items
+* Non-Player Characters
+* Quick and Dirty AI Enemies
+* Winning and Losing
+* Running Your Game
 
 ## Exercise 1.12.1
 
-**ASCII-Art and ANSI Escape Codes**
+**ASCII Art and Title Screens**
 
 ```lisp
 
@@ -46,7 +52,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.12.2
 
-**The Game Interface**
+**The Game Loop**
 
 ```lisp
 
@@ -78,7 +84,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.12.6
 
-**Interacting with the Game World**
+**Looking and Examining**
 
 ```lisp
 
@@ -86,7 +92,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.12.7
 
-**Collecting and Using Items in the Game World**
+**Defining Commands with a Macro**
 
 ```lisp
 
@@ -94,7 +100,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.12.8
 
-**Non-Player Characters**
+**Collecting and Using Items**
 
 ```lisp
 
@@ -102,7 +108,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.12.9
 
-**Quick and Dirty AI Enemies**
+**Non-Player Characters**
 
 ```lisp
 
@@ -110,7 +116,23 @@ This chapter will contain exercises on:
 
 ## Exercise 1.12.10
 
-**Packaging and Running Your Game**
+**Quick and Dirty AI Enemies**
+
+```lisp
+
+```
+
+## Exercise 1.12.11
+
+**Winning and Losing**
+
+```lisp
+
+```
+
+## Exercise 1.12.12
+
+**Running Your Game**
 
 ```lisp
 
