@@ -135,7 +135,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="1-12-0-text-adventure/">A Simple Text Adventure</a>
+        <a href="1-12-00-text-adventure/">A Simple Text Adventure</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

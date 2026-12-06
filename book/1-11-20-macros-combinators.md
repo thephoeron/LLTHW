@@ -131,5 +131,5 @@ The expansion is long, and the gensyms in it will have different numbers for you
 <ul class="pager">
   <li class="previous"><a href="/book/1-11-19-symbol-macros/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-0-text-adventure/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-12-00-text-adventure/">Next &raquo;</a><li>
 </ul>

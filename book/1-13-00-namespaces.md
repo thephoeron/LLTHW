@@ -43,7 +43,7 @@ This chapter contains:
 * Extra Credit: [The Quicklisp Package Manager](/book/1-13-17-quicklisp/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-12-0-text-adventure/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-12-12-running/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-13-01-scope/">Next &raquo;</a><li>
 </ul>
