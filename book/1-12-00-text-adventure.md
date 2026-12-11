@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Extra Credit: A Simple Text Adventure</li>
+  <li class="active">Midterm Project: A Simple Text Adventure</li>
 </ol>
 
-## Chapter 1.12 --- Extra Credit
+## Chapter 1.12 --- Midterm Project
 
 # A Simple Text Adventure
 
@@ -14,7 +14,15 @@
 
 <!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Starship Troopers have not been checked against the book. -->
 
-Now that you're about half-way through Part One, it's time to have a little fun and write a game.  You now know how to write your own functions to extend the Lisp language, write macros that expand into the code you need at compile-time, store your data in variables, prompt your users for input, and do some fun stuff with math and strings---so now it's time to put it all together to write a classic console text-based Adventure game that you can share with your friends, family, and other L(&lambda;)THW students.
+Now that you're about half-way through Part One, it's time for your Midterm Project---and to have a little fun and write a game.  You now know how to write your own functions to extend the Lisp language, write macros that expand into the code you need at compile-time, store your data in variables, prompt your users for input, and do some fun stuff with math and strings---so now it's time to put it all together to write a classic console text-based Adventure game that you can share with your friends, family, and other L(&lambda;)THW students.
+
+### Projects and Exercises
+
+Up to now, you've learned Lisp one exercise at a time.  Each exercise shows you one idea on its own: you type in a few forms, see what Lisp does with them, and work out why.  When your output matches mine, you've got it.
+
+A *project* works differently.  It builds one larger program over many steps, and each step uses what you learned in earlier chapters, often several of them at once.  Every step is still an exercise, and you still follow the five steps of the Hard Way in each one; but the steps add up to a program that runs on its own.  And because you'll build a project of your own alongside mine, most of the decisions about your version are yours to make: what it does, how it fits together, what to call things.  No transcript can show you what your own game should print.  You'll know it works when you can play it from beginning to end, and you'll find and fix its bugs yourself.
+
+This is the first of two Midterm Projects, one halfway through each of Parts One and Two.  Like the chapters around it, a Midterm is required, and later chapters build on it.  From here on, other chapters are projects too.  Apart from the second Midterm, they're marked Extra Credit: you can skip those, and no required chapter depends on them.  Part Three is made entirely of projects, each paired with a Case Study of the real-world problem it solves.
 
 A really important aspect of this chapter is to write a game of your very own---but first you need to understand the steps required to write a game of any kind.  So this chapter builds two games at once.  In each exercise, follow along with me and implement one step of my game exactly as I have, sticking to the five steps of the Hard Way methodology as normal; then, at the end of the exercise, do the same step for your own game, with your own theme, story, characters, and world.  Get creative with the code---experiment, innovate, and don't be afraid to break the program; take this as an opportunity to practice your debugging skills too.  Once your game works, you may want to go through the chapter a second time to polish it.
 

@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Extra Credit: Getting Input From Users</li>
+  <li class="active">Getting Input From Users</li>
 </ol>
 
-## Chapter 1.3 --- Extra Credit
+## Chapter 1.3
 
 # Getting Input From Users
 
@@ -18,7 +18,7 @@ Often, as a programmer you'll need to handle unpredictable user input.  You have
 
 Lisp has some particularly powerful tools for handling all these possibilities.  You can even give your users a complete Lisp REPL that allow them to live-hack your application for customizability---but it could also allow them to easily break everything.  Given a few best practices, however, you can implement a validated, sandboxed shell; prevent SQL injection attacks; and more.
 
-We won't be going over every aspect of this task here, but this Extra Credit chapter should be enough to get you thinking about validating every possible interaction a user might have with your program, to keep it secure and stable.
+We won't be going over every aspect of this task here, but this chapter should be enough to get you thinking about validating every possible interaction a user might have with your program, to keep it secure and stable.
 
 This chapter contains:
 

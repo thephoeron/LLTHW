@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Extra Credit: Closures</li>
+  <li class="active">Closures</li>
 </ol>
 
-## Chapter 1.10 --- Extra Credit
+## Chapter 1.10
 
 # Closures
 

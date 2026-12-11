@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li class="active">Extra Credit: An Improved Text Adventure Engine</li>
+  <li class="active">Midterm Project: An Improved Text Adventure Engine</li>
 </ol>
 
-## Chapter 2.10 --- Extra Credit
+## Chapter 2.10 --- Midterm Project
 
 # An Improved Text Adventure Engine
 

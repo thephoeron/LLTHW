@@ -6,7 +6,7 @@
   <li class="active">ASDF Systems: Modules</li>
 </ol>
 
-## Extra Credit Exercise 1.13.15
+## Exercise 1.13.15
 
 # ASDF Systems: Modules
 

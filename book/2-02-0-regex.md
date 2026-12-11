@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li class="active">Extra Credit: Regular Expressions</li>
+  <li class="active">Regular Expressions</li>
 </ol>
 
-## Chapter 2.2 --- Extra Credit
+## Chapter 2.2
 
 # Regular Expressions and Pattern Matching
 
@@ -18,7 +18,7 @@ Obviously, the gold-standard of pattern matching is Perl's Regular Expressions--
 
 Perhaps one of the less well-known, but most important, facts about Lisp, is that Lisp is better at regular expressions than Perl---consider that!  Perl is *fast*, concise, and highly optimized; and regular expressions originate from Perl.  But the de-facto implementation of Perl-compatible regular expressions for Common Lisp, CL-PPCRE, is on average twice as fast as Perl itself.  This is just one of the many examples that illustrate, with hard benchmark results for proof, that Lisp is better than C for squeezing out maximum performance of your code.
 
-In this Extra Credit chapter, we will take a tour of writing Perl-compatible regular expressions with the CL-PPCRE library, introduce alternative, more Lispy approaches to pattern matching with the Optima and ESRAP libraries, and then take a look at the CL21 project---which includes in-line regular expressions, amongst its many other cool features.
+In this chapter, we will take a tour of writing Perl-compatible regular expressions with the CL-PPCRE library, introduce alternative, more Lispy approaches to pattern matching with the Optima and ESRAP libraries, and then take a look at the CL21 project---which includes in-line regular expressions, amongst its many other cool features.
 
 This chapter will contain exercises on using:
 

@@ -32,17 +32,17 @@ The book speaks to the reader directly, as an enthusiastic and knowledgeable gui
 - **File names** follow the pattern `P-CC-EE-slug.md`: the part, the chapter in two digits, the exercise in two digits, and a short slug.  The chapter page is exercise `00`, as in `1-01-00-lisp-bootcamp.md`, and the exercises follow it, Extra Credit exercises included, as in `1-01-01-syntax-overview.md`.
 - **Chapters that still keep their exercises in a single file are split when the chapter is revised or drafted.** *(decided by the Phoeron)* The new chapter page and exercise files replace the single file, every link to it is updated, and the old file is marked for the author's review rather than deleted.
 
-The chapter page follows this frame *(observed)*.  The example is Chapter 1.7, which the author has marked as Extra Credit; an unmarked chapter has no "Extra Credit" in its breadcrumb or heading:
+The chapter page follows this frame *(observed)*.  The example is Chapter 1.7, a regular chapter with one Extra Credit exercise; the rules below say how a Midterm Project or an Extra Credit chapter is marked:
 
 ```markdown
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Extra Credit: Arrays and Vectors</li>
+  <li class="active">Arrays and Vectors</li>
 </ol>
 
-## Chapter 1.7 --- Extra Credit
+## Chapter 1.7
 
 # Arrays and Vectors
 
@@ -89,7 +89,20 @@ Each exercise file follows this frame, with the body described in Section 3 *(ob
 ```
 
 - **The pager links every page in reading order:** the chapter page to its first exercise, each exercise to the next, and the last exercise to the next chapter page.
-- **Only what the author has explicitly marked as Extra Credit is treated as Extra Credit.** *(decided by the Phoeron)* Never mark a chapter, exercise or other section as Extra Credit because of its position or a pattern.  A marked chapter has "--- Extra Credit" appended to its chapter heading, "Extra Credit: " before its title in the breadcrumb, and "Extra Credit:" before its entry in the table of contents in `book/index.md`.  The marked chapters are currently 1.3, 1.5, 1.7, 1.10, 1.12, 1.14, 1.16, 1.18, 2.2, 2.6, 2.8, 2.10, 2.12, 2.14, 2.16, 2.18 and 2.20.  Marked exercises and sections use the Extra Credit headings in Section 3 and Section 9.
+- **Parts One and Two have three kinds of chapter.** *(decided by the Phoeron)*
+  - *Regular chapters* teach the language, one exercise at a time.  They are required.
+  - *Midterm Projects* build one larger program, a *project*, over a chapter of exercises, halfway through each Part: Chapter 1.12 in Part One and Chapter 2.10 in Part Two.  They are required.  Chapter 1.12, the first, introduces projects and explains how they differ from exercises.  A Midterm has "--- Midterm Project" appended to its chapter heading, and "Midterm Project: " before its title in the breadcrumb and in the table of contents in `book/index.md`.
+  - *Extra Credit chapters* are the other practical, project-focused chapters, and they are optional.  They are currently 1.14, 1.16, 2.12, 2.14 and 2.18.  An Extra Credit chapter has "--- Extra Credit" appended to its chapter heading, and "Extra Credit: " before its title in the breadcrumb and in the table of contents.
+- **Only the author decides what is Extra Credit or a Midterm Project.** *(decided by the Phoeron)* Never mark a chapter, exercise or other section as either because of its position or a pattern.  Marked exercises and sections use the Extra Credit headings in Section 3 and Section 9.
+- **Nothing depends on Extra Credit material, except Extra Credit material of the same kind.** *(decided by the Phoeron)* No regular chapter, Midterm Project or regular exercise may need anything taught only in an Extra Credit chapter or exercise.  An Extra Credit chapter may build on earlier Extra Credit chapters, and must say so in a "Before you begin" alert box on its chapter page, directly after the introduction:
+
+```html
+<div class="alert alert-info">
+  <p><strong>Before you begin:</strong> This chapter builds on Chapter 1.14, <em>A Simple Web Application</em>, which is also Extra Credit.</p>
+</div>
+```
+
+  An Extra Credit exercise may build on earlier Extra Credit exercises, but not on an Extra Credit chapter, except that the Extra Credit exercises in an Extra Credit chapter may build on that chapter.
 - **Every chapter and front-matter page opens with a Robert A. Heinlein epigraph** in the blockquote-and-footer form above, with the book title in `<em>`. *(observed)* Choose a quotation that comments on the chapter's subject, often with a wry angle (Chapter 1.13 on namespaces: "Every law that was ever written opened up a new way to graft.").
 - **Keep the chapter page's list of exercises in step with the exercise files.** If an exercise is added, removed or renamed, update the list and the pager links on either side of it.
 - **Part Three chapters use different sections.** The same layout applies, but Case Studies, Projects, Example Implementations and Extra Credit Projects take the place of exercises, each in its own file; see Section 9. *(decided by the Phoeron)*
@@ -132,7 +145,7 @@ One to three paragraphs explaining the result: what happened, why, and what to n
 - **Title line:** the exercise title as a level-one heading under the exercise number, in Title Case. Use "More ...", "Even More ..." and "..., Revisited" for follow-up exercises on the same topic. *(observed)*
 - **Sub-headings:** `### In the REPL` and `### What You Should See`. *(decided: `###`; some older exercises use `####`.)*
 - **When the code belongs in a file** rather than the REPL, say so and give the file name, then use `### In the File` *(decided)* with the code block, followed by `### What You Should See` with the REPL session that loads and runs it.
-- **When an exercise builds the reader's own version of a project,** as the text adventure in Chapter 1.12 does, end it with `### Your Own Game` *(decided by the Phoeron)*, or a similarly named heading for another kind of project, after the explanation: a short paragraph asking the reader to do the exercise's step for their own project.
+- **Project exercises end with the reader's own version.** *(decided by the Phoeron)* A chapter is a project chapter when its introduction announces a project that the reader builds alongside the example: every Midterm Project and Extra Credit chapter.  In a project chapter, every exercise, Extra Credit exercises included, ends with `### Your Own Game`, or a similarly named heading for another kind of project, such as `### Your Own Web App` in Chapter 1.14, after the explanation: a short paragraph asking the reader to do the exercise's step for their own project.  Background exercises that give the reader nothing to do to their project, such as Exercises 1.14.1, 1.14.2 and 1.14.9, have none, and neither does an Extra Credit exercise that works on an example of its own, such as Exercise 1.14.18.  A later chapter that extends an earlier project uses that project's heading.
 - **Show examples and counterexamples.** *(decided by the Phoeron)* Whenever possible, an exercise's code should show not only cases where a function or form succeeds or returns true, but also cases where it doesn't, so the reader sees the boundary of the idea. Exercise 1.4.1 tests `consp` on a list *and* on a number, a string and `nil`. Edge cases that sit on the boundary, like `nil` being both an atom and a list, deserve a mention in the explanation.  When a counterexample's real output would overwhelm the transcript (a long compiler warning, say), describe it in the prose instead of showing it. *(decided by the Phoeron)*
 - **Extra Credit exercises** that go beyond the chapter use the heading `## Extra Credit Exercise 1.12.12`. *(observed)*
 - **Length:** aim for 150--500 words of prose plus code.  This is a soft limit, meant to keep each exercise small enough for the reader to master before moving on to the next. *(decided by the Phoeron)* When an exercise runs much longer, consider splitting it into a follow-up exercise, but an exercise may run longer when its material belongs together, as in the reference-style Exercise 1.1.7.

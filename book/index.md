@@ -87,7 +87,6 @@
         <i class="glyphicon glyphicon-ok text-success"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="1-03-00-getting-input/">Getting Input from Users</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
@@ -98,7 +97,6 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="1-05-00-lookups-trees/">Look-up Lists and Trees</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
@@ -109,7 +107,6 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="1-07-00-arrays-vectors/">Arrays and Vectors</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -123,7 +120,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="1-10-00-closures/">Closures</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
@@ -134,7 +130,7 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
-        Extra Credit:
+        Midterm Project:
         <a href="1-12-00-text-adventure/">A Simple Text Adventure</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -162,7 +158,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="1-18-0-iterate/">Revisiting Loops with Iterate</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -190,7 +185,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="2-02-0-regex/">Regular Expressions</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -207,7 +201,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="2-06-0-threads-memos-parallel/">Concurrency and Memoization</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -216,7 +209,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="2-08-0-number-theory/">Number Theory</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -225,7 +217,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
+        Midterm Project:
         <a href="2-10-0-improved-text-adventure-engine/">An Improved Text Adventure Engine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -252,7 +244,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="2-16-0-foreign-libs/">Foreign Libraries in Lisp</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
@@ -270,7 +261,6 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        Extra Credit:
         <a href="2-20-0-packaging-libs/">Packaging Lisp Libraries</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>

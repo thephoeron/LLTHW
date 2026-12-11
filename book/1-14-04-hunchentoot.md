@@ -93,6 +93,10 @@ You haven't told the server about any pages yet, so it answers every request wit
 
 Starting an acceptor that's already running is an error, and so is starting a second acceptor on a port another one is using; only one program at a time can listen on a port.  `hunchentoot:stop` stops the server and returns the acceptor, which you can start again later.
 
+### Your Own Web App
+
+Start an acceptor for your own site, on a port of your choosing, and check with `curl` that it answers.  Keep the port in mind; your site will use it from now on.
+
 <ul class="pager">
   <li class="previous"><a href="/book/1-14-03-http/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>

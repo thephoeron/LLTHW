@@ -6,7 +6,7 @@
   <li class="active">ASDF Systems: Dependencies</li>
 </ol>
 
-## Extra Credit Exercise 1.13.13
+## Exercise 1.13.13
 
 # ASDF Systems: Dependencies
 

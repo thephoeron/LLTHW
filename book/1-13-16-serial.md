@@ -6,7 +6,7 @@
   <li class="active">ASDF Systems: Serial Mode vs. Dependency Tree</li>
 </ol>
 
-## Extra Credit Exercise 1.13.16
+## Exercise 1.13.16
 
 # ASDF Systems: Serial Mode vs. Dependency Tree
 

@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li class="active">Extra Credit: Foreign Libraries in Lisp</li>
+  <li class="active">Foreign Libraries in Lisp</li>
 </ol>
 
-## Chapter 2.16 --- Extra Credit
+## Chapter 2.16
 
 # Foreign Libraries in Lisp
 

@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
-  <li class="active">Extra Credit: Arrays and Vectors</li>
+  <li class="active">Arrays and Vectors</li>
 </ol>
 
-## Chapter 1.7 --- Extra Credit
+## Chapter 1.7
 
 # Arrays and Vectors
 

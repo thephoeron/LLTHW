@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li class="active">Extra Credit: Concurrency and Memoization</li>
+  <li class="active">Concurrency and Memoization</li>
 </ol>
 
-## Chapter 2.6 --- Extra Credit
+## Chapter 2.6
 
 # Concurrency and Memoization
 

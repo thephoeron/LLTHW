@@ -6,7 +6,7 @@
   <li class="active">The Quicklisp Package Manager</li>
 </ol>
 
-## Extra Credit Exercise 1.13.17
+## Exercise 1.13.17
 
 # The Quicklisp Package Manager
 

@@ -2,10 +2,10 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li class="active">Extra Credit: Packaging Lisp Libraries</li>
+  <li class="active">Packaging Lisp Libraries</li>
 </ol>
 
-## Chapter 2.20 --- Extra Credit
+## Chapter 2.20
 
 # Packaging Lisp Libraries
 

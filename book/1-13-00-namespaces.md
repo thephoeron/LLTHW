@@ -35,12 +35,12 @@ This chapter contains:
 * [More Packages: Using Other Packages](/book/1-13-09-using/)
 * [More Packages: Importing Specific Symbols](/book/1-13-10-importing/)
 * [More Packages: Shadowing](/book/1-13-11-shadowing/)
-* Extra Credit: [ASDF and Systems](/book/1-13-12-asdf/)
-* Extra Credit: [ASDF Systems: Dependencies](/book/1-13-13-dependencies/)
-* Extra Credit: [ASDF Systems: Files](/book/1-13-14-files/)
-* Extra Credit: [ASDF Systems: Modules](/book/1-13-15-modules/)
-* Extra Credit: [ASDF Systems: Serial Mode vs. Dependency Tree](/book/1-13-16-serial/)
-* Extra Credit: [The Quicklisp Package Manager](/book/1-13-17-quicklisp/)
+* [ASDF and Systems](/book/1-13-12-asdf/)
+* [ASDF Systems: Dependencies](/book/1-13-13-dependencies/)
+* [ASDF Systems: Files](/book/1-13-14-files/)
+* [ASDF Systems: Modules](/book/1-13-15-modules/)
+* [ASDF Systems: Serial Mode vs. Dependency Tree](/book/1-13-16-serial/)
+* [The Quicklisp Package Manager](/book/1-13-17-quicklisp/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-12-12-running/">&laquo; Previous</a></li>
