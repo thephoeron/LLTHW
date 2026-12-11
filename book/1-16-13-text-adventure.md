@@ -98,7 +98,7 @@ Then create `main.lisp`:
 
 ### On the Command Line
 
-Build the game, copy it to your `cli` folder, and play it three times: once typing `status` and then `quit`; once typing `go east`, `go east`, `go down`, `go east`, `look`, and `look`; and once typing `status` and then pressing Control-D:
+Build the game, copy it to your `cli` folder, and play it three times: once typing `status` and then `quit`; once typing `go east`, `go east`, `go down`, `go east`, `look`, and `look`; and once typing `status` and then pressing Control-D.  After each of the first two games, check its exit code with `echo $?`:
 
 ```
 $ sbcl --noinform --non-interactive --eval '(ql:quickload "drop" :silent t)' --eval '(asdf:make "drop")'
