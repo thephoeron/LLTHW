@@ -38,6 +38,8 @@ Where the ANSI standard falls short of your needs, it provides a mature and rich
 
 **Even More Hash Tables**
 
+Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s `being the hash-keys of` and `being the hash-values of` clauses, with `using` to get the other half of each entry.  This exercise picks up from the mapping functions and `loop` clauses in Chapter 1.17, which points forward to it.
+
 ```lisp
 
 ```

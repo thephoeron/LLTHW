@@ -9,111 +9,192 @@
 
 # Mapping and Looping
 
-> "Excuse me, Doctor; I did not mean to criticize your planet."
-> <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
+> "The Snake That Eats Its Own Tail, Forever and Ever . . . I know where I came from---but where did all you zombies come from?"
+> <footer>Robert A. Heinlein, <em>&mdash;All You Zombies&mdash;</em></footer>
 
-As a contrast to Conditionals, sometimes you'll want to do exactly the same thing to each item in a whole list or sequence; or maybe not *exactly* the same thing, but very similar things. Once again, Lisp has you covered---there are quite a few built-in options for iteration over lists, sets, sequences, hash tables, and other such objects.  Basic iteration is covered by the "DO" series of functions.
+<!-- To be verified by the author (2026-12-11): this epigraph's wording and punctuation (the spaced ellipsis, and the em dash versus a comma before "but") have not been checked against the story. -->
 
-Mapping is a different beast than iteration, but you may find a certain synchronicity between the two topics that help you understand both better. For example, if you have two lists, and you want to pair the values of one list with the values of the other, you can map them together using the `cons` function to get an alist as key-value pairs---and you can see here the similarity between mapping and looping.
+Chapter 1.15 was about choosing one thing to do out of many.  This chapter is about the opposite: doing the same thing---or very nearly the same thing---to every item in a list, a vector, or a string.  You've been doing that since Chapter 1.1, when you first wrote a `dolist`, and you've met `dotimes`, `mapcar`, `apply` and `reduce` along the way, too.  Now it's time to look at all of Common Lisp's tools for repetition side by side, learn the ones you haven't seen yet, and work out which one fits which job.
 
-Lisp also has the functions `apply` and `reduce`, of course---`apply` takes a function as its first argument, and then applies that function to the rest of the arguments you pass it, the last of which must be a list; `reduce` is somewhat similar, but it works with sequences and allows you to specify a number of extra parameters for finer control.
+There are three families of them.  The first is *iteration*: the `do` family of macros---`dotimes`, `dolist`, `do` and `do*`---which step variables through values and run a body of code each time around.  The second is *mapping*: functions like `mapcar` and `map`, which take a function and call it on each element of one or more sequences, collecting the results or not, as you choose.  The two families overlap more than they differ.  If you want to pair the elements of two lists into an alist, for example, you can step through both lists with `do`, or you can just map `cons` over them with `mapcar`; the result is the same.  The third family takes a whole sequence at once: `apply` spreads a list out into the arguments of a single function call, and `reduce` combines the elements of a sequence, two at a time, into a single result.
 
-And then there's the infamous and oft-criticized `LOOP` macro---it gets a lot of flak for not being "Lispy" enough, but it's so powerful that it has stuck around.  It has its own internal syntax that looks more like imperative languages than like Lisp, however, it includes the functionality for every possible iterative construct you could ever hope or dream for.
+And then there's the `loop` macro.  It has its own little language inside it, with keywords like `for`, `collect` and `finally` that read more like English---or like an imperative language---than like Lisp, and it has been criticized for that since before Common Lisp was standardized.  It has stuck around anyway, because it covers almost every kind of iteration you'll need in a single form.  It isn't the last word, though: you can't portably add your own clauses to it, and that's one of the reasons you'll meet an alternative, Iterate, in the next chapter.
+
+Hash tables have a mapping function and `loop` clauses of their own, but you won't learn about hash tables until Chapter 2.5, so they're covered there.
 
 This chapter will contain exercises on:
 
-* `DO` and `DO*`
+* Iteration and Mapping: Three Ways to Do the Same Thing
 * `DOTIMES`
 * `DOLIST`
+* `DO`
+* `DO*`
+* Leaving a Loop Early with `BLOCK NIL` and `RETURN`
+* `MAPCAR`
+* `MAPC`
+* `MAPLIST` and `MAPL`
+* `MAPCAN` and `MAPCON`
 * `MAP`
-* `MAPC` and `MAPL`
-* Other Mapping Functions
-* `APPLY` and `REDUCE`
-* The `LOOP` Macro
+* `MAP-INTO`
+* Mapping Predicates: `EVERY`, `SOME`, `NOTANY` and `NOTEVERY`
+* `APPLY`
+* `REDUCE`
+* Choosing between `APPLY` and `REDUCE`
+* The `LOOP` Macro: Counting
+* `LOOP` over Lists, Vectors, and Strings
+* `LOOP` Accumulation
+* `LOOP` Termination and Conditional Clauses
+* `LOOP` Variables, Prologues, and Epilogues
+* `LOOP` Style
+
+Extra Credit exercises on:
+
+* `TAGBODY`, `GO`, and `PROG`: What `DO` Expands Into
+* Alexandria's Mapping Utilities
 
 ## Exercise 1.17.1
 
-**Iteration**
+**Iteration and Mapping: Three Ways to Do the Same Thing**
+
+One small job---say, printing each element of a list along with its position---written with `dolist`, `mapc`, and `loop`.  A recap of where you've already used each of these tools: `dolist` since Exercise 1.1.8, `dotimes` in Chapter 1.7, `mapcar` in Chapters 1.10 and 1.11, and `apply` and `reduce` in Chapters 1.6 and 1.9.
 
 ## Exercise 1.17.2
 
-**DO**
+**DOTIMES**
+
+Counting from zero below a limit; the count variable; the optional result form, and what the count variable holds when it's evaluated; `dotimes` returns `NIL` by default.
 
 ## Exercise 1.17.3
 
-**DO\***
+**DOLIST**
+
+Stepping through the elements of a list; the optional result form; why you shouldn't add or remove elements of the list you're looping over, pointing back to shared structure in Exercise 1.4.18.
 
 ## Exercise 1.17.4
 
-**DOTIMES**
+**DO**
+
+The general form: variable specs with initial values and step forms, the end test, and the result forms; a body that can be empty, because all the work is done by the step forms; pairing two lists into an alist by stepping through both at once.
 
 ## Exercise 1.17.5
 
-**DOLIST**
+**DO\***
+
+Sequential binding and stepping, compared side by side with `do`'s parallel binding, in the same way `let*` compares with `let` from Chapter 1.8; a Fibonacci sequence that gives different answers with each.
 
 ## Exercise 1.17.6
 
-**Mapping**
+**Leaving a Loop Early with BLOCK NIL and RETURN**
+
+Every `do`-family macro, and `loop`, wraps its body in an implicit `block` named `NIL`; using `return` to stop early with a value, compared with `return-from` from Chapter 1.11.
 
 ## Exercise 1.17.7
 
-**MAP**
+**MAPCAR**
+
+Calling a function on each element and collecting the results; mapping over several lists at once, and stopping at the end of the shortest one; pairing two lists into an alist with `(mapcar #'cons keys values)`, compared with `do` from Exercise 1.17.4 and `pairlis` from Exercise 1.5.5; passing a lambda expression, pointing back to Chapter 1.9.
 
 ## Exercise 1.17.8
 
 **MAPC**
 
+Mapping for side effects alone; `mapc` returns its first list argument, not a list of results.
+
 ## Exercise 1.17.9
 
-**MAPL**
+**MAPLIST and MAPL**
+
+Mapping over successive *tails* of a list instead of its elements, as the `cdr`s you walked by hand in Chapter 1.4; `maplist` collects the results and `mapl` is for side effects, the same split as `mapcar` and `mapc`.
 
 ## Exercise 1.17.10
 
-**MAPCAR**
+**MAPCAN and MAPCON**
+
+Joining the results together with `nconc` instead of collecting them in a list; the filtering idiom, where the function returns either a one-element list or `NIL`; the trap of destructively joining quoted or shared lists, and how to avoid it.
 
 ## Exercise 1.17.11
 
-**MAPCAN**
+**MAP**
+
+Mapping over any kind of sequence, not just lists; the result-type argument, with `'list`, `'vector`, `'string`, and `NIL` for side effects only; mapping over strings, pointing back to Chapter 1.2.
 
 ## Exercise 1.17.12
 
-**MAPHASH**
+**MAP-INTO**
+
+Storing the results in a sequence you already have, building on Exercise 1.7.13; how the length of the destination sequence decides how many elements are mapped.
 
 ## Exercise 1.17.13
 
-**MAPCON**
+**Mapping Predicates: EVERY, SOME, NOTANY and NOTEVERY**
+
+Testing whether a predicate holds for all, any, or none of the elements of one or more sequences; `some` returns the true value it found, not just `T`, pointing back to generalized booleans in Exercise 1.15.1.
 
 ## Exercise 1.17.14
 
-**MAP-INTO**
+**APPLY**
+
+Spreading a list into the arguments of a function call; extra arguments before the final list; how `apply` meets `&rest` parameters from Chapter 1.9; the limit on how many arguments a call can take, `call-arguments-limit`, from Exercise 1.9.6.
 
 ## Exercise 1.17.15
 
-**APPLY**
+**REDUCE**
+
+Combining the elements of a sequence two at a time; `:initial-value`, and what `reduce` returns for an empty sequence; `:from-end`, `:key`, `:start` and `:end`.
 
 ## Exercise 1.17.16
 
-**More APPLY**
+**Choosing between APPLY and REDUCE**
+
+`(apply #'+ numbers)` and `(reduce #'+ numbers)` give the same answer---until the list is longer than `call-arguments-limit`; when each one is the right choice, and which functions only work with one of them.
 
 ## Exercise 1.17.17
 
-**REDUCE**
+**The LOOP Macro: Counting**
+
+The simple `loop` that runs forever until you `return`; extended `loop` with `for` and `as`; counting clauses with `from`, `to`, `below`, `downfrom`, `downto`, and `by`; `repeat`.
 
 ## Exercise 1.17.18
 
-**More REDUCE**
+**LOOP over Lists, Vectors, and Strings**
+
+`for ... in` for elements and `for ... on` for tails, matching `mapcar` and `maplist`; `for ... across` for vectors and strings; `for ... = ... then ...` for general stepping, like `do`; destructuring a list of pairs in a `for` clause.
 
 ## Exercise 1.17.19
 
-**The LOOP Macro**
+**LOOP Accumulation**
+
+`collect`, `append`, `nconc`, `sum`, `count`, `maximize` and `minimize`; accumulating into a named variable with `into`; several accumulations in the same `loop`.
 
 ## Exercise 1.17.20
 
-**More LOOP**
+**LOOP Termination and Conditional Clauses**
+
+`while` and `until`; `always`, `never` and `thereis`, compared with the mapping predicates from Exercise 1.17.13; conditional clauses with `when`, `unless`, `if`, `else` and `end`; using `it` to refer to the value of the test.
 
 ## Exercise 1.17.21
 
-**Even More LOOP**
+**LOOP Variables, Prologues, and Epilogues**
+
+Local variables with `with`; `initially` and `finally`; returning a value from `finally` with `return`; naming a loop with `named` and leaving it with `return-from`; the difference between `for ... and ...` (parallel stepping, like `do`) and one `for` after another (sequential, like `do*`).
+
+## Exercise 1.17.22
+
+**LOOP Style**
+
+Rewriting a few of this chapter's examples with `loop`, and a few `loop`s without it, to see when `loop` makes code clearer and when it doesn't; how to lay out a long `loop` so it's easy to read; a look ahead to Iterate in Chapter 1.18.
+
+## Extra Credit Exercise 1.17.23
+
+**TAGBODY, GO, and PROG: What DO Expands Into**
+
+Expanding a `do` form with `macroexpand-1`, pointing back to Chapter 1.11, and reading the `block`, `tagbody`, and `go` forms it turns into; `prog` and `prog*`, which bundle a `block`, a `let`, and a `tagbody` together, and why you'll rarely write them yourself.
+
+## Extra Credit Exercise 1.17.24
+
+**Alexandria's Mapping Utilities**
+
+Loading Alexandria with Quicklisp, as in Exercise 1.13.17; `mappend`, `map-product`, and `map-iota`, and how each one saves you a `mapcan`, a pair of nested `mapcar`s, or a `dotimes`.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-16-19-lispworks-delivery/">&laquo; Previous</a></li>
