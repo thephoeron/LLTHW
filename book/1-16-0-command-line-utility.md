@@ -62,7 +62,7 @@ This chapter will contain exercises on:
 **Rewrite Your Web App as a Daemon**
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-15-0-conditionals/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-15-00-conditionals/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-17-0-map-loop/">Next &raquo;</a><li>
 </ul>

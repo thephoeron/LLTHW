@@ -145,7 +145,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-15-0-conditionals/">Conditionals</a>
+        <a href="1-15-00-conditionals/">Conditionals</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
