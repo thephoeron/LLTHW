@@ -150,7 +150,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="1-16-0-command-line-utility/">Command-Line Utilities</a>
+        <a href="1-16-00-command-line-utility/">Command-Line Utilities</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

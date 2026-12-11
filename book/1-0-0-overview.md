@@ -38,7 +38,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 13. [Namespaces, Symbols, Packages, and Systems](/book/1-13-00-namespaces/)
 14. [A Simple Web Application](/book/1-14-00-simple-web-app/)
 15. [Conditionals](/book/1-15-00-conditionals/)
-16. [Command-Line Utilities](/book/1-16-0-command-line-utility/)
+16. [Command-Line Utilities](/book/1-16-00-command-line-utility/)
 17. [Mapping and Looping](/book/1-17-0-map-loop/)
 18. [Revisiting Loops with Iterate](/book/1-18-0-iterate/)
 19. [Format Strings](/book/1-19-0-format/)

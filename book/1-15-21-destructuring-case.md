@@ -93,5 +93,5 @@ So `run-command` is a whole command dispatcher in a dozen lines: one clause per 
 <ul class="pager">
   <li class="previous"><a href="/book/1-15-20-if-let/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-16-0-command-line-utility/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-16-00-command-line-utility/">Next &raquo;</a><li>
 </ul>
