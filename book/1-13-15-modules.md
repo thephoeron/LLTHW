@@ -76,14 +76,14 @@ T
 ("utils" "api")
 
 * (asdf:component-pathname (asdf:find-component "my-new-project" '("src" "utils")))
-#P"/home/jim/quicklisp/local-projects/my-new-project/src/utils.lisp"
+#P"/home/you/quicklisp/local-projects/my-new-project/src/utils.lisp"
 ```
 
 The system now builds in this order: `packages.lisp`, then the module's files, `utils.lisp` and `api.lisp`, then `my-new-project.lisp`.  `greet-loudly` calls `shout`, from `utils.lisp`, and `greet`, from `my-new-project.lisp`, so when you call it with `"Willis"`, you get the greeting in capitals.
 
 Did you notice that `greet-loudly` calls `greet`, which is defined in a file built *after* `api.lisp`?  That's fine, because a function call is only looked up when it runs, and by then the whole system is loaded.  It's the definitions you need while *compiling* a file, like its package, that have to come first.
 
-The last two forms ask ASDF about the module.  `asdf:find-component` finds a component by its path through the system, the module has two children, and the pathname of `utils` is inside the `src` folder: the module's name gave ASDF the folder to look in.
+The last two forms ask ASDF about the module.  `asdf:find-component` finds a component by its path through the system, the module has two children, and the pathname of `utils` is inside the `src` folder: the module's name gave ASDF the folder to look in.  The pathname it prints will show your own home folder.
 
 In the same spirit as the rest of this chapter: ASDF doesn't care about your packages, only about where your files are and in what order to build them.
 

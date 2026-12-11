@@ -109,7 +109,7 @@ Then stop the server:
 
 * (hunchentoot:create-folder-dispatcher-and-handler
    "/static/" (merge-pathnames "howard/static" (user-homedir-pathname)))
-;; Error (ERROR): #P"/root/howard/static" is supposed to denote a directory.
+;; Error (ERROR): #P"/home/you/howard/static" is supposed to denote a directory.
 
 * (hunchentoot:stop *acceptor*)
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>
