@@ -83,7 +83,7 @@ $ sbcl --noinform --non-interactive --eval '(ql:quickload "deploy" :silent t)' -
    -> Will load the following foreign libs on boot:
       (#<DEPLOY:LIBRARY CL+SSL/CONFIG::LIBSSL>
        #<DEPLOY:LIBRARY CL+SSL/CONFIG::LIBCRYPTO>)
- ==> Deploying files to /root/quicklisp/local-projects/howard-records/bin/
+ ==> Deploying files to /home/you/quicklisp/local-projects/howard-records/bin/
    -> Running DEPLOY/HOWARD-RECORDS::STATIC
    -> Running DEPLOY/HOWARD-RECORDS::RECORDS
    -> Running DEPLOY/DEPLOY:FOREIGN-LIBRARIES
@@ -100,7 +100,7 @@ $ sbcl --noinform --non-interactive --eval '(ql:quickload "deploy" :silent t)' -
    -> Closing foreign library #<LIBRARY CL+SSL/CONFIG::LIBSSL>.
    -> Closing foreign library #<LIBRARY CL+SSL/CONFIG::LIBCRYPTO>.
    -> Running BUILD/DEPLOY:CLEAR-ASDF
- ==> Dumping image to /root/quicklisp/local-projects/howard-records/bin/howard-records
+ ==> Dumping image to /home/you/quicklisp/local-projects/howard-records/bin/howard-records
 $ cp -r ~/quicklisp/local-projects/howard-records/bin ~/howard-site
 $ ls -1 ~/howard-site ~/howard-site/records
 /home/you/howard-site:

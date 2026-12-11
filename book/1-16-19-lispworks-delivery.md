@@ -11,12 +11,12 @@
 # Delivering Applications with LispWorks (Commercial)
 
 <div class="alert alert-info">
-  <p><strong>Note:</strong> LispWorks is a commercial Common Lisp implementation.  This exercise needs an edition of LispWorks that includes Delivery; check what your licence includes.</p>
+  <p><strong>Note:</strong> LispWorks is a commercial Common Lisp implementation.  This exercise needs an edition of LispWorks that includes Delivery; check what your licence includes.  The transcripts come from LispWorks 8.1 on Windows, in PowerShell.</p>
 </div>
 
 Commercial Lisp implementations have their own tools for turning a program into an executable, and LispWorks calls its tool *Delivery*.  Like `program-op`, it saves an image as an executable, but it can also do something SBCL can't: it can *tree shake* the image as it saves it, throwing away the parts of LispWorks that your program never uses, so the executable is much smaller.  How hard it shakes is set by the *delivery level*, an integer from 0, which removes the least, to 5, which removes the most.
 
-You deliver a program by writing a *build script*, a Lisp file that loads your program and then calls `deliver`.  Its arguments are the symbol naming the function to call when the program starts, a function of no arguments like `main`; the file name to save; and the level.  LispWorks runs the script when you start it with its `-build` option, and quits when the script is done.
+You deliver a program by writing a *build script*, a Lisp file that loads your program and then calls `deliver`.  Its arguments are the symbol naming the function to call when the program starts, a function of no arguments like `main`; the file name to save; the level; and keyword arguments.  On Windows, one keyword matters for every command-line program: Windows has to know before a program starts whether it's a console program or a windowed one, and `:console t` makes it a console program, which reads and writes the terminal it was started from.  LispWorks runs the build script when you start it with its `-build` option, and quits when the script is done.
 
 To keep the build script short, this exercise delivers the counting part of `lwc` without Clingon, using the `package.lisp` and `count.lisp` files you already have, and a small `main` of its own.  In a LispWorks program, the command-line is in the list `sys:*line-arguments-list*`, starting with the program's own name, and `lw:quit` ends the program with an exit code, given as `:status`.
 
@@ -28,7 +28,8 @@ In `~/quicklisp/local-projects/lwc/`, create `lw-main.lisp`:
 (in-package :lwc)
 
 (defun lw-main ()
-  (let ((files (rest sys:*line-arguments-list*))
+  (let ((*error-output* (sys:make-stderr-stream))
+        (files (rest sys:*line-arguments-list*))
         (total (list 0 0 0))
         (status 0))
     (dolist (file files)
@@ -43,10 +44,11 @@ In `~/quicklisp/local-projects/lwc/`, create `lw-main.lisp`:
           (setf status 1))))
     (when (> (length files) 1)
       (format t "~8D~8D~8D total~%" (first total) (second total) (third total)))
+    (finish-output *error-output*)
     (lw:quit :status status)))
 ```
 
-And create the build script, `deliver-lwc.lisp`:
+Create the build script, `deliver-lwc.lisp`:
 
 ```lisp
 (in-package "CL-USER")
@@ -56,38 +58,85 @@ And create the build script, `deliver-lwc.lisp`:
 (dolist (name '("package" "count" "lw-main"))
   (load (compile-file (concatenate 'string name ".lisp"))))
 
-(deliver 'lwc::lw-main "lwc-lw" 0)
+(deliver 'lwc::lw-main "lwc-lw" 0 :console t)
+```
+
+And make a copy of it named `deliver-lwc-5.lisp`, with its last line changed to deliver at level 5, under another name:
+
+```lisp
+(deliver 'lwc::lw-main "lwc-lw5" 5 :console t)
 ```
 
 ### On the Command Line
 
-From the `lwc` folder, run the build script with your LispWorks executable, whose name depends on your platform: on 64-bit Windows, it's `lispworks-8-1-0-x64-windows.exe`, and on 64-bit Linux, `lispworks-8-1-0-amd64-linux`.  Then copy the program to your `cli` folder and try it:
+In PowerShell, from the `lwc` folder, run both build scripts with your LispWorks executable, whose name depends on your platform and how you installed it: the installer names the 64-bit Windows one `lispworks-8-1-0-x64-windows.exe`.  Then copy both programs to your `cli` folder, compare their sizes, and try them:
 
 ```
-> lispworks-8-1-0-x64-windows.exe -build deliver-lwc.lisp
-> copy lwc-lw.exe %USERPROFILE%\cli
-> cd %USERPROFILE%\cli
-> lwc-lw radiogram.txt packing-list.txt
-> echo %ERRORLEVEL%
-> lwc-lw radiogram.txt nosuch.txt
-> echo %ERRORLEVEL%
+PS> lispworks-8-1-0-x64-windows.exe -build deliver-lwc.lisp
+PS> lispworks-8-1-0-x64-windows.exe -build deliver-lwc-5.lisp
+PS> Copy-Item lwc-lw.exe, lwc-lw5.exe ~\cli
+PS> Set-Location ~\cli
+PS> Get-ChildItem lwc-lw*.exe | Format-Table Name, Length
+PS> .\lwc-lw radiogram.txt packing-list.txt
+PS> $LASTEXITCODE
+PS> .\lwc-lw radiogram.txt nosuch.txt 2> errors.txt
+PS> $LASTEXITCODE
+PS> Get-Content errors.txt
+PS> .\lwc-lw5 radiogram.txt packing-list.txt
 ```
 
 ### What You Should See
 
-<!-- To be verified by the author (2026-12-11): Claude could not run LispWorks, so this exercise has not been run, and this section needs a transcript from LispWorks 8.1 on Windows.  Also check: whether a program delivered with no :interface keyword is a console program on Windows, or needs a :console keyword (the 8.1 Delivery User Guide says :console works as it does for hcl:save-image); whether deliver adds the .exe type; and the sizes of lwc-lw at delivery levels 0 and 5. -->
+```
+PS> lispworks-8-1-0-x64-windows.exe -build deliver-lwc.lisp
+...
+Delivery successful - lwc-lw.exe
+PS> lispworks-8-1-0-x64-windows.exe -build deliver-lwc-5.lisp
+...
+Delivery successful - lwc-lw5.exe
+PS> Copy-Item lwc-lw.exe, lwc-lw5.exe ~\cli
+PS> Set-Location ~\cli
+PS> Get-ChildItem lwc-lw*.exe | Format-Table Name, Length
 
-The counts should match `lwc`'s, a missing file should be reported on standard error with exit code `1`, and the build should leave `lwc-lw.exe` in the `lwc` folder.
+Name          Length
+----          ------
+lwc-lw.exe  39854080
+lwc-lw5.exe  8658944
 
-`deliver` is called in `CL-USER` without a package prefix, as the LispWorks Delivery User Guide does, and `load-all-patches` makes sure the image includes every patch your LispWorks has installed before it's saved.  The build script compiles and loads the files itself, in order, rather than through ASDF, because with nothing to manage but three files, that's all it needs.  `sys:*line-arguments-list*` includes the program's own name, so `lw-main` takes its `rest`.
+PS> .\lwc-lw radiogram.txt packing-list.txt
+       4      21     108 radiogram.txt
+       4       9      66 packing-list.txt
+       8      30     174 total
+PS> $LASTEXITCODE
+0
+PS> .\lwc-lw radiogram.txt nosuch.txt 2> errors.txt
+       4      21     108 radiogram.txt
+       4      21     108 total
+PS> $LASTEXITCODE
+1
+PS> Get-Content errors.txt
+lwc: nosuch.txt: The file #P"C:/Users/you/cli/nosuch.txt" does not exist.
+PS> .\lwc-lw5 radiogram.txt packing-list.txt
+       4      21     108 radiogram.txt
+       4       9      66 packing-list.txt
+       8      30     174 total
+```
 
-Start at level 0, as the manual recommends, and get the program working there; then try level 5, and compare the sizes.  The higher the level, the more Delivery removes, and the more chance there is that it removes something your program needed after all, such as a function you only call through a symbol at run time.  When that happens, Delivery has keyword arguments to keep what it would otherwise throw away; the Delivery User Guide lists them, along with its advice on writing code that delivers well.
+Each build prints a long log, cut short above, as Delivery compiles and loads your files and then shakes the image; at level 5, it lists the packages and classes it removed, `CAPI` and the compiler among them.  `deliver` added the `.exe` type to each file name.  The counts match `lwc`'s exactly, and the level 5 program does the same job in less than a quarter of the space: about 8 megabytes, against about 38 for level 0 and 44 for the SBCL executable.  Your sizes will be a little different, and the path in the error message will be your own `cli` folder.
+
+Without `:console t`, the build still works, but the result is a windowed program: run from PowerShell, it prints nothing that you can see, and PowerShell doesn't wait for it to finish, so `$LASTEXITCODE` doesn't report its exit code.
+
+The other change from `lwc` is the first binding in `lw-main`.  In SBCL, `*error-output*` starts out connected to the operating system's standard error, which is why `2>` worked for `lwc` in Exercise 1.16.4.  The Standard leaves the initial value of `*error-output*` up to the implementation, and in LispWorks, it starts out as a synonym for the same default stream as `*standard-output*`; without the binding, the complaint about `nosuch.txt` lands among the counts, and `errors.txt` stays empty.  `sys:make-stderr-stream` returns a stream connected to the real standard error, and the LispWorks manual says to call it when the program runs, not in the build script, because it holds Windows' handle for standard error.  `finish-output` makes sure the message has been written before `lw:quit` ends the program.
+
+`deliver` is called in `CL-USER` without a package prefix, as the LispWorks Delivery User Guide does, and `load-all-patches` makes sure the image includes every patch your LispWorks has installed before it's saved.  The build script compiles and loads the files itself, in order, rather than through ASDF, because with nothing to manage but three files, that's all it needs.
+
+Start at level 0, as the manual recommends, and get the program working there before you try a higher level.  The higher the level, the more Delivery removes, and the more chance there is that it removes something your program needed after all, such as a function you only call through a symbol at run time.  When that happens, Delivery has keyword arguments to keep what it would otherwise throw away; the Delivery User Guide lists them, along with its advice on writing code that delivers well.
 
 The open-source tools in this chapter and LispWorks Delivery solve the same problem from two directions.  SBCL saves everything and relies on fast start-up to make up for the size; Delivery spends more effort at build time to ship less.  In Extra Credit Chapter 2.14, you'll write a tree shaker of your own, and see what that effort involves.
 
 ### Your Own Utility
 
-If you have LispWorks, deliver your own utility at level 0 and at level 5, and compare the sizes and start-up times with the executable you built with SBCL.
+If you have LispWorks, deliver your own utility at level 0 and at level 5, and compare the sizes and start-up times with the executable you built with SBCL.  Make sure its error messages reach standard error.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-16-18-deploy/">&laquo; Previous</a></li>

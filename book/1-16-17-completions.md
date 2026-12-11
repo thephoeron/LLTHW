@@ -48,7 +48,7 @@ $ complete -p lwc
 ("clingon")
 
 * (asdf:system-relative-pathname "clingon" "extras/completions.bash")
-#P"/root/quicklisp/dists/quicklisp/software/clingon-20261129-git/extras/completions.bash"
+#P"/home/you/quicklisp/dists/quicklisp/software/clingon-20261129-git/extras/completions.bash"
 ```
 
 ```
