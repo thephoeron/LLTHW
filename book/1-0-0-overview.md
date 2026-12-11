@@ -36,7 +36,7 @@ Then we'll build our first application, a straight-forward text-adventure, using
 11. [Functions and Macros](/book/1-11-00-functions/)
 12. [A Simple Text Adventure](/book/1-12-00-text-adventure/)
 13. [Namespaces, Symbols, Packages, and Systems](/book/1-13-00-namespaces/)
-14. [A Simple Web Application](/book/1-14-0-simple-web-app/)
+14. [A Simple Web Application](/book/1-14-00-simple-web-app/)
 15. [Conditionals](/book/1-15-0-conditionals/)
 16. [Command-Line Utilities](/book/1-16-0-command-line-utility/)
 17. [Mapping and Looping](/book/1-17-0-map-loop/)

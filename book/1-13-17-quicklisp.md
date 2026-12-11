@@ -115,5 +115,5 @@ It's good practice not to call Quicklisp or ocicl from your Lisp source code.  D
 <ul class="pager">
   <li class="previous"><a href="/book/1-13-16-serial/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-14-0-simple-web-app/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-14-00-simple-web-app/">Next &raquo;</a><li>
 </ul>
