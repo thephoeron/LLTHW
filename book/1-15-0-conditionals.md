@@ -12,36 +12,48 @@
 > "Man is not a rational animal, he is a rationalizing animal."
 > <footer>Robert A. Heinlein, <em>Assignment in Eternity</em></footer>
 
-There are a lot of times when you need to control if, when, or how a particular piece of code will be evaluated. Your code, after all, could depend on some file existing on your computer before it can run; or it expects a very specific type of data to work right; or maybe you need a very specific value, like the command parser of the Text Adventure we wrote a few chapters earlier.  If you carefully consider your expectations ahead of time, and conditionalize your code accordingly, you can eliminate many common bugs before they become compiled into your application.
+<!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Assignment in Eternity (the novella "Gulf") have not been checked against the book. -->
 
-Conditionals are a loose, unofficial name for a subset of Control Flow functions in Common Lisp.  Their purpose is to force Lisp to pass a test before they hand over the code inside for evaluation---if the test fails, then the code within is ignored.  It's a simple idea, but an awfully important one.
+There are a lot of times when you need to control if, when, or how a particular piece of code will be evaluated.  Your code could depend on some file existing on your computer before it can run; or it expects a very specific type of data to work right; or maybe it needs a very specific value, like the command parser of the text adventure you wrote in Chapter 1.12.  If you think about your expectations ahead of time, and write your code so it checks them, you can catch a lot of common bugs before they ever reach the people using your program.
 
-These tests are called *Predicate Functions*.  All they ever do is return `t` or `nil`, which in this context you can read as the boolean values *True* or *False*.  Predicate Functions take one or more parameters that you want to test, and respond with the result of that test.  Of course, in Lisp, everything that isn't `nil` (or its equivalent, the empty list `'()`), is descended from `t` in the type/class hierarchy---so a test can also be any function that returns an object if successful, or `nil` if it fails.  This is useful, because it allows you to write a bare-bones simple test such as `(if monkey ...)`; if you've bound the symbol `monkey` as a variable, and assigned it a value, `monkey` is seen as `t`---but if you've bound it and assigned nothing to it, then it will return `nil`, the test will fail, and the `if` form will skip past the implicit 'then' expression and look for an 'else' expression.  The special operator `if` will be examined in detail later this chapter, after a deeper exploration of predicate functions.
+*Conditionals* is a loose, unofficial name for a group of the control-flow operators in Common Lisp.  Each of them evaluates a test first, and lets the test decide which code gets evaluated next---and which code doesn't get evaluated at all.  It's a simple idea, but an awfully important one.
 
-All high-level programming languages have Conditionals by necessity for Turing Completeness---but Lisp really goes the extra mile, providing some unique conditional forms that you won't find elsewhere.  And where Lisp doesn't provide an out-of-the-box solution, it is surprisingly easy to write the predicate functions and conditional forms you desire.
+Before you can write good tests, you have to know what Lisp means by true and false.  There is exactly one false value in Common Lisp: `nil`, which is also the empty list, `()`.  Every other object---`t`, the number `0`, the empty string `""`, a symbol, a function---counts as true.  The Common Lisp standard calls a value used this way a *generalized boolean*.  So a test doesn't have to return `t` to succeed; it can return any useful object at all, and Lisp code takes advantage of that all the time.
+
+The functions written specifically to answer yes-or-no questions are called *predicates*.  You've already met a few of them, and you already know the naming convention for them from the style guide in Chapter 1.1.  In this chapter you'll learn the most important ones---the four equality predicates, and the comparisons for numbers, characters, and strings---and how to write your own.
+
+Then you'll learn the conditional forms themselves: `if`, `when`, `unless`, `cond`, and the `case` and `typecase` families, along with `and`, `or`, and `not`, which you've used before but which turn out to be control flow, too.  You've seen most of these in passing already; now you'll learn exactly what each one does, and when to choose one over another.
+
+Common Lisp gives you plenty of conditionals out of the box, and where it doesn't, it's surprisingly easy to write the one you want with a macro, as you learned in Chapter 1.11.  The Extra Credit exercises do just that, and then look at the extra conditional forms in Alexandria, the utility library you can load with Quicklisp from Chapter 1.13.
 
 This chapter will contain exercises on:
 
+* Generalized Booleans
 * Predicate Functions
-* IF, WHEN, UNLESS
+* The Equality Predicates: EQ, EQL, EQUAL, and EQUALP
+* Comparing Numbers, Characters, and Strings
+* AND, OR, and NOT
+* IF, WHEN, and UNLESS
 * COND
-* CASE
+* CASE, ECASE, and CCASE
+* TYPECASE and ETYPECASE
 
-Extra Credit exercises (mostly from Alexandria):
+Extra Credit exercises on:
 
-* Exclusive-Or predicate function
-* An implementation of WHILE
-* SWITCH
-* Conditional lexical variable binding
+* Writing Your Own Conditional Macros
+* Additional Conditional Forms in Alexandria
+* XOR
+* SWITCH, ESWITCH, and CSWITCH
+* Conditional Bindings with IF-LET and WHEN-LET
 * DESTRUCTURING-CASE
 
 ## Exercise 1.15.1
 
-**Predicate Functions**
+**Generalized Booleans: T, NIL, and Everything Else**
 
 ## Exercise 1.15.2
 
-**Equality Predicates**
+**Predicate Functions**
 
 ## Exercise 1.15.3
 
@@ -61,49 +73,61 @@ Extra Credit exercises (mostly from Alexandria):
 
 ## Exercise 1.15.7
 
-**Numerical Equality**
+**Choosing an Equality Predicate**
 
 ## Exercise 1.15.8
 
-**IF Special Forms**
+**Comparing Numbers**
 
 ## Exercise 1.15.9
 
-**WHEN Macro**
+**Comparing Characters and Strings**
 
 ## Exercise 1.15.10
 
-**UNLESS Macro**
+**AND, OR, and NOT**
 
 ## Exercise 1.15.11
 
-**COND**
+**IF**
 
 ## Exercise 1.15.12
 
-**CASE**
+**WHEN and UNLESS**
 
-## Extra Credit Exercise 1.15.13
+## Exercise 1.15.13
 
-**Additional Conditional Forms in Alexandria**
+**COND**
 
-## Extra Credit Exercise 1.15.14
+## Exercise 1.15.14
 
-**XOR Predicate**
+**CASE, ECASE, and CCASE**
 
-## Extra Credit Exercise 1.15.15
+## Exercise 1.15.15
 
-**WHILE**
+**TYPECASE and ETYPECASE**
 
 ## Extra Credit Exercise 1.15.16
 
-**Switches**
+**Writing Your Own Conditional Macros**
 
 ## Extra Credit Exercise 1.15.17
 
-**Conditional Bindings**
+**Additional Conditional Forms in Alexandria**
 
 ## Extra Credit Exercise 1.15.18
+
+**XOR**
+
+## Extra Credit Exercise 1.15.19
+
+**Switches: SWITCH, ESWITCH, and CSWITCH**
+
+## Extra Credit Exercise 1.15.20
+
+**Conditional Bindings: IF-LET and WHEN-LET**
+
+## Extra Credit Exercise 1.15.21
 
 **DESTRUCTURING-CASE**
 
