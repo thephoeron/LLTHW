@@ -9,60 +9,128 @@
 
 # Command-Line Utilities
 
-> "The trouble with lessons from history is that we usually read them best after falling flat on our chins."
-> <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
+> "My old man says when it's time to be counted, the important thing is to be man enough to stand up."
+> <footer>Robert A. Heinlein, <em>Between Planets</em></footer>
 
-Underlying every modern operating system is some sort of command-line.  You may never have seen it before you began your journey with Lisp, but it's always been there---the real interface to your computer, on top of which all others are built.  Compared to what you can do from the command-line, graphical user interfaces (no matter how sleek and intuitive), are clunky and slow, and hold you back.
+<!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Between Planets have not been checked against the book. -->
 
-As a programmer, all you need is this command-line---and it's worth your time to make it your best friend.  You may have even noticed how power-users seem to go out of their way to strip out the GUI from their workspace, retrofitting their OS into a souped-up 80s-style text-only terminal.  This is no mere affectation---it's all about productivity.
+Every modern operating system gives you a command-line, and long before there were windows and mice to point with, it was the only way to talk to a computer at all.  The graphical desktop isn't built on top of it---both are clients of the same operating system underneath---but the command-line is still the interface programmers come back to, because it's the one programs can use, too.  You can type a command, or put it in a script, or pipe its output into another command, and the same program works the same way in all three.
 
-So now we're going to begin our journey of creating distributable Lisp binaries by creating a useful utility application that you can run from the command-line yourself, without having to open up Lisp first.  It will run like any other program on your computer---and, if you have access to Windows, OS X, and Linux, you can create binary distributions of your software and provide them to your users instead of a source code release.
+That's what makes a well-made command-line utility so useful: it does one job, takes its instructions from its arguments, writes its results to standard output, complains on standard error, and tells whoever ran it whether it succeeded with its exit code.  Up to now, every Lisp program you've written has lived inside a Lisp session.  In this chapter, you'll write programs that don't need one: you type their names in your terminal, and they run, like any other program on your computer.
 
-Command-Line Interfaces may not seem like a big deal to you, at first glance.  You enter a few words in the terminal, and you get your output.  Where's the challenge in that, right?
+Command-line interfaces may not seem like a big deal at first glance.  You enter a few words in the terminal, and you get your output.  Where's the challenge in that?  In my experience, though, designing a good command-line interface is harder than designing a graphical one: when the only thing your users have to guide them is the output of `--help`, every option name, default, and error message has to be right, because there's nothing else on the screen to help them.
 
-I suppose it is a matter of opinion, but in my experience, crafting a useful, productive command-line interface to an application is a much greater challenge than designing a point-and-click or touch-based GUI.  After all, when the only thing your users have to guide them is what's output by the `--help` flag, the terminal can be a scary, lonely place if you didn't put enough thought into the arguments and documentation for your application.
+We'll start by reading the command-line by hand, with the string functions from Chapter 1.3 and the conditionals from Chapter 1.15, so you know exactly what an options library does for you.  Then we'll hand the job over to Clingon, a library that parses options, generates help text, and organizes a program into commands and sub-commands.  Finally, we'll use ASDF, which you learned in Chapter 1.13, to build a standalone executable---a single file you can copy to another computer with the same operating system and run there, with no Lisp installed.
+
+My example is a small word counter, `lwc`, in the spirit of the Unix `wc` utility.  You'll build your own command-line utility alongside it, one step at a time, and at the end of the chapter you'll turn two earlier projects into programs, too: your text adventure from Chapter 1.12 becomes a game you can start from your shell, and your web application from Chapter 1.14 becomes a *daemon*, a background service that keeps running after you close your terminal.
+
+<div class="alert alert-info">
+  <p><strong>Before you begin:</strong> This chapter builds on Chapter 1.14, <em>A Simple Web Application</em>, which is also Extra Credit.</p>
+</div>
 
 This chapter will contain exercises on:
 
-* Manually parsing arguments from the command-line
-* Introducing CLON: The Command-Line Options Nuker
-* Loading Quicklisp in Lisp Scripts, but mention that it is considered 'bad practice'
-* Defining Your Application's Synopsis
-* Defining Your Application's Event Loop
-* Dumping Binaries
-* Distributing your Text-Adventure as a Binary
-* Deploying your Web App as a Daemon
+* Running Lisp from the Shell
+* Reading the Command-Line
+* Parsing Arguments by Hand
+* Standard Output, Error Output, and Exit Codes
+* Handling Errors at the Top Level
+* Scripts, and Why They Shouldn't Load Quicklisp
+* Introducing Clingon: Options
+* Clingon: Commands and Handlers
+* Clingon: Usage and Help
+* Clingon: Sub-commands
+* Building an Executable with ASDF
+* What's Inside an Executable
+* Your Text Adventure as a Command-Line Program
+* Your Web App as a Daemon
+* Running Your Daemon as a Service
+
+Extra Credit exercises on:
+
+* Clon: The Command-Line Options Nuker
+* Shell Completions with Clingon
+* Shipping Foreign Libraries with Deploy
+* Delivering Applications with LispWorks (Commercial)
 
 ## Exercise 1.16.1
 
-**Manually parsing arguments from the command-line**
+**Running Lisp from the Shell**
 
 ## Exercise 1.16.2
 
-**Introducing CLON: The Command-Line Options Nuker**
+**Reading the Command-Line**
 
 ## Exercise 1.16.3
 
-**CLON: Synopsis**
+**Parsing Arguments by Hand**
 
 ## Exercise 1.16.4
 
-**CLON: Event Loop**
+**Standard Output, Error Output, and Exit Codes**
 
 ## Exercise 1.16.5
 
-**Introducing Buildapp**
+**Handling Errors at the Top Level**
 
 ## Exercise 1.16.6
 
-**Rewrite Your Text-Adventure to Use CLON and Buildapp**
+**Scripts, and Why They Shouldn't Load Quicklisp**
 
 ## Exercise 1.16.7
 
-**Rewrite Your Web App as a Daemon**
+**Introducing Clingon: Options**
+
+## Exercise 1.16.8
+
+**Clingon: Commands and Handlers**
+
+## Exercise 1.16.9
+
+**Clingon: Usage and Help**
+
+## Exercise 1.16.10
+
+**Clingon: Sub-commands**
+
+## Exercise 1.16.11
+
+**Building an Executable with ASDF**
+
+## Exercise 1.16.12
+
+**What's Inside an Executable**
+
+## Exercise 1.16.13
+
+**Your Text Adventure as a Command-Line Program**
+
+## Exercise 1.16.14
+
+**Your Web App as a Daemon**
+
+## Exercise 1.16.15
+
+**Running Your Daemon as a Service**
+
+## Extra Credit Exercise 1.16.16
+
+**Clon: The Command-Line Options Nuker**
+
+## Extra Credit Exercise 1.16.17
+
+**Shell Completions with Clingon**
+
+## Extra Credit Exercise 1.16.18
+
+**Shipping Foreign Libraries with Deploy**
+
+## Extra Credit Exercise 1.16.19
+
+**Delivering Applications with LispWorks (Commercial)**
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-15-00-conditionals/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-15-21-destructuring-case/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-17-0-map-loop/">Next &raquo;</a><li>
 </ul>
