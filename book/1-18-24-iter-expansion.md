@@ -69,5 +69,5 @@ Now expand the same job written with `loop`, and compare.  The `loop` expansion 
 <ul class="pager">
   <li class="previous"><a href="/book/1-18-23-iterate-style/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-19-0-format/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-19-00-format/">Next &raquo;</a><li>
 </ul>

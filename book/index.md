@@ -162,7 +162,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-19-0-format/">Format Strings</a>
+        <a href="1-19-00-format/">Format Strings</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
