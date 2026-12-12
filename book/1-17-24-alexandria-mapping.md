@@ -72,5 +72,5 @@ As always with libraries, check its documentation for exactly what each function
 <ul class="pager">
   <li class="previous"><a href="/book/1-17-23-tagbody-go-prog/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-18-0-iterate/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-18-00-iterate/">Next &raquo;</a><li>
 </ul>

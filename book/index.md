@@ -158,7 +158,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-18-0-iterate/">Revisiting Loops with Iterate</a>
+        <a href="1-18-00-iterate/">Revisiting Loops with Iterate</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
