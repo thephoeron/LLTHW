@@ -86,7 +86,9 @@ The next pair is the other way around.  Keeping only every second name needs a c
 
 The last two forms are the same `loop`, written on one line and then laid out properly, and they return two values, which you first saw in Exercise 1.1.3.  Layout matters more for `loop` than for most Lisp forms, because the clauses aren't in parentheses of their own, so nothing else shows the reader where one ends and the next begins.  Put each clause on a line of its own, line up the keywords under each other, and indent the clauses that depend on a conditional under it.  Most editors that know Lisp will indent `loop` this way for you.
 
-You may find that `loop`'s English-like keywords make it easy to read, or that they make it hard to tell what's Lisp and what isn't.  Many Lispers feel the second way, and in the next chapter you'll meet Iterate, a library that does what `loop` does with ordinary parenthesized clauses---and that you can extend with clauses of your own, which `loop` doesn't allow.
+You may find that `loop`'s English-like keywords make it easy to read, or that they make it hard to tell what's Lisp and what isn't.  Many Lispers feel the second way, and in the next chapter you'll meet Iterate, a library that does what `loop` does with ordinary parenthesized clauses---and that you can extend with clauses of your own, which `loop` doesn't portably allow.
+
+There's a cost to the mapping style, too.  When you chain mapping functions together---map a function over a list, filter the result, then add it up---each step builds a whole new list, only for the next step to read it once and throw it away.  A single `loop` builds none of them.  In Chapter 2.6 you'll meet Series, a library that lets you write the chain and get the loop.
 
 
 <ul class="pager">
