@@ -39,7 +39,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 14. [A Simple Web Application](/book/1-14-00-simple-web-app/)
 15. [Conditionals](/book/1-15-00-conditionals/)
 16. [Command-Line Utilities](/book/1-16-00-command-line-utility/)
-17. [Mapping and Looping](/book/1-17-0-map-loop/)
+17. [Mapping and Looping](/book/1-17-00-map-loop/)
 18. [Revisiting Loops with Iterate](/book/1-18-0-iterate/)
 19. [Format Strings](/book/1-19-0-format/)
 20. [Domain Specific Languages](/book/1-20-0-dsl/)

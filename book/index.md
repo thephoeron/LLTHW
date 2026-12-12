@@ -154,7 +154,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-17-0-map-loop/">Mapping and Looping</a>
+        <a href="1-17-00-map-loop/">Mapping and Looping</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
