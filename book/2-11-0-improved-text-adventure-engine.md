@@ -5,7 +5,7 @@
   <li class="active">Midterm Project: An Improved Text Adventure Engine</li>
 </ol>
 
-## Chapter 2.10 --- Midterm Project
+## Chapter 2.11 --- Midterm Project
 
 # An Improved Text Adventure Engine
 
@@ -20,7 +20,7 @@ I know that seems like a lot of work! But Lisp helps manage the difficulty.  To 
 
 As a final note, it bears mentioning that this isn't a book on AI---so we'll simply be using the best techniques for the current job without much justification or explanation.  For a broader introduction to specialized topics, you can turn to the References section of this website.
 
-## Exercise 2.10.1
+## Exercise 2.11.1
 
 **The Player and Character Classes**
 
@@ -28,7 +28,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Exercise 2.10.2
+## Exercise 2.11.2
 
 **The Room and Object Classes**
 
@@ -36,7 +36,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Exercise 2.10.3
+## Exercise 2.11.3
 
 **Actions**
 
@@ -44,7 +44,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Exercise 2.10.4
+## Exercise 2.11.4
 
 **The Game World**
 
@@ -52,7 +52,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Exercise 2.10.5
+## Exercise 2.11.5
 
 **Navigation**
 
@@ -60,7 +60,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Exercise 2.10.6
+## Exercise 2.11.6
 
 **Basic Agents**
 
@@ -68,7 +68,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Exercise 2.10.7
+## Exercise 2.11.7
 
 **Agent Attitudes**
 
@@ -76,7 +76,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Exercise 2.10.8
+## Exercise 2.11.8
 
 **Saved Game Files**
 
@@ -84,7 +84,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Extra Credit Exercise 2.10.9
+## Extra Credit Exercise 2.11.9
 
 **Multi-User Dungeons**
 
@@ -92,7 +92,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Extra Credit Exercise 2.10.10
+## Extra Credit Exercise 2.11.10
 
 **An Asynchronous Web App and Database**
 
@@ -100,7 +100,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Extra Credit Exercise 2.10.11
+## Extra Credit Exercise 2.11.11
 
 **Accounts and Authentication**
 
@@ -108,7 +108,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Extra Credit Exercise 2.10.12
+## Extra Credit Exercise 2.11.12
 
 **Auto-Save**
 
@@ -116,7 +116,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 
 ```
 
-## Extra Credit Exercise 2.10.13
+## Extra Credit Exercise 2.11.13
 
 **User-Created Assets**
 
@@ -125,7 +125,7 @@ As a final note, it bears mentioning that this isn't a book on AI---so we'll sim
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-09-0-binary-octets-bits/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-10-0-binary-octets-bits/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-11-0-conditions/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-12-0-conditions/">Next &raquo;</a><li>
 </ul>

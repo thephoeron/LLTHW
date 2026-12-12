@@ -5,7 +5,7 @@
   <li class="active">Packaging Lisp Libraries</li>
 </ol>
 
-## Chapter 2.20
+## Chapter 2.21
 
 # Packaging Lisp Libraries
 
@@ -16,7 +16,7 @@ Now that you've got a solid grounding in writing, optimizing, debugging and test
 
 But, as the famous saying goes, with great power comes great responsibility---there's a right way of packaging your libraries, and there are certain limitations as to what sort of project qualifies for inclusion in Quicklisp.  We'll be covering all this and more.
 
-## Exercise 2.20.1
+## Exercise 2.21.1
 
 **Considerations for a Useful Library**
 
@@ -24,7 +24,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.2
+## Exercise 2.21.2
 
 **Quicklisp Library Submission Guidelines**
 
@@ -32,7 +32,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.3
+## Exercise 2.21.3
 
 **Required System Metadata**
 
@@ -40,7 +40,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.4
+## Exercise 2.21.4
 
 **ASDF In More Detail**
 
@@ -48,7 +48,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.5
+## Exercise 2.21.5
 
 **System Dependencies**
 
@@ -56,7 +56,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.6
+## Exercise 2.21.6
 
 **More System Dependencies**
 
@@ -64,7 +64,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.7
+## Exercise 2.21.7
 
 **Components: Files and Modules**
 
@@ -72,7 +72,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.8
+## Exercise 2.21.8
 
 **Component Interdependency**
 
@@ -80,7 +80,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.9
+## Exercise 2.21.9
 
 **Multiple Systems and Packages**
 
@@ -88,7 +88,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.10
+## Exercise 2.21.10
 
 **Test Suites**
 
@@ -96,7 +96,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.11
+## Exercise 2.21.11
 
 **More Test Suites: FiveAM**
 
@@ -104,7 +104,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.12
+## Exercise 2.21.12
 
 **More Test Suites: Prove**
 
@@ -112,7 +112,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.13
+## Exercise 2.21.13
 
 **Continuous Integration Testing**
 
@@ -120,7 +120,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 
 ```
 
-## Exercise 2.20.14
+## Exercise 2.21.14
 
 **Code Coverage Testing**
 
@@ -129,7 +129,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-19-0-essential-libs/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-20-0-essential-libs/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-21-0-review/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-22-0-review/">Next &raquo;</a><li>
 </ul>

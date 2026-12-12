@@ -5,7 +5,7 @@
   <li class="active">Binary Streams, Octet-Vectors, and Bit-Vectors</li>
 </ol>
 
-## Chapter 2.9
+## Chapter 2.10
 
 # Binary Streams, Octet-Vectors, and Bit-Vectors
 
@@ -18,7 +18,7 @@ You can do a lot with high-level programming constructs, but when performance is
 
 In this chapter we will go into much more detail on the subject of binary streams, octet-vectors, and bit-vectors.  We've seen them all before, but only in passing---now it's time to take on the subjects of signed and unsigned bytes, little-endian and big-endian bit ordering, manipulating bits, conversion between bit-vectors, octet-vectors, and their integer equivalents, and of course, bit-wise logic and binary arithmetic.  We have also already covered the binary, octet, and hexadecimal notation system for integers, but a formal tour of those notations will also be helpful to this discussion, so we'll tackle that first.
 
-## Exercise 2.9.1
+## Exercise 2.10.1
 
 **Base and Order**
 
@@ -26,7 +26,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.2
+## Exercise 2.10.2
 
 **Byte-Vectors**
 
@@ -34,7 +34,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.3
+## Exercise 2.10.3
 
 **Bit-Vectors**
 
@@ -42,7 +42,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.4
+## Exercise 2.10.4
 
 **Integers as Bytes**
 
@@ -50,7 +50,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.5
+## Exercise 2.10.5
 
 **Unsigned Bytes**
 
@@ -58,7 +58,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.6
+## Exercise 2.10.6
 
 **Signed Bytes**
 
@@ -66,7 +66,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.7
+## Exercise 2.10.7
 
 **Big-Endian Byte Ordering**
 
@@ -74,7 +74,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.8
+## Exercise 2.10.8
 
 **Little-Endian Byte Ordering**
 
@@ -82,7 +82,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.9
+## Exercise 2.10.9
 
 **Bit-Shifting**
 
@@ -90,7 +90,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.10
+## Exercise 2.10.10
 
 **Bit-wise Logic**
 
@@ -98,7 +98,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.11
+## Exercise 2.10.11
 
 **Byte-Vector Arithmetic**
 
@@ -106,7 +106,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.12
+## Exercise 2.10.12
 
 **Bit-Vector Arithmetic**
 
@@ -114,7 +114,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.13
+## Exercise 2.10.13
 
 **Binary Streams**
 
@@ -122,7 +122,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Exercise 2.9.14
+## Exercise 2.10.14
 
 **Binary Sockets and Networks**
 
@@ -130,7 +130,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Extra Credit Exercise 2.9.15
+## Extra Credit Exercise 2.10.15
 
 **Simulating Hardware in Lisp**
 
@@ -138,7 +138,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Extra Credit Exercise 2.9.16
+## Extra Credit Exercise 2.10.16
 
 **Binary Instruction Sets**
 
@@ -146,7 +146,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 
 ```
 
-## Extra Credit Exercise 2.9.17
+## Extra Credit Exercise 2.10.17
 
 **Assembly Instructions**
 
@@ -155,7 +155,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-08-0-number-theory/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-09-0-number-theory/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-10-0-improved-text-adventure-engine/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-11-0-improved-text-adventure-engine/">Next &raquo;</a><li>
 </ul>

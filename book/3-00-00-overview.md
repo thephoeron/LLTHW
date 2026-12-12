@@ -42,7 +42,7 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 23. [Build Your Own Lisp Machine](/book/3-23-00-lisp-machine/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-21-0-review/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-22-0-review/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/3-01-00-web-apps/">Next &raquo;</a><li>
 </ul>

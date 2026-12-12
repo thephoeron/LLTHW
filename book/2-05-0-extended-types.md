@@ -167,5 +167,5 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 <ul class="pager">
   <li class="previous"><a href="/book/2-04-0-data-persistence/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-06-0-threads-memos-parallel/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-06-0-series/">Next &raquo;</a><li>
 </ul>

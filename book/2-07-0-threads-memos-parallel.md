@@ -5,7 +5,7 @@
   <li class="active">Concurrency and Memoization</li>
 </ol>
 
-## Chapter 2.6
+## Chapter 2.7
 
 # Concurrency and Memoization
 
@@ -18,7 +18,7 @@ Now, Memoization is a really useful tool to have that ties in well with the subj
 
 Lastly, we will wrap up our first tour of concurrency in this chapter with a look at general asynchronous operations and event-oriented programming techniques. Using this, we will then create a very simple asynchronous web application!
 
-## Exercise 2.6.1
+## Exercise 2.7.1
 
 **Threads**
 
@@ -26,7 +26,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.2
+## Exercise 2.7.2
 
 **More Threads**
 
@@ -34,7 +34,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.3
+## Exercise 2.7.3
 
 **Even More Threads**
 
@@ -42,7 +42,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.4
+## Exercise 2.7.4
 
 **Memoization**
 
@@ -50,7 +50,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.5
+## Exercise 2.7.5
 
 **More Memoization**
 
@@ -58,7 +58,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.6
+## Exercise 2.7.6
 
 **Even More Memoization**
 
@@ -66,7 +66,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.7
+## Exercise 2.7.7
 
 **Concurrency**
 
@@ -74,7 +74,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.8
+## Exercise 2.7.8
 
 **More Concurrency**
 
@@ -82,7 +82,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.9
+## Exercise 2.7.9
 
 **Even More Concurrency**
 
@@ -90,7 +90,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.10
+## Exercise 2.7.10
 
 **Asynchronous Web Applications**
 
@@ -98,7 +98,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.11
+## Exercise 2.7.11
 
 **Event Loops**
 
@@ -106,7 +106,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.12
+## Exercise 2.7.12
 
 **Routes**
 
@@ -114,7 +114,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.13
+## Exercise 2.7.13
 
 **Promises**
 
@@ -122,7 +122,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 
 ```
 
-## Exercise 2.6.14
+## Exercise 2.7.14
 
 **Futures**
 
@@ -131,7 +131,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-05-0-extended-types/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-06-0-series/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-07-0-logic-and-more-math/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-08-0-logic-and-more-math/">Next &raquo;</a><li>
 </ul>

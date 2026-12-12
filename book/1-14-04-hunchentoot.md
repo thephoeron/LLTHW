@@ -87,7 +87,7 @@ While the server runs, Hunchentoot also writes a line to your REPL for each requ
 127.0.0.1 - [2026-12-11 07:10:45] "GET /no-such-page HTTP/1.1" 404 303 "-" "curl/8.5.0"
 ```
 
-`hunchentoot:start` returns at once, because Hunchentoot listens and serves in *threads* of its own: separate lines of execution that run alongside your REPL.  You'll learn about threads in Chapter 2.6.  For now, it's enough to know that the server keeps running while you go on typing at the REPL, and that this is how it can serve many clients at once.
+`hunchentoot:start` returns at once, because Hunchentoot listens and serves in *threads* of its own: separate lines of execution that run alongside your REPL.  You'll learn about threads in Chapter 2.7.  For now, it's enough to know that the server keeps running while you go on typing at the REPL, and that this is how it can serve many clients at once.
 
 You haven't told the server about any pages yet, so it answers every request with the status `404 Not Found` and a small error page.  That's still a complete, correct HTTP response, with the headers your server in Exercise 1.14.3 wrote by hand: notice the `Content-Length` and `Content-Type`.  Your dates, and the versions of Hunchentoot and your Lisp, will be different.
 

@@ -58,7 +58,7 @@ PARTIAL
 
 `partial` captures `function` and the list of `fixed` arguments, and returns a closure that appends the arguments it's called with to the fixed ones and applies the function to them all.  `(partial #'* 2)` is a doubling function, and `(partial #'+ 1 2)`, called with 3 and 4, adds all four.  Any function will do, even `format`: `*trade*` has its destination and its control string fixed, and needs only the twins' names and their cargo.
 
-Partial application is often confused with *currying*, which turns a function of several arguments into a chain of functions of one argument each, whereas partial application fixes any number of arguments at once.  The popular Alexandria library, which you'll meet in Chapter 2.19, provides partial application as `curry`---despite its name---and `rcurry`, which fixes the arguments at the end instead.  Now you know there's no magic in either.
+Partial application is often confused with *currying*, which turns a function of several arguments into a chain of functions of one argument each, whereas partial application fixes any number of arguments at once.  The popular Alexandria library, which you'll meet in Chapter 2.20, provides partial application as `curry`---despite its name---and `rcurry`, which fixes the arguments at the end instead.  Now you know there's no magic in either.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-10-11-closures-objects/">&laquo; Previous</a></li>

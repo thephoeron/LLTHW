@@ -5,7 +5,7 @@
   <li class="active">Foreign Libraries in Lisp</li>
 </ol>
 
-## Chapter 2.16
+## Chapter 2.17
 
 # Foreign Libraries in Lisp
 
@@ -14,9 +14,9 @@
 
 Like many other languages these days, Lisp allows you to call foreign code libraries, compiled or otherwise, as if they were native code. Lisp was one of the first languages to include this feature, and the term "Foreign Function Interface" was introduced specifically for this functionality in Common Lisp.
 
-We have already seen some foreign libraries in action---such as `lispbuilder-sdl` in Chapter 2.12, and a few database libraries in Chapter 2.4. In this chapter we will be exploring a variety of foreign function interface libraries available in Quicklisp, so that you can get a feel for working with Lisp in a diverse ecosystem of code from many different sources---even Python libraries!
+We have already seen some foreign libraries in action---such as `lispbuilder-sdl` in Chapter 2.13, and a few database libraries in Chapter 2.4. In this chapter we will be exploring a variety of foreign function interface libraries available in Quicklisp, so that you can get a feel for working with Lisp in a diverse ecosystem of code from many different sources---even Python libraries!
 
-## Exercise 2.16.1
+## Exercise 2.17.1
 
 **CL-COLLIDER: an interface to SuperCollider**
 
@@ -24,7 +24,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.2
+## Exercise 2.17.2
 
 **CL-COLLIDER: Live-Hacking Audio**
 
@@ -32,7 +32,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.3
+## Exercise 2.17.3
 
 **CL-COLLIDER: Audio-Generating Macros**
 
@@ -40,7 +40,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.4
+## Exercise 2.17.4
 
 **CL+SSL: an interface to OpenSSL**
 
@@ -48,7 +48,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.5
+## Exercise 2.17.5
 
 **GSLL: an interface to the GNU Scientific Library**
 
@@ -56,7 +56,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.6
+## Exercise 2.17.6
 
 **Burgled-Batteries: a Python--Lisp Bridge**
 
@@ -64,7 +64,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.7
+## Exercise 2.17.7
 
 **Burgled-Batteries and SciPy**
 
@@ -72,7 +72,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.8
+## Exercise 2.17.8
 
 **Burgled-Batteries and Python GUI Libraries**
 
@@ -80,7 +80,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 
 ```
 
-## Exercise 2.16.9
+## Exercise 2.17.9
 
 **Burgled-Batteries: Python In Lisp**
 
@@ -89,7 +89,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-15-0-docs-and-inspection/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-16-0-docs-and-inspection/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-17-0-debugging-testing/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-18-0-debugging-testing/">Next &raquo;</a><li>
 </ul>

@@ -5,7 +5,7 @@
   <li class="active">Conditions and Error Handling</li>
 </ol>
 
-## Chapter 2.11
+## Chapter 2.12
 
 # Conditions and Error Handling
 
@@ -18,7 +18,7 @@ Thankfully, Lisp has a very mature and robust system for handling errors gracefu
 
 In this chapter, we'll take a tour through all of Lisp's built-in tools for handling, defining, and working with Conditions.
 
-## Exercise 2.11.1
+## Exercise 2.12.1
 
 **Errors vs. Conditions**
 
@@ -26,7 +26,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.2
+## Exercise 2.12.2
 
 **Signaling Conditions**
 
@@ -34,7 +34,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.3
+## Exercise 2.12.3
 
 **ASSERT**
 
@@ -42,7 +42,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.4
+## Exercise 2.12.4
 
 **More ASSERT**
 
@@ -50,7 +50,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.5
+## Exercise 2.12.5
 
 **Handling Conditions**
 
@@ -58,7 +58,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.6
+## Exercise 2.12.6
 
 **HANDLER-CASE**
 
@@ -66,7 +66,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.7
+## Exercise 2.12.7
 
 **More HANDLER-CASE**
 
@@ -74,7 +74,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.8
+## Exercise 2.12.8
 
 **Even More HANDLER-CASE**
 
@@ -82,7 +82,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.9
+## Exercise 2.12.9
 
 **HANDLER-BIND**
 
@@ -90,7 +90,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.10
+## Exercise 2.12.10
 
 **More HANDLER-BIND**
 
@@ -98,7 +98,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.11
+## Exercise 2.12.11
 
 **Even More HANDLER-BIND**
 
@@ -106,7 +106,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.12
+## Exercise 2.12.12
 
 **Defining Conditions**
 
@@ -114,7 +114,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 
 ```
 
-## Exercise 2.11.13
+## Exercise 2.12.13
 
 **Defining Conditions, Again**
 
@@ -123,7 +123,7 @@ In this chapter, we'll take a tour through all of Lisp's built-in tools for hand
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-10-0-improved-text-adventure-engine/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-11-0-improved-text-adventure-engine/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-12-0-2d-game/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-13-0-2d-game/">Next &raquo;</a><li>
 </ul>

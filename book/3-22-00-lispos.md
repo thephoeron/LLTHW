@@ -89,7 +89,7 @@ This chapter contains:
 **A Common Lisp to Lisp Machine Compiler**
 
 * Compiles a subset of Common Lisp to CADR macrocode
-* Builds on Chapter 2.13, The Compiler
+* Builds on Chapter 2.14, The Compiler
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-21-00-ai/">&laquo; Previous</a></li>

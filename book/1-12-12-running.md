@@ -65,7 +65,7 @@ You can also start the game straight from your shell.  With SBCL, `sbcl --load d
 
 In SBCL, loading the source file compiles each definition as it's loaded, every time you load it.  To share your game, you'll want more than that: a *system* that knows which files make up the program and how to build them, and a *package* to keep the game's names from clashing with anyone else's---`look`, `say` and `play` are names that other programs are likely to use too.  That's exactly what the next chapter covers.  For now, a single file is easy to share: send it to a friend who has a Lisp installed, and tell them to load it and type `(play)`.
 
-As the note at the start of this chapter said, everything in this game is hard-coded: the world, the items and the people are all written into the program.  Chapter 2.10 builds a game engine that reads its world from a file instead, so you can write a new game without changing the code.
+As the note at the start of this chapter said, everything in this game is hard-coded: the world, the items and the people are all written into the program.  Chapter 2.11 builds a game engine that reads its world from a file instead, so you can write a new game without changing the code.
 
 ### Your Own Game
 

@@ -5,7 +5,7 @@
   <li class="active">Extra Credit: Write a Tree-Shaker</li>
 </ol>
 
-## Chapter 2.14 --- Extra Credit
+## Chapter 2.15 --- Extra Credit
 
 # Write a Tree-Shaker
 
@@ -24,7 +24,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 **Revision Note:** A More recent tree-shaker example is available from [Burton Samograd](https://gist.github.com/burtonsamograd/f08f561264ff94391300), with some relevant chat history from IRC included.
 
-## Exercise 2.14.1
+## Exercise 2.15.1
 
 **Shaking Trees vs. Stripping Binaries**
 
@@ -32,7 +32,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.2
+## Exercise 2.15.2
 
 **Pruning Trees**
 
@@ -40,7 +40,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.3
+## Exercise 2.15.3
 
 **Unneccessary Run-Time Packages**
 
@@ -48,7 +48,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.4
+## Exercise 2.15.4
 
 **Full Garbage Collection**
 
@@ -56,7 +56,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.5
+## Exercise 2.15.5
 
 **Disabling the Debugger**
 
@@ -64,7 +64,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.6
+## Exercise 2.15.6
 
 **Type Safety**
 
@@ -72,7 +72,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.7
+## Exercise 2.15.7
 
 **A Basic Tree-Shaker**
 
@@ -80,7 +80,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.8
+## Exercise 2.15.8
 
 **Code-Walking**
 
@@ -88,7 +88,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.9
+## Exercise 2.15.9
 
 **More Code-Walking**
 
@@ -96,7 +96,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.10
+## Exercise 2.15.10
 
 **Even More Code-Walking**
 
@@ -104,7 +104,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.11
+## Exercise 2.15.11
 
 **A Smart Tree-Shaker**
 
@@ -112,7 +112,7 @@ Whether or not you care about providing your users the full power of Common Lisp
 
 ```
 
-## Exercise 2.14.12
+## Exercise 2.15.12
 
 **NUKE-LISP-AND-DIE**
 
@@ -122,7 +122,7 @@ aka, Optimize, Collect, Shake, Save, Purify, Compress and Die
 
 ```
 
-## Exercise 2.14.13
+## Exercise 2.15.13
 
 **Packaging the Tree-Shaker**
 
@@ -130,7 +130,7 @@ aka, Optimize, Collect, Shake, Save, Purify, Compress and Die
 
 ```
 
-## Exercise 2.14.14
+## Exercise 2.15.14
 
 **Revisiting the 2D Game Engine**
 
@@ -139,7 +139,7 @@ aka, Optimize, Collect, Shake, Save, Purify, Compress and Die
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-13-0-compiler/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-14-0-compiler/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-15-0-docs-and-inspection/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-16-0-docs-and-inspection/">Next &raquo;</a><li>
 </ul>

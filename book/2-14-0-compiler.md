@@ -5,7 +5,7 @@
   <li class="active">The Compiler</li>
 </ol>
 
-## Chapter 2.13
+## Chapter 2.14
 
 # The Compiler
 
@@ -18,7 +18,7 @@ Another great thing about Lisp is that you can also optimize your applications t
 
 We will also be covering relevant techniques for profiling the performance of your code-base, minimizing extraneous consing, reviewing the disassembly of your compiled code, and static type declarations.  And from here on out, we'll adopt all these techniques for subsequent exercises.
 
-## Exercise 2.13.1
+## Exercise 2.14.1
 
 **TIME**
 
@@ -26,7 +26,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.2
+## Exercise 2.14.2
 
 **Profiling with SB-PROFILE**
 
@@ -34,7 +34,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.3
+## Exercise 2.14.3
 
 **Profiling with SB-SPROF**
 
@@ -42,7 +42,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.4
+## Exercise 2.14.4
 
 **Consing**
 
@@ -50,7 +50,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.5
+## Exercise 2.14.5
 
 **Less Consing**
 
@@ -58,7 +58,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.6
+## Exercise 2.14.6
 
 **Even Less Consing**
 
@@ -66,7 +66,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.7
+## Exercise 2.14.7
 
 **Static Typing**
 
@@ -74,7 +74,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.8
+## Exercise 2.14.8
 
 **DECLARE**
 
@@ -82,7 +82,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.9
+## Exercise 2.14.9
 
 **PROCLAIM**
 
@@ -90,7 +90,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.10
+## Exercise 2.14.10
 
 **DECLAIM**
 
@@ -98,7 +98,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.11
+## Exercise 2.14.11
 
 **EVAL-WHEN**
 
@@ -106,7 +106,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.12
+## Exercise 2.14.12
 
 **DISASSEMBLE**
 
@@ -114,7 +114,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.13
+## Exercise 2.14.13
 
 **Garbage Collection**
 
@@ -122,7 +122,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.14
+## Exercise 2.14.14
 
 **More Garbage Collection**
 
@@ -130,7 +130,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.15
+## Exercise 2.14.15
 
 **Even More Garbage Collection**
 
@@ -138,7 +138,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 
 ```
 
-## Exercise 2.13.16
+## Exercise 2.14.16
 
 **Purifying Lisp Images**
 
@@ -147,7 +147,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-12-0-2d-game/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-13-0-2d-game/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-14-0-tree-shaker/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-15-0-tree-shaker/">Next &raquo;</a><li>
 </ul>

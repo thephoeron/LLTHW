@@ -5,7 +5,7 @@
   <li class="active">Debugging and Unit Testing</li>
 </ol>
 
-## Chapter 2.17
+## Chapter 2.18
 
 # Debugging and Unit Testing
 
@@ -14,9 +14,9 @@
 
 No matter what you do, how hard you try, your code will eventually break.  You, or someone else maintaining your code, will make a mistake, or overlook that one use-case that brings your whole program down.  It happens.  Software is fragile by nature, and programmers *are* only human.  So remember this: the debugger is your friend.  It's only there to help you.
 
-You've seen the interactive debugger enough times by now to have a general idea how it works, but Lisp has a lot more tools to help you debug as you go; you've already seen how to write and handle Conditions in Chapter 2.11---but that's just a small piece of a much bigger puzzle.
+You've seen the interactive debugger enough times by now to have a general idea how it works, but Lisp has a lot more tools to help you debug as you go; you've already seen how to write and handle Conditions in Chapter 2.12---but that's just a small piece of a much bigger puzzle.
 
-## Exercise 2.17.1
+## Exercise 2.18.1
 
 **The Debugger**
 
@@ -24,7 +24,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.2
+## Exercise 2.18.2
 
 **Control Stack**
 
@@ -32,7 +32,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.3
+## Exercise 2.18.3
 
 **Backtrace**
 
@@ -40,7 +40,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.4
+## Exercise 2.18.4
 
 **Restarts**
 
@@ -48,7 +48,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.5
+## Exercise 2.18.5
 
 **Stepping**
 
@@ -56,7 +56,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.6
+## Exercise 2.18.6
 
 **LDB, the low-level debugger**
 
@@ -64,7 +64,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.7
+## Exercise 2.18.7
 
 **More LDB**
 
@@ -72,7 +72,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.8
+## Exercise 2.18.8
 
 **Even More LDB**
 
@@ -80,7 +80,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.9
+## Exercise 2.18.9
 
 **Writing Tests**
 
@@ -88,7 +88,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.10
+## Exercise 2.18.10
 
 **Regression Testing with FiveAM**
 
@@ -96,7 +96,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Exercise 2.17.11
+## Exercise 2.18.11
 
 **More FiveAM**
 
@@ -112,7 +112,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 
 ```
 
-## Extra Credit Exercise 2.17.13
+## Extra Credit Exercise 2.18.13
 
 **Interactive Debugging in Emacs+SLIME**
 
@@ -121,7 +121,7 @@ You've seen the interactive debugger enough times by now to have a general idea 
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-16-0-foreign-libs/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-17-0-foreign-libs/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-18-0-ffi/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-19-0-ffi/">Next &raquo;</a><li>
 </ul>

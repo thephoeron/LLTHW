@@ -132,7 +132,7 @@ The other change from `lwc` is the first binding in `lw-main`.  In SBCL, `*error
 
 Start at level 0, as the manual recommends, and get the program working there before you try a higher level.  The higher the level, the more Delivery removes, and the more chance there is that it removes something your program needed after all, such as a function you only call through a symbol at run time.  When that happens, Delivery has keyword arguments to keep what it would otherwise throw away; the Delivery User Guide lists them, along with its advice on writing code that delivers well.
 
-The open-source tools in this chapter and LispWorks Delivery solve the same problem from two directions.  SBCL saves everything and relies on fast start-up to make up for the size; Delivery spends more effort at build time to ship less.  In Extra Credit Chapter 2.14, you'll write a tree shaker of your own, and see what that effort involves.
+The open-source tools in this chapter and LispWorks Delivery solve the same problem from two directions.  SBCL saves everything and relies on fast start-up to make up for the size; Delivery spends more effort at build time to ship less.  In Extra Credit Chapter 2.15, you'll write a tree shaker of your own, and see what that effort involves.
 
 ### Your Own Utility
 

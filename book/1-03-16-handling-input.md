@@ -12,7 +12,7 @@
 
 Instead of making `parse-integer` forgiving, you can let it be strict, and *handle* the error it signals when the answer isn't a number.  `handler-case` evaluates a form, and if that form signals a condition of a type you name, it runs your handler code instead of entering the debugger.
 
-This is the same machinery you explored in Exercises 1.3.3 through 1.3.5, seen from the other side: instead of choosing what to do about an error by hand, at the debugger, you decide in advance, in your code.  You will learn the whole of Common Lisp's condition system in Chapter 2.11.
+This is the same machinery you explored in Exercises 1.3.3 through 1.3.5, seen from the other side: instead of choosing what to do about an error by hand, at the debugger, you decide in advance, in your code.  You will learn the whole of Common Lisp's condition system in Chapter 2.12.
 
 When you call `ask-for-number`, answer `a dozen`, and then `12`.
 

@@ -12,7 +12,7 @@
 
 A web application has to keep running after you close your terminal, without anyone watching it.  A program like that, working in the background and serving whoever asks, is called a *daemon*.  Traditional Unix daemons went to a lot of trouble to detach themselves from the terminal that started them, but modern systems leave that job to a *service manager*, which starts the program, keeps it running, and collects what it writes.  So the program itself only has to do three things: start without help, keep serving until it's told to stop, and write its messages to standard error.
 
-Your web application from Chapter 1.14 already starts and stops with `start` and `stop`.  The daemon needs a `main` that reads a port from its command-line, starts the server, and then waits.  Hunchentoot answers requests in threads of its own, so the main thread only has to stay alive, and a `loop` that sleeps does that; when the main thread ends, the program ends.  You'll learn about threads in Chapter 2.6.
+Your web application from Chapter 1.14 already starts and stops with `start` and `stop`.  The daemon needs a `main` that reads a port from its command-line, starts the server, and then waits.  Hunchentoot answers requests in threads of its own, so the main thread only has to stay alive, and a `loop` that sleeps does that; when the main thread ends, the program ends.  You'll learn about threads in Chapter 2.7.
 
 Service managers often pass settings to the programs they run in *environment variables*, so the port option reads one of those as well, with `:env-vars`.
 

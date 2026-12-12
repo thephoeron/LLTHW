@@ -119,7 +119,7 @@ This chapter contains:
 **Searching in Bounded Memory**
 
 * Iterative-deepening A\* (IDA\*, Korf, 1985): A\*'s guarantees in memory proportional to the depth of the search
-* Bitstate hashing (Holzmann's supertrace): storing each visited state as a few bits in a large bit vector, trading certainty for coverage of state spaces too big to store (pointing back to bit vectors in Chapter 2.9)
+* Bitstate hashing (Holzmann's supertrace): storing each visited state as a few bits in a large bit vector, trading certainty for coverage of state spaces too big to store (pointing back to bit vectors in Chapter 2.10)
 * Measuring the trade-off on a model too big for the Project's exhaustive search: states covered, memory used, and errors missed
 
 <ul class="pager">

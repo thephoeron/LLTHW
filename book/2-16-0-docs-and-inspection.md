@@ -5,7 +5,7 @@
   <li class="active">Documentation and Inspection</li>
 </ol>
 
-## Chapter 2.15
+## Chapter 2.16
 
 # Documentation and Inspection
 
@@ -20,7 +20,7 @@ Another problem can be the opaqueness of objects. In any serious project, you ha
 
 Oh right, this is Lisp.  You can get into the REPL of any running Lisp application and inspect *everything*.
 
-## Exercise 2.15.1
+## Exercise 2.16.1
 
 **Documentation and Comments**
 
@@ -28,7 +28,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.2
+## Exercise 2.16.2
 
 **More Documentation and Comments**
 
@@ -36,7 +36,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.3
+## Exercise 2.16.3
 
 **Even More Documentation and Comments**
 
@@ -44,7 +44,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.4
+## Exercise 2.16.4
 
 **DOCUMENTATION**
 
@@ -52,7 +52,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.5
+## Exercise 2.16.5
 
 **Unreadable Objects**
 
@@ -60,7 +60,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.6
+## Exercise 2.16.6
 
 **Modifying the Lisp Printer**
 
@@ -68,7 +68,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.7
+## Exercise 2.16.7
 
 **DESCRIBE**
 
@@ -76,7 +76,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.8
+## Exercise 2.16.8
 
 **More DESCRIBE**
 
@@ -84,7 +84,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.9
+## Exercise 2.16.9
 
 **Even More DESCRIBE**
 
@@ -92,7 +92,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.10
+## Exercise 2.16.10
 
 **INSPECT**
 
@@ -100,7 +100,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.11
+## Exercise 2.16.11
 
 **More INSPECT**
 
@@ -108,7 +108,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Exercise 2.15.12
+## Exercise 2.16.12
 
 **Even More INSPECT**
 
@@ -116,7 +116,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 
 ```
 
-## Extra Credit Exercise 2.15.13
+## Extra Credit Exercise 2.16.13
 
 **Documentation and Inspection in Emacs+SLIME**
 
@@ -125,7 +125,7 @@ Oh right, this is Lisp.  You can get into the REPL of any running Lisp applicati
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-14-0-tree-shaker/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-15-0-tree-shaker/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-16-0-foreign-libs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-17-0-foreign-libs/">Next &raquo;</a><li>
 </ul>

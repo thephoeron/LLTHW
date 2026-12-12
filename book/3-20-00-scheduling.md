@@ -104,7 +104,7 @@ This chapter contains:
 #### Stage 7: Changing a Running Scheduler
 
 * Running the scheduler as a long-lived process and connecting to it with a remote REPL (SLIME and Swank, from Exercise 1.1.10)
-* Using the condition system and restarts to recover from an error without stopping the process (pointing back to Chapter 2.11)
+* Using the condition system and restarts to recover from an error without stopping the process (pointing back to Chapter 2.12)
 * Redefining a function in the running image to fix a bug, and what discipline that demands in a system people depend on
 
 #### Stage 8: Checking Your Work
