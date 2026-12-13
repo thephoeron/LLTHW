@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-13):</strong> Chapter 1.21 has been written as one file per exercise, starting at <code>1-21-00-review.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>

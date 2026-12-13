@@ -147,5 +147,5 @@ Implement your DSL.  Write the function that does the real work first, and test 
 <ul class="pager">
   <li class="previous"><a href="/book/1-20-19-desired-usage/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-21-0-review/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-21-00-review/">Next &raquo;</a><li>
 </ul>

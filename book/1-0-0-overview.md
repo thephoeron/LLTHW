@@ -43,7 +43,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 18. [Revisiting Loops with Iterate](/book/1-18-00-iterate/)
 19. [Format Strings](/book/1-19-00-format/)
 20. [Domain-Specific Languages](/book/1-20-00-dsl/)
-21. [Part One in Review](/book/1-21-0-review/)
+21. [Part One in Review](/book/1-21-00-review/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/acknowledgements/">&laquo; Previous</a></li>

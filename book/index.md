@@ -170,7 +170,8 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-21-0-review/">Part One in Review</a>
+        Term Project:
+        <a href="1-21-00-review/">Part One in Review</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>
