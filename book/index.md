@@ -166,9 +166,8 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-20-0-dsl/">Domain Specific Languages</a>
+        <a href="1-20-00-dsl/">Domain-Specific Languages</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
-        <i class="fa fa-code"></i>
       </li>
       <li>
         <a href="1-21-0-review/">Part One in Review</a>

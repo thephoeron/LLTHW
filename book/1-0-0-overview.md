@@ -42,7 +42,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 17. [Mapping and Looping](/book/1-17-00-map-loop/)
 18. [Revisiting Loops with Iterate](/book/1-18-00-iterate/)
 19. [Format Strings](/book/1-19-00-format/)
-20. [Domain Specific Languages](/book/1-20-0-dsl/)
+20. [Domain-Specific Languages](/book/1-20-00-dsl/)
 21. [Part One in Review](/book/1-21-0-review/)
 
 <ul class="pager">
