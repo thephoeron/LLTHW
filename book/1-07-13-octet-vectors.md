@@ -10,7 +10,7 @@
 
 # Octet Vectors
 
-An *octet* is eight bits: a whole number from 0 to 255, which is exactly what the type `(unsigned-byte 8)` describes.  A vector specialized to that type is an *octet vector*, and it's how Lisp programs hold raw binary data, like network packets and the contents of files.  This exercise is only a first look; you'll work with octet vectors, bit-vectors and binary streams in depth in Chapter 2.10.
+An *octet* is eight bits: a whole number from 0 to 255, which is exactly what the type `(unsigned-byte 8)` describes.  A vector specialized to that type is an *octet vector*, and it's how Lisp programs hold raw binary data, like network packets and the contents of files.  This exercise is only a first look; you'll work with octet vectors, bit-vectors and binary streams in depth in Chapter 2.19.
 
 ### In the REPL
 

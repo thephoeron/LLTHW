@@ -14,7 +14,7 @@
 
 So far, everything you've called has been a function or a symbol naming one.  But the *Metaobject Protocol*, the part of the Common Lisp Object System that lets you customize the Object System itself, defines *funcallable instances*: objects that are also functions.  A funcallable instance carries its own state in slots, like any object, and it can still be called with `funcall` or `apply`, or passed anywhere a function is expected.  The Metaobject Protocol isn't part of the ANSI Standard---it was published separately, in the book *The Art of the Metaobject Protocol*---and implementations differ in how closely they follow it, so portable code uses the Closer to MOP library, whose package nickname is `c2mop`.
 
-Load it with Quicklisp, as the first form below does.  Ultralisp and ocicl, which you'll meet in Exercise 1.13.17, carry it too: with ocicl set up, `(asdf:load-system :closer-mop)` downloads and loads it.  This exercise is only a glimpse of what the Metaobject Protocol can do; you'll meet classes and objects properly in Chapter 2.3.
+Load it with Quicklisp, as the first form below does.  Ultralisp and ocicl, which you'll meet in Exercise 1.13.17, carry it too: with ocicl set up, `(asdf:load-system :closer-mop)` downloads and loads it.  This exercise is only a glimpse of what the Metaobject Protocol can do; you'll meet classes and objects properly in Chapter 2.7.
 
 ### In the REPL
 

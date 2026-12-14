@@ -66,7 +66,7 @@ This chapter contains:
 #### Stage 1: States, Actions and the State Space
 
 * A state as a value: the program counter of each process plus the shared variables, kept immutable so that every state can be stored and compared
-* Canonical keys for states, and `equal` and `equalp` hash tables for the set of visited states (pointing back to hash tables in Chapter 2.5, and to the comparison with look-up lists in Exercise 1.5.8)
+* Canonical keys for states, and `equal` and `equalp` hash tables for the set of visited states (pointing back to hash tables in Chapter 2.8, and to the comparison with look-up lists in Exercise 1.5.8)
 * The successor function: the state space as a graph that is never built in full, only explored (pointing back to graphs and paths in Exercises 1.5.14–1.5.16)
 * Interleaving semantics: one atomic action of one process per step
 
@@ -119,7 +119,7 @@ This chapter contains:
 **Searching in Bounded Memory**
 
 * Iterative-deepening A\* (IDA\*, Korf, 1985): A\*'s guarantees in memory proportional to the depth of the search
-* Bitstate hashing (Holzmann's supertrace): storing each visited state as a few bits in a large bit vector, trading certainty for coverage of state spaces too big to store (pointing back to bit vectors in Chapter 2.10)
+* Bitstate hashing (Holzmann's supertrace): storing each visited state as a few bits in a large bit vector, trading certainty for coverage of state spaces too big to store (pointing back to bit vectors in Chapter 2.19)
 * Measuring the trade-off on a model too big for the Project's exhaustive search: states covered, memory used, and errors missed
 
 <ul class="pager">

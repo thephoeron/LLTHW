@@ -96,7 +96,7 @@ The third job is where the differences start to show.  The `loop` needs its own 
 
 A few habits make a long `iter` easier to read.  Put the drivers first, where a reader looks for them, unless you need one after a test, as in Exercise 1.18.6, and then say why in a comment.  Put each clause on its own line.  Give accumulation variables names that say what they hold, like `brothers` and `others`.  And when you find yourself writing the same few clauses in several places, that's your cue to write a clause of your own.
 
-In the end, the choice is the one in this chapter's epigraph: two things you want, when you can't have both in one form.  `loop` is built into every Common Lisp and every Lisper can read it; Iterate is more Lisp-like and you can extend it, but it's one more library to load.  Many Lispers use both, and choose for each job.  In Chapter 2.6 you'll meet Series, which takes a different approach to the same problem.
+In the end, the choice is the one in this chapter's epigraph: two things you want, when you can't have both in one form.  `loop` is built into every Common Lisp and every Lisper can read it; Iterate is more Lisp-like and you can extend it, but it's one more library to load.  Many Lispers use both, and choose for each job.  In Chapter 2.11 you'll meet Series, which takes a different approach to the same problem.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-18-22-own-drivers/">&laquo; Previous</a></li>

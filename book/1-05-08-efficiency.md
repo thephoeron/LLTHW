@@ -51,7 +51,7 @@ For a few dozen entries, that doesn't matter at all---walking a short list is ve
 
 `position` shows you how far into the list each key is, which is also how many entries `assoc` has to check before it finds it.  `:grass` is at position 1, and the hidden `:sky` entry is at position 2, which `position` only found because `:from-end t` told it to search from the back.  In a list of a thousand entries, a key near the end means checking a thousand pairs.
 
-When your lookup tables get large, Common Lisp has better tools.  *Hash tables* find a key in roughly the same time no matter how many entries they hold; you will learn about them in Chapter 2.5.  For records with a fixed set of fields, like the one in Exercise 1.5.1, *structures* and *classes* give each field a name and a fast accessor function of its own; they are covered later in this book.  Until then, alists and plists will serve you well.
+When your lookup tables get large, Common Lisp has better tools.  *Hash tables* find a key in roughly the same time no matter how many entries they hold; you will learn about them in Chapter 2.8.  For records with a fixed set of fields, like the one in Exercise 1.5.1, *structures* and *classes* give each field a name and a fast accessor function of its own; they are covered later in this book.  Until then, alists and plists will serve you well.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-05-07-even-more-alists/">&laquo; Previous</a></li>
