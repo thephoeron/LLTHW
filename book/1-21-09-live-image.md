@@ -125,7 +125,7 @@ To load "meal-planner":
 NIL
 
 * (funcall *pantry* :empty-p 'eggs)
-;; Error (CASE-FAILURE): :EMPTY-P fell through ECASE expression. Wanted one of (:HAVE :STOCK :TAKE :CONTENTS).
+;; Error (TYPE-ERROR): :EMPTY-P fell through ECASE expression. Wanted one of (:HAVE :STOCK :TAKE :CONTENTS).
 ```
 
 The first `defvar` makes the pantry you'll use for the rest of the chapter, and the eggs you take from it are gone for good: from now on, your pantry has eight.

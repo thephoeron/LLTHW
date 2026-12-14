@@ -152,7 +152,7 @@ To load "meal-planner":
 ;; Error (SIMPLE-ERROR): There's no sugar in the pantry.
 
 * (funcall *pantry* :open)
-;; Error (CASE-FAILURE): :OPEN fell through ECASE expression. Wanted one of (:HAVE :STOCK :TAKE :CONTENTS).
+;; Error (TYPE-ERROR): :OPEN fell through ECASE expression. Wanted one of (:HAVE :STOCK :TAKE :CONTENTS).
 
 * (defparameter *cupboard* (make-pantry 'eggs 12))
 *CUPBOARD*
