@@ -1,4 +1,3 @@
-
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -12,6 +11,8 @@
 
 > "Free will is a golden thread running through the frozen matrix of fixed events."
 > <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
+
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 There is no other problem-domain more complicated than the Web.  To be a successful web developer these days, you have to wear a lot of hats---you need to be a programmer, a graphic designer, a system administrator, a DBA, a security expert, you have to know the quirks of every platform and browser, mobile or desktop, you have to keep abreast of the cutting edge.  It's an endless journey, and you'll always find the need to be better than you are.
 
@@ -31,93 +32,57 @@ Focus on 100% Lisp to generate/parse web languages.
 
 Also, include an exercise that shows how to set up a secure load-balanced cloud lisp web application.
 
-## Exercise 3.1.1
+This chapter contains:
 
-**Full Featured Web Apps**
+* Case Study 3.1.1: Serving Real Traffic
+* Project 3.1.1: A Production Web Application
 
-```lisp
+## Case Study 3.1.1
 
-```
+**Serving Real Traffic**
 
-## Exercise 3.1.2
+* The problem: a web service that must stay up, scale and stay secure under real load
+* How it is solved today, and where Lisp web stacks are used in production
+* Open source: Hunchentoot; Clack and Lack with Woo; Reblocks; Radiance
 
-**Clack and Caveman**
+## Project 3.1.1
 
-```lisp
+**A Production Web Application**
 
-```
+### Requirements
 
-## Exercise 3.1.3
+* Serves HTML and a JSON API from one Lisp image
+* Persists data in a database
+* Runs behind TLS and survives a restart
+* Deploys to a cloud server
 
-**Wookie**
+### Tools
 
-```lisp
+* SBCL with Quicklisp, ocicl or Ultralisp
+* Open source: Hunchentoot, Clack, Woo, a templating library, a JSON library, a database library
+* Commercial: cloud hosting (any provider)
 
-```
+### Building It
 
-## Exercise 3.1.4
+#### Choosing a Server: Hunchentoot or Clack
 
-**CL-ASYNC**
+#### Routing and Handlers
 
-```lisp
+#### Templates and Static Assets
 
-```
+#### Websockets
 
-## Exercise 3.1.5
+#### Databases and ORMs for the Web
 
-**IOLib**
+#### Serializing Data to JSON
 
-```lisp
+#### Authentication and Sessions
 
-```
+#### Deploying a Secure Lisp Web Application in the Cloud
 
-## Exercise 3.1.6
+### Example Implementation
 
-**IOLib**
-
-```lisp
-
-```
-
-## Exercise 3.1.7
-
-**Websockets**
-
-```lisp
-
-```
-
-## Exercise 3.1.8
-
-**Databases and ORMs for the Web**
-
-```lisp
-
-```
-
-## Exercise 3.1.9
-
-**Serializing Data to JSON**
-
-```lisp
-
-```
-
-## Project 3.1.10
-
-**An All-in-One Asynchronous Web Framework**
-
-```lisp
-
-```
-
-## Exercise 3.1.11
-
-**Deploying a Secure, Distributed Lisp Web Application in the Cloud**
-
-```lisp
-
-```
+*To be written with the chapter.*
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-00-00-overview/">&laquo; Previous</a></li>

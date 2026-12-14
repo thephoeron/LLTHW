@@ -38,6 +38,8 @@ Where the ANSI standard falls short of your needs, it provides a mature and rich
 
 **Even More Hash Tables**
 
+Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s `being the hash-keys of` and `being the hash-values of` clauses, with `using` to get the other half of each entry.  This exercise picks up from the mapping functions and `loop` clauses in Chapter 1.17, which points forward to it.
+
 ```lisp
 
 ```
@@ -165,5 +167,5 @@ Where the ANSI standard falls short of your needs, it provides a mature and rich
 <ul class="pager">
   <li class="previous"><a href="/book/2-04-0-data-persistence/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-06-0-threads-memos-parallel/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-06-0-series/">Next &raquo;</a><li>
 </ul>

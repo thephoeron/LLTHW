@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-04):</strong> Replaced by Exercise 1.1.9, Common Lisp in VS Code (<code>1-01-09-vscode.md</code>), and Extra Credit Exercise 1.1.10, Emacs and SLIME (<code>1-01-10-emacs-slime.md</code>).  Emacs Live is no longer covered.  This file is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>

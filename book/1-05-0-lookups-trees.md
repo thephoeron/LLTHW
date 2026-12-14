@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-05):</strong> Chapter 1.5 has been split into one file per exercise, starting at <code>1-05-00-lookups-trees.md</code>.  This single-file version is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -28,1194 +32,1368 @@ This chapter will contain exercises on:
 * Removing items from ALISTS
 * Practical size-constraints for ALISTS and PLISTS, alternate data types to look out for.
 * Trees
-* More Trees
-* Tries
-* More Tries
-* Why Can't I Hold All These Tries?
-* Object Reference
+* Binary Trees
+* Trees as Code
+* Graphs
 * Acyclic Graphs
+* Tries
 
 ## Exercise 1.5.1
 
 **Lookups: ALISTs and PLISTs**
 
-`alist`s and `plist`s are two basic ways of representing linear-lookup key--value structures. An `alist` is a list of cons cells
+Suppose you want to keep a few facts about someone: their name, their city, and their favourite language.  You could put them in an ordinary list and remember that the name comes first, the city second, and so on---but as soon as the list grows, or someone else reads your code, remembering positions becomes a burden.  It is much easier to give each value a *key*, and look it up by key.
+
+Common Lisp gives you two simple ways to do this with lists.  An *association list*, or *alist*, keeps each key and its value together in one cons-cell, with the key in the car and the value in the cdr, and strings those cells together in a list.  A *property list*, or *plist*, simply alternates keys and values in one list.  Here is the same record written both ways.
+
+### In the REPL
 
 ```lisp
-* '((a . 1) (b . 2) (c . 3))
-((A . 1) (B . 2) (C . 3))
+(defparameter *alist* '((name . "Colin") (city . "Toronto") (language . "Lisp")))
+
+(defparameter *plist* '(:name "Colin" :city "Toronto" :language "Lisp"))
+
+(assoc 'city *alist*)
+
+(cdr (assoc 'city *alist*))
+
+(getf *plist* :city)
+
+(fourth *plist*)
+
+(assoc 'country *alist*)
+
+(getf *plist* :country)
 ```
 
-while a `plist` is a flat list of expressions, whose every odd element is a key and every even element is a value.
+### What You Should See
 
 ```lisp
-* (list 'a 1 'b 2 'c 3)
-(A 1 B 2 C 3)
+* (defparameter *alist* '((name . "Colin") (city . "Toronto") (language . "Lisp")))
+*ALIST*
+
+* (defparameter *plist* '(:name "Colin" :city "Toronto" :language "Lisp"))
+*PLIST*
+
+* (assoc 'city *alist*)
+(CITY . "Toronto")
+
+* (cdr (assoc 'city *alist*))
+"Toronto"
+
+* (getf *plist* :city)
+"Toronto"
+
+* (fourth *plist*)
+"Toronto"
+
+* (assoc 'country *alist*)
+NIL
+
+* (getf *plist* :country)
+NIL
 ```
 
-Both constructs are of type `list`.
+In `*alist*`, each element is a dotted pair, like `(city . "Toronto")`, which you met in Exercise 1.4.3.  `assoc` finds the pair whose car is the key you asked for, and the `cdr` of that pair is the value.  In `*plist*`, the keys are keywords and each one is followed by its value; `getf` finds the key and returns the value right after it.
 
-```lisp
-* (listp '((a . 1) (b . 2) (c . 3)))
-T
+`(fourth *plist*)` also returns `"Toronto"`, but only because you happen to know that the city is the fourth element.  Add another key to the front of the list and that code silently returns the wrong thing; `getf` would keep working.
 
-* (listp (list 'a 1 'b 2 'c 3))
-T
-```
-
-Which is a double-edged blessing; any general list-processing function can transparently take `alist`s or `plist`s as arguments, but it's not easy to tell whether a particular construct is a plain `list` or a `plist`/`alist` (and there are cases where you *want* to treat them differently).
+When a key isn't there at all, both `assoc` and `getf` return `NIL`.  Over the next few exercises, you'll see how to tell a missing key apart from a key whose value really is `nil`, and how to add, change, and remove entries in both kinds of list.
 
 ## Exercise 1.5.2
 
 **PLISTs**
 
-A `plist` is just a flat list with an even number of elements. Each odd element is taken to be the key of the immediately following element.
+Plists are the simpler of the two: keys and values, one after the other, with no nesting at all.  The keys are usually keywords, like `:name` and `:city`, since keywords always evaluate to themselves and are easy to read.  `getf` looks a key up in a plist and returns the value that follows it.
+
+`getf` also takes an optional third argument: a default value, returned when the key isn't in the list.
+
+### In the REPL
 
 ```lisp
-* (list 'a 1 'b 2)
-(A 1 B 2)
+(defparameter *colin* (list :name "Colin" :city "Toronto"))
 
-* (list :foo "a" :bar "b")
-(:FOO "a" :BAR "b")
+(getf *colin* :name)
+
+(getf *colin* :country)
+
+(getf *colin* :country "Canada")
+
+(defparameter *settings* (list :verbose nil :colour "teal"))
+
+(getf *settings* :verbose)
+
+(getf *settings* :verbose :missing)
+
+(getf *settings* :debug :missing)
+
+(getf (list :name "Colin" :city) :city)
 ```
 
-Calling the function `getf` on a `plist` and a key will try to find that key in the `plist`. If it is found, the return value will be that keys' value.
+### What You Should See
 
 ```lisp
-* (getf (list :foo "a" :bar "b") :bar)
-"b"
+* (defparameter *colin* (list :name "Colin" :city "Toronto"))
+*COLIN*
 
-* (getf (list :foo "a" :bar "b") :foo)
-"a"
-```
+* (getf *colin* :name)
+"Colin"
 
-The `getf` function also takes an optional argument, `default`, which it will return if the given key is not found in the given `plist`. The default `default` is `NIL`.
-
-```lisp
-* (getf (list :foo "a" :bar "b") :mumble)
+* (getf *colin* :country)
 NIL
 
-* (getf (list :foo "a" :bar "b") :mumble 'great-googly-moogly)
-GREAT-GOOGLY-MOOGLY
+* (getf *colin* :country "Canada")
+"Canada"
+
+* (defparameter *settings* (list :verbose nil :colour "teal"))
+*SETTINGS*
+
+* (getf *settings* :verbose)
+NIL
+
+* (getf *settings* :verbose :missing)
+NIL
+
+* (getf *settings* :debug :missing)
+:MISSING
+
+* (getf (list :name "Colin" :city) :city)
+;; Error (SIMPLE-TYPE-ERROR): malformed property list: (:NAME "Colin" :CITY).
 ```
 
-Trying this on an odd-length list might give you an error, even if you specify a default value.
+`getf` finds `:name` and returns `"Colin"`.  There is no `:country` in the list, so it returns `NIL`---or the default you supply, `"Canada"`.
 
-```lisp
-* (getf (list :foo "a" :bar "b" :baz) :foo)
-"a"
+The next three forms show why the default is more useful than it might look.  In `*settings*`, the value of `:verbose` really is `nil`, so `(getf *settings* :verbose)` returns `NIL`---but so would asking for a key that isn't there at all.  Passing a default that can't be a real value, like `:missing`, tells the two cases apart: `:verbose` is present with the value `NIL`, while `:debug` is absent.
 
-* (getf (list :foo "a" :bar "b" :baz) :mumble)
-
-  malformed property list: (:FOO "a" :BAR "b" :BAZ).
-     [Condition of type SIMPLE-TYPE-ERROR]
-
-* (getf (list :foo "a" :bar "b" :baz) :mumble 'tralala)
-
-  malformed property list: (:FOO "a" :BAR "b" :BAZ).
-     [Condition of type SIMPLE-TYPE-ERROR]
-```
+The last form is a counterexample.  Every key in a plist needs a value after it, so the length of a plist is always even; `(:name "Colin" :city)` is *malformed*, and SBCL's `getf` signals an error when it reaches the key with nothing after it.  The Standard leaves the consequences of a malformed plist undefined, so never rely on that error to catch your mistakes.
 
 ## Exercise 1.5.3
 
 **More PLISTs**
 
-Like all Cons-Cells, a `plist` can be heterogenously typed. That is, you can put many different types of things in it.
+To change the value of a key in a plist, or to add a new key, use `setf` with `getf` as the place, just as you used `push` on places in Exercise 1.4.12.  If the key is already in the list, its value is replaced; if it isn't, the key and value are added.
+
+`getf` compares keys with `eq`, which treats two objects as the same only if they are the very same object.  That works well for keywords and other symbols, but not for everything.
+
+### In the REPL
 
 ```lisp
-* (list :a 1 :b 'two :c "three")
-(:A 1 :B TWO :C "three")
+(defparameter *colin* (list :name "Colin" :city "Toronto"))
 
-* (getf (list :a 1 :b 'two :c "three") :b)
-TWO
+(setf (getf *colin* :language) "Common Lisp")
 
-* (getf (list :a 1 :b 'two :c "three") :c)
-"three"
+*colin*
+
+(setf (getf *colin* :city) "Toronto, Ontario")
+
+*colin*
+
+(getf (list 'name "Colin") 'name)
+
+(getf (list "name" "Colin") "name")
 ```
 
-This goes for the keys, as well as the values.
+### What You Should See
 
 ```lisp
-* (list 1 :a 'two :b "three" :c)
-(1 :A TWO :B "three" :C)
+* (defparameter *colin* (list :name "Colin" :city "Toronto"))
+*COLIN*
 
-* (getf (list 1 :a 'two :b "three" :c) 1)
-:A
+* (setf (getf *colin* :language) "Common Lisp")
+"Common Lisp"
 
-* (getf (list 1 :a 'two :b "three" :c) 'two)
-:B
-```
+* *colin*
+(:LANGUAGE "Common Lisp" :NAME "Colin" :CITY "Toronto")
 
-However, be careful. `getf` tests its keys by pointer equality, and there's no way to specify otherwise. Which means that you can't *really* use compound structures as keys in a `plist`.
+* (setf (getf *colin* :city) "Toronto, Ontario")
+"Toronto, Ontario"
 
-```lisp
-* (getf (list 1 :a 'two :b "three" :c) "three")
+* *colin*
+(:LANGUAGE "Common Lisp" :NAME "Colin" :CITY "Toronto, Ontario")
+
+* (getf (list 'name "Colin") 'name)
+"Colin"
+
+* (getf (list "name" "Colin") "name")
 NIL
 ```
 
-Because it's a flat list, you can add keys to an existing `plist` using `cons` or `append`.
+`(setf (getf *colin* :language) "Common Lisp")` adds a new key, and when you look at `*colin*` again, you can see that the new key and value went on the *front* of the list.  Setting `:city` changes its value in place, without moving it.  The order of keys in a plist doesn't matter to `getf`, so you shouldn't rely on it either.
 
-```lisp
-* (list :a 1 :b 2 :c 3)
-(:A 1 :B 2 :C 3)
-
-* (let ((plist (list :a 1 :b 2 :c 3)))
-    (cons :d (cons 4 plist)))
-(:D 4 :A 1 :B 2 :C 3)
-
-* (let ((plist (list :a 1 :b 2 :c 3)))
-    (cons :d (cons 4 plist))
-	plist)
-(:A 1 :B 2 :C 3)
-
-* (let ((plist (list :a 1 :b 2 :c 3)))
-    (append (list :d 4 :e 5) plist))
-(:D 4 :E 5 :A 1 :B 2 :C 3)
-
-* (let ((plist (list :a 1 :b 2 :c 3)))
-    (append (list :d 4 :e 5) plist)
-	plist)
-(:A 1 :B 2 :C 3)
-```
+Plain symbols work as keys too, as `(getf (list 'name "Colin") 'name)` shows.  But strings don't: two strings typed separately are different objects, so `eq` says they don't match and `getf` returns `NIL`.  Unlike `member` in Exercise 1.4.14, `getf` doesn't take a `:test` argument, so when your keys are strings, use an alist instead.
 
 ## Exercise 1.5.4
 
 **Even More PLISTs**
 
-Its possible to mutate `plists`, as most other values, by using `setf`.
+To remove a key and its value from a plist, use `remf`, which returns true if it found the key and false if it didn't.
+
+Plists are also where the name "property list" comes from.  Every symbol in Common Lisp has a property list of its own, which you can read with `get` and change with `setf` and `get`.  This is one of the oldest features in Lisp, from long before Common Lisp had hash tables or objects.
+
+### In the REPL
 
 ```lisp
-* (defparameter *plist* (list :a 1 :b 'two :c "three"))
-*PLIST*
+(defparameter *colin* (list :name "Colin" :city "Toronto" :language "Lisp"))
 
-* (getf *plist* :b)
-TWO
+(remf *colin* :city)
 
-* (setf (getf *plist* :b) 'three)
-THREE
+*colin*
 
-* (getf *plist* :b)
-THREE
+(remf *colin* :country)
 
-* *plist*
-(:A 1 :B THREE :C "three")
+(setf (get 'colin 'language) "Lisp")
+
+(get 'colin 'language)
+
+(get 'colin 'city)
+
+(symbol-plist 'colin)
+
+(remprop 'colin 'language)
+
+(get 'colin 'language)
 ```
 
-The key you set this way doesn't need to exist already.
+### What You Should See
 
 ```lisp
-* (setf (getf *plist* :d) 71)
-71
+* (defparameter *colin* (list :name "Colin" :city "Toronto" :language "Lisp"))
+*COLIN*
 
-* (getf *plist* :d)
-71
-```
-
-but the order of new keys may surprise you.
-
-```lisp
-* *plist*
-(:D 71 :A 1 :B THREE :C "three")
-```
-
-In order to *remove* keys from a `plist`, you'd have to remove the desired key and its related value. The destructive procedure `remf` does exactly that.
-
-```lisp
-* (remf *plist* :b)
+* (remf *colin* :city)
 T
 
-* *plist*
-(:D 71 :A 1 :C "three")
+* *colin*
+(:NAME "Colin" :LANGUAGE "Lisp")
+
+* (remf *colin* :country)
+NIL
+
+* (setf (get 'colin 'language) "Lisp")
+"Lisp"
+
+* (get 'colin 'language)
+"Lisp"
+
+* (get 'colin 'city)
+NIL
+
+* (symbol-plist 'colin)
+(LANGUAGE "Lisp")
+
+* (remprop 'colin 'language)
+(LANGUAGE "Lisp")
+
+* (get 'colin 'language)
+NIL
 ```
+
+`remf` finds `:city` and removes it along with its value, and returns `T`.  There's no `:country` to remove, so the second `remf` returns `NIL` and leaves the list alone.  Like `setf` with `getf`, `remf` changes the list stored in the place you give it.
+
+The rest of the exercise attaches a property to the symbol `colin` itself, rather than to a list in a variable.  `get` reads it back, and returns `NIL` for a property the symbol doesn't have.  `symbol-plist` shows you the symbol's whole property list---it's an ordinary plist, keyed by symbols.  `remprop` removes a property and returns true if the property was there.  The Standard only promises a true value; SBCL returns the part of the property list it removed.
+
+Symbol property lists are rarely used in new code, because they are global: any part of a program can change them.  But you will still come across them in older Lisp code, and now you'll know what they are.
 
 ## Exercise 1.5.5
 
 **ALISTs**
 
-An `alist` is a list of Cons-Cells. The first element of each Cons-Cell is taken to be the key, while the rest is taken to be the value.
+Each entry in an alist is a single cons-cell: its car holds a key and its cdr holds the value.  `assoc` searches an alist for a key and returns the whole cons-cell it finds---not just the value.
+
+To add a new entry to the front of an alist, you can use `acons`, which takes a key, a value, and an alist.  To build an alist from a list of keys and a list of values, use `pairlis`.
+
+### In the REPL
 
 ```lisp
-* '((a . 1) (b . 2) (c . 3))
-((A . 1) (B . 2) (C . 3))
+(defparameter *capitals* (list (cons 'canada "Ottawa") (cons 'france "Paris")))
 
-* (list (cons :foo "a") (cons :bar "b"))
-((:FOO . "a") (:BAR . "b"))
+(assoc 'france *capitals*)
+
+(cdr (assoc 'france *capitals*))
+
+(assoc 'japan *capitals*)
+
+(cdr (assoc 'japan *capitals*))
+
+(acons 'japan "Tokyo" *capitals*)
+
+*capitals*
+
+(pairlis '(a b c) '(1 2 3))
+
+(assoc 'canada '((canada "Ottawa" "Toronto" "Montreal")))
 ```
 
-Calling the function `assoc` on a key and an `alist` will try to find that key in the `alist`. If it is found, the return value will be the whole Cons-Cell in question.
+### What You Should See
 
 ```lisp
-* (assoc 'b '((a . 1) (b . 2) (c . 3)))
-(B . 2)
+* (defparameter *capitals* (list (cons 'canada "Ottawa") (cons 'france "Paris")))
+*CAPITALS*
 
-* (assoc 'a '((a . 1) (b . 2) (c . 3)))
-(A . 1)
+* (assoc 'france *capitals*)
+(FRANCE . "Paris")
+
+* (cdr (assoc 'france *capitals*))
+"Paris"
+
+* (assoc 'japan *capitals*)
+NIL
+
+* (cdr (assoc 'japan *capitals*))
+NIL
+
+* (acons 'japan "Tokyo" *capitals*)
+((JAPAN . "Tokyo") (CANADA . "Ottawa") (FRANCE . "Paris"))
+
+* *capitals*
+((CANADA . "Ottawa") (FRANCE . "Paris"))
+
+* (pairlis '(a b c) '(1 2 3))
+((C . 3) (B . 2) (A . 1))
+
+* (assoc 'canada '((canada "Ottawa" "Toronto" "Montreal")))
+(CANADA "Ottawa" "Toronto" "Montreal")
 ```
 
-Trying this on a malformed `alist`s may yield errors, though they won't be quite as specific as the ones thrown for malformed `plist`s.
+`(assoc 'france *capitals*)` returns the whole pair, `(FRANCE . "Paris")`, and its `cdr` is the value.  Returning the pair is more useful than it might seem: if `assoc` returns `NIL`, you know the key isn't there, whereas a pair whose cdr is `NIL` tells you the key is present with an empty value.  Taking the `cdr` of `NIL` just gives you `NIL` again, so `(cdr (assoc 'japan *capitals*))` doesn't fail; but it doesn't tell you whether Japan was missing, either.
 
-```lisp
-* (assoc 'a '((a . 1) (b . 2) c))
-(A . 1)
+`acons` returns a new alist with `(JAPAN . "Tokyo")` on the front, but `*capitals*` itself hasn't changed---just like `cons` in Exercise 1.4.10.
 
-* (assoc 'c '((a . 1) (b . 2) c))
+`pairlis` pairs up keys and values from two lists.  SBCL happened to put them in reverse order, but the Standard allows the new pairs to appear in either forward or backward order, so don't depend on either.
 
-  The value C is not of type LIST.
-     [Condition of type TYPE-ERROR]
-```
-
-Specifically, that `error` refers to that trailing `c` in our `alist`. This is because `assoc` compares the given key with the `car` of each element in the given list. If a particular element is not a `list` (or `cons`), you can't take its `car`, which means the selector will error.
+Finally, the value in an alist doesn't have to be an atom.  In the last form, the cdr of the entry for Canada is a whole list of cities, so the entry prints as a proper list instead of a dotted pair.
 
 ## Exercise 1.5.6
 
 **More ALISTs**
 
-As with `plist`s, `alist`s may be heterogenously typed.
+`assoc` compares keys with `eql` by default, so, like `member` in Exercise 1.4.14, it won't find a string key unless you pass `:test #'equal`.  `rassoc` works the other way round, searching for a pair by its *value* instead of its key.
+
+Because `assoc` returns the *first* matching pair, an alist has a useful property: pushing a new pair for an existing key onto the front of the list *shadows* the old one, without removing it.
+
+### In the REPL
 
 ```lisp
-* '((a . 1) (b . "two") (c . three) (d . #(#\f #\o #\u #\r)))
-((A . 1) (B . "two") (C . THREE) (D . #(#\f #\o #\u #\r)))
+(defparameter *phone-book* (list (cons "Colin" "555-0199") (cons "Ada" "555-0100")))
 
-* (assoc 'b '((a . 1) (b . "two") (c . three) (d . #(#\f #\o #\u #\r))))
-(B . "two")
+(assoc "Ada" *phone-book*)
 
-* (assoc 'd '((a . 1) (b . "two") (c . three) (d . #(#\f #\o #\u #\r))))
-(D . #(#\f #\o #\u #\r))
+(assoc "Ada" *phone-book* :test #'equal)
+
+(rassoc "555-0199" *phone-book* :test #'equal)
+
+(defparameter *config* (list (cons :colour "teal") (cons :size 12)))
+
+(push (cons :colour "orange") *config*)
+
+(cdr (assoc :colour *config*))
+
+(cdr (assoc :colour (cdr *config*)))
 ```
 
-and this again applies to both keys and values.
+### What You Should See
 
 ```lisp
-* '((1 . a) ("two" . b) (three . c) (#(#\f #\o #\u #\r) . d))
-((1 . A) ("two" . B) (THREE . C) (#(#\f #\o #\u #\r) . D))
+* (defparameter *phone-book* (list (cons "Colin" "555-0199") (cons "Ada" "555-0100")))
+*PHONE-BOOK*
 
-* (assoc 'three '((1 . a) ("two" . b) (three . c) (#(#\f #\o #\u #\r) . d)))
-(THREE . C)
+* (assoc "Ada" *phone-book*)
+NIL
 
-* (assoc 1 '((1 . a) ("two" . b) (three . c) (#(#\f #\o #\u #\r) . d)))
-(1 . A)
+* (assoc "Ada" *phone-book* :test #'equal)
+("Ada" . "555-0100")
+
+* (rassoc "555-0199" *phone-book* :test #'equal)
+("Colin" . "555-0199")
+
+* (defparameter *config* (list (cons :colour "teal") (cons :size 12)))
+*CONFIG*
+
+* (push (cons :colour "orange") *config*)
+((:COLOUR . "orange") (:COLOUR . "teal") (:SIZE . 12))
+
+* (cdr (assoc :colour *config*))
+"orange"
+
+* (cdr (assoc :colour (cdr *config*)))
+"teal"
 ```
 
-*Un*like with `plist`s, compound keys might be useful. Because `assoc` accepts a `test` (or `test-not`) argument, which lets you specify the test to run when determining key equality.
+`assoc` doesn't find `"Ada"` with its default test, because two strings typed separately are different objects.  With `:test #'equal`, it compares their contents and finds the pair.  `rassoc` with the same test finds the pair whose value is `"555-0199"`.
 
-```lisp
-* (assoc "two" '((1 . a) ("two" . b) (three . c) (#(#\f #\o #\u #\r) . d)) :test #'equal)
-("two" . B)
-
-* (assoc #(#\f #\o #\u #\r) '((1 . a) ("two" . b) (three . c) (#(#\f #\o #\u #\r) . d)) :test #'equalp)
-(#(#\f #\o #\u #\r) . D)
-```
-
-Because `alist`s are lists of `cons` cells, you can use `cons` to functionally insert items
-
-```lisp
-* '((a . 1) (b . "two") (c . three))
-((A . 1) (B . "two") (C . THREE))
-
-* (let ((alist '((a . 1) (b . "two") (c . three))))
-    (cons (cons 'd 'four) alist))
-((D . FOUR) (A . 1) (B . "two") (C . THREE))
-
-* (let ((alist '((a . 1) (b . "two") (c . three))))
-    (cons (cons 'd 'four) alist)
-	alist)
-((A . 1) (B . "two") (C . THREE))
-```
-
-Similarly, you can use the standard `remove`/`remove-if` functions on `alist`s transparently.
-
-```lisp
-* (remove 'b '((a . 1) (b . "two") (c . three)) :key #'car)
-((A . 1) (C . THREE))
-
-* (remove-if (lambda (p) (eq 'c (car p))) '((a . 1) (b . "two") (c . three)))
-((A . 1) (B . "two"))
-
-* (remove-if
-    (lambda (pair)
-      (numberp (car pair)))
-    '((a . 1) (1 . a) (b . "two") (2 . b) (c . three)))
-((A . 1) (B . "two") (C . THREE))
-```
+Now look at `*config*`.  After pushing a new pair for `:colour`, the alist contains *two* entries for the same key.  `assoc` returns the first one it finds, so the value is now `"orange"`---but the old `"teal"` entry is still there, as the last form shows by searching past the first pair.  This makes it easy to change a setting temporarily and go back to the old value later, simply by taking the new pair off again; it's one reason alists are popular for keeping track of settings and environments.
 
 ## Exercise 1.5.7
 
 **Even More ALISTs**
 
-You can mutate `alist`s, just as you can mutate almost everything else.
+To remove an entry from an alist without changing the original, you can use `remove` with `:key #'car`, which tells `remove` to compare each pair's car against the key.  To change a value in place, use `setf` on the `cdr` of the pair that `assoc` returns.
+
+Changing an alist in place brings back the shared-structure question from Exercise 1.4.18: who else can see the pairs you are changing?
+
+### In the REPL
 
 ```lisp
-* (defparameter *alist* '((a . 1) (b . 2) (c . 3)))
-*ALIST*
+(defparameter *config* (list (cons :colour "teal") (cons :size 12) (cons :font "mono")))
 
-* (setf (cdr (assoc 'b *alist*)) 42)
-42
+(remove :size *config* :key #'car)
 
-* *alist*
-((A . 1) (B . 42) (C . 3))
+*config*
+
+(setf (cdr (assoc :colour *config*)) "orange")
+
+*config*
+
+(defparameter *backup* (copy-alist *config*))
+
+(defparameter *shallow* (copy-list *config*))
+
+(setf (cdr (assoc :size *config*)) 14)
+
+*backup*
+
+*shallow*
+
+(setf (cdr (assoc :weight *config*)) "bold")
 ```
 
-Though, unlike with `plist`s, the key you're mutating must already exist.
+### What You Should See
 
 ```lisp
-* (setf (cdr (assoc 'foo *alist*)) 43)
+* (defparameter *config* (list (cons :colour "teal") (cons :size 12) (cons :font "mono")))
+*CONFIG*
 
-  The value NIL is not of type CONS.
-     [Condition of type TYPE-ERROR]
+* (remove :size *config* :key #'car)
+((:COLOUR . "teal") (:FONT . "mono"))
+
+* *config*
+((:COLOUR . "teal") (:SIZE . 12) (:FONT . "mono"))
+
+* (setf (cdr (assoc :colour *config*)) "orange")
+"orange"
+
+* *config*
+((:COLOUR . "orange") (:SIZE . 12) (:FONT . "mono"))
+
+* (defparameter *backup* (copy-alist *config*))
+*BACKUP*
+
+* (defparameter *shallow* (copy-list *config*))
+*SHALLOW*
+
+* (setf (cdr (assoc :size *config*)) 14)
+14
+
+* *backup*
+((:COLOUR . "orange") (:SIZE . 12) (:FONT . "mono"))
+
+* *shallow*
+((:COLOUR . "orange") (:SIZE . 14) (:FONT . "mono"))
+
+* (setf (cdr (assoc :weight *config*)) "bold")
+;; Error (TYPE-ERROR): The value NIL is not of type CONS
 ```
 
-It is possible to add keys to an `alist`, but you need to be more explicit about it.
+`remove` returns a copy of `*config*` without the `:size` entry, and `*config*` itself is unchanged.  `(setf (cdr (assoc :colour *config*)) "orange")` is different: it changes the cdr of the existing pair, so `*config*` really does change.
 
-```lisp
-* (push '(foo . 43) *alist*)
-((FOO . 43) (A . 1) (B . 42) (C . 3))
+The next part shows why that matters.  `copy-alist` copies the list *and* every pair in it, while `copy-list` only copies the list's own cells, so its elements are the very same pairs as in `*config*`.  When you change the `:size` pair in `*config*`, `*backup*` keeps the old value, but `*shallow*` sees the change.  If you plan to change pairs in place, copy the alist with `copy-alist`.
 
-* *alist*
-((FOO . 43) (A . 1) (B . 42) (C . 3))
-```
-
-You can also remove keys using `setf` and the functional approaches we discussed in the previous section.
-
-```lisp
-* (setf *alist* (remove 'b *alist* :key #'car))
-((FOO . 43) (A . 1) (C . 3))
-
-* *alist*
-((FOO . 43) (A . 1) (C . 3))
-```
+The last form is a counterexample.  There is no `:weight` entry, so `assoc` returns `NIL`, and you can't set the `cdr` of `NIL`.  Before changing a value in place, make sure the pair exists---or add a new pair with `push` or `acons`, as you did in the last two exercises.
 
 ## Exercise 1.5.8
 
 **Efficiency, and Alternatives to ALISTs and PLISTs**
 
-We mentioned earlier that the `alist` and `plist` were both representation of linear-lookup key--value structures. This is because they both work naively. That is, doing a lookup entails traversing the entire structure and comparing each key in turn until one matches the key we're looking for...
+Every time you call `assoc` or `getf`, Lisp starts at the front of the list and checks each entry in turn until it finds a match.  That makes alists and plists *linear-time* lookups: the time a lookup takes grows with the length of the list.
+
+For a few dozen entries, that doesn't matter at all---walking a short list is very fast, and the simplicity of alists and plists often outweighs everything else.  For thousands of entries that you look up over and over again, it starts to add up.
+
+### In the REPL
 
 ```lisp
-* (trace eq)
-(EQ)
+(defparameter *colours* (list (cons :sky "blue") (cons :grass "green") (cons :sky "grey")))
 
-* (assoc 'b '((a . 1) (b . 2) (c . 3) (d . 4)) :test #'eq)
-  0: (EQ B A)
-  0: EQ returned NIL
-  0: (EQ B B)
-  0: EQ returned T
-(B . 2)
+(assoc :sky *colours*)
 
-* (assoc 'd '((a . 1) (b . 2) (c . 3) (d . 4)) :test #'eq)
-  0: (EQ D A)
-  0: EQ returned NIL
-  0: (EQ D B)
-  0: EQ returned NIL
-  0: (EQ D C)
-  0: EQ returned NIL
-  0: (EQ D D)
-  0: EQ returned T
-(D . 4)
+(count :sky *colours* :key #'car)
+
+(position :grass *colours* :key #'car)
+
+(position :sky *colours* :key #'car :from-end t)
 ```
 
-... or until we reach the end of the list.
+### What You Should See
 
 ```lisp
-* (assoc 'foo '((a . 1) (b . 2) (c . 3) (d . 4)) :test #'eq)
-  0: (EQ FOO A)
-  0: EQ returned NIL
-  0: (EQ FOO B)
-  0: EQ returned NIL
-  0: (EQ FOO C)
-  0: EQ returned NIL
-  0: (EQ FOO D)
-  0: EQ returned NIL
-NIL
+* (defparameter *colours* (list (cons :sky "blue") (cons :grass "green") (cons :sky "grey")))
+*COLOURS*
 
-* (untrace eq)
-T
+* (assoc :sky *colours*)
+(:SKY . "blue")
+
+* (count :sky *colours* :key #'car)
+2
+
+* (position :grass *colours* :key #'car)
+1
+
+* (position :sky *colours* :key #'car :from-end t)
+2
 ```
 
-This is often Good Enough, but there are times when you care about lookup performance, and might be willing to sacrifice simplicity of implementation. No, we're not implementing `hash-table`s. They're already provided as part of the language (though that won't stop us later). Lets take a look at some tree structures.
+`*colours*` contains two entries for `:sky`, and `assoc` returns the first, `"blue"`; the second entry is hidden, as you saw in Exercise 1.5.6.  `count` with `:key #'car` confirms that there are two of them.
 
+`position` shows you how far into the list each key is, which is also how many entries `assoc` has to check before it finds it.  `:grass` is at position 1, and the hidden `:sky` entry is at position 2, which `position` only found because `:from-end t` told it to search from the back.  In a list of a thousand entries, a key near the end means checking a thousand pairs.
+
+When your lookup tables get large, Common Lisp has better tools.  *Hash tables* find a key in roughly the same time no matter how many entries they hold; you will learn about them in Chapter 2.5.  For records with a fixed set of fields, like the one in Exercise 1.5.1, *structures* and *classes* give each field a name and a fast accessor function of its own; they are covered later in this book.  Until then, alists and plists will serve you well.
 
 ## Exercise 1.5.9
 
 **Trees**
 
-If we pick keys so that we can *sort* them instead of merely comparing them for equality, we could use a tree structure rather than a plain list. Though we do need to do a bit more work. A tree is typically recursively defined as either
+You first saw a tree in Exercise 1.4.4, when a cons-cell held another cons-cell in its car.  Any list that contains other lists is a tree: each element is either a *leaf*, an atom, or a *subtree*, another list.  The list below has a structure like this:
 
-1. A value followed by two trees (a left branch and a right branch)
-2. The terminal value (which marks the end of our tree)
-
-Which we can represent as things like
-
-```lisp
-* '((1 . a) nil nil)
-((1 . A) NIL NIL)
-
-* '((2 . b) ((1 . a) nil nil) ((3 . c) nil ((4 . d) nil nil)))
-((2 . B) ((1 . A) NIL NIL) ((3 . C) NIL ((4 . D) NIL NIL)))
+```mermaid
+flowchart TD
+    root(["*tree*"]) --> one["1"]
+    root --> a(["(2 3)"])
+    root --> b(["(4 (5 6))"])
+    a --> two["2"]
+    a --> three["3"]
+    b --> four["4"]
+    b --> c(["(5 6)"])
+    c --> five["5"]
+    c --> six["6"]
 ```
 
-This is not the only possible tree representation, nor necessarily the best. We'll reserve others for later on. You can see that our "value" is a key--value pair in the style of an `alist` and our terminal value is `NIL`. Also, note that our keys are sorted. That is, everything in the left branch of a particular tree has a *lesser* key than the "value" of that tree, while everything in the right branch has a *greater* key. This is the property that will let us do faster lookups. Ideally, it will let us cut half of the remaining search space out with each comparison.
+Most list functions only look at the top level of a tree.  Common Lisp also has functions that work on the whole tree, at every level.
 
-Here's `lookup`:
+### In the REPL
 
 ```lisp
-* (defun lookup (key sorted-tree)
-    (let ((k (caar sorted-tree)))
-      (cond ((null sorted-tree) nil)
-	    ((> k key)
-	     (lookup key (second sorted-tree)))
-	    ((< k key)
-	     (lookup key (third sorted-tree)))
-	    (t
-	     (first sorted-tree)))))
-LOOKUP
+(defparameter *tree* (list 1 (list 2 3) (list 4 (list 5 6))))
 
-* (trace lookup)
-(LOOKUP)
+(second *tree*)
 
-* (lookup 4 '((2 . b) ((1 . a) nil nil) ((3 . c) nil ((4 . d) nil nil))))
-  0: (LOOKUP 4 ((2 . B) ((1 . A) NIL NIL) ((3 . C) NIL ((4 . D) NIL NIL))))
-    1: (LOOKUP 4 ((3 . C) NIL ((4 . D) NIL NIL)))
-      2: (LOOKUP 4 ((4 . D) NIL NIL))
-      2: LOOKUP returned (4 . D)
-    1: LOOKUP returned (4 . D)
-  0: LOOKUP returned (4 . D)
-(4 . D)
+(second (third *tree*))
+
+(defparameter *shallow* (copy-list *tree*))
+
+(defparameter *deep* (copy-tree *tree*))
+
+(setf (car (second *tree*)) 'two)
+
+*shallow*
+
+*deep*
+
+(tree-equal *tree* *deep*)
+
+(tree-equal *deep* '(1 (2 3) (4 (5 6))))
 ```
 
-Notice that we don't compare against all of the preceding elements in order to get to ours. We only compare against 3. A tree of four key--value pairs isn't the best demonstration of this, of course.
+### What You Should See
+
+```lisp
+* (defparameter *tree* (list 1 (list 2 3) (list 4 (list 5 6))))
+*TREE*
+
+* (second *tree*)
+(2 3)
+
+* (second (third *tree*))
+(5 6)
+
+* (defparameter *shallow* (copy-list *tree*))
+*SHALLOW*
+
+* (defparameter *deep* (copy-tree *tree*))
+*DEEP*
+
+* (setf (car (second *tree*)) 'two)
+TWO
+
+* *shallow*
+(1 (TWO 3) (4 (5 6)))
+
+* *deep*
+(1 (2 3) (4 (5 6)))
+
+* (tree-equal *tree* *deep*)
+NIL
+
+* (tree-equal *deep* '(1 (2 3) (4 (5 6))))
+T
+```
+
+`second` and `third` move along the top level, just as they do for any list, so `(second (third *tree*))` reaches into the third element to get the subtree `(5 6)`.
+
+`copy-list` copies only the top-level cells of a list, so the subtrees in `*shallow*` are the very same lists as in `*tree*`.  `copy-tree` copies every cons-cell at every level.  When you change the first element of the subtree `(2 3)` in `*tree*`, `*shallow*` sees the change, because it shares that subtree, but `*deep*` doesn't.  This is the tree version of the shared-structure trap from Exercise 1.4.18, and `copy-tree` is the way out of it.
+
+`tree-equal` compares two trees at every level, leaf by leaf.  `*tree*` and `*deep*` are no longer equal, but `*deep*` still matches the original structure exactly.
 
 ## Exercise 1.5.10
 
 **More Trees**
 
-Since we're doing more work on trees, we may as well go [SICP](TODO link)-style and define the functional interface.
+`subst` replaces every occurrence of one item with another, anywhere in a tree, and returns a new tree, leaving the original unchanged---though the two may share any parts that didn't need changing.  `sublis` does the same thing for several replacements at once, taking them from an alist---which shows how naturally alists and trees work together.
+
+To do your own processing on a tree, you can write a function that handles a leaf directly, and handles a subtree by calling itself on the car and the cdr.  Like `split-string` in Exercise 1.3.10, such a function is *recursive*.  You will learn much more about writing recursive functions in Chapter 1.11; for now, read `count-leaves` carefully, line by line.
+
+### In the REPL
 
 ```lisp
-* (defun tree (val left right)
-    (list val left right))
-TREE
+(defparameter *sentence* '(the (quick brown) fox (jumps (over (the lazy dog)))))
 
-* (defun tree-value (tree) (first tree))
-TREE-VALUE
+(subst 'cat 'dog *sentence*)
 
-* (defun tree-left (tree) (second tree))
-TREE-LEFT
+(subst 'a 'the *sentence*)
 
-* (defun tree-right (tree) (third tree))
-TREE-RIGHT
+(sublis '((quick . slow) (lazy . energetic)) *sentence*)
 
-* (defun lookup (key tree)
-    (if (null tree)
-        nil
-        (let ((k (car (tree-value tree))))
-          (cond ((> k key) (lookup key (tree-left tree)))
-                ((< k key) (lookup key (tree-right tree)))
-                (t (tree-value tree))))))
-; STYLE-WARNING: redefining COMMON-LISP-USER::LOOKUP in DEFUN
-LOOKUP
+*sentence*
+
+(length *sentence*)
+
+(defun count-leaves (tree)
+  (if (atom tree)
+      (if (null tree) 0 1)
+      (+ (count-leaves (car tree))
+         (count-leaves (cdr tree)))))
+
+(count-leaves *sentence*)
+
+(count-leaves 'dog)
+
+(count-leaves nil)
 ```
 
-Now that we have that, a naive `insert` looks like
+### What You Should See
 
 ```lisp
-* (defun insert (key value tree)
-    (if (null tree)
-        (tree (cons key value) nil nil)
-        (let ((k (car (tree-value tree))))
-          (cond ((> k key)
-                 (tree (tree-value tree)
-                       (insert key value (tree-left tree))
-                       (tree-right tree)))
-                ((< k key)
-                 (tree (tree-value tree)
-                       (tree-left tree)
-                       (insert key value (tree-right tree))))
-                (t tree)))))
-INSERT
+* (defparameter *sentence* '(the (quick brown) fox (jumps (over (the lazy dog)))))
+*SENTENCE*
+
+* (subst 'cat 'dog *sentence*)
+(THE (QUICK BROWN) FOX (JUMPS (OVER (THE LAZY CAT))))
+
+* (subst 'a 'the *sentence*)
+(A (QUICK BROWN) FOX (JUMPS (OVER (A LAZY DOG))))
+
+* (sublis '((quick . slow) (lazy . energetic)) *sentence*)
+(THE (SLOW BROWN) FOX (JUMPS (OVER (THE ENERGETIC DOG))))
+
+* *sentence*
+(THE (QUICK BROWN) FOX (JUMPS (OVER (THE LAZY DOG))))
+
+* (length *sentence*)
+4
+
+* (defun count-leaves (tree)
+    (if (atom tree)
+        (if (null tree) 0 1)
+        (+ (count-leaves (car tree))
+           (count-leaves (cdr tree)))))
+COUNT-LEAVES
+
+* (count-leaves *sentence*)
+9
+
+* (count-leaves 'dog)
+1
+
+* (count-leaves nil)
+0
 ```
 
-We can use that insert on this specially-ordered `alist` to give us a reasonably balanced tree.
+`subst` replaces `dog` with `cat` deep inside the sentence, and replaces *both* occurrences of `the`, at different levels.  `sublis` makes two replacements in one pass.  None of these change `*sentence*` itself.
 
-```lisp
-* (defparameter *lst* '((5 . e) (3 . c) (4 . d) (2 . b) (1 . a) (7 . g) (6 . f) (8 . h) (9 . i) (10 . j)))
-*LST*
+`length` says `*sentence*` has 4 elements, because it only counts the top level.  `count-leaves` counts every atom in the whole tree.  It works like this: if the tree is an atom, it counts `0` for `nil`---the empty list at the end of every list---and `1` for anything else.  Otherwise, the tree is a cons-cell, so it adds up the leaves in its car and the leaves in its cdr.  Each call works on a smaller piece of the tree, until every piece is an atom.
 
-* (reduce
-    (lambda (memo pair)
-      (insert (car pair) (cdr pair) memo))
-    *lst* :initial-value nil)
-((5 . E) ((3 . C) ((2 . B) ((1 . A) NIL NIL) NIL) ((4 . D) NIL NIL))
- ((7 . G) ((6 . F) NIL NIL) ((8 . H) NIL ((9 . I) NIL ((10 . J) NIL NIL)))))
-
-* (defparameter *tree*
-    (reduce
-     (lambda (memo pair)
-       (insert (car pair) (cdr pair) memo))
-     *lst* :initial-value nil))
-```
-
-And, just so that we're comparing like-for-like, here's a recursive definition of `assoc`
-
-```lisp
-* (defun rec-assoc (key alist)
-	(cond ((null alist) nil)
-          ((eq key (caar alist)) (car alist))
-          (t (rec-assoc key (cdr alist)))))
-REC-ASSOC
-```
-
-Now, lets compare lookup steps involved.
-
-```lisp
-* (trace lookup rec-assoc)
-(LOOKUP REC-ASSOC)
-
-* (rec-assoc 9 *lst*)
-  0: (REC-ASSOC 9
-                ((5 . E) (3 . C) (4 . D) (2 . B) (1 . A) (7 . G) (6 . F)
-                 (8 . H) (9 . I) (10 . J)))
-    1: (REC-ASSOC 9
-                  ((3 . C) (4 . D) (2 . B) (1 . A) (7 . G) (6 . F) (8 . H)
-                   (9 . I) (10 . J)))
-      2: (REC-ASSOC 9
-                    ((4 . D) (2 . B) (1 . A) (7 . G) (6 . F) (8 . H) (9 . I)
-                     (10 . J)))
-        3: (REC-ASSOC 9
-                      ((2 . B) (1 . A) (7 . G) (6 . F) (8 . H) (9 . I) (10 . J)))
-          4: (REC-ASSOC 9 ((1 . A) (7 . G) (6 . F) (8 . H) (9 . I) (10 . J)))
-            5: (REC-ASSOC 9 ((7 . G) (6 . F) (8 . H) (9 . I) (10 . J)))
-              6: (REC-ASSOC 9 ((6 . F) (8 . H) (9 . I) (10 . J)))
-                7: (REC-ASSOC 9 ((8 . H) (9 . I) (10 . J)))
-                  8: (REC-ASSOC 9 ((9 . I) (10 . J)))
-                  8: REC-ASSOC returned (9 . I)
-                7: REC-ASSOC returned (9 . I)
-              6: REC-ASSOC returned (9 . I)
-            5: REC-ASSOC returned (9 . I)
-          4: REC-ASSOC returned (9 . I)
-        3: REC-ASSOC returned (9 . I)
-      2: REC-ASSOC returned (9 . I)
-    1: REC-ASSOC returned (9 . I)
-  0: REC-ASSOC returned (9 . I)
-(9 . I)
-
-* (lookup 9 *tree*)
-  0: (LOOKUP 9
-             ((5 . E)
-              ((3 . C) ((2 . B) ((1 . A) NIL NIL) NIL) ((4 . D) NIL NIL))
-              ((7 . G) ((6 . F) NIL NIL)
-               ((8 . H) NIL ((9 . I) NIL ((10 . J) NIL NIL))))))
-    1: (LOOKUP 9
-               ((7 . G) ((6 . F) NIL NIL)
-                ((8 . H) NIL ((9 . I) NIL ((10 . J) NIL NIL)))))
-      2: (LOOKUP 9 ((8 . H) NIL ((9 . I) NIL ((10 . J) NIL NIL))))
-        3: (LOOKUP 9 ((9 . I) NIL ((10 . J) NIL NIL)))
-        3: LOOKUP returned (9 . I)
-      2: LOOKUP returned (9 . I)
-    1: LOOKUP returned (9 . I)
-  0: LOOKUP returned (9 . I)
-(9 . I)
-
-* (untrace lookup rec-assoc)
-T
-```
-
-The tree structure saves us a bit of work in a situation like this. And, if we can arrange for our lookup tree to be balanced or almost balanced, we'll save *more* work the bigger our data-set becomes.
+Did you notice that `count-leaves` also works on a single atom, `dog`, and on `nil`?  Those are exactly the two cases that stop the recursion, and it's worth checking that a recursive function handles its simplest cases correctly before trusting it with anything bigger.
 
 ## Exercise 1.5.11
 
-**Tries**
+**Binary Trees**
 
-If we can pick keys so that they're not merely sortable, but also *decomposable*, we can save a bit more time and space by using Tries *(As an aside, "Tree" and "Trie" are pronounced the same way. This is doubly annoying because, as you'll see in a moment, a Trie is a kind of Tree. So you can't even disambiguate by saying things like "Trie, the data structure". You'll sometimes hear Tries referred to as "Prefix trees", which may or may not help the situation)*.
+A *binary search tree* keeps its elements in order as you add them, so you can find them again quickly.  Each node holds a value, a left subtree, and a right subtree.  Everything in the left subtree is smaller than the node's value, and everything in the right subtree is greater or equal.  To find a value, you start at the top and go left or right at each node, so you only ever look at one path through the tree.
 
-A Trie is a value and a (possibly empty) dictionary of key parts to Tries. Which can be represented as:
+In this exercise, a node is a list of three elements, `(value left right)`, and an empty tree is `nil`.  `tree-insert` returns a new tree with a value added, and `tree-member` checks whether a value is in a tree.  Both are recursive; Chapter 1.11 covers recursion in detail.
 
-```lisp
-* '(nil nil)
-(NIL NIL)
-
-* '(nil ((#\o nil ((#\n "activated; not off" ((#\e "the english name for the numeral 1" NIL)))))))
-(NIL
- ((#\o NIL
-   ((#\n "activated; not off"
-     ((#\e "the english name for the numeral 1")))))))
-
-* '(nil ((1 nil ((2 nil ((3 "ah ah ah." nil)))))))
-(NIL ((1 NIL ((2 NIL ((3 "ah ah ah." NIL)))))))
-
-* '(nil
-    ((this nil
-      ((sentence nil
-        ((is nil
-          ((a nil ((key "This sentence is a key" nil)))
-           (not nil ((a nil ((key "This sentence is NOT a key" nil)))))
-           (meaningless t nil)))))))))
-(NIL
- ((THIS NIL
-   ((SENTENCE NIL
-     ((IS NIL
-       ((A NIL ((KEY "This sentence is a key" NIL)))
-        (NOT NIL ((A NIL ((KEY "This sentence is NOT a key" NIL)))))
-        (MEANINGLESS T NIL)))))))))
-```
-
-Looking up a key in a Trie means taking the decomposed key, and looking up each key part level-wise.
+### In the REPL
 
 ```lisp
-* (defun trie-lookup (key-parts trie)
-    (if (null key-parts)
-        (first trie)
-        (let ((next (cdr (assoc (car key-parts) (second trie)))))
-	      (when next
-	        (trie-lookup (cdr key-parts) next)))))
-TRIE-LOOKUP
+(defun tree-insert (value tree)
+  (if (null tree)
+      (list value nil nil)
+      (let ((root (first tree)))
+        (if (< value root)
+            (list root (tree-insert value (second tree)) (third tree))
+            (list root (second tree) (tree-insert value (third tree)))))))
 
-* (defparameter *trie*
-    '(nil ((#\o nil ((#\n "activated; not off" ((#\e "the english name for the numeral 1" NIL))))))))
-*TRIE*
+(defun tree-member (value tree)
+  (if (null tree)
+      nil
+      (let ((root (first tree)))
+        (if (= value root)
+            t
+            (if (< value root)
+                (tree-member value (second tree))
+                (tree-member value (third tree)))))))
 
-* (trie-lookup '(#\o #\n) *trie*)
-"activated; not off"
+(defparameter *numbers* nil)
 
-* (trie-lookup '(#\o #\n #\e) *trie*)
-"the english name for the numeral 1"
+(setf *numbers* (tree-insert 5 *numbers*))
 
-* (trie-lookup '(#\o #\n #\e #\i #\r #\o #\s) *trie*)
-NIL
+(setf *numbers* (tree-insert 3 *numbers*))
 
-* (trie-lookup '(#\t #\w #\o) *trie*)
+(setf *numbers* (tree-insert 8 *numbers*))
+
+(setf *numbers* (tree-insert 1 *numbers*))
+
+(setf *numbers* (tree-insert 4 *numbers*))
+
+(tree-member 4 *numbers*)
+
+(tree-member 7 *numbers*)
+```
+
+### What You Should See
+
+```lisp
+* (defun tree-insert (value tree)
+    (if (null tree)
+        (list value nil nil)
+        (let ((root (first tree)))
+          (if (< value root)
+              (list root (tree-insert value (second tree)) (third tree))
+              (list root (second tree) (tree-insert value (third tree)))))))
+TREE-INSERT
+
+* (defun tree-member (value tree)
+    (if (null tree)
+        nil
+        (let ((root (first tree)))
+          (if (= value root)
+              t
+              (if (< value root)
+                  (tree-member value (second tree))
+                  (tree-member value (third tree)))))))
+TREE-MEMBER
+
+* (defparameter *numbers* nil)
+*NUMBERS*
+
+* (setf *numbers* (tree-insert 5 *numbers*))
+(5 NIL NIL)
+
+* (setf *numbers* (tree-insert 3 *numbers*))
+(5 (3 NIL NIL) NIL)
+
+* (setf *numbers* (tree-insert 8 *numbers*))
+(5 (3 NIL NIL) (8 NIL NIL))
+
+* (setf *numbers* (tree-insert 1 *numbers*))
+(5 (3 (1 NIL NIL) NIL) (8 NIL NIL))
+
+* (setf *numbers* (tree-insert 4 *numbers*))
+(5 (3 (1 NIL NIL) (4 NIL NIL)) (8 NIL NIL))
+
+* (tree-member 4 *numbers*)
+T
+
+* (tree-member 7 *numbers*)
 NIL
 ```
 
-The idea here is that any common prefixes among keys are collapsed, and that some extra data about a particular sequence is held as the `value`. The best casefor a lookup is a key that shares no prefix with anything in the Trie. The worst case is a key that shares a long prefix, since we need to traverse the entire prefix before discovering the absence.
+The first value, `5`, becomes the *root* of the tree, with two empty subtrees.  `3` is smaller than `5`, so it goes to the left; `8` is greater, so it goes to the right.  `1` is smaller than `5` and smaller than `3`, so it ends up to the left of `3`, and `4` ends up to its right.  After the five insertions, the tree looks like this:
+
+```mermaid
+flowchart TD
+    five["5"] --> three["3"]
+    five --> eight["8"]
+    three --> one["1"]
+    three --> four["4"]
+```
+
+`tree-member` follows the same path.  To find `4`, it goes left at `5` and right at `3`, and there it is.  To look for `7`, it goes right at `5`, then left at `8`, and finds an empty tree, so `7` isn't there---without ever looking at the left half of the tree.
+
+Notice that `tree-insert` doesn't change the old tree.  It builds new nodes along the path to the new value and shares everything else with the old tree, which is why you store the result back in `*numbers*` with `setf` each time.
 
 ## Exercise 1.5.12
 
-**More Tries**
+**More Binary Trees**
 
-So lets go explicit-interface-style on this problem.
+Because a binary search tree keeps its values in order, you can get them all back out in sorted order: first everything in the left subtree, then the node's own value, then everything in the right subtree.  This is called an *in-order traversal*.
 
-```lisp
-* (defun trie (val map)
-    (list val map))
-TRIE
+How fast a binary tree is depends on its *depth*---the length of the longest path from the root to a leaf---because that's how many nodes a lookup might have to visit.  This exercise uses `tree-insert` from the previous exercise, so if you're starting a fresh session, define it again first.
 
-* (defun empty-trie ()
-    (trie nil nil))
-EMPTY-TRIE
-
-* (empty-trie)
-(NIL NIL)
-
-* (defun trie-value (trie)
-    (first trie))
-TRIE-VALUE
-
-* (defun trie-table (trie)
-    (second trie))
-TRIE-TABLE
-
-* (defun trie-assoc (key-part trie)
-    (cdr (assoc key-part (trie-table trie))))
-TRIE-ASSOC
-
-* (defun trie-lookup (key-parts trie)
-    (if (null key-parts)
-        (trie-value trie)
-        (let ((next (trie-assoc (first key-parts) trie)))
-          (when next
-            (trie-lookup (rest key-parts) next)))))
-```
-
-Those are the basic getters. And nothing really fancy has been said yet. You can see why I'd leave them out for the initial pass based on their trivial nature. Insertion is less trivial to implement, but still conceptually simple.
+### In the REPL
 
 ```lisp
-* (defun trie-alist-insert (k trie alist)
-    (cons (cons k trie)
-	      (remove k alist :key #'car)))
-TRIE-ALIST-INSERT
+(defun list-to-tree (numbers tree)
+  (if (null numbers)
+      tree
+      (list-to-tree (rest numbers) (tree-insert (first numbers) tree))))
 
-* (defun trie-insert (key value trie)
-    (if key
-        (let* ((k (first key))
-               (next (trie-assoc k trie)))
-          (trie (trie-value trie)
-                (trie-alist-insert
-                 k
-                 (trie-insert
-                  (rest key) value
-                  (or next (trie nil nil)))
-                 (trie-table trie))))
-        (trie value (trie-table trie))))
-TRIE-INSERT
+(defun tree-to-list (tree)
+  (if (null tree)
+      nil
+      (append (tree-to-list (second tree))
+              (list (first tree))
+              (tree-to-list (third tree)))))
 
-* (trie-insert (coerce "once" 'list) "one time, and one time only" *trie*)
-(NIL
- ((#\o NIL
-   ((#\n "activated; not off"
-     ((#\c NIL ((#\e "one time, and one time only" NIL)))
-      (#\e "the english name for the numeral 1" NIL)))))))
+(defun tree-depth (tree)
+  (if (null tree)
+      0
+      (+ 1 (max (tree-depth (second tree))
+                (tree-depth (third tree))))))
+
+(list-to-tree '(5 3 8 1 4 9 2) nil)
+
+(tree-to-list (list-to-tree '(5 3 8 1 4 9 2) nil))
+
+(tree-depth (list-to-tree '(5 3 8 1 4 9 2) nil))
+
+(list-to-tree '(1 2 3 4 5) nil)
+
+(tree-depth (list-to-tree '(1 2 3 4 5) nil))
 ```
 
-In order to insert a new value, associated with a particular key, we traverse that keys' parts and either recur to the next level of the `trie` by looking up the current part, or freshly insert that part into the current `trie` table. If we run out of key to traverse, we insert the new value, replacing an existing one if necessary.
+### What You Should See
 
 ```lisp
-* *trie*
-(NIL
- ((#\o NIL
-   ((#\n "activated; not off"
-     ((#\e "the english name for the numeral 1" NIL)))))))
+* (defun list-to-tree (numbers tree)
+    (if (null numbers)
+        tree
+        (list-to-tree (rest numbers) (tree-insert (first numbers) tree))))
+LIST-TO-TREE
 
-* (trie-insert (coerce "on" 'list) "switched on" *trie*)
-(NIL
- ((#\o NIL
-   ((#\n "switched on"
-     ((#\e "the english name for the numeral 1" NIL)))))))
+* (defun tree-to-list (tree)
+    (if (null tree)
+        nil
+        (append (tree-to-list (second tree))
+                (list (first tree))
+                (tree-to-list (third tree)))))
+TREE-TO-LIST
+
+* (defun tree-depth (tree)
+    (if (null tree)
+        0
+        (+ 1 (max (tree-depth (second tree))
+                  (tree-depth (third tree))))))
+TREE-DEPTH
+
+* (list-to-tree '(5 3 8 1 4 9 2) nil)
+(5 (3 (1 NIL (2 NIL NIL)) (4 NIL NIL)) (8 NIL (9 NIL NIL)))
+
+* (tree-to-list (list-to-tree '(5 3 8 1 4 9 2) nil))
+(1 2 3 4 5 8 9)
+
+* (tree-depth (list-to-tree '(5 3 8 1 4 9 2) nil))
+4
+
+* (list-to-tree '(1 2 3 4 5) nil)
+(1 NIL (2 NIL (3 NIL (4 NIL (5 NIL NIL)))))
+
+* (tree-depth (list-to-tree '(1 2 3 4 5) nil))
+5
 ```
 
-Though of course, as always, we're not doing this replacement destructively.
+`list-to-tree` inserts each number from a list in turn, and `tree-to-list` performs an in-order traversal with `append`, which you met in Exercise 1.4.15.  The numbers went in as `5 3 8 1 4 9 2` and came out as `(1 2 3 4 5 8 9)`: building a binary tree and walking it in order is a way of sorting.  That tree has seven values but a depth of only 4.
 
-```lisp
-* *trie*
-(NIL
- ((#\o NIL
-   ((#\n "activated; not off"
-     ((#\e "the english name for the numeral 1" NIL)))))))
+Now look at the last two forms.  When the numbers go in already sorted, every new value is greater than everything before it, so each one goes to the right of the last, and the tree grows into a single long branch:
+
+```mermaid
+flowchart TD
+    one["1"] --> two["2"] --> three["3"] --> four["4"] --> five["5"]
 ```
 
-Now, lets do the same comparison we did earlier in the Trees section.
-
-```
-* (defun rec-string-assoc (key alist)
-	(cond ((null alist) nil)
-          ((string= key (caar alist)) (car alist))
-          (t (rec-string-assoc key (cdr alist)))))
-
-* (defparameter *alist*
-    '(("p" . "the 16th letter of the English alphabet")
-      ("pea" . "the small spherical seed or the seed-pod of the pod fruit Pisum sativum")
-      ("peanut" . "a plant species in the legume family")
-      ("peanuts" . "plural of peanut; syndicated comic strip started in 1950")
-      ("peanut butter" . "a creamy delight commonly used in sandwiches")
-      ("on" . "activated; not off")
-      ("one" . "the English name for the numeral 1")
-      ("ones" . "plural of 'one'")
-      ("once" . "one time, and one time only")))
-
-* (defparameter *trie*
-    (reduce
-	 (lambda (memo pair)
-       (trie-insert
-        (coerce (car pair) 'list)
-        (cdr pair)
-        memo))
-     *alist* :initial-value (empty-trie)))
-*TRIE*
-
-* (trace rec-string-assoc trie-lookup)
-(REC-STRING-ASSOC TRIE-LOOKUP)
-
-* (trie-lookup (coerce "once" 'list) *trie*)
-  0: (TRIE-LOOKUP (#\o #\n #\c #\e)
-                  (NIL
-                   ((#\o NIL
-                     ((#\n "activated; not off"
-                       ((#\c NIL ((#\e "one time, and one time only" NIL)))
-                        (#\e "the English name for the numeral 1"
-                         ((#\s "plural of 'one'" NIL)))))))
-                    (#\p "the 16th letter of the English alphabet"
-                     ((#\e NIL
-                       ((#\a
-                         "the small spherical seed or the seed-pod of the pod fruit Pisum sativum"
-                         ((#\n NIL
-                           ((#\u NIL
-                             ((#\t "a plant species in the legume family"
-                               ((#\  NIL
-                                 ((#\b NIL
-                                   ((#\u NIL
-                                     ((#\t NIL
-                                       ((#\t NIL
-                                         ((#\e NIL
-                                           ((#\r
-                                             "a creamy delight commonly used in sandwiches"
-                                             NIL)))))))))))))
-                                (#\s
-                                 "plural of peanut; syndicated comic strip started in 1950"
-                                 NIL))))))))))))))))
-    1: (TRIE-LOOKUP (#\n #\c #\e)
-                    (NIL
-                     ((#\n "activated; not off"
-                       ((#\c NIL ((#\e "one time, and one time only" NIL)))
-                        (#\e "the English name for the numeral 1"
-                         ((#\s "plural of 'one'" NIL))))))))
-      2: (TRIE-LOOKUP (#\c #\e)
-                      ("activated; not off"
-                       ((#\c NIL ((#\e "one time, and one time only" NIL)))
-                        (#\e "the English name for the numeral 1"
-                         ((#\s "plural of 'one'" NIL))))))
-        3: (TRIE-LOOKUP (#\e) (NIL ((#\e "one time, and one time only" NIL))))
-          4: (TRIE-LOOKUP NIL ("one time, and one time only" NIL))
-          4: TRIE-LOOKUP returned "one time, and one time only"
-        3: TRIE-LOOKUP returned "one time, and one time only"
-      2: TRIE-LOOKUP returned "one time, and one time only"
-    1: TRIE-LOOKUP returned "one time, and one time only"
-  0: TRIE-LOOKUP returned "one time, and one time only"
-"one time, and one time only"
-
-* (rec-string-assoc "once" *alist*)
-  0: (REC-STRING-ASSOC "once"
-                       (("p" . "the 16th letter of the English alphabet")
-                        ("pea"
-                         . "the small spherical seed or the seed-pod of the pod fruit Pisum sativum")
-                        ("peanut" . "a plant species in the legume family")
-                        ("peanuts"
-                         . "plural of peanut; syndicated comic strip started in 1950")
-                        ("peanut butter"
-                         . "a creamy delight commonly used in sandwiches")
-                        ("on" . "activated; not off")
-                        ("one" . "the English name for the numeral 1")
-                        ("ones" . "plural of 'one'")
-                        ("once" . "one time, and one time only")))
-    1: (REC-STRING-ASSOC "once"
-                         (("pea"
-                           . "the small spherical seed or the seed-pod of the pod fruit Pisum sativum")
-                          ("peanut" . "a plant species in the legume family")
-                          ("peanuts"
-                           . "plural of peanut; syndicated comic strip started in 1950")
-                          ("peanut butter"
-                           . "a creamy delight commonly used in sandwiches")
-                          ("on" . "activated; not off")
-                          ("one" . "the English name for the numeral 1")
-                          ("ones" . "plural of 'one'")
-                          ("once" . "one time, and one time only")))
-      2: (REC-STRING-ASSOC "once"
-                           (("peanut" . "a plant species in the legume family")
-                            ("peanuts"
-                             . "plural of peanut; syndicated comic strip started in 1950")
-                            ("peanut butter"
-                             . "a creamy delight commonly used in sandwiches")
-                            ("on" . "activated; not off")
-                            ("one" . "the English name for the numeral 1")
-                            ("ones" . "plural of 'one'")
-                            ("once" . "one time, and one time only")))
-        3: (REC-STRING-ASSOC "once"
-                             (("peanuts"
-                               . "plural of peanut; syndicated comic strip started in 1950")
-                              ("peanut butter"
-                               . "a creamy delight commonly used in sandwiches")
-                              ("on" . "activated; not off")
-                              ("one" . "the English name for the numeral 1")
-                              ("ones" . "plural of 'one'")
-                              ("once" . "one time, and one time only")))
-          4: (REC-STRING-ASSOC "once"
-                               (("peanut butter"
-                                 . "a creamy delight commonly used in sandwiches")
-                                ("on" . "activated; not off")
-                                ("one" . "the English name for the numeral 1")
-                                ("ones" . "plural of 'one'")
-                                ("once" . "one time, and one time only")))
-            5: (REC-STRING-ASSOC "once"
-                                 (("on" . "activated; not off")
-                                  ("one"
-                                   . "the English name for the numeral 1")
-                                  ("ones" . "plural of 'one'")
-                                  ("once" . "one time, and one time only")))
-              6: (REC-STRING-ASSOC "once"
-                                   (("one"
-                                     . "the English name for the numeral 1")
-                                    ("ones" . "plural of 'one'")
-                                    ("once" . "one time, and one time only")))
-                7: (REC-STRING-ASSOC "once"
-                                     (("ones" . "plural of 'one'")
-                                      ("once" . "one time, and one time only")))
-                  8: (REC-STRING-ASSOC "once"
-                                       (("once"
-                                         . "one time, and one time only")))
-                  8: REC-STRING-ASSOC returned
-                       ("once" . "one time, and one time only")
-                7: REC-STRING-ASSOC returned
-                     ("once" . "one time, and one time only")
-              6: REC-STRING-ASSOC returned
-                   ("once" . "one time, and one time only")
-            5: REC-STRING-ASSOC returned
-                 ("once" . "one time, and one time only")
-          4: REC-STRING-ASSOC returned ("once" . "one time, and one time only")
-        3: REC-STRING-ASSOC returned ("once" . "one time, and one time only")
-      2: REC-STRING-ASSOC returned ("once" . "one time, and one time only")
-    1: REC-STRING-ASSOC returned ("once" . "one time, and one time only")
-  0: REC-STRING-ASSOC returned ("once" . "one time, and one time only")
-("once" . "one time, and one time only")
-
-* (untrace rec-string-assoc trie-lookup)
-T
-```
-
-As you can see, we've got a similar situation here. When using a Trie to store our keys, we can essentially ignore groups of values for the purposes of doing a lookup. Which lets us do lookups in much better than linear time.
+Its depth is 5, the same as its length---a lookup in this tree is no faster than walking a list.  The order you insert values in matters, and real programs use *balanced* trees that rearrange themselves to stay shallow.  Those are beyond the scope of this chapter, but now you know why they exist.
 
 ## Exercise 1.5.13
 
-**Even More Tries**
+**Trees as Code**
 
-Completely apart from basic lookup performance, which is good but not all-important, Tries let us compute completions fairly cheaply. In the definition of `trie-lookup` we've already seen, walking the trie is conflated with getting a particular value out...
+You learned in Chapter 1.4 that Lisp code is made of lists---and since code is full of nested lists, every piece of Lisp code is a tree.  That means everything you have learned about trees in this chapter works on code too.  You can build a piece of code as data, rewrite it with `subst` or `sublis`, and then run it with `eval`, which you met in Exercise 1.3.2.
 
-```lisp
-(defun trie-lookup (key-parts trie)
-  (if (null key-parts)
-      (trie-value trie)
-      (let ((next (trie-assoc (first key-parts) trie)))
-	(when next
-	  (trie-lookup (rest key-parts) next)))))
+Here is the formula used in this exercise, drawn as a tree:
+
+```mermaid
+flowchart TD
+    plus["+"] --> times1["*"]
+    plus --> times2["*"]
+    plus --> one["1"]
+    times1 --> x1["x"]
+    times1 --> x2["x"]
+    times2 --> two["2"]
+    times2 --> x3["x"]
 ```
 
-...but it doesn't have to be.
+### In the REPL
 
 ```lisp
-* (defun trie-walk (key-parts trie)
-    (if (null key-parts)
-        trie
-        (let ((next (trie-assoc (first key-parts) trie)))
-	      (when next
-	        (trie-walk (rest key-parts) next)))))
-TRIE-WALK
+(defparameter *formula* '(+ (* x x) (* 2 x) 1))
 
-* (trie-walk (coerce "on" 'list) *trie*)
-("activated; not off"
- ((#\c NIL ((#\e "one time, and one time only" NIL)))
-  (#\e "the English name for the numeral 1" ((#\s "plural of 'one'" NIL)))))
+(subst 3 'x *formula*)
 
-* (defun trie-lookup (key-parts trie)
-    (trie-value (trie-walk key-parts trie)))
-TRIE-LOOKUP
+(eval (subst 3 'x *formula*))
+
+(eval (subst 10 'x *formula*))
+
+(sublis '((x . 2) (+ . *)) *formula*)
+
+(eval (sublis '((x . 2) (+ . *)) *formula*))
+
+(eval *formula*)
 ```
 
-With a definition of `trie-walk` so decoupled, we can now do the pre-order traversal and come out with a list of contained keys that start with the components we pass in.
+### What You Should See
 
 ```lisp
-* (defun trie-completions (key-parts trie)
-    (labels ((recur (path trie)
-               (let ((rest (loop for (k . sub-trie) in (trie-table trie)
-                              append (recur (append path (list k)) sub-trie)) ))
-                 (if (trie-value trie)
-                     (cons path rest)
-                     rest))))
-      (recur key-parts (trie-walk key-parts trie))))
-TRIE-COMPLETIONS
+* (defparameter *formula* '(+ (* x x) (* 2 x) 1))
+*FORMULA*
 
-* (trie-completions (coerce "on" 'list) *trie*)
-((#\o #\n) (#\o #\n #\c #\e) (#\o #\n #\e) (#\o #\n #\e #\s))
+* (subst 3 'x *formula*)
+(+ (* 3 3) (* 2 3) 1)
+
+* (eval (subst 3 'x *formula*))
+16
+
+* (eval (subst 10 'x *formula*))
+121
+
+* (sublis '((x . 2) (+ . *)) *formula*)
+(* (* 2 2) (* 2 2) 1)
+
+* (eval (sublis '((x . 2) (+ . *)) *formula*))
+16
+
+* (eval *formula*)
+;; Error (UNBOUND-VARIABLE): The variable X is unbound.
 ```
 
-There are a couple of other ways we can vary Trie implementations. Firstly, we can change the representation of our `trie-map`. In all of the above examples, they're `alist`s, but that's not a requirement. It might be reasonable to make them `hash-table`s, or objects, or Trees, or even sub-Tries depending on our situation. Secondly, except for a few brief examples back in exercise 1.5.11, we've been dealing with Tries whose keys are strings and decompose into characters. Other options are possible; for example the top level might be a phrase that decomposes into words, or numbers that decompose into bits.
+`*formula*` is quoted, so it's just data: a tree of symbols and numbers that happens to look like code.  `subst` replaces every `x` in the tree with `3`, producing `(+ (* 3 3) (* 2 3) 1)`, and `eval` runs it as code, giving `16`.  Substituting `10` instead gives `121`.
 
-We won't be investigating any of the variations at the moment though; that might happen in later chapters.
+`sublis` rewrites more than just values.  Replacing the symbol `+` with `*` changes the *operation*, turning a sum into a product, and `eval` happily runs the result.
+
+The last form is a counterexample.  Evaluating `*formula*` without substituting anything means evaluating the symbol `x`, which has no value, so you get an `UNBOUND-VARIABLE` error.  The formula only makes sense as code once every `x` has been replaced.
+
+Writing code that writes code is one of the things Lisp does best, and you will do much more of it when you learn about macros later in the book.  But remember the warning from Exercise 1.3.2: never `eval` code built from input you don't trust.
 
 ## Exercise 1.5.14
 
-**Hash Tables**
+**Graphs**
 
-Hash Tables are the standard constant-time lookup structure you're familiar with from other languages.
+A tree only lets each node be reached from one parent.  A *graph* is more general: any node can be connected to any other.  A common way to represent a graph in Lisp is as an alist, where each entry's key is a node and the rest of the entry is the list of nodes it connects to, called its *neighbours*.  In a *directed* graph, each connection only goes one way, like flights from one city to another.
 
-```lisp
-* (make-hash-table)
-#<HASH-TABLE :TEST EQL :COUNT 0 {1003F59933}>
+This exercise uses a small graph of flights:
+
+```mermaid
+flowchart LR
+    toronto["Toronto"] --> montreal["Montreal"]
+    toronto --> vancouver["Vancouver"]
+    montreal --> halifax["Halifax"]
+    vancouver --> calgary["Calgary"]
 ```
 
-Unlike the other table structures we've taken a look at, there isn't really a non-destructive way to interact with a Hash Table. If you want to insert keys, you mutate the argument. You *could* copy the table out manually and add your new key to the copy, but that makes insertion take linear time. And you still have to do it manually; you don't get it for free the way you might with a Trie or `alist`.
+The graph is built with `copy-tree`, so that it can be changed safely in the next exercise.
+
+### In the REPL
 
 ```lisp
-* (let ((hash (make-hash-table)))
-    (setf (gethash 'a hash) 1
-	      (gethash 'b hash) 2
-	      (gethash 'c hash) 3)
-    hash)
-#<HASH-TABLE :TEST EQL :COUNT 3 {1004099983}>
+(defparameter *flights*
+  (copy-tree '((toronto montreal vancouver)
+               (montreal halifax)
+               (vancouver calgary)
+               (calgary)
+               (halifax))))
 
-* (let ((hash (make-hash-table)))
-    (setf (gethash 'a hash) 1
-	      (gethash 'b hash) 2
-	      (gethash 'c hash) 3)
-    (gethash 'b hash))
-2
-T
+(defun neighbours (node graph)
+  (cdr (assoc node graph)))
+
+(neighbours 'toronto *flights*)
+
+(neighbours 'halifax *flights*)
+
+(neighbours 'winnipeg *flights*)
+
+(assoc 'halifax *flights*)
+
+(assoc 'winnipeg *flights*)
+
+(member 'vancouver (neighbours 'toronto *flights*))
+
+(member 'toronto (neighbours 'vancouver *flights*))
 ```
 
-There's no functional way to remove keys from hash tables either, other than the mentioned table-copying approach. Removing a key mutates the argument.
+### What You Should See
 
 ```lisp
-* (let ((hash (make-hash-table)))
-    (setf (gethash 'a hash) 1
-          (gethash 'b hash) 2
-		  (gethash 'c hash) 3)
-    (remhash 'b hash)
-    hash)
-#<HASH-TABLE :TEST EQL :COUNT 2 {100758CFB3}>
-```
+* (defparameter *flights*
+    (copy-tree '((toronto montreal vancouver)
+                 (montreal halifax)
+                 (vancouver calgary)
+                 (calgary)
+                 (halifax))))
+*FLIGHTS*
 
-There's a few different ways of iterating over a Hash Table, depending on specifically what you're up to. If you're looking to make some destructive changes, or maybe just print pairs, there's `maphash`.
+* (defun neighbours (node graph)
+    (cdr (assoc node graph)))
+NEIGHBOURS
 
-```lisp
-* (let ((hash (make-hash-table)))
-    (setf (gethash 'a hash) 1
-          (gethash 'b hash) 2
-		  (gethash 'c hash) 3)
-    (maphash (lambda (k v) (format t "~a -> ~a~%" k v)) hash))
-A -> 1
-B -> 2
-C -> 3
+* (neighbours 'toronto *flights*)
+(MONTREAL VANCOUVER)
+
+* (neighbours 'halifax *flights*)
+NIL
+
+* (neighbours 'winnipeg *flights*)
+NIL
+
+* (assoc 'halifax *flights*)
+(HALIFAX)
+
+* (assoc 'winnipeg *flights*)
+NIL
+
+* (member 'vancouver (neighbours 'toronto *flights*))
+(VANCOUVER)
+
+* (member 'toronto (neighbours 'vancouver *flights*))
 NIL
 ```
 
-Note that `maphash` doesn't collect results, so you couldn't convert a Hash Table to an `alist` by calling it with `cons`.
+Each entry in `*flights*` is a proper list like `(TORONTO MONTREAL VANCOUVER)`, so `neighbours` takes the `cdr` of the entry `assoc` finds: everywhere you can fly from Toronto directly.
 
-```lisp
-* (let ((hash (make-hash-table)))
-    (setf (gethash 'a hash) 1
-          (gethash 'b hash) 2
-		  (gethash 'c hash) 3)
-    (maphash #'cons hash))
-NIL
-```
+`neighbours` returns `NIL` for both Halifax and Winnipeg, but for different reasons: Halifax is in the graph and has no flights out, while Winnipeg isn't in the graph at all.  As you saw in Exercise 1.5.5, `assoc` tells them apart, returning the entry `(HALIFAX)` for one and `NIL` for the other.
 
-If you wanted that, you'd either need to use some functions from [`alexandria`](TODO link to alexandria chapter), or a specific piece of [`loop`](TODO link to the loop section (assuming there is one))...
-
-```lisp
-* (let ((hash (make-hash-table)))
-    (setf (gethash 'a hash) 1
-          (gethash 'b hash) 2
-		  (gethash 'c hash) 3)
-    (loop for k being the hash-keys of hash
-       for v being the hash-values of hash
-       collect (cons k v)))
-((A . 1) (B . 2) (C . 3))
-```
-
-... or you'd set up your own accumulator explicitly.
-
-```lisp
-* (let ((hash (make-hash-table))
-        (acc nil))
-    (setf (gethash 'a hash) 1
-          (gethash 'b hash) 2
-		  (gethash 'c hash) 3)
-    (maphash (lambda (k v) (push (cons k v) acc)) hash)
-    acc)
-((C . 3) (B . 2) (A . 1))
-```
+`member` checks for a direct flight.  There's one from Toronto to Vancouver, but not the other way: in a directed graph, a connection from A to B says nothing about a connection from B to A.
 
 ## Exercise 1.5.15
 
-**Object Reference**
+**Paths Through Graphs**
 
-Speaking of Objects, there are two constructs in Common Lisp that give you some behaviors you might expect from them; `class`es and `struct`s. This exercise won't be a complete treatment, but will show you the basics.
+To find out whether you can get from one node to another, possibly with stops along the way, you need to search the graph.  A *depth-first search* tries the first neighbour, and everything reachable from it, before trying the next neighbour.
 
-```lisp
-* (defclass foo ()
-    ((a :initform 1)
-     (b :initform 2)
-     (c :initform 3)))
-#<STANDARD-CLASS FOO>
+`find-path` below returns a list of the nodes on a path from one node to another, or `NIL` if there isn't one.  It uses a helper function, `find-path-via`, to try each neighbour in turn, and the two functions call each other.  Chapter 1.11 has much more to say about functions that call each other like this.  This exercise uses `*flights*` and `neighbours` from the last exercise, so if you're starting a fresh session, define them again first.
 
-* (make-instance 'foo)
-#<FOO {10058567E3}>
-
-* (slot-value (make-instance 'foo) 'a)
-1
-
-* (slot-value (make-instance 'foo) 'c)
-3
-```
-
-Instead of using `slot-value`, it's possible to define reader and accessor functions for individual slots.
+### In the REPL
 
 ```lisp
-* (defclass bar ()
-	   ((a :initform 1 :reader a)
-	    (b :initform 2 :accessor b)
-	    (c :initform 3)))
-#<STANDARD-CLASS BAR>
+(defun find-path (from to graph)
+  (if (eq from to)
+      (list to)
+      (find-path-via (neighbours from graph) from to graph)))
 
-* (a (make-instance 'bar))
-1
+(defun find-path-via (options from to graph)
+  (if (null options)
+      nil
+      (let ((rest-of-path (find-path (first options) to graph)))
+        (if rest-of-path
+            (cons from rest-of-path)
+            (find-path-via (rest options) from to graph)))))
 
-* (b (make-instance 'bar))
-2
+(find-path 'toronto 'halifax *flights*)
+
+(find-path 'toronto 'calgary *flights*)
+
+(find-path 'halifax 'toronto *flights*)
+
+(push 'toronto (cdr (assoc 'calgary *flights*)))
+
+(find-path 'vancouver 'halifax *flights*)
 ```
 
-A `reader` is basically just a getter function. You can't set its value directly.
+### What You Should See
 
 ```lisp
-* (defparameter *instance* (make-instance 'bar))
-*INSTANCE*
+* (defun find-path (from to graph)
+    (if (eq from to)
+        (list to)
+        (find-path-via (neighbours from graph) from to graph)))
+; in: DEFUN FIND-PATH
+;     (FIND-PATH-VIA (NEIGHBOURS FROM GRAPH) FROM TO GRAPH)
+; 
+; caught STYLE-WARNING:
+;   undefined function: COMMON-LISP-USER::FIND-PATH-VIA
+; 
+; compilation unit finished
+;   Undefined function:
+;     FIND-PATH-VIA
+;   caught 1 STYLE-WARNING condition
+FIND-PATH
 
-* *instance*
-#<BAR {1005F806E3}>
+* (defun find-path-via (options from to graph)
+    (if (null options)
+        nil
+        (let ((rest-of-path (find-path (first options) to graph)))
+          (if rest-of-path
+              (cons from rest-of-path)
+              (find-path-via (rest options) from to graph)))))
+FIND-PATH-VIA
 
-* (a *instance*)
-1
+* (find-path 'toronto 'halifax *flights*)
+(TORONTO MONTREAL HALIFAX)
 
-* (setf (a *instance*) 32)
- Evaluation aborted on #<UNDEFINED-FUNCTION (SETF A) {1005DCB833}>.
+* (find-path 'toronto 'calgary *flights*)
+(TORONTO VANCOUVER CALGARY)
+
+* (find-path 'halifax 'toronto *flights*)
+NIL
+
+* (push 'toronto (cdr (assoc 'calgary *flights*)))
+(TORONTO)
+
+* (find-path 'vancouver 'halifax *flights*)
+(VANCOUVER CALGARY TORONTO MONTREAL HALIFAX)
 ```
 
-An `accessor` on the other hand, is both a getter and a setter. So you can both read and assign through the interface it sets up.
+To get from Toronto to Halifax, `find-path` tries Toronto's first neighbour, Montreal, and finds Halifax from there.  To get to Calgary, the Montreal branch leads nowhere, so it backs up and tries Vancouver instead.  There's no way to get from Halifax to Toronto, because Halifax has no flights out, so the result is `NIL`.
 
-```lisp
-* (b *instance*)
-2
+Next, the `push` adds a flight from Calgary back to Toronto, which creates a *cycle*: Toronto, Vancouver, Calgary, and back to Toronto.  `find-path` still finds a path from Vancouver to Halifax, by going all the way round through Toronto and Montreal.
 
-* (setf (b *instance*) 32)
-32
-
-* (b *instance*)
-32
-```
-
-This isn't the same as setting public or private methods though. Even if you don't expose an accessor, it's possible to set a slots' value using the `slot-value` function.
-
-```lisp
-* (setf (slot-value *instance* 'a) 16)
-16
-
-* (a *instance*)
-16
-```
-
-Unlike the key--value constructs we've seen so far, there isn't an easy and portable (across Common Lisp implementations) way to iterate over keys and values. If you want that, you're stuck doing something a touch hacky. In real life, it would be *a bit* less hacky (see [here](https://github.com/Inaimathi/cl-mop/blob/master/package.lisp) for what you'd really do), but we haven't covered packages yet.
-
-```lisp
-* (defun class-slots (class)
-    #+openmcl-native-threads (ccl:class-slots class)
-    #+cmu (pcl:class-slots class)
-    #+sbcl (sb-pcl:class-slots class)
-    #+lispworks (hcl:class-slots class)
-    #+allegro (mop:class-slots class)
-    #+clisp (clos:class-slots class))
-CLASS-SLOTS
-
-* (defun slot-definition-name (slot)
-    #+openmcl-native-threads (ccl:slot-definition-name slot)
-    #+cmu (pcl:slot-definition-name slot)
-    #+sbcl (sb-pcl:slot-definition-name slot)
-    #+lispworks (hcl:slot-definition-name slot)
-    #+allegro (mop:slot-definition-name slot)
-    #+clisp (clos:slot-definition-name slot))
-
-* (defun map-slots (fn instance)
-    (loop for slot in (class-slots (class-of instance))
-       for slot-name = (slot-definition-name slot)
-       collect (when (slot-boundp instance slot-name)
-	             (funcall fn slot-name (slot-value instance slot-name)))))
-MAP-SLOTS
-
-* (map-slots (lambda (k v) (list k v)) *instance*)
-((A 16) (B 32) (C 3))
-```
+But now try `(find-path 'vancouver 'winnipeg *flights*)` yourself.  Winnipeg isn't reachable, so `find-path` keeps searching---round the cycle, and round again, forever.  Each time round, it calls itself more deeply, until your Lisp runs out of room to keep track of all the calls; SBCL reports that its *control stack* is exhausted, and drops you into the debugger.  The transcript of that would fill pages, so it isn't shown here.  Choose `ABORT` to recover, and read on: the next exercise shows how to guard against cycles.
 
 ## Exercise 1.5.16
 
 **Acyclic Graphs**
 
+A *directed acyclic graph*, or DAG, is a directed graph with no cycles.  DAGs turn up whenever things depend on other things: the steps of a recipe, the order you should take courses in, or the order a program's files need to be loaded in---which is exactly what ASDF does with Lisp systems, as you'll see in Chapter 1.13.
+
+In this exercise, each step of a recipe lists the steps that must be done before it.  `task-order` returns all the steps needed for a task, prerequisites first.  `visit` keeps two lists as it goes: `done`, the steps already put in order, so that no step is repeated; and `path`, the steps it is in the middle of visiting, so that it can detect a cycle and signal an error instead of searching forever.
+
+```mermaid
+flowchart BT
+    gather["gather"] --> measure["measure"] --> mix["mix"] --> bake["bake"] --> serve["serve"]
+    gather --> preheat["preheat"] --> bake
+```
+
+### In the REPL
+
+```lisp
+(defparameter *recipe*
+  (copy-tree '((serve bake)
+               (bake mix preheat)
+               (mix measure)
+               (measure gather)
+               (preheat gather)
+               (gather))))
+
+(defun visit (task graph done path)
+  (if (member task path)
+      (error "~A depends on itself." task)
+      (if (member task done)
+          done
+          (cons task (visit-all (neighbours task graph) graph done (cons task path))))))
+
+(defun visit-all (tasks graph done path)
+  (if (null tasks)
+      done
+      (visit-all (rest tasks) graph (visit (first tasks) graph done path) path)))
+
+(defun task-order (task graph)
+  (reverse (visit task graph nil nil)))
+
+(task-order 'serve *recipe*)
+
+(task-order 'preheat *recipe*)
+
+(push 'serve (cdr (assoc 'gather *recipe*)))
+
+(task-order 'serve *recipe*)
+```
+
+### What You Should See
+
+```lisp
+* (defparameter *recipe*
+    (copy-tree '((serve bake)
+                 (bake mix preheat)
+                 (mix measure)
+                 (measure gather)
+                 (preheat gather)
+                 (gather))))
+*RECIPE*
+
+* (defun visit (task graph done path)
+    (if (member task path)
+        (error "~A depends on itself." task)
+        (if (member task done)
+            done
+            (cons task (visit-all (neighbours task graph) graph done (cons task path))))))
+; in: DEFUN VISIT
+;     (VISIT-ALL (NEIGHBOURS TASK GRAPH) GRAPH DONE (CONS TASK PATH))
+; 
+; caught STYLE-WARNING:
+;   undefined function: COMMON-LISP-USER::VISIT-ALL
+; 
+; compilation unit finished
+;   Undefined function:
+;     VISIT-ALL
+;   caught 1 STYLE-WARNING condition
+VISIT
+
+* (defun visit-all (tasks graph done path)
+    (if (null tasks)
+        done
+        (visit-all (rest tasks) graph (visit (first tasks) graph done path) path)))
+VISIT-ALL
+
+* (defun task-order (task graph)
+    (reverse (visit task graph nil nil)))
+TASK-ORDER
+
+* (task-order 'serve *recipe*)
+(GATHER MEASURE MIX PREHEAT BAKE SERVE)
+
+* (task-order 'preheat *recipe*)
+(GATHER PREHEAT)
+
+* (push 'serve (cdr (assoc 'gather *recipe*)))
+(SERVE)
+
+* (task-order 'serve *recipe*)
+;; Error (SIMPLE-ERROR): SERVE depends on itself.
+```
+
+To serve, you need to bake; to bake, you need to mix and to preheat; and both of those depend on gathering your ingredients.  `task-order` returns `(GATHER MEASURE MIX PREHEAT BAKE SERVE)`: every step after the steps it depends on, and `gather` only once, even though two different steps need it.  That's the `done` list at work.  Asking for just `preheat` returns only the steps it needs.
+
+Then the `push` makes `gather` depend on `serve`, which creates a cycle---you can't serve before you've gathered your ingredients.  This time, `visit` finds `serve` in its `path`, the list of steps it's in the middle of visiting, and signals an error that explains the problem, instead of exhausting the stack like `find-path` did in the last exercise.  Detecting the mistake and saying so clearly is far kinder to whoever has to fix it.
+
+## Extra Credit Exercise 1.5.17
+
+**Tries**
+
+A *trie*, or *prefix tree*, stores a set of words by sharing their common beginnings.  Each level of the trie is an alist keyed by characters, so the words "car", "cart", and "cat" all share the branch for `#\c` and then `#\a`.  A special key, `:end`, marks the places where a whole word ends.
+
+Tries are very good at a question that's hard to answer with an ordinary list: is there any word that *starts with* these letters?  That's exactly what you need to offer completions as a user types, which ties together the input handling of Chapter 1.3 with the lookup lists and trees of this chapter.
+
+This exercise is longer than the others, and its functions are all recursive.  Type them in carefully; Chapter 1.11 will explain the techniques behind them in detail.  `coerce` turns a string into a list of characters, as you saw in Exercise 1.2.4.
+
+### In the REPL
+
+```lisp
+(defun trie-add (chars trie)
+  (if (null chars)
+      (if (assoc :end trie) trie (acons :end t trie))
+      (let ((branch (assoc (first chars) trie)))
+        (acons (first chars)
+               (trie-add (rest chars) (cdr branch))
+               (remove (first chars) trie :key #'car)))))
+
+(defun trie-insert (word trie)
+  (trie-add (coerce word 'list) trie))
+
+(defun trie-find (chars trie)
+  (if (null chars)
+      trie
+      (let ((branch (assoc (first chars) trie)))
+        (if branch
+            (trie-find (rest chars) (cdr branch))
+            nil))))
+
+(defun word-p (word trie)
+  (if (assoc :end (trie-find (coerce word 'list) trie)) t nil))
+
+(defun prefix-p (prefix trie)
+  (if (trie-find (coerce prefix 'list) trie) t nil))
+
+(defparameter *words* nil)
+
+(setf *words* (trie-insert "car" *words*))
+
+(setf *words* (trie-insert "cat" *words*))
+
+(setf *words* (trie-insert "cart" *words*))
+
+(word-p "car" *words*)
+
+(word-p "cart" *words*)
+
+(word-p "ca" *words*)
+
+(prefix-p "ca" *words*)
+
+(prefix-p "dog" *words*)
+```
+
+### What You Should See
+
+```lisp
+* (defun trie-add (chars trie)
+    (if (null chars)
+        (if (assoc :end trie) trie (acons :end t trie))
+        (let ((branch (assoc (first chars) trie)))
+          (acons (first chars)
+                 (trie-add (rest chars) (cdr branch))
+                 (remove (first chars) trie :key #'car)))))
+TRIE-ADD
+
+* (defun trie-insert (word trie)
+    (trie-add (coerce word 'list) trie))
+TRIE-INSERT
+
+* (defun trie-find (chars trie)
+    (if (null chars)
+        trie
+        (let ((branch (assoc (first chars) trie)))
+          (if branch
+              (trie-find (rest chars) (cdr branch))
+              nil))))
+TRIE-FIND
+
+* (defun word-p (word trie)
+    (if (assoc :end (trie-find (coerce word 'list) trie)) t nil))
+WORD-P
+
+* (defun prefix-p (prefix trie)
+    (if (trie-find (coerce prefix 'list) trie) t nil))
+PREFIX-P
+
+* (defparameter *words* nil)
+*WORDS*
+
+* (setf *words* (trie-insert "car" *words*))
+((#\c (#\a (#\r (:END . T)))))
+
+* (setf *words* (trie-insert "cat" *words*))
+((#\c (#\a (#\t (:END . T)) (#\r (:END . T)))))
+
+* (setf *words* (trie-insert "cart" *words*))
+((#\c (#\a (#\r (#\t (:END . T)) (:END . T)) (#\t (:END . T)))))
+
+* (word-p "car" *words*)
+T
+
+* (word-p "cart" *words*)
+T
+
+* (word-p "ca" *words*)
+NIL
+
+* (prefix-p "ca" *words*)
+T
+
+* (prefix-p "dog" *words*)
+NIL
+```
+
+After inserting "car", the trie is a chain of nested alists, one level per character, ending in `(:END . T)`.  Inserting "cat" shares the `#\c` and `#\a` levels and adds a new branch for `#\t`.  Inserting "cart" extends the `#\r` branch, which now holds both an `:end` marker, because "car" is a word, and a branch for `#\t`.  Drawn as a tree, with `•` marking the end of a word, it looks like this:
+
+```mermaid
+flowchart TD
+    root(["*words*"]) --> c["c"] --> a["a"]
+    a --> r["r •"] --> t1["t •"]
+    a --> t2["t •"]
+```
+
+`word-p` follows the characters of a word down the trie and checks for an `:end` marker where they run out.  "car" and "cart" are words, but "ca" isn't, because there's no marker after the `#\a`.  `prefix-p` only checks that the path exists, so "ca" is a prefix even though it isn't a word, while "dog" isn't in the trie at all.
+
+As an extra challenge, try writing a function that returns every word in the trie that starts with a given prefix---the heart of an autocompletion feature.
+
 <ul class="pager">
-  <li class="previous"><a href="/book/1-04-0-lists/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-04-20-more-quoting/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-06-0-math/">Next &raquo;</a><li>
 </ul>

@@ -51,6 +51,13 @@
       3bmd-tables:*tables* t
       3bmd-code-blocks:*code-blocks-default-colorize* :common-lisp)
 
+;; Render ```mermaid code blocks as <pre class="mermaid"> so that Mermaid.js
+;; (loaded in the llthw-page template) can draw them as diagrams in the browser.
+(defmethod 3bmd-code-blocks:render-code-block :around (renderer stream lang params code)
+  (if (and lang (string-equal lang "mermaid"))
+      (format stream "~&<pre class=\"mermaid\">~A</pre>" (cl-who:escape-string code))
+      (call-next-method)))
+
 ;; Server Information
 
 (defun server-type ()

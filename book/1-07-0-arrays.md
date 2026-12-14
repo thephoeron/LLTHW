@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-05):</strong> Chapter 1.7 has been written as one file per exercise, starting at <code>1-07-00-arrays-vectors.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -12,29 +16,29 @@
 > "As with any tool, merit <em>or</em> demerit lies in how it is used."
 > <footer>Robert A. Heinlein, <em>Friday</em></footer>
 
-When you need to squeeze extra efficiency out of your Lisp program, usually the first place to turn after minimizing consing-operations is to migrate your list data structures to arrays and vectors.  You will lose the flexibility of lists, but you do gain in performance and reduce memory usage.
+When you need to squeeze extra efficiency out of your Lisp program, usually the first place to turn after minimizing consing-operations is to migrate your list data structures to arrays and vectors.  You will lose the flexibility of lists, but in practice you gain fast access to any element by its index---every major implementation makes it constant-time, though the Standard doesn't promise it---and arrays specialized for a single element-type can store their contents far more compactly than a list can.  Exactly how much faster and smaller your code becomes depends on your implementation, so measure before you migrate.
 
-Just like Lists, Arrays descend from the Sequence type, and vectors are a special type of array with only one dimension, so all sequence operations will also work on arrays and vectors.  List operations, however, will not.  Luckily, Common Lisp includes a number of utilities for working with arrays and vectors---and you should get to know them immediately so that you can start improving your codebase right away.
+An array can have any number of dimensions.  A vector is an array with exactly one dimension---and vectors, like lists, are sequences, so all the sequence functions you learned in Chapter 1.3 work on them too.  You've already been using vectors without knowing it: strings are vectors of characters.  Arrays of two or more dimensions, however, are not sequences, so for them you need the array functions instead.  List operations work on neither.  Luckily, Common Lisp includes a number of utilities for working with arrays and vectors---and you should get to know them immediately so that you can start improving your codebase right away.
 
 This chapter will contain exercises on:
 
-* Sequences, Arrays, and Vectors
-* Making Arrays
-* Element-Types of Arrays
-* Fixed-Size Arrays
-* Extensible Arrays
+* Arrays, Vectors, and Sequences
+* Making Arrays and Accessing Their Elements
+* Element-Types
+* Dimensions and Rank
 * Fill-Pointers
-* Splicing Arrays
-* Splitting Arrays
-* Concatenating Arrays
+* Adjustable Arrays
+* Simple Vectors
+* Displaced Arrays
+* Splitting Sequences
+* Concatenating Sequences
 * Matrices
 * Matrix Multiplication
-* Octet Vectors
-* Octet Vectors and Streams
+* Extra Credit: Octet Vectors
 
 ## Exercise 1.7.1
 
-**Sequences Revisited: Arrays and Vectors**
+**Arrays, Vectors, and Sequences**
 
 ```lisp
 
@@ -42,7 +46,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.2
 
-**Arrays**
+**MAKE-ARRAY and AREF**
 
 ```lisp
 
@@ -50,7 +54,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.3
 
-**More Arrays: Element-Type**
+**More Arrays: Element-Types**
 
 ```lisp
 
@@ -58,7 +62,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.4
 
-**More Arrays: Dimension**
+**More Arrays: Dimensions and Rank**
 
 ```lisp
 
@@ -66,7 +70,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.5
 
-**More Arrays: Extensible**
+**More Arrays: Fill-Pointers**
 
 ```lisp
 
@@ -74,7 +78,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.6
 
-**More Arrays: Fill-Pointers**
+**More Arrays: Adjustable Arrays**
 
 ```lisp
 
@@ -82,7 +86,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.7
 
-**Splicing Arrays**
+**Simple Vectors**
 
 ```lisp
 
@@ -90,7 +94,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.8
 
-**Splitting Arrays**
+**Displaced Arrays**
 
 ```lisp
 
@@ -98,7 +102,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.9
 
-**Concatenating Arrays**
+**Splitting Sequences, Revisited**
 
 ```lisp
 
@@ -106,7 +110,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.10
 
-**Matrices**
+**Concatenating Sequences, Revisited**
 
 ```lisp
 
@@ -114,7 +118,7 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.11
 
-**Matrix Multiplication**
+**Matrices**
 
 ```lisp
 
@@ -122,30 +126,22 @@ This chapter will contain exercises on:
 
 ## Exercise 1.7.12
 
-**Octet-Vectors**
+**Matrix Multiplication**
 
 ```lisp
 
 ```
 
-## Exercise 1.7.13
+## Extra Credit Exercise 1.7.13
 
-**More Octet-Vectors**
-
-```lisp
-
-```
-
-## Exercise 1.7.14
-
-**Vectors and Binary Streams**
+**Octet Vectors**
 
 ```lisp
 
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-06-0-math/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-06-16-random/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-08-0-variables/">Next &raquo;</a><li>
 </ul>
