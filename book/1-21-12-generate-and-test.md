@@ -107,28 +107,21 @@ Add `planner` to the components in `meal-planner.asd`, after `rules`.  Then relo
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (defparameter *next* (menus::make-combinations '(a b c d) 2))
-
 
 (list (funcall *next*) (funcall *next*) (funcall *next*)
       (funcall *next*) (funcall *next*) (funcall *next*)
       (funcall *next*))
 
-
 (length (suitable-recipes))
-
 
 (plan-week (suitable-recipes) :budget 40
                               :at-least '((breakfast 2) (vegetable 4)))
 
-
 (mapcar #'recipe-name *)
-
 
 (plan-week (suitable-recipes) :budget 35
                               :at-least '((breakfast 2) (vegetable 4)))
-
 ```
 
 ### What You Should See

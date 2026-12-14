@@ -75,24 +75,17 @@ Add `rules` to the components in `meal-planner.asd`, after `shopping`.  Then, st
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (load-diet-facts '((bill) (george) (molly dairy) (peggy)))
-
 
 (ask '(:avoids ?person ?category))
 
-
 (?- (:contains potato-bake ?ingredient))
-
 
 (ask '(:unsuitable ?recipe ?person))
 
-
 (mapcar #'recipe-name (suitable-recipes))
 
-
 (length *recipes*)
-
 ```
 
 ### What You Should See

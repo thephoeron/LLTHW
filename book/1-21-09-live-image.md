@@ -19,34 +19,24 @@ So start a fresh Lisp now, and don't quit it until the Challenge Three capstone 
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (defvar *pantry* (make-pantry 'rice 6 'eggs 12 'carrots 4 'tomatoes 2
                               'potatoes 3))
 
-
 (funcall *pantry* :take 'eggs 4)
-
 
 (defvar *recipes* '())
 
-
 (length *recipes*)
-
 
 (ql:quickload "meal-planner")
 
-
 (list (length *recipes*) (funcall *pantry* :have 'eggs))
-
 
 (funcall (make-pantry 'eggs 2) :empty-p 'eggs)
 
-
 (funcall *pantry* :empty-p 'eggs)
-
 ```
 
 Between the second `ql:quickload` and the form before it, change `make-pantry` in `pantry.lisp` so the pantry understands one more message, `:empty-p`, which is true when there's none of an ingredient left.  Add one line to the `ecase`, after `:have`, and mention the new message in the documentation string.  Save the file, then reload the system.

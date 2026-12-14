@@ -82,28 +82,20 @@ Finally, add `packages` to the components in `meal-planner.asd`, after `datalog`
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (package-use-list :kitchen)
 
-
 (find-symbol "ITER" :menus)
-
 
 (find-symbol "COLLECT" :menus)
 
-
 (find-symbol "ASK" :kitchen)
-
 
 (fboundp 'make-pantry)
 
-
 (let ((list '(rice beans)))
   (list (first list) (length list)))
-
 ```
 
 ### What You Should See

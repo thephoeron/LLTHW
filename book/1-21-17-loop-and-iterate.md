@@ -33,30 +33,22 @@ recipes with that tag."
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :menus)
 
-
 (plan-points kitchen::*week* 4)
-
 
 (loop for recipe in kitchen::*week*
       sum (recipe-points recipe 4))
 
-
 (enough-tagged-p kitchen::*week* '((breakfast 2) (vegetable 4)))
-
 
 (enough-tagged-p kitchen::*week*
                  '((kitchen::breakfast 2) (kitchen::vegetable 4)))
 
-
 (iter (for recipe in kitchen::*week*)
       (collect (recipe-name recipe)))
 
-
 (in-package :kitchen)
-
 ```
 
 ### What You Should See

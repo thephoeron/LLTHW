@@ -95,33 +95,23 @@ Add both files to the components in `meal-planner.asd`, `ingredients` after `pac
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (ingredient-p 'flour)
 
-
 (symbol-plist 'flour)
-
 
 (list (category 'milk) (unit 'milk) (points 'milk))
 
-
 (unit 'eggs)
-
 
 (ingredient-p 'sawdust)
 
-
 (ingredient-p "flour")
-
 
 (eq 'cup 'recipes::cup)
 
-
 (eq :cup (unit 'flour))
-
 ```
 
 ### What You Should See

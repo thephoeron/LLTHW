@@ -38,35 +38,25 @@ A recipe for four is no use when six people come to dinner.  `scale-recipe` make
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (scale-recipe (find-recipe 'lentil-soup) 6)
 
-
 (recipe-points (find-recipe 'lentil-soup))
-
 
 (recipe-points (find-recipe 'bean-stew))
 
-
 (recipe-points (find-recipe 'bean-stew) 4)
 
-
 (float (recipe-points (find-recipe 'bean-stew) 4))
-
 
 (let ((stew (find-recipe 'bean-stew)))
   (equal (recipe-ingredients (scale-recipe (scale-recipe stew 7) 6))
          (recipe-ingredients stew)))
 
-
 (* 3 (/ 6 7) (/ 7 6))
 
-
 (* 3 (/ 6.0 7) (/ 7.0 6))
-
 ```
 
 ### What You Should See

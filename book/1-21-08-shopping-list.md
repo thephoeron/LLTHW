@@ -66,21 +66,16 @@ expected, using EQUAL.  Return the checks that failed, or NIL."
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (load (merge-pathnames "checks.lisp"
                        (asdf:component-pathname
                         (asdf:find-system "meal-planner"))))
 
-
 (run-checks *shopping-checks*)
-
 
 (shopping-list (list (find-recipe 'fried-rice) (find-recipe 'potato-hash))
                4 (make-pantry 'rice 2 'eggs 6))
-
 ```
 
 ### What You Should See

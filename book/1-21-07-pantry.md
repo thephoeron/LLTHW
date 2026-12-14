@@ -68,42 +68,29 @@ Add `pantry` to the components in `meal-planner.asd`, after `recipes`.
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (defparameter *pantry* (make-pantry 'rice 2 'eggs 6))
 
-
 (funcall *pantry* :have 'eggs)
 
-
 (funcall *pantry* :take 'eggs 4)
 
-
 (funcall *pantry* :take 'eggs 4)
-
 
 (funcall *pantry* :have 'flour)
 
-
 (funcall *pantry* :stock 'flour 3)
-
 
 (funcall *pantry* :contents)
 
-
 (funcall *pantry* :take 'sugar 1)
-
 
 (funcall *pantry* :open)
 
-
 (defparameter *cupboard* (make-pantry 'eggs 12))
 
-
 (list (funcall *pantry* :have 'eggs) (funcall *cupboard* :have 'eggs))
-
 ```
 
 ### What You Should See

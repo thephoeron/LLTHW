@@ -57,23 +57,18 @@ Add these checks to the end of `checks.lisp`.  Look at the last two: they check 
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (load (merge-pathnames "checks.lisp"
                        (asdf:component-pathname
                         (asdf:find-system "meal-planner"))))
 
-
 (run-checks *planner-checks*)
-
 
 (mapcar #'recipe-name
         (plan-week (suitable-recipes) :days 5 :most-uses 3
                                       :pantry *pantry* :most-to-buy 4))
 
-
 (plan-week (suitable-recipes) :days 5 :most-uses 3
                               :pantry *pantry* :most-to-buy 3)
-
 ```
 
 ### What You Should See

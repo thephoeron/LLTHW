@@ -17,18 +17,13 @@ A live image is full of data you made yourself, and Lisp lets you look at any of
 ```lisp
 (describe 'flour)
 
-
 (describe *pantry*)
-
 
 (documentation 'make-pantry 'function)
 
-
 (documentation '*recipes* 'variable)
 
-
 (documentation 'recipe-name 'function)
-
 
 (inspect (find-recipe 'lentil-soup))
 ```

@@ -108,43 +108,30 @@ Add both files to the components in `meal-planner.asd`: `recipes` after `ingredi
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (length *recipes*)
 
-
 (mapcar #'recipe-name *recipes*)
-
 
 (find-recipe 'lentil-soup)
 
-
 (recipe-serves (find-recipe 'bean-stew))
-
 
 (recipe-tags (find-recipe 'potato-hash))
 
-
 (find-recipe 'mud-pie)
-
 
 (make-recipe 'toast :ingredients '((flour 1/2)))
 
-
 (make-recipe 'mud-pie :ingredients '((mud 2) (water 1)))
-
 
 (add-recipe (make-recipe 'porridge :serves 2 :tags '(breakfast)
                                    :ingredients '((oats 1) (milk 1))))
 
-
 (length *recipes*)
 
-
 (recipe-serves (find-recipe 'porridge))
-
 ```
 
 ### What You Should See

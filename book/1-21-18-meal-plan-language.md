@@ -43,15 +43,11 @@ Evaluate your two `defmealplan` forms in your image first, or put them in a file
                        (asdf:component-pathname
                         (asdf:find-system "meal-planner"))))
 
-
 (run-checks *mealplan-checks*)
-
 
 (lerner-week)
 
-
 (ration-week)
-
 ```
 
 ### What You Should See
@@ -72,14 +68,14 @@ Saturday  lentil soup                     3.5 points
 Sunday    bean stew                       4.7 points
                                          36.2 points in all
 
-  1.00 pound of bacon
-  2.00 cups of beans
-  3.00 cups of cabbage
-  1.33 cups of carrots
-     6 eggs
-  2.00 cups of lentils
-  1.33 cups of potatoes
   4.33 cups of tomatoes
+  1.33 cups of carrots
+  1.33 cups of potatoes
+     6 eggs
+  3.00 cups of cabbage
+  1.00 pound of bacon
+  2.00 cups of lentils
+  2.00 cups of beans
 No plan for ration-week passes every test.
 NIL
 
@@ -93,14 +89,14 @@ Saturday  lentil soup                     3.5 points
 Sunday    bean stew                       4.7 points
                                          36.2 points in all
 
-  1.00 pound of bacon
-  2.00 cups of beans
-  3.00 cups of cabbage
-  1.33 cups of carrots
-     6 eggs
-  2.00 cups of lentils
-  1.33 cups of potatoes
   4.33 cups of tomatoes
+  1.33 cups of carrots
+  1.33 cups of potatoes
+     6 eggs
+  3.00 cups of cabbage
+  1.00 pound of bacon
+  2.00 cups of lentils
+  2.00 cups of beans
 (TOMATO-SOUP POTATO-HASH FRIED-RICE BACON-AND-EGGS CABBAGE-ROLLS LENTIL-SOUP
  BEAN-STEW)
 

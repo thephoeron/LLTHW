@@ -17,27 +17,20 @@ Your planner is finished.  Now prove it doesn't depend on the image you grew it 
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (defvar *pantry* (make-pantry 'rice 6 'eggs 8 'carrots 4 'tomatoes 2
                               'potatoes 3))
 
-
 (load-diet-facts '((bill) (george) (molly dairy) (peggy)))
-
 
 (defparameter *week*
   (plan-week (suitable-recipes) :budget 40
                                 :at-least '((breakfast 2) (vegetable 4))))
 
-
 (print-menu *week* 4)
 
-
 (print-shopping-list (shopping-list *week* 4 *pantry*))
-
 ```
 
 ### What You Should See
@@ -85,14 +78,14 @@ Sunday    bean stew                       4.7 points
 NIL
 
 * (print-shopping-list (shopping-list *week* 4 *pantry*))
-  1.00 pound of bacon
-  2.00 cups of beans
-  3.00 cups of cabbage
-  1.33 cups of carrots
-     6 eggs
-  2.00 cups of lentils
-  1.33 cups of potatoes
   4.33 cups of tomatoes
+  1.33 cups of carrots
+  1.33 cups of potatoes
+     6 eggs
+  3.00 cups of cabbage
+  1.00 pound of bacon
+  2.00 cups of lentils
+  2.00 cups of beans
 NIL
 ```
 

@@ -88,23 +88,17 @@ Save both files, and reload the system in your image.  Then make a file called `
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (length *recipes*)
-
 
 (macroexpand-1 '(defrecipe toast (:serves 2 :tags (breakfast))
                  (flour 1/2) (eggs 1)))
 
-
 (macroexpand-1 '(defrecipe mud-pie ()
                  (mud 2) (water 1)))
 
-
 (compile-file "pie.lisp")
 
-
 (ingredient-p 'apples)
-
 ```
 
 ### What You Should See
@@ -152,7 +146,7 @@ T
 
 
 ; wrote /home/you/pie.fasl
-; compilation finished in 0:00:00.004
+; compilation finished in 0:00:00.000
 #P"/home/you/pie.fasl"
 T
 T
@@ -161,7 +155,7 @@ T
 NIL
 ```
 
-`defrecipe`'s lambda list does a lot of the work.  The recipe's options are a destructuring list with keyword parameters, `(&key (serves 4) tags)`, as in the macro lambda lists of Exercise 1.11.14, so `(:tags (breakfast))` and `()` are both fine, and the ingredients are the `&body`.  The macro checks every ingredient *while it expands*, as `defrule` checked its rules in Exercise 1.20.12, so a recipe with an unknown ingredient never becomes code at all.  `macroexpand-1` shows the expansion is just the `add-recipe` call you were writing by hand, and the mud pie never gets that far.  The reloaded cookbook still has eleven recipes, so the new notation means exactly what the old one did.
+`defrecipe`'s lambda list does a lot of the work.  The recipe's options are a destructuring list with keyword parameters, `(&key (serves 4) tags)`, as you saw in the destructuring lambda lists of Exercise 1.9.15, so `(:tags (breakfast))` and `()` are both fine, and the ingredients are the `&body`.  The macro checks every ingredient *while it expands*, as `defrule` checked its rules in Exercise 1.20.12, so a recipe with an unknown ingredient never becomes code at all.  `macroexpand-1` shows the expansion is just the `add-recipe` call you were writing by hand, and the mud pie never gets that far.  The reloaded cookbook still has eleven recipes, so the new notation means exactly what the old one did.
 
 Then the surprise.  `pie.lisp` defines `apples`, and then a recipe that uses it, and the compiler refuses the recipe: `APPLES in recipe APPLE-PIE is not an ingredient`.  `compile-file`'s third value, `T`, says the compilation failed.  The file's date and your folder will be different on your computer.
 

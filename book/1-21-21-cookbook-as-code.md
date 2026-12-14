@@ -47,33 +47,23 @@ In Exercise 1.21.15 you turned a recipe written as code into data.  Now go the o
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (print-recipe-form (find-recipe 'lentil-soup))
 
-
 (print-recipe-form (find-recipe 'fried-rice))
-
 
 (defparameter *before* (copy-list *recipes*))
 
-
 (save-cookbook "saved-cookbook.lisp")
-
 
 (setf *recipes* '())
 
-
 (load "saved-cookbook.lisp")
-
 
 (length *recipes*)
 
-
 (equal *recipes* *before*)
-
 ```
 
 ### What You Should See

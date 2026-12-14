@@ -67,28 +67,21 @@ and suitable recipes.  Return how many ingredients the recipes contain."
 ```lisp
 (ql:quickload "meal-planner")
 
-
 (in-package :kitchen)
-
 
 (load-diet-facts '((bill) (george) (molly dairy) (peggy)))
 
-
 (?- (:avoided ?recipe))
 
-
 (mapcar #'recipe-name (suitable-recipes))
-
 
 (macroexpand-1 '(defrule (:suitable ?recipe)
                  (:recipe ?recipe)
                  (not (:unsuitable ?recipe ?person))))
 
-
 (mapcar #'recipe-name
         (plan-week (suitable-recipes) :budget 40
                                       :at-least '((breakfast 2) (vegetable 4))))
-
 ```
 
 ### What You Should See
