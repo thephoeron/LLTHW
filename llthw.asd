@@ -12,7 +12,7 @@
 
 (in-package :llthw-asd)
 
-(defparameter *llthw-version* "0.2.4")
+(defparameter *llthw-version* "0.2.5")
 
 (defsystem llthw
     :serial t

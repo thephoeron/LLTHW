@@ -36,13 +36,7 @@ If you find any errors, think a section could use more clarification or better c
 
 ### Supporting this project
 
-You can support this project with your donations:
-
-PayPal: http://learnlispthehardway.org/donate/#paypal
-
-Bitcoin: [17nWsM2aKqKewm7zDzv3mGUyqzKZKjsJGQ](bitcoin:17nWsM2aKqKewm7zDzv3mGUyqzKZKjsJGQ)
-
-Litecoin: [LZfkNpcQetVcNNbpERQoCvRJkVERYry9Me](litecoin:LZfkNpcQetVcNNbpERQoCvRJkVERYry9Me)
+You can support this project by sponsoring the author on [GitHub Sponsors](https://github.com/sponsors/thephoeron).
 
 ### License
 

@@ -30,7 +30,6 @@
           " for license and contribution guidelines.")
         (:p :align "center"
           "Powered by "
-          (:a :href "https://www.digitalocean.com/?refcode=ef3cf1ffcbb7" :target "_blank" "DigitalOcean") ", "
           (:a :href "http://www.sbcl.org/" :target "_blank" "SBCL") ", "
           (:a :href "https://github.com/davazp/jscl" :target "_blank" "JSCL") ", "
           (:a :href "http://www.quicklisp.org/" :target "_blank" "Quicklisp") ", "
@@ -109,8 +108,8 @@
                   (:a :href "/try-lisp/" "Try Lisp"))
                 (:li :title "Get Lisp" :class (str (if (string= ,section "get-lisp") "active" " "))
                   (:a :href "/get-lisp/" "Get Lisp"))
-                (:li :title "Donations" :class (str (if (string= ,section "donations") "active" " "))
-                  (:a :href "/donate/" "Donations")))
+                (:li :title "Sponsor" :class (str (if (string= ,section "donations") "active" " "))
+                  (:a :href "/donate/" "Sponsor")))
                 (:form :class "navbar-form navbar-right hidden-xs" :role "search"
                   (:div :class "form-group"
                     (:select :id "reference-search" :style "width: 325px; min-width: 325px;"
@@ -229,7 +228,7 @@
                 (:li (:a :href "/resources/" "Resources"))
                 (:li :class "active" (:a :href "/try-lisp/" "Try Lisp"))
                 (:li (:a :href "/get-lisp/" "Get Lisp"))
-                (:li (:a :href "/donate/" "Donations")))
+                (:li (:a :href "/donate/" "Sponsor")))
               (:form :class "navbar-form navbar-right hidden-xs" :role "search"
                 (:div :class "form-group"
                   (:select :id "reference-search" :style "width: 325px; min-width: 325px;"
