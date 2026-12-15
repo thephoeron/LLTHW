@@ -44,10 +44,7 @@
             (:li "Connect with the Author:")
             (:li (:a :href "http://facebook.com/llthw" :target "_blank" :title "Learn Lisp The Hard Way on Facebook" (:i :class "fa fa-facebook-square fa-2x")))
             (:li "Support this project:")
-            (:li (:a :href "https://www.digitalocean.com/?refcode=ef3cf1ffcbb7" :title "Get Cloud Hosting on Digital Ocean" (:i :class "fa fa-cloud fa-2x")))
-            (:li (:a :href "/donate/#paypal" :title "Donate by PayPal" (:i :class "fa fa-paypal fa-2x")))
-            (:li (:a :href "/donate/#bitcoin" :title "Donate Bitcoin" (:i :class "fa fa-bitcoin fa-2x")))
-            (:li (:a :href "/donate/#litecoin" :title "Donate Litecoin" (:span :style "font-size: 30px; font-weight: bold; text-decoration: none;" "&#321;"))))))
+            (:li (:a :href "https://github.com/sponsors/thephoeron" :target "_blank" :title "Sponsor the author on GitHub Sponsors" (:i :class "fa fa-heart fa-2x"))))))
       (:div :class "container"
         (:div :class "row"
           (:div :class "col-md-12"
@@ -100,7 +97,7 @@
       (str (3bmd:parse-and-print-to-stream "resources/index.md" hunchentoot::*standard-output* :format :html)))))
 
 (define-easy-handler (llthw-donations :uri "/donate/") ()
-  (llthw-page (:subtitle "Support this Project with Your Donations" :section "donations")
+  (llthw-page (:subtitle "Support this Project" :section "donations")
     (cl-who:with-html-output (hunchentoot::*standard-output*)
       (str (3bmd:parse-and-print-to-stream "resources/donations.md" hunchentoot::*standard-output* :format :html)))))
 
