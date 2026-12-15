@@ -88,7 +88,7 @@ The last two forms are the same `loop`, written on one line and then laid out pr
 
 You may find that `loop`'s English-like keywords make it easy to read, or that they make it hard to tell what's Lisp and what isn't.  Many Lispers feel the second way, and in the next chapter you'll meet Iterate, a library that does what `loop` does with ordinary parenthesized clauses---and that you can extend with clauses of your own, which `loop` doesn't portably allow.
 
-There's a cost to the mapping style, too.  When you chain mapping functions together---map a function over a list, filter the result, then add it up---each step builds a whole new list, only for the next step to read it once and throw it away.  A single `loop` builds none of them.  In Chapter 2.6 you'll meet Series, a library that lets you write the chain and get the loop.
+There's a cost to the mapping style, too.  When you chain mapping functions together---map a function over a list, filter the result, then add it up---each step builds a whole new list, only for the next step to read it once and throw it away.  A single `loop` builds none of them.  In Chapter 2.11 you'll meet Series, a library that lets you write the chain and get the loop.
 
 
 <ul class="pager">

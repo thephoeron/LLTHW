@@ -102,7 +102,7 @@
 
 The last driver steps through the symbols of a package, which you learned about in Chapter 1.13; with `external-only t`, it skips everything but the external symbols.  Iterate's manual warns that the same symbol may come up more than once, so don't count on each one appearing only one time.  `counting t` counts how many times it's evaluated, so the result is the number of symbols the `ITERATE` package exports.  You'll see `counting` properly in Exercise 1.18.12.  Your number may be different if your version of Iterate is newer than 1.6.0.
 
-Iterate has a driver for hash tables, too, but you won't learn about hash tables until Chapter 2.5, so it's covered there, along with `maphash` and `loop`'s hash-table clauses.
+Iterate has a driver for hash tables, too, but you won't learn about hash tables until Chapter 2.8, so it's covered there, along with `maphash` and `loop`'s hash-table clauses.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-18-03-numerical-drivers/">&laquo; Previous</a></li>

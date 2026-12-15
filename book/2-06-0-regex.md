@@ -5,7 +5,7 @@
   <li class="active">Regular Expressions</li>
 </ol>
 
-## Chapter 2.2
+## Chapter 2.6
 
 # Regular Expressions and Pattern Matching
 
@@ -27,7 +27,7 @@ This chapter will contain exercises on using:
 * ESRAP
 * CL21
 
-## Exercise 2.2.1
+## Exercise 2.6.1
 
 **Pattern Matching**
 
@@ -35,7 +35,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.2
+## Exercise 2.6.2
 
 **Pattern Matching with Regular Expressions**
 
@@ -43,7 +43,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.3
+## Exercise 2.6.3
 
 **Regular Expression Syntax**
 
@@ -51,7 +51,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.4
+## Exercise 2.6.4
 
 **String Escapes**
 
@@ -59,7 +59,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.5
+## Exercise 2.6.5
 
 **In-line Regular Expressions with CL21**
 
@@ -67,7 +67,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.6
+## Exercise 2.6.6
 
 **Optimized Pattern Matching with Optima**
 
@@ -75,7 +75,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.7
+## Exercise 2.6.7
 
 **More Optima**
 
@@ -83,7 +83,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.8
+## Exercise 2.6.8
 
 **Even More Optima**
 
@@ -91,7 +91,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.9
+## Exercise 2.6.9
 
 **Pattern Matching with ESRAP**
 
@@ -99,7 +99,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.10
+## Exercise 2.6.10
 
 **More ESRAP**
 
@@ -107,7 +107,7 @@ This chapter will contain exercises on using:
 
 ```
 
-## Exercise 2.2.11
+## Exercise 2.6.11
 
 **Even More ESRAP**
 
@@ -116,7 +116,7 @@ This chapter will contain exercises on using:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-0-programming-paradigms/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-05-0-essential-libs/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-03-0-objects-control/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-07-0-clos/">Next &raquo;</a><li>
 </ul>

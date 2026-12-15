@@ -69,7 +69,7 @@ This chapter contains:
 
 #### Stage 1: Activities, Resources and Constraints
 
-* Activities, unary and cumulative resources, time windows, precedence and priorities, as CLOS objects or KnowledgeWorks objects (pointing back to Chapter 2.3 and Chapter 3.18)
+* Activities, unary and cumulative resources, time windows, precedence and priorities, as CLOS objects or KnowledgeWorks objects (pointing back to Chapter 2.7 and Chapter 3.18)
 * Example problems: an observatory's night, a spacecraft's day, and, optionally, the rover activities from Chapter 3.19
 
 #### Stage 2: Time as a Graph
@@ -104,7 +104,7 @@ This chapter contains:
 #### Stage 7: Changing a Running Scheduler
 
 * Running the scheduler as a long-lived process and connecting to it with a remote REPL (SLIME and Swank, from Exercise 1.1.10)
-* Using the condition system and restarts to recover from an error without stopping the process (pointing back to Chapter 2.12)
+* Using the condition system and restarts to recover from an error without stopping the process (pointing back to Chapter 2.9)
 * Redefining a function in the running image to fix a bug, and what discipline that demands in a system people depend on
 
 #### Stage 8: Checking Your Work

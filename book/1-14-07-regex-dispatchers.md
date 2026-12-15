@@ -102,11 +102,11 @@ MEMBER-PAGE
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>
 ```
 
-`cl-ppcre:scan` tries a regex on a string.  When it matches, the first two of its four values say where the match starts and ends, positions `0` and `21`, which here is the whole string; you'll learn what the other two values are for in Chapter 2.2.  When it doesn't match, it returns `NIL`.  `Mary-Sperling` fails because `[a-z-]` allows only lower-case letters, and `/member/` alone fails because `+` needs at least one character after the slash.
+`cl-ppcre:scan` tries a regex on a string.  When it matches, the first two of its four values say where the match starts and ends, positions `0` and `21`, which here is the whole string; you'll learn what the other two values are for in Chapter 2.6.  When it doesn't match, it returns `NIL`.  `Mary-Sperling` fails because `[a-z-]` allows only lower-case letters, and `/member/` alone fails because `+` needs at least one character after the slash.
 
 The dispatcher uses the same test on every request's path.  `member-page` then takes the rest of the path after `/member/`, the part people call a *slug*, with `subseq`, which you met in Exercise 1.3.6, turns its hyphens into spaces with `substitute`, and capitalizes each word with `string-capitalize`.  `/member/lazarus/long` doesn't match, because a slash isn't in `[a-z-]`, so unlike the prefix dispatcher, this one can't be fooled by extra parts on the end of a path.
 
-That's all the regex you need for this chapter.  Regular expressions can do much more: match any character, repeat a pattern a fixed number of times, choose between alternatives, and pick out the parts of a match for you so you don't need `subseq`.  Chapter 2.2 covers them, and CL-PPCRE, properly.
+That's all the regex you need for this chapter.  Regular expressions can do much more: match any character, repeat a pattern a fixed number of times, choose between alternatives, and pick out the parts of a match for you so you don't need `subseq`.  Chapter 2.6 covers them, and CL-PPCRE, properly.
 
 ### Your Own Web App
 

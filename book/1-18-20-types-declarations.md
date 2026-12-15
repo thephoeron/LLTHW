@@ -10,7 +10,7 @@
 
 # Types and Declarations
 
-You've used `declare` once already, to say that a parameter was ignored, in Exercise 1.17.10.  `declare` can also tell the compiler what *type* of value a variable will hold, using the type specifiers you learned with `typecase` in Exercise 1.15.15.  A compiler can use that promise to make faster code, and many will check it for you, too.  The special operator `the` makes the same kind of promise about the value of a single form.  You'll learn much more about types in Chapter 2.5; this exercise needs only the basics, because `loop` and Iterate treat type declarations in opposite ways.
+You've used `declare` once already, to say that a parameter was ignored, in Exercise 1.17.10.  `declare` can also tell the compiler what *type* of value a variable will hold, using the type specifiers you learned with `typecase` in Exercise 1.15.15.  A compiler can use that promise to make faster code, and many will check it for you, too.  The special operator `the` makes the same kind of promise about the value of a single form.  You'll learn much more about types in Chapter 2.8; this exercise needs only the basics, because `loop` and Iterate treat type declarations in opposite ways.
 
 ### In the REPL
 

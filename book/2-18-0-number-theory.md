@@ -5,7 +5,7 @@
   <li class="active">Number Theory</li>
 </ol>
 
-## Chapter 2.9
+## Chapter 2.18
 
 # Number Theory
 
@@ -16,7 +16,7 @@ Number Theory is a fun, but challenging domain for computer scientists---many as
 
 Through the excercises in this chapter, we will put together a Number Theory library that can be included in other projects, and contains a number of useful techniques for algorithm design, optimization, unit testing, and further develops on the iterative, incremental development pattern encouraged in Lisp.  We will approach each problem from its theoretical ideal, and then work towards a computational ideal that is as efficient as possible while retaining elegance in expression.
 
-## Exercise 2.9.1
+## Exercise 2.18.1
 
 **Prime Numbers, Revisited**
 
@@ -24,7 +24,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.2
+## Exercise 2.18.2
 
 **Alternate Approaches to Factorization**
 
@@ -32,7 +32,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.3
+## Exercise 2.18.3
 
 **Factorizing Primes with Look-up Tables**
 
@@ -40,7 +40,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.4
+## Exercise 2.18.4
 
 **Factorizing Primes with Pollard's Rho Algorithm**
 
@@ -48,7 +48,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.5
+## Exercise 2.18.5
 
 **Factorizing Primes with Lenstra's Elliptical Curve**
 
@@ -56,7 +56,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.6
+## Exercise 2.18.6
 
 **Factorizing Primes with the Quadratic Sieve**
 
@@ -64,7 +64,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.7
+## Exercise 2.18.7
 
 **Factorizing Primes with the General Number Field Sieve**
 
@@ -72,7 +72,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.8
+## Exercise 2.18.8
 
 **Automatic Factorization Algorithm Selection**
 
@@ -80,7 +80,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.9
+## Exercise 2.18.9
 
 **Polynomials**
 
@@ -88,7 +88,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.10
+## Exercise 2.18.10
 
 **More Polynomials**
 
@@ -96,7 +96,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.11
+## Exercise 2.18.11
 
 **Even More Polynomials**
 
@@ -104,7 +104,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.12
+## Exercise 2.18.12
 
 **Modular Exponentiation**
 
@@ -112,7 +112,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.13
+## Exercise 2.18.13
 
 **More Modular Exponentiation**
 
@@ -120,7 +120,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.14
+## Exercise 2.18.14
 
 **Inverse Modulus**
 
@@ -128,7 +128,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.15
+## Exercise 2.18.15
 
 **The Jacobi Function**
 
@@ -136,7 +136,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.16
+## Exercise 2.18.16
 
 **The Euler Totient Function**
 
@@ -144,7 +144,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.17
+## Exercise 2.18.17
 
 **The Carmichael Functions**
 
@@ -152,7 +152,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.18
+## Exercise 2.18.18
 
 **More Carmichael Functions**
 
@@ -160,7 +160,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.19
+## Exercise 2.18.19
 
 **Even More Carmichael Functions**
 
@@ -168,7 +168,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.20
+## Exercise 2.18.20
 
 **Optimizing for Performance**
 
@@ -176,7 +176,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.21
+## Exercise 2.18.21
 
 **Optimizing for Memory Use**
 
@@ -184,7 +184,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 
 ```
 
-## Exercise 2.9.22
+## Exercise 2.18.22
 
 **Putting It All Together**
 
@@ -193,7 +193,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-08-0-logic-and-more-math/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-17-0-logic-and-more-math/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-10-0-binary-octets-bits/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-19-0-binary-octets-bits/">Next &raquo;</a><li>
 </ul>

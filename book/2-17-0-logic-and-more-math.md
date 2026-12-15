@@ -5,7 +5,7 @@
   <li class="active">Logic and Advanced Math</li>
 </ol>
 
-## Chapter 2.8
+## Chapter 2.17
 
 # Logic and Advanced Math
 
@@ -22,15 +22,7 @@ But Math is more important than even that, to all programmers.  Every program th
 
 Lisp is particularly good for generating 3D graphics without having to use assets created in a third-party application.  In fact, that was one of the greatest strengths of the fabled Lisp Machines.  In Part Three we will be tackling this problem head-on, to create a complete 3D game without any third-party assets.  Just code.  *This* chapter will provide you with all the math you'll need to achieve that feat---any many, many more.
 
-## Exercise 2.8.1
-
-**Formal Logic**
-
-```lisp
-
-```
-
-## Exercise 2.8.2
+## Exercise 2.17.1
 
 **Boolean Logic on Integers**
 
@@ -38,7 +30,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.3
+## Exercise 2.17.2
 
 **Boolean Logic on Bit-Vectors**
 
@@ -46,7 +38,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.4
+## Exercise 2.17.3
 
 **Prime Numbers**
 
@@ -54,7 +46,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.5
+## Exercise 2.17.4
 
 **Prime Factorization**
 
@@ -62,7 +54,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.6
+## Exercise 2.17.5
 
 **Modular Arithmetic**
 
@@ -70,7 +62,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.7
+## Exercise 2.17.6
 
 **Imaginary Numbers**
 
@@ -78,7 +70,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.8
+## Exercise 2.17.7
 
 **Complex Numbers**
 
@@ -86,7 +78,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.9
+## Exercise 2.17.8
 
 **Trigonometry**
 
@@ -94,7 +86,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.10
+## Exercise 2.17.9
 
 **More Trigonometry**
 
@@ -102,7 +94,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.11
+## Exercise 2.17.10
 
 **Geometry**
 
@@ -110,7 +102,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.12
+## Exercise 2.17.11
 
 **More Geometry**
 
@@ -118,7 +110,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.13
+## Exercise 2.17.12
 
 **Even More Geometry**
 
@@ -126,7 +118,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.14
+## Exercise 2.17.13
 
 **The GSLL Library**
 
@@ -134,7 +126,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.15
+## Exercise 2.17.14
 
 **Linear Algebra with GSLL**
 
@@ -142,7 +134,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.16
+## Exercise 2.17.15
 
 **More Linear Algebra**
 
@@ -150,7 +142,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.17
+## Exercise 2.17.16
 
 **Even More Linear Algebra**
 
@@ -158,7 +150,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.18
+## Exercise 2.17.17
 
 **Calculus with GSLL**
 
@@ -166,7 +158,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.19
+## Exercise 2.17.18
 
 **More Calculus**
 
@@ -174,7 +166,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.20
+## Exercise 2.17.19
 
 **Even More Calculus**
 
@@ -182,7 +174,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 
 ```
 
-## Exercise 2.8.21
+## Exercise 2.17.20
 
 **Further Explorations with GSLL**
 
@@ -191,7 +183,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-07-0-threads-memos-parallel/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-16-0-improved-text-adventure-engine/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-09-0-number-theory/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-18-0-number-theory/">Next &raquo;</a><li>
 </ul>

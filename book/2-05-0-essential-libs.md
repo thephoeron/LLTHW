@@ -5,7 +5,7 @@
   <li class="active">Essential Lisp Libraries</li>
 </ol>
 
-## Chapter 2.20
+## Chapter 2.5
 
 # Essential Lisp Libraries
 
@@ -26,7 +26,7 @@ For starters:
 * Babel
 * Ironclad
 
-## Exercise 2.20.1
+## Exercise 2.5.1
 
 **ASDF**
 
@@ -34,7 +34,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.2
+## Exercise 2.5.2
 
 **More ASDF**
 
@@ -42,7 +42,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.3
+## Exercise 2.5.3
 
 **Even More ASDF**
 
@@ -50,7 +50,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.4
+## Exercise 2.5.4
 
 **Alexandria**
 
@@ -58,7 +58,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.5
+## Exercise 2.5.5
 
 **More Alexandria**
 
@@ -66,7 +66,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.6
+## Exercise 2.5.6
 
 **Even More Alexandria**
 
@@ -74,7 +74,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.7
+## Exercise 2.5.7
 
 **CL-PPCRE**
 
@@ -82,7 +82,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.8
+## Exercise 2.5.8
 
 **More CL-PPCRE**
 
@@ -90,7 +90,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.9
+## Exercise 2.5.9
 
 **Even More CL-PPCRE**
 
@@ -98,7 +98,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.10
+## Exercise 2.5.10
 
 **CL-FAD**
 
@@ -106,7 +106,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.11
+## Exercise 2.5.11
 
 **More CL-FAD**
 
@@ -114,7 +114,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.12
+## Exercise 2.5.12
 
 **Even More CL-FAD**
 
@@ -122,7 +122,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.13
+## Exercise 2.5.13
 
 **Flexi-Streams**
 
@@ -130,7 +130,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.14
+## Exercise 2.5.14
 
 **More Flexi-Streams**
 
@@ -138,7 +138,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.15
+## Exercise 2.5.15
 
 **Even More Flexi-Streams**
 
@@ -146,7 +146,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.16
+## Exercise 2.5.16
 
 **Babel**
 
@@ -154,7 +154,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.17
+## Exercise 2.5.17
 
 **More Babel**
 
@@ -162,7 +162,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.18
+## Exercise 2.5.18
 
 **Even More Babel**
 
@@ -170,7 +170,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.19
+## Exercise 2.5.19
 
 **Ironclad**
 
@@ -178,7 +178,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.20
+## Exercise 2.5.20
 
 **More Ironclad**
 
@@ -186,7 +186,7 @@ For starters:
 
 ```
 
-## Exercise 2.20.21
+## Exercise 2.5.21
 
 **Even More Ironclad**
 
@@ -195,7 +195,7 @@ For starters:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-19-0-ffi/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-04-0-pure-functional/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-21-0-packaging-libs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-06-0-regex/">Next &raquo;</a><li>
 </ul>

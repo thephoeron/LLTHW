@@ -5,7 +5,7 @@
   <li class="active">Extended Types</li>
 </ol>
 
-## Chapter 2.5
+## Chapter 2.8
 
 # Extended Types
 
@@ -18,7 +18,7 @@ Many of these specialized data types have their own set of functions for working
 
 Where the ANSI standard falls short of your needs, it provides a mature and rich type definition system.  You can also, if needs must, mercilessly abuse CLOS to define your more complicated, structured types with classes---which also allows you to use generic functions and methods to provide operator overloading for them.
 
-## Exercise 2.5.1
+## Exercise 2.8.1
 
 **Hash Tables**
 
@@ -26,7 +26,7 @@ Where the ANSI standard falls short of your needs, it provides a mature and rich
 
 ```
 
-## Exercise 2.5.2
+## Exercise 2.8.2
 
 **More Hash Tables**
 
@@ -34,7 +34,7 @@ Where the ANSI standard falls short of your needs, it provides a mature and rich
 
 ```
 
-## Exercise 2.5.3
+## Exercise 2.8.3
 
 **Even More Hash Tables**
 
@@ -44,7 +44,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.4
+## Exercise 2.8.4
 
 **Sets**
 
@@ -52,7 +52,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.5
+## Exercise 2.8.5
 
 **More Sets**
 
@@ -60,7 +60,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.6
+## Exercise 2.8.6
 
 **Even More Sets**
 
@@ -68,7 +68,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.7
+## Exercise 2.8.7
 
 **Simple Strings**
 
@@ -76,7 +76,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.8
+## Exercise 2.8.8
 
 **More Simple Strings**
 
@@ -84,7 +84,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.9
+## Exercise 2.8.9
 
 **Simple Arrays**
 
@@ -92,7 +92,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.10
+## Exercise 2.8.10
 
 **More Simple Arrays**
 
@@ -100,7 +100,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.11
+## Exercise 2.8.11
 
 **Byte Vectors**
 
@@ -108,7 +108,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.12
+## Exercise 2.8.12
 
 **More Byte Vectors**
 
@@ -116,7 +116,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.13
+## Exercise 2.8.13
 
 **Unsigned Bytes**
 
@@ -124,7 +124,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.14
+## Exercise 2.8.14
 
 **Signed Bytes**
 
@@ -132,7 +132,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.15
+## Exercise 2.8.15
 
 **Bit Vectors**
 
@@ -140,7 +140,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.16
+## Exercise 2.8.16
 
 **More Bit Vectors**
 
@@ -148,7 +148,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.17
+## Exercise 2.8.17
 
 **Defining Types**
 
@@ -156,7 +156,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 
 ```
 
-## Exercise 2.5.18
+## Exercise 2.8.18
 
 **Defining Types with CLOS**
 
@@ -165,7 +165,7 @@ Iterating over a hash table: `maphash`; `with-hash-table-iterator`; and `loop`'s
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-04-0-data-persistence/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-07-0-clos/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-06-0-series/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-09-0-conditions/">Next &raquo;</a><li>
 </ul>
