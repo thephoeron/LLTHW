@@ -51,7 +51,7 @@ This chapter contains:
 * [Running Your Game](/book/1-15-12-running/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-14-0-hash-tables/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-14-17-generalized-reference/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-15-01-title-screens/">Next &raquo;</a><li>
 </ul>

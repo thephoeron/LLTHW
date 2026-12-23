@@ -139,8 +139,8 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-14-0-hash-tables/">Hash Tables</a>
-        <i class="glyphicon glyphicon-remove text-danger"></i>
+        <a href="1-14-00-hash-tables/">Hash Tables</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Midterm Project:

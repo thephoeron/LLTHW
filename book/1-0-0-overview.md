@@ -36,7 +36,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 11. [Functions and Macros](/book/1-11-00-functions/)
 12. [Namespaces, Symbols, Packages, and Systems](/book/1-12-00-namespaces/)
 13. [Conditionals](/book/1-13-00-conditionals/)
-14. [Hash Tables](/book/1-14-0-hash-tables/)
+14. [Hash Tables](/book/1-14-00-hash-tables/)
 15. [A Simple Text Adventure](/book/1-15-00-text-adventure/)
 16. [Mapping and Looping](/book/1-16-00-map-loop/)
 17. [Revisiting Loops with Iterate](/book/1-17-00-iterate/)
