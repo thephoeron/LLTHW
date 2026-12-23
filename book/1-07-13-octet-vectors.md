@@ -69,7 +69,7 @@ NIL
 
 `map-into` fills an existing sequence with the results of calling a function on the elements of another, so here it stores the character code of each character in `"Friday"` in `*packet*`; you met `char-code` and `code-char` in Exercise 1.2.6.  `map`, with the result type `'string`, turns the codes back into characters.
 
-Don't mistake this trick for a way to store text in binary.  It works here only because every character in `"Friday"` has a code below 256, and character codes themselves are implementation-dependent, though most implementations, SBCL included, use Unicode code points.  To turn real text into octets, you have to *encode* it with an external format, such as UTF-8, as Exercise 1.2.3 explained; Chapter 1.20 shows you how.
+Don't mistake this trick for a way to store text in binary.  It works here only because every character in `"Friday"` has a code below 256, and character codes themselves are implementation-dependent, though most implementations, SBCL included, use Unicode code points.  To turn real text into octets, you have to *encode* it with an external format, such as UTF-8, as Exercise 1.2.3 explained; Exercise 1.25.9 shows you how.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-07-12-matrix-multiplication/">&laquo; Previous</a></li>
