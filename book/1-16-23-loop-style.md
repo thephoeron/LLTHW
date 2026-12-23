@@ -6,7 +6,7 @@
   <li class="active">LOOP Style</li>
 </ol>
 
-## Exercise 1.16.22
+## Exercise 1.16.23
 
 # LOOP Style
 
@@ -92,7 +92,7 @@ There's a cost to the mapping style, too.  When you chain mapping functions toge
 
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-16-21-loop-variables/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-16-22-loop-hash-tables/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-16-23-tagbody-go-prog/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-16-24-tagbody-go-prog/">Next &raquo;</a><li>
 </ul>

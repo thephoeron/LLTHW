@@ -127,7 +127,7 @@ Defining a function that takes and returns series with Series' `defun` and the `
 
 **PRODUCING**
 
-Writing a new scanner or transducer from scratch with `producing`, `next-in`, `next-out` and `terminate-producing`.  Series requires the body to have the form `(loop (tagbody ...))`, so the exercise explains `tagbody` and `go` as far as it needs them, rather than depending on Extra Credit Exercise 1.16.23.
+Writing a new scanner or transducer from scratch with `producing`, `next-in`, `next-out` and `terminate-producing`.  Series requires the body to have the form `(loop (tagbody ...))`, so the exercise explains `tagbody` and `go` as far as it needs them, rather than depending on Extra Credit Exercise 1.16.24.
 
 ## Exercise 2.8.14
 

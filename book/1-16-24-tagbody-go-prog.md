@@ -6,7 +6,7 @@
   <li class="active">TAGBODY, GO, and PROG: What DO Expands Into</li>
 </ol>
 
-## Extra Credit Exercise 1.16.23
+## Extra Credit Exercise 1.16.24
 
 # TAGBODY, GO, and PROG: What DO Expands Into
 
@@ -97,7 +97,7 @@ The last form is the counterexample.  A tag is only visible inside its own `tagb
 
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-16-22-loop-style/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-16-23-loop-style/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-16-24-alexandria-mapping/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-16-25-alexandria-mapping/">Next &raquo;</a><li>
 </ul>

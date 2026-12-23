@@ -10,7 +10,7 @@
 
 # What ITER Expands Into
 
-In Extra Credit Exercise 1.16.23 you expanded a `do` form and found `block`, `tagbody` and `go` inside it.  `iter` is a macro too, so you can expand it the same way, with `macroexpand-1` from Chapter 1.11, and see where Iterate put each of your clauses.
+In Extra Credit Exercise 1.16.24 you expanded a `do` form and found `block`, `tagbody` and `go` inside it.  `iter` is a macro too, so you can expand it the same way, with `macroexpand-1` from Chapter 1.11, and see where Iterate put each of your clauses.
 
 ### In the REPL
 

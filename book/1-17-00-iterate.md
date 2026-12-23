@@ -48,7 +48,7 @@ This chapter contains:
 * Extra Credit: [What ITER Expands Into](/book/1-17-24-iter-expansion/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-16-24-alexandria-mapping/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-16-25-alexandria-mapping/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-17-01-loading-iterate/">Next &raquo;</a><li>
 </ul>

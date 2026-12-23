@@ -192,16 +192,16 @@ A clause is a macro: an ordinary `defmacro` that expands into Iterate clauses wo
 
 **Iterate Style**
 
-Rewriting a few jobs from Exercise 1.16.22 with `iter`, to see where Iterate reads better than `loop` and where it doesn't; how to lay out a long `iter`; choosing between the mapping functions, `loop` and Iterate for a given job.  A sentence pointing ahead to Series in Chapter 2.6 as a different approach to the same problem.
+Rewriting a few jobs from Exercise 1.16.23 with `iter`, to see where Iterate reads better than `loop` and where it doesn't; how to lay out a long `iter`; choosing between the mapping functions, `loop` and Iterate for a given job.  A sentence pointing ahead to Series in Chapter 2.6 as a different approach to the same problem.
 
 ## Extra Credit Exercise 1.17.24
 
 **What ITER Expands Into**
 
-Expanding a small `iter` form with `macroexpand-1`, pointing back to Chapter 1.11, and reading the `block`, `tagbody` and `go` forms it turns into, building on Extra Credit Exercise 1.16.23; finding where each clause's code ended up, which shows the code movement from Exercise 1.17.19 and each driver stepping where it was written, from Exercise 1.17.6; comparing it with the expansion of the same job written with `loop`.
+Expanding a small `iter` form with `macroexpand-1`, pointing back to Chapter 1.11, and reading the `block`, `tagbody` and `go` forms it turns into, building on Extra Credit Exercise 1.16.24; finding where each clause's code ended up, which shows the code movement from Exercise 1.17.19 and each driver stepping where it was written, from Exercise 1.17.6; comparing it with the expansion of the same job written with `loop`.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-16-24-alexandria-mapping/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-16-25-alexandria-mapping/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-18-0-format/">Next &raquo;</a><li>
 </ul>

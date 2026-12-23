@@ -106,5 +106,5 @@ The last two forms are the two Fibonacci loops from Exercise 1.16.5, in `loop`. 
 <ul class="pager">
   <li class="previous"><a href="/book/1-16-20-loop-termination/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-16-22-loop-style/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-16-22-loop-hash-tables/">Next &raquo;</a><li>
 </ul>

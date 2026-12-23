@@ -10,7 +10,7 @@
 
 # Iterate Style
 
-You now have three ways to write most iterations: the mapping functions, `loop`, and Iterate.  As with `loop` in Exercise 1.16.22, there's no rule that says which to use, and Lispers who know all three still disagree.  So do what you did there: take a few jobs, write them each way, and see which one you'd rather read.
+You now have three ways to write most iterations: the mapping functions, `loop`, and Iterate.  As with `loop` in Exercise 1.16.23, there's no rule that says which to use, and Lispers who know all three still disagree.  So do what you did there: take a few jobs, write them each way, and see which one you'd rather read.
 
 ### In the REPL
 
@@ -88,7 +88,7 @@ You now have three ways to write most iterations: the mapping functions, `loop`,
 3
 ```
 
-For the first job, calling one function on every element, `mapcar` still wins.  The `iter` is twice as long and says nothing more, exactly as the `loop` was in Exercise 1.16.22.
+For the first job, calling one function on every element, `mapcar` still wins.  The `iter` is twice as long and says nothing more, exactly as the `loop` was in Exercise 1.16.23.
 
 For the second job, keeping every second name, the `loop` and the `iter` are about the same length, and they read much the same.  If you already know `loop`, there's little reason to switch for a job this small.
 

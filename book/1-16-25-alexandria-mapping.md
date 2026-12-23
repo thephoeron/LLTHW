@@ -6,7 +6,7 @@
   <li class="active">Alexandria's Mapping Utilities</li>
 </ol>
 
-## Extra Credit Exercise 1.16.24
+## Extra Credit Exercise 1.16.25
 
 # Alexandria's Mapping Utilities
 
@@ -89,7 +89,7 @@ As always with libraries, check its documentation for exactly what each function
 
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-16-23-tagbody-go-prog/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-16-24-tagbody-go-prog/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-17-00-iterate/">Next &raquo;</a><li>
 </ul>

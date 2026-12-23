@@ -20,9 +20,7 @@ There are three families of them.  The first is *iteration*: the `do` family of 
 
 And then there's the `loop` macro.  It has its own little language inside it, with keywords like `for`, `collect` and `finally` that read more like English---or like an imperative language---than like Lisp, and Lispers have argued about it for decades because of that.  It has stuck around anyway, because it covers almost every kind of iteration you'll need in a single form.  It isn't the last word, though: you can't portably add your own clauses to it, and that's one of the reasons you'll meet an alternative, Iterate, in the next chapter.  In Chapter 2.8 you'll meet another, Series, which takes a different approach altogether: you write in the style of the mapping functions, and Series turns your code into a loop for you.
 
-Hash tables have a mapping function of their own, `maphash`, which you met in Chapter 1.14.
-
-<!-- To do (Decision 36, 2026-12-23): hash tables now come before this chapter, so add an exercise on `loop`'s hash-table clauses (`being the hash-keys of`, `being the hash-values of`, `using`), formerly part of Exercise 2.8.3. -->
+Hash tables have a mapping function of their own, `maphash`, which you met in Chapter 1.14.  `loop` can walk through a hash table, too, with clauses made just for the job.
 
 This chapter contains:
 
@@ -47,9 +45,10 @@ This chapter contains:
 * [LOOP Accumulation](/book/1-16-19-loop-accumulation/)
 * [LOOP Termination and Conditional Clauses](/book/1-16-20-loop-termination/)
 * [LOOP Variables, Prologues, and Epilogues](/book/1-16-21-loop-variables/)
-* [LOOP Style](/book/1-16-22-loop-style/)
-* Extra Credit: [TAGBODY, GO, and PROG: What DO Expands Into](/book/1-16-23-tagbody-go-prog/)
-* Extra Credit: [Alexandria's Mapping Utilities](/book/1-16-24-alexandria-mapping/)
+* [LOOP over Hash Tables](/book/1-16-22-loop-hash-tables/)
+* [LOOP Style](/book/1-16-23-loop-style/)
+* Extra Credit: [TAGBODY, GO, and PROG: What DO Expands Into](/book/1-16-24-tagbody-go-prog/)
+* Extra Credit: [Alexandria's Mapping Utilities](/book/1-16-25-alexandria-mapping/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-15-12-running/">&laquo; Previous</a></li>
