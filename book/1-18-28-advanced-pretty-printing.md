@@ -135,5 +135,5 @@ One rule from Exercise 1.18.17 still applies: these directives can't be mixed wi
 <ul class="pager">
   <li class="previous"><a href="/book/1-18-27-format-style/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-19-0-conditions/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-19-00-conditions/">Next &raquo;</a><li>
 </ul>

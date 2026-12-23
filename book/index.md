@@ -160,7 +160,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-19-0-conditions/">Conditions and Error Handling</a>
+        <a href="1-19-00-conditions/">Conditions and Error Handling</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

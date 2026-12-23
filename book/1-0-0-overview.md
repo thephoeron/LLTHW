@@ -41,7 +41,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 16. [Mapping and Looping](/book/1-16-00-map-loop/)
 17. [Revisiting Loops with Iterate](/book/1-17-00-iterate/)
 18. [Format Strings](/book/1-18-00-format/)
-19. [Conditions and Error Handling](/book/1-19-0-conditions/)
+19. [Conditions and Error Handling](/book/1-19-00-conditions/)
 20. [Debugging and Unit Testing](/book/1-20-0-debugging-testing/)
 21. [Regular Expressions and Pattern Matching](/book/1-21-0-regex/)
 22. [A Simple Web Application](/book/1-22-00-simple-web-app/)
