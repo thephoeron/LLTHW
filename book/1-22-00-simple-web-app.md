@@ -52,7 +52,7 @@ This chapter contains:
 * Extra Credit: [Clack: Changing the Server Underneath](/book/1-22-18-clack/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-21-0-regex/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-21-20-lispworks/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-22-01-sockets/">Next &raquo;</a><li>
 </ul>

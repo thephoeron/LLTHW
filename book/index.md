@@ -168,7 +168,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-21-0-regex/">Regular Expressions</a>
+        <a href="1-21-00-regex/">Regular Expressions and Pattern Matching</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

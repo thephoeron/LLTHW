@@ -82,7 +82,7 @@ This chapter contains:
 
 * Tokenizing text, normalizing case and Unicode, and dropping stop words
 * Stemming with the Porter algorithm, and why Porter himself now recommends the Snowball English stemmer for practical work
-* Regular expressions for tokenizing, with a pointer to Chapter 1.21 for readers who did that Extra Credit chapter
+* Regular expressions for tokenizing, pointing back to Chapter 1.21
 
 #### Stage 4: The Inverted Index
 
