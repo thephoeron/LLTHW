@@ -195,7 +195,7 @@ In this chapter we will go into much more detail on the subject of binary stream
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-24-0-docs-and-inspection/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-24-18-slime/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-26-0-essential-libs/">Next &raquo;</a><li>
 </ul>

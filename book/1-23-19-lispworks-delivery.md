@@ -141,5 +141,5 @@ If you have LispWorks, deliver your own utility at level 0 and at level 5, and c
 <ul class="pager">
   <li class="previous"><a href="/book/1-23-18-deploy/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-24-0-docs-and-inspection/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-24-00-documentation-introspection/">Next &raquo;</a><li>
 </ul>
