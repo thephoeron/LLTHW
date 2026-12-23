@@ -3,10 +3,10 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/1-0-0-overview/">Part One: Grokking Lisp</a></li>
   <li><a href="/book/1-10-00-closures/">Closures</a></li>
-  <li class="active">Extra Credit: Continuation-Passing Style</li>
+  <li class="active">Continuation-Passing Style</li>
 </ol>
 
-## Extra Credit Exercise 1.10.13
+## Exercise 1.10.13
 
 # Continuation-Passing Style
 

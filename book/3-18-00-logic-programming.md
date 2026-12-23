@@ -83,8 +83,8 @@ This chapter contains:
 
 #### Stage 3: Modelling Components
 
-* A `define-component` macro for modes, priors, constraints and ports (pointing back to macros in Chapter 1.11 and domain-specific languages in Chapter 1.20)
-* Connecting components into systems, as CLOS objects or as KnowledgeWorks objects (pointing back to Chapter 2.7)
+* A `define-component` macro for modes, priors, constraints and ports (pointing back to macros in Chapter 1.11 and domain-specific languages in Chapter 1.29)
+* Connecting components into systems, as CLOS objects or as KnowledgeWorks objects (pointing back to Chapter 2.5)
 * The example systems: the digital circuit, and the propellant feed
 
 #### Stage 4: Deduction: Predicting Behaviour

@@ -1,5 +1,5 @@
 <div class="alert alert-danger">
-  <p><strong>Marked for the author's review (2026-12-14):</strong> The old Chapter 2.3, Objects and Control Structures, was split under Decision 35 into Chapters 2.2 (Imperative Programming, <code>2-02-0-imperative.md</code>), 2.3 (Structured Programming, <code>2-03-0-structured.md</code>), 2.7 (CLOS Object-Oriented Programming, <code>2-07-0-clos.md</code>) and 2.24 (The Metaobject Protocol, <code>2-24-0-mop.md</code>).  This outline is no longer linked from the book.  It has not been deleted.</p>
+  <p><strong>Marked for the author's review (2026-12-14):</strong> The old Chapter 2.3, Objects and Control Structures, was split under Decision 35 into Chapters 2.2 (Imperative Programming, <code>2-02-0-imperative.md</code>), 2.3 (Structured Programming, <code>2-03-0-structured.md</code>), 2.5 (CLOS Object-Oriented Programming, <code>2-05-0-clos.md</code>) and 2.21 (The Metaobject Protocol, <code>2-21-0-mop.md</code>).  This outline is no longer linked from the book.  It has not been deleted.</p>
 </div>
 
 <ol class="breadcrumb">

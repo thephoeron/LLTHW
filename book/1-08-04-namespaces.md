@@ -63,7 +63,7 @@ Inside the `let`, `oscar` names a variable and a function at once.  In `(list os
 
 `fboundp` returns a true value---in SBCL, the function itself---because `oscar` names a function.  `boundp` returns `NIL`, because the variable `oscar` was a lexical variable of the `let`, and it is gone; lexical variables don't live in the symbol at all.  `symbol-function` and `function` both return the function object, and `funcall` calls it.  You'll learn much more about `function` and `funcall` in Chapter 1.9.
 
-In a *Lisp-1*, such as Scheme, the variable `oscar` would have hidden the function inside the `let`, and `(oscar)` would have tried to call a string.  Exercise 1.13.3 comes back to this, using `inspect` to show both namespaces in the same symbol.
+In a *Lisp-1*, such as Scheme, the variable `oscar` would have hidden the function inside the `let`, and `(oscar)` would have tried to call a string.  Exercise 1.12.3 comes back to this, using `inspect` to show both namespaces in the same symbol.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-08-03-binding-assignment/">&laquo; Previous</a></li>

@@ -71,7 +71,7 @@ To replace the word `"world"`, the `let` form finds where it starts, then glues 
 
 The last form is a counterexample.  A string can only hold characters, so trying to put the string `"_"` into one signals a `TYPE-ERROR`.  Be careful to use `#\_`, the character, when substituting into a string.
 
-For more complicated patterns, you will want *regular expressions*, which you will learn about in Chapter 2.6.
+For more complicated patterns, you will want *regular expressions*, which you will learn about in Chapter 1.21.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-03-10-splitting/">&laquo; Previous</a></li>

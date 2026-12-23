@@ -18,10 +18,10 @@ This chapter will cover:
 * Immutable data and persistent data structures
 * Higher-order functions and composition, building on Chapters 1.10 and 1.11
 * Effects at the edges: keeping mutation out of the core of a program
-* The groundwork for Chapter 2.11's State monad made of closures
+* The groundwork for Chapter 2.8's State monad made of closures
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-03-0-structured/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-05-0-essential-libs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-05-0-clos/">Next &raquo;</a><li>
 </ul>

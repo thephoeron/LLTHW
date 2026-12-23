@@ -70,7 +70,7 @@ This chapter contains:
 
 * Parsing OSM XML with the XML parser from Chapter 3.11
 * Which `highway` tags are routable, and how `oneway`, `access` and `maxspeed` change the graph
-* Splitting ways into edges at junctions, and storing the graph in vectors and hash tables (pointing back to Chapter 1.7, Chapter 2.8, and graphs in Exercise 1.5.14)
+* Splitting ways into edges at junctions, and storing the graph in vectors and hash tables (pointing back to Chapter 1.7, Chapter 1.14, and graphs in Exercise 1.5.14)
 
 #### Stage 3: Costs and Profiles
 

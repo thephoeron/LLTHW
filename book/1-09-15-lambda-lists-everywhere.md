@@ -91,7 +91,7 @@ The first `destructuring-bind` takes its list apart: `player` matches `"Joseph"`
 
 `unless-passed` is a macro whose lambda list takes a call and a `&body`.  A macro receives its arguments unevaluated and returns a new form in their place, which `macroexpand-1` shows you; here, the body runs only if the call wasn't a pass, so passing returns `NIL` without printing anything.  This macro builds its form with `list` and `cons`; Chapter 1.11 teaches a much easier way.
 
-Finally, `describe-card` is a *generic function*, and each `defmethod` adds a method for one class of argument---SBCL prints each method with its address, which will be different for you: the specialized parameter `(card string)` means that method applies when `card` is a string.  Each call runs the method that fits its argument.  Chapter 2.7 covers the Object System in depth.  Wherever you meet a lambda list, though, the keywords and the rules for combining them are the ones you've learned in this chapter.
+Finally, `describe-card` is a *generic function*, and each `defmethod` adds a method for one class of argument---SBCL prints each method with its address, which will be different for you: the specialized parameter `(card string)` means that method applies when `card` is a string.  Each call runs the method that fits its argument.  Chapter 2.5 covers the Object System in depth.  Wherever you meet a lambda list, though, the keywords and the rules for combining them are the ones you've learned in this chapter.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-09-14-combining-keywords/">&laquo; Previous</a></li>

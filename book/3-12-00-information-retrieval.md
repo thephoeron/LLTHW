@@ -12,7 +12,7 @@
 > "'Two bodies attract each other directly as the product of their masses and inversely as the square of their distance.' It sounds like a rule for simple physical facts, does it not? But you were seeking some deep meaning for it."
 > <footer>Robert A. Heinlein, <em>Orphans of the Sky</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: information retrieval, as a search engine does it. It is kept separate from Chapter 3.16, State-Space Search, which shares the word "search" but none of its techniques. It builds on databases and S-SQL from Chapter 2.13, and HTTP clients, scraping and parsing from Chapter 3.11. The commercial variant stores its index with LispWorks Common SQL (decided by the Phoeron). -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: information retrieval, as a search engine does it. It is kept separate from Chapter 3.16, State-Space Search, which shares the word "search" but none of its techniques. It builds on databases and S-SQL from Chapter 2.12, and HTTP clients, scraping and parsing from Chapter 3.11. The commercial variant stores its index with LispWorks Common SQL (decided by the Phoeron). -->
 
 <!-- Epigraph to verify against the book: the wording is taken from Goodreads's quotations for Orphans of the Sky, not from the book, and the chapter and speaker have not been checked. Code examples take their names from Orphans of the Sky (STYLE.md, Section 4), for example Hugh Hoyland and Joe-Jim; the names are confirmed against the book when the chapter is drafted. -->
 
@@ -20,7 +20,7 @@ You use a search engine dozens of times a day, and it answers in a fraction of a
 
 Don't confuse it with the state-space search of Chapter 3.16.  State-space search builds its world one move at a time, looking for a path to a goal.  A search engine looks things up in an index of documents it already has, and its hard problem is relevance: deciding which documents best answer a question, when the words in the question and the words in the answer aren't always the same.
 
-In this chapter you'll build a search engine for a website of your choice.  You'll crawl the site politely, turn its pages into text and its text into terms, store an inverted index in a relational database through the SQL DSLs you met in Chapter 2.13, rank results with TF-IDF and BM25, parse queries with Boolean operators and phrases, and measure how good your results are.  Then you'll compare your engine with the full-text search built into the database itself.
+In this chapter you'll build a search engine for a website of your choice.  You'll crawl the site politely, turn its pages into text and its text into terms, store an inverted index in a relational database through the SQL DSLs you met in Chapter 2.12, rank results with TF-IDF and BM25, parse queries with Boolean operators and phrases, and measure how good your results are.  Then you'll compare your engine with the full-text search built into the database itself.
 
 This chapter contains:
 
@@ -82,17 +82,17 @@ This chapter contains:
 
 * Tokenizing text, normalizing case and Unicode, and dropping stop words
 * Stemming with the Porter algorithm, and why Porter himself now recommends the Snowball English stemmer for practical work
-* Regular expressions for tokenizing, with a pointer to Chapter 2.6 for readers who did that Extra Credit chapter
+* Regular expressions for tokenizing, with a pointer to Chapter 1.21 for readers who did that Extra Credit chapter
 
 #### Stage 4: The Inverted Index
 
-* Postings lists with term frequencies and positions, built in memory with hash tables and vectors (pointing back to Chapter 2.8 and Chapter 1.7)
+* Postings lists with term frequencies and positions, built in memory with hash tables and vectors (pointing back to Chapter 1.14 and Chapter 1.7)
 * Document lengths and collection statistics for ranking
 
 #### Stage 5: Storing the Index
 
-* A relational schema for documents, terms and postings (pointing back to relational databases in Chapter 2.13)
-* Open source: creating tables and querying them with S-SQL (pointing back to Chapter 2.13) through Postmodern
+* A relational schema for documents, terms and postings (pointing back to relational databases in Chapter 2.12)
+* Open source: creating tables and querying them with S-SQL (pointing back to Chapter 2.12) through Postmodern
 * Commercial: the same schema through Common SQL's functional interface and its `[...]` symbolic syntax, on SQLite
 * Updating the index incrementally when pages change or disappear
 
