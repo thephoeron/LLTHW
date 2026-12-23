@@ -14,7 +14,7 @@
 
 <!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Starship Troopers have not been checked against the book. -->
 
-Now that you're about half-way through Part One, it's time for your Midterm Project---and to have a little fun and write a game.  You now know how to write your own functions to extend the Lisp language, write macros that expand into the code you need at compile-time, store your data in variables, prompt your users for input, and do some fun stuff with math and strings---so now it's time to put it all together to write a classic console text-based Adventure game that you can share with your friends, family, and other L(&lambda;)THW students.
+Now that you're about half-way through Part One, it's time for your Midterm Project---and to have a little fun and write a game.  You now know how to write your own functions to extend the Lisp language, write macros that expand into the code you need at compile-time, choose between alternatives with conditionals, store your data in lists and hash tables, keep your names safe in packages, prompt your users for input, and do some fun stuff with math and strings---so now it's time to put it all together to write a classic console text-based Adventure game that you can share with your friends, family, and other L(&lambda;)THW students.
 
 ### Projects and Exercises
 
@@ -26,7 +26,7 @@ This is the first of two Midterm Projects, one halfway through each of Parts One
 
 A really important aspect of this chapter is to write a game of your very own---but first you need to understand the steps required to write a game of any kind.  So this chapter builds two games at once.  In each exercise, follow along with me and implement one step of my game exactly as I have, sticking to the five steps of the Hard Way methodology as normal; then, at the end of the exercise, do the same step for your own game, with your own theme, story, characters, and world.  Get creative with the code---experiment, innovate, and don't be afraid to break the program; take this as an opportunity to practice your debugging skills too.  Once your game works, you may want to go through the chapter a second time to polish it.
 
-My game is a homage to the novel this chapter's epigraph comes from: troopers in powered armour, dropping from orbit onto a planet held by giant bugs.  Its story, characters, and places are all original, though, and borrow only the spirit of the book---it's just a fun, practical example to build on.  Your game should be an original story too, rather than a retelling of a book, film, or game you love.  Not only is that more rewarding, it means your game is truly yours to share.
+My game is an homage to the novel this chapter's epigraph comes from: troopers in powered armour, dropping from orbit onto a planet held by giant bugs.  Its story, characters, and places are all original, though, and borrow only the spirit of the book---it's just a fun, practical example to build on.  Your game should be an original story too, rather than a retelling of a book, film, or game you love.  Not only is that more rewarding, it means your game is truly yours to share.
 
 Once you can play through your own game from beginning to end, share it: with your friends and family, on social media, or in a repository on GitHub or a similar site.  But remember, no cheating!  Make sure you've finished your own game, and played it through successfully, before you poke around in other people's code for ideas.
 

@@ -17,28 +17,25 @@ A game needs an ending.  `game-over`, which the game loop calls after every turn
 ```lisp
 ;;; Commands
 
-(add-use "flare"
-         (lambda ()
-           (if (eq (getf *player* :location) :ridge)
-               (if (eq (funcall (find-person "Lind") :place) :player)
-                   (progn
-                     (setf (getf *player* :rescued) t)
-                     (say "The flare bursts red overhead, and the shuttle drops out of the clouds.~%"))
-                   (say "Not yet.  The shuttle won't wait for you if Lind isn't with you.~%"))
-               (say "The sky is hidden here.  You need somewhere open.~%"))))
+(setf (gethash "flare" *item-uses*)
+      (lambda ()
+        (cond ((not (eq (getf *player* :location) :ridge))
+               (say "The sky is hidden here.  You need somewhere open.~%"))
+              ((not (eq (funcall (find-person "Lind") :place) :player))
+               (say "Not yet.  The shuttle won't wait for you if Lind isn't with you.~%"))
+              (t
+               (setf (getf *player* :rescued) t)
+               (say "The flare bursts red overhead, and the shuttle drops out of the clouds.~%")))))
 
 ;;; The Game Loop
 
 (defun game-over ()
-  (if (<= (getf *player* :health) 0)
-      (progn
-        (say "The bugs close in.  Your mission ends here.~%")
-        :lost)
-      (if (getf *player* :rescued)
-          (progn
-            (say "The shuttle lifts you and Lind into the sky.  Mission complete!~%")
-            :won)
-          nil)))
+  (cond ((<= (getf *player* :health) 0)
+         (say "The bugs close in.  Your mission ends here.~%")
+         :lost)
+        ((getf *player* :rescued)
+         (say "The shuttle lifts you and Lind into the sky.  Mission complete!~%")
+         :won)))
 ```
 
 ### What You Should See
@@ -46,6 +43,9 @@ A game needs an ending.  `game-over`, which the game loop calls after every turn
 ```lisp
 * (load "drop.lisp")
 T
+
+* (in-package :drop)
+#<PACKAGE "DROP">
 
 * (play)
 
@@ -219,9 +219,9 @@ The bugs close in.  Your mission ends here.
 :LOST
 ```
 
-The new flare use checks two things: that the player is on the ridge, and that Lind is travelling with them.  Only then does it set `:rescued` in the player's plist.  `getf` returns `NIL` for a property that isn't there, so `:rescued` doesn't need to be in `*player*` from the start.
+The new flare use rules out two problems, one `cond` clause each: that the player isn't on the ridge, and that Lind isn't travelling with them.  Only then does it set `:rescued` in the player's plist.  `getf` returns `NIL` for a property that isn't there, so `:rescued` doesn't need to be in `*player*` from the start.
 
-`game-over` returns `:lost` when the player's health has run out, `:won` when they've been rescued, and `NIL` otherwise, and the game loop returns whatever it returns, the moment it isn't `NIL`.  Because the loop asks after every turn, an ending can come from anywhere in the game---a bug's attack, or a flare---without any of those parts knowing about the loop.
+`game-over` returns `:lost` when the player's health has run out, `:won` when they've been rescued, and `NIL` otherwise, because a `cond` with no true clause returns `NIL`.  A `cond` clause can hold as many forms as you like, so there's no need for `progn`.  The order of the clauses matters: a player who fires the flare and loses their last point of health on the same turn has lost.  The game loop returns whatever it returns, the moment it isn't `NIL`.  Because the loop asks after every turn, an ending can come from anywhere in the game---a bug's attack, or a flare---without any of those parts knowing about the loop.
 
 The first game in the transcript is a complete playthrough.  The bug from the tunnels climbs out to meet the player at the tunnel mouth, the second bug waits in the hive chamber, and the player shoots both, rescues Lind, and walks her back to the ridge, with one point of health to spare.  Then the file is loaded again, which resets every variable, and the second game goes badly: by the time the player reaches the tunnels, both bugs are there.  Notice that `look` takes a turn, like any other command, so the bugs attack again, and the game is lost.
 

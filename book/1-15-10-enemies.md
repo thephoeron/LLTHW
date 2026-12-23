@@ -63,6 +63,9 @@ A game is more exciting with enemies that hunt the player.  Real game AI is a la
 * (load "drop.lisp")
 T
 
+* (in-package :drop)
+#<PACKAGE "DROP">
+
 * (neighbours :tunnels)
 (:TUNNEL-MOUTH :CHAMBER)
 

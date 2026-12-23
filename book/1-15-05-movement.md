@@ -31,11 +31,9 @@ Now the player can move.  Moving means looking up the direction the player typed
 
 (defun do-command (words)
   (let ((verb (first words)))
-    (if (string-equal verb "go")
-        (go-direction (second words))
-        (if (string-equal verb "status")
-            (status)
-            (say "I don't know how to ~{~A~^ ~}.~%" words)))))
+    (cond ((string-equal verb "go") (go-direction (second words)))
+          ((string-equal verb "status") (status))
+          (t (say "I don't know how to ~{~A~^ ~}.~%" words)))))
 ```
 
 ### What You Should See
@@ -43,6 +41,9 @@ Now the player can move.  Moving means looking up the direction the player typed
 ```lisp
 * (load "drop.lisp")
 T
+
+* (in-package :drop)
+#<PACKAGE "DROP">
 
 * (go-direction "east")
 
@@ -74,7 +75,7 @@ NIL
 
 `go-direction` finds the exit with `assoc` and `:test #'string-equal`, which compares strings without caring about case, so `East` works as well as `east`; you learned about `:test` in Chapter 1.5.  If there's an exit, `(setf (getf *player* :location) ...)` moves the player, and `describe-location` shows where they've arrived.  `assoc` returns `NIL` when there's no exit that way, and the player is told so.
 
-`do-command` now checks the first word.  If it's `go`, the second word is the direction; if it's `status`, the player's status is printed; and anything else still gets the old answer.  Each extra command adds another `if` inside the last one.  Two commands are manageable, but you can already see where this is heading, and the next exercise makes it worse before Exercise 1.15.7 makes it better.  You could flatten a chain like this with `cond`, from Chapter 1.13, but even `cond` would leave all the commands tangled together in one function.
+`do-command` now checks the first word, with a `cond`, from Exercise 1.13.13.  If it's `go`, the second word is the direction; if it's `status`, the player's status is printed; and the final `t` clause gives anything else the old answer.  It can't be a `case`, because `case` compares with `eql`, and two strings that look the same are hardly ever `eql`.  Two clauses are easy to read, but every new command will need another one, and Exercise 1.15.7 finds a better way.
 
 `go-direction` returns whatever `describe-location` or `say` returns, which is `NIL`; that's the `NIL` after each call at the REPL, and inside the game nobody sees it.  The transcript calls `go-direction` directly, as well as through `do-command`.  Being able to call each part of the game at the REPL, without playing through the whole game to reach it, is one of the best reasons to write a game in Lisp.
 

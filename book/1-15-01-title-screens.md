@@ -10,11 +10,17 @@
 
 # ASCII Art and Title Screens
 
-Every game needs a title screen.  A text adventure draws its own with *ASCII art*: pictures made of ordinary characters, which look the same on any terminal.  Start a new file called `drop.lisp`, in the directory your Lisp starts in, and put the code below in it.  You'll add to this file in every exercise of the chapter, and load it into a fresh REPL with `load`, which you met in Exercise 1.1.8.  The game reads and writes through `*query-io*`, the stream for talking to the user that you used in Exercise 1.3.14.
+Every game needs a title screen.  A text adventure draws its own with *ASCII art*: pictures made of ordinary characters, which look the same on any terminal.  Start a new file called `drop.lisp`, in the directory your Lisp starts in, and put the code below in it.  You'll add to this file in every exercise of the chapter, and load it into a fresh REPL with `load`, which you met in Exercise 1.1.8.  The file begins by giving the game a package of its own, as you learned to do in Chapter 1.12, and the game reads and writes through `*query-io*`, the stream for talking to the user that you used in Exercise 1.3.14.
 
 ### In the File
 
 ```lisp
+(defpackage :drop
+  (:use :cl)
+  (:export #:play))
+
+(in-package :drop)
+
 (defparameter *title* "
 +--------------------------------------------------+
 |   *        .          *          .        *      |
@@ -40,6 +46,12 @@ Every game needs a title screen.  A text adventure draws its own with *ASCII art
 T
 
 * (title-screen)
+;; Error (UNDEFINED-FUNCTION): The function COMMON-LISP-USER::TITLE-SCREEN is undefined.
+
+* (in-package :drop)
+#<PACKAGE "DROP">
+
+* (title-screen)
 
 +--------------------------------------------------+
 |   *        .          *          .        *      |
@@ -56,6 +68,10 @@ NIL
 * (format nil "|~20:@<~A~>|" "KERROW DROP")
 "|    KERROW DROP     |"
 ```
+
+The game will soon be full of functions with short, ordinary names, like `look` and `use`, which other programs are likely to want too.  In a package of its own, called `drop`, it can use any name it likes.  The package exports a single symbol, `play`, which will start the game; you'll write it in the next exercise.
+
+The first call to `title-screen` is a counterexample.  Loading a file never changes the REPL's current package, even when there's an `in-package` form in the file, so you're still in `CL-USER`, where there's no such function.  Once you've switched to the game's own package with `in-package`, Lisp finds it.  Do the same every time you load the game in a fresh REPL, throughout this chapter.
 
 `*title*` holds the whole picture in one string, line breaks and all.  `title-screen` writes it to `*query-io*` with `write-string`, which prints a string exactly as it is, and `finish-output` makes sure it's all been shown before the function returns, as in Exercise 1.3.14.  The title begins with a newline, which is why there's a blank line before it.
 

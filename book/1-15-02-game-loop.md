@@ -10,11 +10,19 @@
 
 # The Game Loop
 
-A text adventure is a loop: print a prompt, read what the player types, do it, and go round again until the player quits.  Before the game can understand anything, it has to break each line into words, and `split-string` from Exercise 1.3.10 does most of the work.  This exercise lays out the whole file in sections, with a comment heading each one, and you should replace everything in `drop.lisp` with the file below.  Variables go at the top, because the compiler needs to know that a variable is special before it compiles a function that uses it; functions come before the functions that call them, so that SBCL doesn't warn about undefined functions each time you load the file.
+A text adventure is a loop: print a prompt, read what the player types, do it, and go round again until the player quits.  Before the game can understand anything, it has to break each line into words, and `split-string` from Exercise 1.3.10 does most of the work.  This exercise lays out the whole file in sections, with a comment heading each one, and you should replace everything in `drop.lisp` with the file below.  The package comes first, because every name after it belongs there.  Variables go next, because the compiler needs to know that a variable is special before it compiles a function that uses it; functions come before the functions that call them, so that SBCL doesn't warn about undefined functions each time you load the file.
 
 ### In the File
 
 ```lisp
+;;; Package
+
+(defpackage :drop
+  (:use :cl)
+  (:export #:play))
+
+(in-package :drop)
+
 ;;; Variables
 
 (defparameter *title* "
@@ -90,6 +98,9 @@ A text adventure is a loop: print a prompt, read what the player types, do it, a
 ```lisp
 * (load "drop.lisp")
 T
+
+* (in-package :drop)
+#<PACKAGE "DROP">
 
 * (split-words "  go   north ")
 ("go" "north")

@@ -10,13 +10,13 @@
 
 # Your Text Adventure as a Command-Line Program
 
-At the end of Chapter 1.15, sharing your game meant sending a friend your source file, and telling them to install a Lisp, load the file, and type `(play)`.  Now you can send them a program instead.  It takes three steps you already know: put the game in an ASDF system with a package of its own, give it a Clingon command, and build it.
+At the end of Chapter 1.15, sharing your game meant sending a friend its folder, and telling them to install a Lisp and Quicklisp, load the system, and type `(drop:play)`.  Now you can send them a program instead.  The game already has a system and a package of its own, so it takes two more steps, which you already know: give it a Clingon command, and build it.
 
 The game gets one option, `--name`, of the `:string` kind, which takes a value; if you give it, the game won't ask for your name.  It also gets an exit code that says how the game ended: `0` if you won or quit, and `1` if the bugs got you.  And it handles the end of its input: when you press Control-D, on Linux or macOS, or Control-Z and then Enter, on Windows, `read-line` reaches the end of the stream and signals `end-of-file`, which the handler catches to end the game politely.
 
 ### In the File
 
-In `~/quicklisp/local-projects/`, create a folder named `drop`, and copy your finished `drop.lisp` from Chapter 1.15 into it.  Create `drop.asd`:
+You'll work in the `drop` folder that you made in Exercise 1.15.12, in `~/quicklisp/local-projects/`.  In `drop.asd`, add Clingon to the system's dependencies, a third file, and the options for building an executable:
 
 ```lisp
 (defsystem "drop"
@@ -26,7 +26,7 @@ In `~/quicklisp/local-projects/`, create a folder named `drop`, and copy your fi
   :author "Your Name <you@example.org>"
   :depends-on ("clingon")
   :serial t
-  :components ((:file "package")
+  :components ((:file "packages")
                (:file "drop")
                (:file "main"))
   :build-operation "program-op"
@@ -34,7 +34,7 @@ In `~/quicklisp/local-projects/`, create a folder named `drop`, and copy your fi
   :entry-point "drop:main")
 ```
 
-Create `package.lisp`:
+In `packages.lisp`, export `main`, too:
 
 ```lisp
 (defpackage :drop
@@ -42,11 +42,9 @@ Create `package.lisp`:
   (:export #:play #:main))
 ```
 
-In `drop.lisp`, add `(in-package :drop)` as the first line, add `*player-name*` to the Variables section, and in `start-game`, replace the form that asks for the player's name:
+In `drop.lisp`, add `*player-name*` to the Variables section, and in `start-game`, replace the form that asks for the player's name:
 
 ```lisp
-(in-package :drop)
-
 ;;; Variables
 
 (defvar *player-name* nil)
@@ -219,7 +217,7 @@ Don: health 3 of 3.
 Mission aborted.
 ```
 
-The game runs exactly as it did in the REPL, from the title screen on, but it skips the question about your name, since you gave one on the command-line; the second and third games are cut short above, after the title and the briefing.  Each run starts from the state the game was in when the image was saved, before anyone played, so every game starts fresh: you no longer have to load the file again to start over, as you did in Chapter 1.15.
+The game runs exactly as it did in the REPL, from the title screen on, but it skips the question about your name, since you gave one on the command-line; the second and third games are cut short above, after the title and the briefing.  Each run starts from the state the game was in when the image was saved, before anyone played, so every game starts fresh: you no longer have to load the game again to start over, as you did in Chapter 1.15.
 
 `clingon:getopt` returns `NIL` for an option you didn't give, so `(or *player-name* (ask ...))` asks only when it has to.  `*player-name*` is a global variable, set by the handler before the game starts, because `start-game` is called deep inside `play`, and the handler has no other way to reach it without changing every function in between.  The `:string` kind shows up in the help page as `<VALUE>`, the placeholder for the value the option takes.
 
@@ -227,7 +225,7 @@ The exit code turns your game into something other programs can use: a script co
 
 ### Your Own Game
 
-Make your own game a system, give it a command with at least one option, and build it.  Choose exit codes for each of its endings, and send the executable to a friend who has the same operating system as you.
+Give your own game's system a command with at least one option, and build it.  Choose exit codes for each of its endings, and send the executable to a friend who has the same operating system as you.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-23-12-inside-executables/">&laquo; Previous</a></li>

@@ -74,19 +74,18 @@
         (say "~A says, \"~A\"~%" (funcall person :name) (funcall person :talk))
         (say "There's nobody called ~A here.~%" name))))
 
-(add-use "medkit"
-         (lambda ()
-           (let ((lind (find-person "Lind")))
-             (if (eq (funcall lind :place) (getf *player* :location))
-                 (progn
-                   (setf (cdr (assoc "medkit" *item-places* :test #'string-equal))
-                         :used)
-                   (funcall lind :move :player)
-                   (funcall lind :lines
-                            '("Thanks.  Now get us out of here."
-                              "The ridge, north of the landing zone.  Fire the flare there."))
-                   (say "You seal Lind's wound.  She gets to her feet, leaning on you.~%"))
-                 (say "You aren't hurt badly enough to waste it.  Save it for Lind.~%")))))
+(setf (gethash "medkit" *item-uses*)
+      (lambda ()
+        (let ((lind (find-person "Lind")))
+          (if (eq (funcall lind :place) (getf *player* :location))
+              (progn
+                (remhash "medkit" *item-places*)
+                (funcall lind :move :player)
+                (funcall lind :lines
+                         '("Thanks.  Now get us out of here."
+                           "The ridge, north of the landing zone.  Fire the flare there."))
+                (say "You seal Lind's wound.  She gets to her feet, leaning on you.~%"))
+              (say "You aren't hurt badly enough to waste it.  Save it for Lind.~%")))))
 ```
 
 ### What You Should See
@@ -94,6 +93,9 @@
 ```lisp
 * (load "drop.lisp")
 T
+
+* (in-package :drop)
+#<PACKAGE "DROP">
 
 * (do-command '("look"))
 
@@ -158,7 +160,7 @@ NIL
 
 `find-person` returns the person with a given name, using `return` to leave its `dolist` early, and `people-at` lists the names of the people at a place, the same way `items-at` lists items.  The new `look` adds lines for the people at the player's location and the people travelling with the player.  Talking to Lind from the landing zone doesn't work, because she isn't there.
 
-The medkit's new use is where the rescue happens.  If Lind is in the player's location, the medkit is used up, by moving it to the place `:used`, where no one will ever find it; Lind moves to `:player`, so she goes wherever the player goes without any extra code; and she gets new lines to say.  The transcript cheats a little to show it: rather than walking all the way to the hive chamber, it sets the player's location directly with `setf`---a handy trick when you're testing a game at the REPL.
+The medkit's new use is where the rescue happens.  If Lind is in the player's location, the medkit is used up, so `remhash`, from Exercise 1.14.3, takes it out of the game's world altogether; Lind moves to `:player`, so she goes wherever the player goes without any extra code; and she gets new lines to say.  The transcript cheats a little to show it: rather than walking all the way to the hive chamber, it sets the player's location directly with `setf`---a handy trick when you're testing a game at the REPL.
 
 ### Your Own Game
 
