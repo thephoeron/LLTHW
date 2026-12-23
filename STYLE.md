@@ -2,6 +2,8 @@
 
 This guide describes how the book text of *Learn Lisp The Hard Way* is written, so that new exercises and chapters read in one consistent voice: the Phoeron's. It is derived from the chapters he wrote himself (Chapters 1.1, 1.2, 1.6, 1.12, the prefaces and the introduction) and from his blog, and it follows the spirit of Zed A. Shaw's *Learn Code The Hard Way* series: type the code in, see what happens, understand why.
 
+The author's voice has changed since 2014, when he wrote those chapters.  Where Section 1 differs from them, follow Section 1: it was settled with him, passage by passage, while revising Chapter 1.26 in December 2026.
+
 Where the existing text is inconsistent, this guide picks one convention and says so. Rules marked *(observed)* describe what the text already does; rules marked *(decided)* settle an inconsistency.
 
 ## About this guide
@@ -13,17 +15,33 @@ Where the existing text is inconsistent, this guide picks one convention and say
 
 ## 1. Voice and Tone
 
-The book speaks to the reader directly, as an enthusiastic and knowledgeable guide who takes Lisp seriously and wants the reader to love it too.
+The book speaks to the reader directly, as an enthusiastic and knowledgeable guide who takes Lisp seriously and wants the reader to love it too.  It is a guide, not a drill sergeant. *(decided by the Phoeron)*
 
-- **Address the reader as *you*.** *(observed)* Exercises are written in the second person: "You can also customize your prompt, but the means of doing so are implementation-dependent."
+- **Make the reader the agent.** *(decided by the Phoeron)* Use *you* as a guided third person: where most writers would describe what a function, a package or a programmer does, describe what the reader does with it.  "When you define a package, you have to explicitly import symbols you want available in the package namespace", not "A package must explicitly import symbols".  This *you* carries the technical explanation; it isn't small talk about what the reader is thinking, wants or feels.
+- **Don't repeat *you* within a sentence.** *(decided by the Phoeron)* Once is usually enough.  Let one *you* govern several verbs ("you only get minimal support for time zones and the file-system, and have to look outside the language for anything..."), instead of naming the reader again for each.
+- **Guide; don't give orders.** *(decided by the Phoeron)* Avoid *should*, *must*, *always* and *never* as commands or proclamations, and don't close with a moral.  Say what each choice gives the reader and what it costs, and leave the decision to them.  Words like *must* are fine when they report what the Standard or a function requires, and the steps of an exercise are still plain instructions ("Create a file named `store.lisp`").
+- **Avoid rhetorical questions.** *(decided by the Phoeron)* State the observation instead of asking whether the reader noticed it.
+- **Write long, detailed sentences that aren't run-ons.** *(decided by the Phoeron)* Build a sentence around one main statement, and put the detail inside it.  Don't lengthen one by chaining clauses with *and*, *so* and *because*, and don't chop an explanation into short sentences or end it on a punchline.
+- **Carry one thought through a paragraph.** *(decided by the Phoeron)* Each sentence follows from the one before it, in one steady voice.  Don't jump from an explanation to a piece of advice to a tip, and don't set stock phrases from the older chapters into new sentences; the voice then keeps switching, which the reader can hear.
+- **Contrast the general case with the practical one.** *(decided by the Phoeron)* "In principle... In practice..." is a pattern the author uses often.
 - **Use *we* for the shared journey through the book.** *(observed)* "We will also cover some basic aspects of packaging your Lisp code for the wild." "In most exercises, we will separate the code examples into two copies..."
 - **Reserve *I* mostly for the front matter.** *(decided; amended by the Phoeron)* The prefaces, the introduction and the acknowledgements are the author's personal voice ("I wish to share my vision for the future of Lisp"). Outside the exercises, on a chapter page, a part overview or a Part Three Case Study, an occasional personal reflection is allowed where the author's own observation clarifies the material for the reader: "Some Lispers like to compare them to pointers in C and C++, but I have found that such a comparison overcomplicates a much simpler system." Treat each one as a weak observation, because it is a subjective judgement about subjective material: keep it only if it makes the material clearer, and otherwise recast it with *you* or *we*. In Part Three, use *I* in particular in the second half of each Case Study, to mark where a practitioner's expertise matters as the chapter turns from the industry's problem to the reader's Project (see Section 9). Inside exercises, stay with *you* and *we*.
 - **Be confident and opinionated about Lisp.** *(observed)* The book does not hedge on Lisp's merits: "Today, Common Lisp is still setting the standard in the programming world..." Opinions are welcome in chapter introductions and front matter; exercise explanations stick to how things work.
 - **Explain precisely, and lean on the Standard.** *(observed)* Explanations name the real mechanism (the Lisp reader, lexical versus dynamic scope, graphic versus non-graphic characters) and cite the ANSI Standard where it settles a question: "Only the graphic character objects are associated with a glyph---all other characters are required by the ANSI Standard to have a name."
 - **Prefer current science to folk wisdom.** *(decided by the Phoeron)* When an idiom, metaphor or piece of folk wisdom in the book's own prose makes a factual claim that recent, prominent scientific research contradicts, revise it to agree with the research, and keep the image where it still works: lead can be turned into gold, but with a particle accelerator, not heat and pressure. Quotations, including Heinlein epigraphs, are never altered; if an epigraph's claim is outdated, the surrounding prose can say so.
-- **Follow the result with a question or observation.** *(observed)* After the transcript, point out what the reader should have noticed: "Did you notice that when you enter the `#\Space` character at the REPL, it returns the graphic representation of it and not the named? That is the expected behaviour..."
-- **Keep the warmth, skip the filler.** Contractions are fine in moderation ("you'll", "doesn't"), but don't over-use them, and avoid parenthetical asides. A dash-joined clause is the house way to add an aside.
+- **Follow the result with an observation.** *(decided by the Phoeron)* After the transcript, point out the result that matters and explain it, as a statement: "Since `*name*` is now a single argument, you get the whole string back from `echo`, semicolon included".
+- **Keep the warmth, skip the filler.** Contractions are fine in moderation ("you'll", "doesn't"), but don't over-use them, and avoid parenthetical asides, whether in parentheses or between dashes.
 - **Call Lisp programmers *Lispers* or *Lisp programmers*; *Lisp Hacker* is an earned title.** *(decided by the Phoeron)* *Lisper* and *Lisp programmer* are interchangeable and describe anyone who programs in Lisp, the reader included. *Lisp Hacker*, capitalized, is an honorific the Lisp community awards to Lispers who have made a significant or noteworthy contribution to it, such as valuable open-source libraries, and to a lesser extent it recognizes the quality of their code and coding style. Use it only for people or groups who have earned it, never as a general name for Lisp programmers or for the reader.
+
+Two passages from Chapter 1.26, approved by the author, serve as models of the voice.  From the chapter page:
+
+> The ANSI Standard was finished in 1994, and it hasn't changed since---in principle, this means that you can take well-written code from that year and run it today, on any implementation that conforms to the Standard.  In practice, it also means that you only get minimal support for time zones and the file-system, and have to look outside the language for anything that has come along in the meantime, such as JSON, modern cryptography, or talking to a web server.
+
+From Exercise 1.26.7:
+
+> When you pass `run-program` a list instead, you bypass the shell completely---the first item in the list is the program to run, and the rest are passed to it as arguments, exactly as they are.  Since `*name*` is now a single argument, you get the whole string back from `echo`, semicolon included, and can pass any other user input to a program the same way, without the shell ever running it as a command.  When you need the features of the shell itself, such as pipes or wildcards, you have to go back to using a string, and escape any user input in it with `uiop:escape-sh-token` first---it does the same job for the shell that `quote-meta-chars` does for regular expressions.
+
+**Before sending a draft for review, read it beside these two passages,** and check it for rhetorical questions, *should*-statements, short choppy sentences and repeated uses of *you*.
 
 ## 2. Chapter Anatomy
 
@@ -201,7 +219,7 @@ flowchart LR
 
 ## 6. Typography and Formatting
 
-- **Em-dashes are three hyphens with no spaces:** "This is by design---and whenever you use a symbol..." *(observed)* Inside HTML blocks, such as an epigraph's blockquote and footer, `&mdash;` is fine, since the browser always renders it correctly *(decided by the Phoeron)*; in Markdown text, use `---`.
+- **Em-dashes are three hyphens with no spaces:** "This is by design---and whenever you use a symbol..." *(observed)*  An em-dash joins two full thoughts, where the second follows straight from the first; it never sets off a parenthetical phrase or a list, which take commas *(decided by the Phoeron)*. Inside HTML blocks, such as an epigraph's blockquote and footer, `&mdash;` is fine, since the browser always renders it correctly *(decided by the Phoeron)*; in Markdown text, use `---`.
 - **Number ranges use two hyphens:** "John McCarthy (1927--2011)". *(observed)*
 - **Two spaces after each sentence** in Markdown source. *(observed, used consistently)* The rendered page collapses them, but keep them in the source for consistency.
 - **Inline code:** wrap Lisp symbols, forms and literals in backticks, in lower case (`defun`, `format`, `#\Space`). *(decided; this is the majority usage.)* Use upper case only when quoting printed output.
