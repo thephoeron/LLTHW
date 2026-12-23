@@ -23,6 +23,8 @@ Clingon is in Quicklisp, which is why it arrived when you loaded `lwc` in the la
 Add `(:file "main")` to the end of the `:components` list in `lwc.asd`:
 
 ```lisp
+(defsystem "lwc"
+  ;; ... the other options stay the same ...
   :components ((:file "package")
                (:file "count")
                (:file "main")))

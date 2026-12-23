@@ -10,9 +10,9 @@
 
 # Regex Dispatchers: Pattern Matching on URLs
 
-A *regular expression*, or *regex*, is a pattern that a piece of text either matches or doesn't.  You may have used regexes in another language already; if not, you only need a few pieces of the pattern language for now.  Most characters in a pattern match themselves, so `/member/` matches those eight characters.  `[a-z-]` matches any one lower-case letter or a hyphen, and a `+` after it means "one or more of those".  `^` matches the start of the text, and `$` matches the end, so a pattern between them must match the whole text, not just part of it.
+A prefix is a blunt way to describe a path.  With a regular expression, from Chapter 1.21, you can say exactly what the whole path has to look like.  `^/member/[a-z-]+$` matches `/member/`, followed by one or more lower-case letters or hyphens, and nothing else.
 
-Put together, `^/member/[a-z-]+$` matches a path that is `/member/` followed by one or more lower-case letters and hyphens, and nothing else.  Hunchentoot uses the CL-PPCRE library for regexes, and loads it for you.  `create-regex-dispatcher` works like `create-prefix-dispatcher`, but answers the requests whose path matches a regex.
+Hunchentoot uses `cl-ppcre`, too, and loads it for you.  `create-regex-dispatcher` works like `create-prefix-dispatcher`, but answers the requests whose path matches a regex.
 
 ### In the REPL
 
@@ -102,15 +102,13 @@ MEMBER-PAGE
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>
 ```
 
-`cl-ppcre:scan` tries a regex on a string.  When it matches, the first two of its four values say where the match starts and ends, positions `0` and `21`, which here is the whole string; Chapter 1.21 explains what the other two values are for.  When it doesn't match, it returns `NIL`.  `Mary-Sperling` fails because `[a-z-]` allows only lower-case letters, and `/member/` alone fails because `+` needs at least one character after the slash.
+Trying the regex with `scan` first shows you what it lets through.  `Mary-Sperling` fails because `[a-z-]` allows only lower-case letters, and `/member/` alone fails because `+` needs at least one character after the slash.
 
 The dispatcher uses the same test on every request's path.  `member-page` then takes the rest of the path after `/member/`, the part people call a *slug*, with `subseq`, which you met in Exercise 1.3.6, turns its hyphens into spaces with `substitute`, and capitalizes each word with `string-capitalize`.  `/member/lazarus/long` doesn't match, because a slash isn't in `[a-z-]`, so unlike the prefix dispatcher, this one can't be fooled by extra parts on the end of a path.
 
-That's all the regex you need for this chapter.  Regular expressions can do much more: match any character, repeat a pattern a fixed number of times, choose between alternatives, and pick out the parts of a match for you so you don't need `subseq`.  Chapter 1.21 covers them, and CL-PPCRE, properly.
-
 ### Your Own Web App
 
-Choose a URL pattern for the individual pages of your own site, and write a regex dispatcher for it.  Test your regex with `cl-ppcre:scan` at the REPL first, on paths it should match and paths it shouldn't.
+Choose a URL pattern for the individual pages of your own site, and write a regex dispatcher for it.  Test your regex with `cl-ppcre:scan` at the REPL first, on paths it should match and paths it shouldn't.  If your page needs more than one part of the path, put each part in a register, and use `register-groups-bind`, from Exercise 1.21.6, in place of `subseq`.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-22-06-dispatchers/">&laquo; Previous</a></li>

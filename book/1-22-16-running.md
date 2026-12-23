@@ -17,6 +17,8 @@ The last piece is the server: a dispatch table that connects each path to its pa
 Add `(:file "server")` to the end of the `:components` list in `howard-records.asd`:
 
 ```lisp
+(defsystem "howard-records"
+  ;; ... the other options stay the same ...
   :components ((:file "package")
                (:file "records")
                (:file "pages")
@@ -164,7 +166,7 @@ NIL
 NIL
 ```
 
-Each dispatcher in `start` uses a regex with `^` and `$`, so each answers exactly one kind of path.  In `^/style\\.css$`, the backslash makes the `.` match only a dot, since in a regex a plain `.` matches any character; the backslash is doubled because a single backslash inside a Lisp string escapes the character after it.  `serve-member` uses the `NIL` from `member-page` to tell a missing member from a real one, and answers the missing one with a proper `404 Not Found` status and a page in your site's own style, rather than Hunchentoot's.
+Each dispatcher in `start` uses a regex with `^` and `$`, so each answers exactly one kind of path.  In `^/style\\.css$`, the `\\.` matches only a real dot, and you type the backslash twice, as you learned in Exercise 1.21.5.  `serve-member` uses the `NIL` from `member-page` to tell a missing member from a real one, and answers the missing one with a proper `404 Not Found` status and a page in your site's own style, rather than Hunchentoot's.
 
 `start` calls `stop` first, so starting the site again, here on port 8080, replaces the server that was running instead of leaving it running with nothing pointing to it.  `stop` checks `*acceptor*` before stopping it, so stopping twice is harmless.  These two checks guard against a real mistake: without them, a second `start` would lose track of the first server, and you couldn't stop it without quitting Lisp.
 

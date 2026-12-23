@@ -12,7 +12,7 @@
 
 Checking that a file exists catches one mistake, but plenty of others can happen when you open and read a file: it might be a folder, or you might not have permission to read it, or it might not be text in the encoding your Lisp expects.  You can't check for everything in advance.  At the REPL, an unexpected error drops you into the debugger, as you learned in Exercise 1.3.3, and you can choose a restart; but a command-line program has nobody there to choose one.  `--script` turns the debugger off, so an error you don't handle prints a backtrace and ends the program with exit code `1`.
 
-The person running `lwc` doesn't want a backtrace; they want to know which file went wrong and why, and they want the rest of their files counted.  The place to catch errors like these is the *top level* of the work: around each file, where your program knows what it was doing and can carry on with the next one.  `handler-case`, from Exercise 1.3.16, does the catching.
+The person running `lwc` doesn't want a backtrace; they want to know which file went wrong and why, and they want the rest of their files counted.  The place to catch errors like these is the *top level* of the work: around each file, where your program knows what it was doing and can carry on with the next one.  `handler-case`, from Exercise 1.19.5, does the catching.
 
 ### In the REPL
 
@@ -120,11 +120,13 @@ $ echo $?
 1
 ```
 
-`count-file` opens and counts one file inside `handler-case`.  If anything signals an error, the handler complains, naming the file, and returns `NIL` instead of a list of counts; `main` takes that `NIL` as a failure, sets `status`, and moves on.  Writing a condition with `~A` prints its *report*, the human-readable message the debugger shows at the top of its banner, so you don't have to work out what to say for each kind of error yourself.  The `probe-file` check from the last exercise isn't needed any more: a missing file is just one more error that `handler-case` catches.
+`count-file` opens and counts one file inside `handler-case`.  If anything signals an error, the handler complains, naming the file, and returns `NIL` instead of a list of counts; `main` takes that `NIL` as a failure, sets `status`, and moves on.  The message is the condition's own report, so you don't have to work out what to say for each kind of error yourself.  The `probe-file` check from the last exercise isn't needed any more: a missing file is just one more error that `handler-case` catches.
 
 The reports come straight from SBCL, so their wording, the folders in them, and the numbers in curly braces will be different on your computer, and in other implementations.  Even the folder case varies: the Standard doesn't say what opening a folder as a file should do.
 
-Notice that the handler names `error`, not `condition`.  Some conditions aren't errors: a warning is one, and so is the interrupt you send with Control-C, which SBCL signals as a condition that isn't an `error`.  Catching every condition would make your program impossible to stop.  The counting of standard input isn't protected yet, either; in Exercise 1.23.8, an options library will take over the top level of the program, and handle the rest.
+In Exercise 1.19.6, you learned to handle the problems you expect, by name, and let the others go.  The top level is the exception.  There's no debugger waiting above it, so a handler for `error` is the last chance to say something useful, and because it prints the report, it doesn't hide a mistake in your own code, either.
+
+Don't go as far as `condition`, though.  When you press Control-C, SBCL signals a condition that isn't an `error`, and catching that would make your program impossible to stop.  The counting of standard input isn't protected yet, either; in Exercise 1.23.8, an options library will take over the top level of the program, and handle the rest.
 
 ### Your Own Utility
 

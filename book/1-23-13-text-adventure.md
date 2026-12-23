@@ -53,10 +53,12 @@ In `drop.lisp`, add `*player-name*` to the Variables section, and in `start-game
 ;;; The Game Loop
 
 (defun start-game ()
-  ...
+  (title-screen)
+  (say "~%~A~%~%" *briefing*)
   (setf (getf *player* :name)
         (or *player-name* (ask "What's your name, trooper?")))
-  ...)
+  (say "Good luck, ~A.~%" (getf *player* :name))
+  (describe-location (getf *player* :location)))
 ```
 
 Then create `main.lisp`:

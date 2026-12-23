@@ -19,7 +19,18 @@ Quicklisp isn't the only way to get Common Lisp libraries.  *Ultralisp* is a sec
 Add a dependency on the popular utility library Alexandria to `my-new-project.asd`:
 
 ```lisp
+(defsystem "my-new-project"
+  :description "My first ASDF system."
+  :version "1.0.0"
+  :license "MIT"
+  :author "Your Name <you@example.org>"
   :depends-on ("uiop" "alexandria")
+  :components ((:file "packages")
+               (:module "src"
+                :depends-on ("packages")
+                :components ((:file "utils")
+                             (:file "api" :depends-on ("utils"))))
+               (:file "my-new-project" :depends-on ("packages"))))
 ```
 
 Add `greet-all` to the exports in `packages.lisp`:
