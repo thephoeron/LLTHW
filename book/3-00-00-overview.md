@@ -38,8 +38,9 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 19. [Planning: A Day on Mars](/book/3-19-00-planning/)
 20. [Scheduling: Lisp in Space](/book/3-20-00-scheduling/)
 21. [Artificial Intelligence and Language: Language Models That Keep the Facts Straight](/book/3-21-00-ai/)
-22. [A Simple LispOS](/book/3-22-00-lispos/)
-23. [Build Your Own Lisp Machine](/book/3-23-00-lisp-machine/)
+22. [Production Systems](/book/3-22-00-production-systems/)
+23. [A Simple LispOS](/book/3-23-00-lispos/)
+24. [Build Your Own Lisp Machine](/book/3-24-00-lisp-machine/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-30-0-review/">&laquo; Previous</a></li>

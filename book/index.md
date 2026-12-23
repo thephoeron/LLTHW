@@ -431,11 +431,15 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-22-00-lispos/">A Simple LispOS</a>
+        <a href="3-22-00-production-systems/">Production Systems</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-23-00-lispos/">A Simple LispOS</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-23-00-lisp-machine/">Build Your Own Lisp Machine</a>
+        <a href="3-24-00-lisp-machine/">Build Your Own Lisp Machine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>
