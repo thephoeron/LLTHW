@@ -186,7 +186,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-25-0-binary-octets-bits/">Binary Streams, Octet-Vectors, and Bit-Vectors</a>
+        <a href="1-25-00-binary-octets-bits/">Binary Streams, Octet-Vectors, and Bit-Vectors</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

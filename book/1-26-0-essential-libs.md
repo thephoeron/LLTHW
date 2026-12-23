@@ -195,7 +195,7 @@ For starters:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-25-0-binary-octets-bits/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-25-21-disassemble/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-27-0-logic-and-more-math/">Next &raquo;</a><li>
 </ul>

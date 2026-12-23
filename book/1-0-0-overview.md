@@ -47,7 +47,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 22. [A Simple Web Application](/book/1-22-00-simple-web-app/)
 23. [Command-Line Utilities](/book/1-23-00-command-line-utility/)
 24. [Documentation and Introspection](/book/1-24-00-documentation-introspection/)
-25. [Binary Streams, Octet-Vectors, and Bit-Vectors](/book/1-25-0-binary-octets-bits/)
+25. [Binary Streams, Octet-Vectors, and Bit-Vectors](/book/1-25-00-binary-octets-bits/)
 26. [Essential Lisp Libraries](/book/1-26-0-essential-libs/)
 27. [Logic and Advanced Math](/book/1-27-0-logic-and-more-math/)
 28. [Number Theory](/book/1-28-0-number-theory/)
