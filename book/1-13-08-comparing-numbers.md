@@ -107,7 +107,7 @@ T
 
 `=` says `3`, `3.0` and `3/1` are all the same number, which `eql` would never do.  `(< 1 2 3)` asks whether the numbers are in increasing order, all at once, which saves you from writing `(and (< 1 2) (< 2 3))`.  `/=` is the odd one out: it's true only when *no two* arguments are equal, so `(/= 1 2 1)` is false even though neighbouring arguments differ.
 
-`=` also says `0.0` and `-0.0` are the same number, where `eql` said they weren't, and that `1/2` equals `0.5`.  But it says `1/10` doesn't equal `0.1`.  When the Standard compares a float and a rational, it converts the float to a rational first, and the float `0.1` isn't exactly one tenth---it.s the nearest binary fraction to it, as you saw in Exercise 1.6.7.  `0.5` is an exact binary fraction, so it passes.  Never use `=` to test floats you've calculated for equality; test whether they're close enough instead.
+`=` also says `0.0` and `-0.0` are the same number, where `eql` said they weren't, and that `1/2` equals `0.5`.  But it says `1/10` doesn't equal `0.1`.  When the Standard compares a float and a rational, it converts the float to a rational first, and the float `0.1` isn't exactly one tenth---it's the nearest binary fraction to it, as you saw in Exercise 1.6.7.  `0.5` is an exact binary fraction, so it passes.  Never use `=` to test floats you've calculated for equality; test whether they're close enough instead.
 
 `=` compares complex numbers, but the ordering comparisons need *real* numbers, so `<` signals a `type-error` for `#c(1 2)`.  And none of them accept anything that isn't a number at all, like the symbol `gail`.
 

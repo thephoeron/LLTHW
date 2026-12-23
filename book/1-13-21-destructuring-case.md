@@ -10,7 +10,7 @@
 
 # DESTRUCTURING-CASE
 
-The commands in your text adventure were lists of words, a verb followed by its arguments.  To handle each kind of command, you had to check the verb and then take the rest of the list apart.  Alexandria's `destructuring-case` does both at once.  Its key form must evaluate to a cons.  It chooses a clause by the car of the cons, as `case` would, and then binds the cdr to the clause's lambda list, as `destructuring-bind` would.
+Programs often represent a command as a list: a keyword that says what to do, followed by its arguments, like `(:give "badge" "Gail")`.  To handle a command like that, you have to check the keyword, and then take the rest of the list apart.  Alexandria's `destructuring-case` does both at once.  Its key form must evaluate to a cons.  It chooses a clause by the car of the cons, as `case` would, and then binds the cdr to the clause's lambda list, as `destructuring-bind` would.
 
 ### In the REPL
 

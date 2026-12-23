@@ -14,7 +14,7 @@
 
 <!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Assignment in Eternity (the novella "Gulf") have not been checked against the book; nor have the example names taken from it: Joe Greene, code-named Gilead, Gail and Kettle Belly Baldwin from "Gulf", Speedtalk and the New Men, and Jerry from "Jerry Was a Man". -->
 
-There are a lot of times when you need to control if, when, or how a particular piece of code will be evaluated.  Your code could depend on some file existing on your computer before it can run; or it expects a very specific type of data to work right; or maybe it needs a very specific value, like the command parser of the text adventure you'll write in Chapter 1.15.  If you think about your expectations ahead of time, and write your code so it checks them, you can catch a lot of common bugs before they ever reach the people using your program.
+There are a lot of times when you need to control if, when, or how a particular piece of code will be evaluated.  Your code could depend on some file existing on your computer before it can run; or it expects a very specific type of data to work right; or maybe it needs a very specific value, like the whole number your prompt insisted on in Exercise 1.3.15.  If you think about your expectations ahead of time, and write your code so it checks them, you can catch a lot of common bugs before they ever reach the people using your program.
 
 *Conditionals* is a loose, unofficial name for a group of the control-flow operators in Common Lisp.  Each of them evaluates a test first, and lets the test decide which code gets evaluated next---and which code doesn't get evaluated at all.  It's a simple idea, but an awfully important one.
 

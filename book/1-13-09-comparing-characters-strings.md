@@ -99,7 +99,7 @@ NIL
 
 `:end1` and `:end2` say where to stop in each string, so `(string= "Gilead" "Gail" :end1 1 :end2 1)` compares only the first letters.  There are `:start1` and `:start2` keywords too.
 
-The ordering predicates sort characters by their codes, which you met in Exercise 1.2.6.  In SBCL, as in any implementation that uses Unicode, every uppercase letter comes before every lowercase one, so `#\a` isn't `char<` `#\B`; the Standard leaves the order of upper and lower case to the implementation.  `char-lessp` ignores case, so it puts `a` before `B` the way a dictionary does.
+The ordering predicates sort characters by their codes, which you met in Exercise 1.2.6.  In SBCL, as in any implementation that uses Unicode, all of `A` to `Z` come before all of `a` to `z`, so `#\a` isn't `char<` `#\B`; the Standard leaves the order of upper and lower case to the implementation.  Beyond those letters, case tells you nothing about the order: an accented capital, like `É`, has a higher code than `a`.  `char-lessp` ignores case, so it puts `a` before `B` the way a dictionary does.
 
 The string ordering predicates return a generalized boolean.  When the answer is true, they return the *mismatch index*: the position of the first character where the strings differ.  `"Gail"` and `"Gilead"` first differ at position 1, and `"Gail"` and `"Gall"` at position 2.
 

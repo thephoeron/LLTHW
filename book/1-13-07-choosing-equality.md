@@ -78,6 +78,8 @@ So which should you use?  As a rule of thumb, use the strictest one that gives t
 * `equal` for lists, strings and trees, when case matters.
 * `equalp` when you want case-insensitive strings, numbers compared by value, or arrays compared by their contents.
 
+The choice comes up again in the next chapter.  These four predicates are the only tests the Standard promises you can give a *hash table*, which uses the one you choose to tell its keys apart, so everything you've learned here will apply there, too.
+
 When you know the type of what you're comparing, there's often a better choice than any of these four: predicates made for one type, which the next two exercises cover.
 
 <ul class="pager">

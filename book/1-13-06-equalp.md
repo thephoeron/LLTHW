@@ -10,7 +10,7 @@
 
 # Equality Predicates: EQUALP
 
-`equalp` is the most forgiving of the four.  It works like `equal`, but it ignores the case of characters, it compares numbers by their value whatever their type, and it looks inside every kind of array, not just strings and bit-vectors.  It also looks inside structures and hash tables, which you'll meet in Part Two.
+`equalp` is the most forgiving of the four.  It works like `equal`, but it ignores the case of characters, it compares numbers by their value whatever their type, and it looks inside every kind of array, not just strings and bit-vectors.  It also looks inside hash tables, which you'll meet in the next chapter, and structures, which come in Chapter 2.5.
 
 ### In the REPL
 
