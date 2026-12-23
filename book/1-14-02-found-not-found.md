@@ -36,17 +36,17 @@ That's what the second value is for.  It's true when the key was found, and fals
 (multiple-value-bind (passed checked) (gethash :radio-working *checks*)
   (list passed checked))
 
-(defun report (item)
+(defun item-status (item)
   (multiple-value-bind (passed checked) (gethash item *checks*)
     (cond ((not checked) "Nobody has checked.")
           (passed "Go.")
           (t "No go."))))
 
-(report :hatch-sealed)
+(item-status :hatch-sealed)
 
-(report :radio-working)
+(item-status :radio-working)
 
-(report :fuel-loaded)
+(item-status :fuel-loaded)
 ```
 
 ### What You Should See
@@ -85,20 +85,20 @@ NIL
     (list passed checked))
 (NIL T)
 
-* (defun report (item)
+* (defun item-status (item)
     (multiple-value-bind (passed checked) (gethash item *checks*)
       (cond ((not checked) "Nobody has checked.")
             (passed "Go.")
             (t "No go."))))
-REPORT
+ITEM-STATUS
 
-* (report :hatch-sealed)
+* (item-status :hatch-sealed)
 "Go."
 
-* (report :radio-working)
+* (item-status :radio-working)
 "No go."
 
-* (report :fuel-loaded)
+* (item-status :fuel-loaded)
 "Nobody has checked."
 ```
 
@@ -106,7 +106,7 @@ The radio and the fuel both give `NIL` as their first value, and only the second
 
 `gethash` also takes an optional third argument, a *default* to return in place of `NIL` when the key isn't there.  It didn't replace the radio's `NIL`, because that key *is* there.  And it's only an answer, not an entry: when you ask about the fuel again without a default, it's still missing.
 
-`multiple-value-bind` takes a list of variables, a form, and a body.  Here `passed` gets the first value and `checked` the second, so `report` can use both in the same `cond`.  The order of the clauses matters, as you saw in Exercise 1.13.13: once you know that the item was checked, `passed` can only mean what it says.
+`multiple-value-bind` takes a list of variables, a form, and a body.  Here `passed` gets the first value and `checked` the second, so `item-status` can use both in the same `cond`.  The order of the clauses matters, as you saw in Exercise 1.13.13: once you know that the item was checked, `passed` can only mean what it says.
 
 When you know that `NIL` is never a value in your table, you can ignore the second value, as most code does.  When it might be, always look.
 

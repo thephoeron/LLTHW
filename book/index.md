@@ -164,7 +164,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-20-0-debugging-testing/">Debugging and Unit Testing</a>
+        <a href="1-20-00-debugging-testing/">Debugging and Unit Testing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

@@ -16,7 +16,7 @@ The game gets one option, `--name`, of the `:string` kind, which takes a value; 
 
 ### In the File
 
-You'll work in the `drop` folder that you made in Exercise 1.15.12, in `~/quicklisp/local-projects/`.  In `drop.asd`, add Clingon to the system's dependencies, a third file, and the options for building an executable:
+You'll work in the `drop` folder that you made in Exercise 1.15.12, in `~/quicklisp/local-projects/`.  In `drop.asd`, change the first system, the game's own, to add Clingon to its dependencies, a third file, and the options for building an executable.  Leave the test system from Exercise 1.20.16 where it is, below this one:
 
 ```lisp
 (defsystem "drop"
@@ -29,6 +29,7 @@ You'll work in the `drop` folder that you made in Exercise 1.15.12, in `~/quickl
   :components ((:file "packages")
                (:file "drop")
                (:file "main"))
+  :in-order-to ((test-op (test-op "drop/tests")))
   :build-operation "program-op"
   :build-pathname "kerrow-drop"
   :entry-point "drop:main")

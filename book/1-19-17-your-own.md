@@ -136,5 +136,5 @@ If you'd like to take it further, write a `my-handler-case` macro on top of this
 <ul class="pager">
   <li class="previous"><a href="/book/1-19-16-error-or-value/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-20-0-debugging-testing/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-20-00-debugging-testing/">Next &raquo;</a><li>
 </ul>

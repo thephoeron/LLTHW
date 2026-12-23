@@ -116,7 +116,7 @@ This chapter will contain exercises on using:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-20-0-debugging-testing/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-20-20-slime-debugging/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-22-00-simple-web-app/">Next &raquo;</a><li>
 </ul>

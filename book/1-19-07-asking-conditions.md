@@ -15,10 +15,10 @@ Once you've caught a condition, you'll often want to know more than its type.  W
 ### In the REPL
 
 ```lisp
-(defun double (n)
+(defun twice (n)
   (* 2 n))
 
-(handler-case (double "three")
+(handler-case (twice "three")
   (type-error (condition)
     (list (type-error-datum condition)
           (type-error-expected-type condition))))
@@ -39,7 +39,7 @@ Once you've caught a condition, you'll often want to know more than its type.  W
   (simple-error (condition)
     (simple-condition-format-arguments condition)))
 
-(handler-case (double "three")
+(handler-case (twice "three")
   (error (condition)
     (search "is not of type" (princ-to-string condition))))
 ```
@@ -47,11 +47,11 @@ Once you've caught a condition, you'll often want to know more than its type.  W
 ### What You Should See
 
 ```lisp
-* (defun double (n)
+* (defun twice (n)
     (* 2 n))
-DOUBLE
+TWICE
 
-* (handler-case (double "three")
+* (handler-case (twice "three")
     (type-error (condition)
       (list (type-error-datum condition)
             (type-error-expected-type condition))))
@@ -77,7 +77,7 @@ STOBOR
       (simple-condition-format-arguments condition)))
 (3 "water")
 
-* (handler-case (double "three")
+* (handler-case (twice "three")
     (error (condition)
       (search "is not of type" (princ-to-string condition))))
 20
