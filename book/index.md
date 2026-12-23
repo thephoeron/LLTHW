@@ -182,7 +182,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-24-0-docs-and-inspection/">Documentation and Inspection</a>
+        <a href="1-24-0-docs-and-inspection/">Documentation and Introspection</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

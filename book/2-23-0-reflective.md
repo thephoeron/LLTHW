@@ -13,7 +13,7 @@
 
 This chapter will cover:
 
-* Programs that inspect and change themselves, as a paradigm, and how much of it Common Lisp and the Metaobject Protocol (Chapter 2.21) provide
+* Introspection and reflection as a paradigm: from a program that examines itself, in Chapters 1.24 and 2.21, to one that changes itself, and how much of both Common Lisp and the Metaobject Protocol provide
 * Writing a Lisp interpreter in Lisp, in the continuation-passing style of Exercise 1.10.13
 * Reification and reflection: handing a program its own expression, environment and continuation, and taking them back
 * The reflective tower of 3-Lisp, in which every interpreter is run by another, and why a conceptually infinite tower can still be implemented

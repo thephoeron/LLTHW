@@ -46,7 +46,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 21. [Regular Expressions and Pattern Matching](/book/1-21-00-regex/)
 22. [A Simple Web Application](/book/1-22-00-simple-web-app/)
 23. [Command-Line Utilities](/book/1-23-00-command-line-utility/)
-24. [Documentation and Inspection](/book/1-24-0-docs-and-inspection/)
+24. [Documentation and Introspection](/book/1-24-0-docs-and-inspection/)
 25. [Binary Streams, Octet-Vectors, and Bit-Vectors](/book/1-25-0-binary-octets-bits/)
 26. [Essential Lisp Libraries](/book/1-26-0-essential-libs/)
 27. [Logic and Advanced Math](/book/1-27-0-logic-and-more-math/)
