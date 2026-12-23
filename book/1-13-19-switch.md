@@ -17,8 +17,10 @@
 ```lisp
 (ql:quickload "alexandria" :silent t)
 
+(in-package :new-men)
+
 (defun respond (verb)
-  (alexandria:switch (verb :test #'string-equal)
+  (alex:switch (verb :test #'string-equal)
     ("look" "You see a quiet street.")
     ("status" "All is well.")
     ("speedtalk" "Too fast for me.")
@@ -30,11 +32,11 @@
 
 (defparameter *gail* "Gail")
 
-(alexandria:switch ("Gail" :test #'equal)
+(alex:switch ("Gail" :test #'equal)
   (*gail* :found-gail)
   (t :someone-else))
 
-(alexandria:eswitch ("Jerry" :test #'equal)
+(alex:eswitch ("Jerry" :test #'equal)
   ("Gilead" :agent)
   ("Gail" :agent))
 ```
@@ -45,8 +47,11 @@
 * (ql:quickload "alexandria" :silent t)
 ("alexandria")
 
+* (in-package :new-men)
+#<PACKAGE "NEW-MEN">
+
 * (defun respond (verb)
-    (alexandria:switch (verb :test #'string-equal)
+    (alex:switch (verb :test #'string-equal)
       ("look" "You see a quiet street.")
       ("status" "All is well.")
       ("speedtalk" "Too fast for me.")
@@ -62,12 +67,12 @@ RESPOND
 * (defparameter *gail* "Gail")
 *GAIL*
 
-* (alexandria:switch ("Gail" :test #'equal)
+* (alex:switch ("Gail" :test #'equal)
     (*gail* :found-gail)
     (t :someone-else))
 :FOUND-GAIL
 
-* (alexandria:eswitch ("Jerry" :test #'equal)
+* (alex:eswitch ("Jerry" :test #'equal)
     ("Gilead" :agent)
     ("Gail" :agent))
 ;; Error (SIMPLE-ERROR): No keys match in SWITCH. Testing against "Jerry" with EQUAL.

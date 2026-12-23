@@ -14,7 +14,7 @@ You wrote `alist-to-table` and `table-to-alist` yourself in Exercise 1.14.12, be
 
 <!-- To be verified (2026-12-23): alexandria is in ocicl's registry, but the ocicl command above has not been run here. -->
 
-Typing `alexandria:` in front of every name gets tedious, and Alexandria has no short nickname of its own.  You can give it one, just for your own package, with the `:local-nicknames` option of `defpackage`.  Unlike the nicknames in Exercise 1.12.7, a *package-local nickname* means something only inside the package that defines it, so it can't collide with anyone else's.  It isn't part of the Standard, but SBCL and most other current implementations support it.
+As in Chapter 1.13, the examples use the prefix `alex:`, a package-local nickname like the one in Exercise 1.12.7, this time in a package named `CADET-RECORDS`.
 
 ### In the REPL
 

@@ -12,7 +12,7 @@
 
 Alexandria is the most widely used utility library for Common Lisp, and Exercise 1.12.17 loaded it as a dependency of your first Quicklisp project.  It adds several conditional forms that the Standard doesn't have: `xor`; `switch`, `eswitch` and `cswitch`; `if-let`, `when-let` and `when-let*`; `destructuring-case` with its `ccase` and `ecase` versions; and `whichever`, which evaluates one of its forms at random.  The rest of this chapter's Extra Credit exercises cover all of them except `whichever`.
 
-If you use ocicl instead of Quicklisp, run `ocicl install alexandria` in your project's folder first.  You use each of these forms with the package prefix `alexandria:`, as you learned in Chapter 1.12.
+If you use ocicl instead of Quicklisp, run `ocicl install alexandria` in your project's folder first.  You'll use each of these forms with the prefix `alex:`, a package-local nickname like the one in Exercise 1.12.7.  The package `NEW-MEN`, which you'll define below, sets it up, and the rest of this chapter's exercises use the same package.  If you start a new Lisp session along the way, evaluate its `defpackage` form again.
 
 <!-- To be verified (2026-12-11): the ocicl command above follows ocicl's README; it has not been run here. -->
 
@@ -21,13 +21,19 @@ If you use ocicl instead of Quicklisp, run `ocicl install alexandria` in your pr
 ```lisp
 (ql:quickload "alexandria" :silent t)
 
-(if (macro-function 'alexandria:xor) :macro :function)
+(defpackage :new-men
+  (:use :cl)
+  (:local-nicknames (:alex :alexandria)))
 
-(if (macro-function 'alexandria:switch) :macro :function)
+(in-package :new-men)
 
-(if (macro-function 'alexandria:if-let) :macro :function)
+(if (macro-function 'alex:xor) :macro :function)
 
-(if (macro-function 'alexandria:destructuring-case) :macro :function)
+(if (macro-function 'alex:switch) :macro :function)
+
+(if (macro-function 'alex:if-let) :macro :function)
+
+(if (macro-function 'alex:destructuring-case) :macro :function)
 
 (if (macro-function 'when) :macro :function)
 
@@ -40,16 +46,24 @@ If you use ocicl instead of Quicklisp, run `ocicl install alexandria` in your pr
 * (ql:quickload "alexandria" :silent t)
 ("alexandria")
 
-* (if (macro-function 'alexandria:xor) :macro :function)
+* (defpackage :new-men
+    (:use :cl)
+    (:local-nicknames (:alex :alexandria)))
+#<PACKAGE "NEW-MEN">
+
+* (in-package :new-men)
+#<PACKAGE "NEW-MEN">
+
+* (if (macro-function 'alex:xor) :macro :function)
 :MACRO
 
-* (if (macro-function 'alexandria:switch) :macro :function)
+* (if (macro-function 'alex:switch) :macro :function)
 :MACRO
 
-* (if (macro-function 'alexandria:if-let) :macro :function)
+* (if (macro-function 'alex:if-let) :macro :function)
 :MACRO
 
-* (if (macro-function 'alexandria:destructuring-case) :macro :function)
+* (if (macro-function 'alex:destructuring-case) :macro :function)
 :MACRO
 
 * (if (macro-function 'when) :macro :function)

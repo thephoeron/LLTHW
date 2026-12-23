@@ -17,8 +17,10 @@ Programs often represent a command as a list: a keyword that says what to do, fo
 ```lisp
 (ql:quickload "alexandria" :silent t)
 
+(in-package :new-men)
+
 (defun run-command (command)
-  (alexandria:destructuring-case command
+  (alex:destructuring-case command
     ((:go direction)
      (format nil "You go ~a." direction))
     ((:give item person)
@@ -40,8 +42,10 @@ Programs often represent a command as a list: a keyword that says what to do, fo
 
 (run-command '(:dance "wildly"))
 
-(alexandria:destructuring-ecase '(:jump)
+(alex:destructuring-ecase '(:jump)
   ((:go direction) direction))
+
+(in-package :cl-user)
 ```
 
 ### What You Should See
@@ -50,8 +54,11 @@ Programs often represent a command as a list: a keyword that says what to do, fo
 * (ql:quickload "alexandria" :silent t)
 ("alexandria")
 
+* (in-package :new-men)
+#<PACKAGE "NEW-MEN">
+
 * (defun run-command (command)
-    (alexandria:destructuring-case command
+    (alex:destructuring-case command
       ((:go direction)
        (format nil "You go ~a." direction))
       ((:give item person)
@@ -79,9 +86,12 @@ RUN-COMMAND
 * (run-command '(:dance "wildly"))
 "Unknown command with 1 argument."
 
-* (alexandria:destructuring-ecase '(:jump)
+* (alex:destructuring-ecase '(:jump)
     ((:go direction) direction))
 ;; Error (TYPE-ERROR): :JUMP fell through ECASE expression. Wanted one of (:GO).
+
+* (in-package :cl-user)
+#<PACKAGE "COMMON-LISP-USER">
 ```
 
 Each clause starts with a list: the key to match, followed by a lambda list for the arguments.  `(:go "north")` matches `:go`, and its cdr, `("north")`, is bound to `(direction)`.  `(:give "badge" "Gail")` binds two arguments.  `:look` uses `&optional`, so it works with or without something to look at.  The final clause has `t` as its key, which matches any command, and `&rest`, which collects whatever arguments came with it.  These are the same lambda lists you learned in Chapter 1.9, and Exercise 1.9.15 showed you that `destructuring-bind` uses them, too.

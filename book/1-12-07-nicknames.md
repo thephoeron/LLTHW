@@ -35,6 +35,20 @@ sm::*hello-world*
 
 (defpackage :strymon
   (:nicknames :sm))
+
+(defpackage :jim-marlowe
+  (:use :cl)
+  (:local-nicknames (:s :syrtis-major)))
+
+(in-package :jim-marlowe)
+
+s::*hello-world*
+
+(find-package :s)
+
+(in-package :cl-user)
+
+(find-package :s)
 ```
 
 ### What You Should See
@@ -69,11 +83,35 @@ sm::*hello-world*
 * (defpackage :strymon
     (:nicknames :sm))
 ;; Error (PACKAGE-ERROR): Another package is already accessible via name "SM"
+
+* (defpackage :jim-marlowe
+    (:use :cl)
+    (:local-nicknames (:s :syrtis-major)))
+#<PACKAGE "JIM-MARLOWE">
+
+* (in-package :jim-marlowe)
+#<PACKAGE "JIM-MARLOWE">
+
+* s::*hello-world*
+"Hello FRANK!"
+
+* (find-package :s)
+#<PACKAGE "SYRTIS-MAJOR">
+
+* (in-package :cl-user)
+#<PACKAGE "COMMON-LISP-USER">
+
+* (find-package :s)
+NIL
 ```
 
 The package name and both nicknames all refer to the same package, so all three prefixes find the same `*hello-world*`.  This time it wasn't exported, so each prefix needs two colons.  `package-nicknames` lists the nicknames, as strings.
 
-The last form is the counterexample.  Package names and nicknames share one global namespace, so every name and nickname must be unique.  `SM` already belongs to `SYRTIS-MAJOR`, so SBCL refuses to give it to another package and signals a `PACKAGE-ERROR`.  Short nicknames are convenient, but they are also the most likely to collide with someone else's, so choose them with care in libraries you share.
+The second definition of `sm` is the counterexample.  Package names and nicknames share one global namespace, so every name and nickname must be unique.  `SM` already belongs to `SYRTIS-MAJOR`, so SBCL refuses to give it to another package and signals a `PACKAGE-ERROR`.  Short nicknames are convenient, but they are also the most likely to collide with someone else's, so choose them with care in libraries you share.
+
+There's a safer way to keep names short.  A *package-local nickname* belongs to the package that uses it, instead of the package it names.  The `:local-nicknames` option gives `JIM-MARLOWE` a nickname of its own for `SYRTIS-MAJOR`: inside `JIM-MARLOWE`, `s` finds that package, and back in `CL-USER`, there is no package named `S` at all.  Because nobody else can see it, it can't collide with anyone else's nickname, however short it is, and you can use it for packages you didn't write.
+
+Package-local nicknames aren't part of the Standard, but SBCL and most other current implementations support them.  You'll use one for a library in the next chapter.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-12-06-packages/">&laquo; Previous</a></li>

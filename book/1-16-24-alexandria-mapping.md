@@ -10,25 +10,33 @@
 
 # Alexandria's Mapping Utilities
 
-Alexandria, the utility library you loaded with Quicklisp in Exercise 1.12.17, adds a few mapping functions that the Standard doesn't have.  `mappend` is like `mapcan`, but joins the results with `append`, so it's safe with any lists.  `map-product` calls a function on every combination of elements from its lists.  And `map-iota` calls a function on a series of numbers.
+Alexandria, the utility library you loaded with Quicklisp in Exercise 1.12.17, adds a few mapping functions that the Standard doesn't have.  `mappend` is like `mapcan`, but joins the results with `append`, so it's safe with any lists.  `map-product` calls a function on every combination of elements from its lists.  And `map-iota` calls a function on a series of numbers.  As in Chapter 1.13, the examples give `alexandria` the package-local nickname `alex`.
 
 ### In the REPL
 
 ```lisp
 (ql:quickload "alexandria" :silent t)
 
-(alexandria:mappend (lambda (year) (list year :jump)) '(1945 1970))
+(defpackage :temporal-bureau
+  (:use :cl)
+  (:local-nicknames (:alex :alexandria)))
 
-(alexandria:mappend (lambda (year)
-                      (declare (ignore year))
-                      '(:jump))
-                    '(1945 1970))
+(in-package :temporal-bureau)
 
-(alexandria:map-product #'list '(jane bartender) '(1945 1970))
+(alex:mappend (lambda (year) (list year :jump)) '(1945 1970))
 
-(alexandria:map-product (lambda (a b) (* a b)) '(1 2 3) '(10 100))
+(alex:mappend (lambda (year)
+                (declare (ignore year))
+                '(:jump))
+              '(1945 1970))
 
-(alexandria:map-iota #'print 3 :start 1945 :step 25)
+(alex:map-product #'list '(jane bartender) '(1945 1970))
+
+(alex:map-product (lambda (a b) (* a b)) '(1 2 3) '(10 100))
+
+(alex:map-iota #'print 3 :start 1945 :step 25)
+
+(in-package :cl-user)
 ```
 
 ### What You Should See
@@ -37,27 +45,38 @@ Alexandria, the utility library you loaded with Quicklisp in Exercise 1.12.17, a
 * (ql:quickload "alexandria" :silent t)
 ("alexandria")
 
-* (alexandria:mappend (lambda (year) (list year :jump)) '(1945 1970))
+* (defpackage :temporal-bureau
+    (:use :cl)
+    (:local-nicknames (:alex :alexandria)))
+#<PACKAGE "TEMPORAL-BUREAU">
+
+* (in-package :temporal-bureau)
+#<PACKAGE "TEMPORAL-BUREAU">
+
+* (alex:mappend (lambda (year) (list year :jump)) '(1945 1970))
 (1945 :JUMP 1970 :JUMP)
 
-* (alexandria:mappend (lambda (year)
-                        (declare (ignore year))
-                        '(:jump))
-                      '(1945 1970))
+* (alex:mappend (lambda (year)
+                  (declare (ignore year))
+                  '(:jump))
+                '(1945 1970))
 (:JUMP :JUMP)
 
-* (alexandria:map-product #'list '(jane bartender) '(1945 1970))
+* (alex:map-product #'list '(jane bartender) '(1945 1970))
 ((JANE 1945) (JANE 1970) (BARTENDER 1945) (BARTENDER 1970))
 
-* (alexandria:map-product (lambda (a b) (* a b)) '(1 2 3) '(10 100))
+* (alex:map-product (lambda (a b) (* a b)) '(1 2 3) '(10 100))
 (10 100 20 200 30 300)
 
-* (alexandria:map-iota #'print 3 :start 1945 :step 25)
+* (alex:map-iota #'print 3 :start 1945 :step 25)
 
 1945 
 1970 
 1995 
 3
+
+* (in-package :cl-user)
+#<PACKAGE "COMMON-LISP-USER">
 ```
 
 The first `mappend` form gives the same result as `tag` did with `mapcan` in Exercise 1.16.10.  The second is the `bad-tag` example from the same exercise, but `append` never changes its arguments---it copies every list except the last---so joining the same quoted list twice is safe, and you get a proper list back instead of a circular one.  The last list isn't copied, though, so the tail of the result is still the quoted constant: don't change the result destructively.  The price of safety is the copying, so when your function does return fresh lists, `mapcan` is a little faster.
