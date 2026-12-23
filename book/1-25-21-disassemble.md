@@ -98,5 +98,5 @@ Don't write all of your functions like the second one.  With `(safety 0)`, a pro
 <ul class="pager">
   <li class="previous"><a href="/book/1-25-20-chaosnet/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-26-0-essential-libs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-26-00-essential-libraries/">Next &raquo;</a><li>
 </ul>

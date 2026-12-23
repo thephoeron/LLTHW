@@ -190,7 +190,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-26-0-essential-libs/">Essential Lisp Libraries</a>
+        <a href="1-26-00-essential-libraries/">Essential Lisp Libraries</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

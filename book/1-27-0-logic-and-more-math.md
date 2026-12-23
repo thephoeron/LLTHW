@@ -183,7 +183,7 @@ Lisp is particularly good for generating 3D graphics without having to use asset
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-26-0-essential-libs/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-26-21-random/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-28-0-number-theory/">Next &raquo;</a><li>
 </ul>
