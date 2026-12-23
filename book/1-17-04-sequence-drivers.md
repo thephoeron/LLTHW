@@ -46,6 +46,21 @@
 
 (iter (for symbol in-package :iterate external-only t)
       (counting t))
+
+(defparameter *books-read* (make-hash-table))
+
+(setf (gethash 'mike *books-read*) 9)
+
+(setf (gethash 'jill *books-read*) 4)
+
+(setf (gethash 'ben *books-read*) 6)
+
+(sort (iter (for (name books) in-hashtable *books-read*)
+            (collect (list name books)))
+      #'< :key #'second)
+
+(iter (for (nil books) in-hashtable *books-read*)
+      (sum books))
 ```
 
 ### What You Should See
@@ -92,6 +107,27 @@
 * (iter (for symbol in-package :iterate external-only t)
         (counting t))
 54
+
+* (defparameter *books-read* (make-hash-table))
+*BOOKS-READ*
+
+* (setf (gethash 'mike *books-read*) 9)
+9
+
+* (setf (gethash 'jill *books-read*) 4)
+4
+
+* (setf (gethash 'ben *books-read*) 6)
+6
+
+* (sort (iter (for (name books) in-hashtable *books-read*)
+              (collect (list name books)))
+        #'< :key #'second)
+((JILL 4) (BEN 6) (MIKE 9))
+
+* (iter (for (nil books) in-hashtable *books-read*)
+        (sum books))
+19
 ```
 
 `in` and `on` work just as they did in `loop` in Exercise 1.16.18: `in` steps through the elements of a list, and `on` through its tails, the way `maplist` does.  `by` takes a function that gets the next tail from the current one; it's `cdr` by default, and `cddr` skips every second element.
@@ -100,11 +136,9 @@
 
 `in-stream` reads from a stream, which you met in Chapter 1.2.  By default it reads one Lisp object at a time with `read`, so the names come back as symbols; give it `using #'read-line` and it reads a line of text at a time instead.  Either way it stops at the end of the stream.  Iterate also has an `in-file` driver that opens a file and reads it the same way, and closes it again however the `iter` ends.
 
-The last driver steps through the symbols of a package, which you learned about in Chapter 1.12; with `external-only t`, it skips everything but the external symbols.  Iterate's manual warns that the same symbol may come up more than once, so don't count on each one appearing only one time.  `counting t` counts how many times it's evaluated, so the result is the number of symbols the `ITERATE` package exports.  You'll see `counting` properly in Exercise 1.17.12.  Your number may be different if your version of Iterate is newer than 1.6.0.
+`in-package` steps through the symbols of a package, which you learned about in Chapter 1.12; with `external-only t`, it skips everything but the external symbols.  Iterate's manual warns that the same symbol may come up more than once, so don't count on each one appearing only one time.  `counting t` counts how many times it's evaluated, so the result is the number of symbols the `ITERATE` package exports.  You'll see `counting` properly in Exercise 1.17.12.  Your number may be different if your version of Iterate is newer than 1.6.0.
 
-Iterate has a driver for the hash tables of Chapter 1.14, too: `in-hashtable`.
-
-<!-- To do (Decision 36, 2026-12-23): hash tables now come before this chapter, so add an example of `in-hashtable` with a verified transcript, here or in an exercise of its own. -->
+The last driver, `in-hashtable`, steps through the entries of a hash table, from Chapter 1.14.  In Exercise 1.16.22, `loop` made you choose between keys and values, and ask for the other one with `using`.  Iterate gives you both at once, in a list of two variables, and if you don't need one of them, you can write `nil` in its place.  The entries still come out in no particular order, so sort the results when the order matters.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-17-03-numerical-drivers/">&laquo; Previous</a></li>
