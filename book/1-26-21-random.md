@@ -86,5 +86,5 @@ There is no way to tell the two kinds of numbers apart by looking at them, and y
 <ul class="pager">
   <li class="previous"><a href="/book/1-26-20-web/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-27-0-logic-and-more-math/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-27-00-logic-and-more-math/">Next &raquo;</a><li>
 </ul>

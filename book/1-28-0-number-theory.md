@@ -193,7 +193,7 @@ Through the excercises in this chapter, we will put together a Number Theory lib
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-27-0-logic-and-more-math/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-27-29-real-numbers/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/1-29-00-dsl/">Next &raquo;</a><li>
 </ul>

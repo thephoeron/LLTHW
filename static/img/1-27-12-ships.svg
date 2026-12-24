@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+<title>The Sisu and the raider, seen from above</title>
+<rect x="0.5" y="0.5" width="639" height="479" rx="6" fill="#262b33" stroke="#565e6b"/>
+<polyline points="55,440 615,440" fill="none" stroke="#3a414c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="47" y="445" text-anchor="end" fill="#99a2b0" font-size="13">0</text>
+<polyline points="55,265 615,265" fill="none" stroke="#3a414c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="47" y="270" text-anchor="end" fill="#99a2b0" font-size="13">200</text>
+<polyline points="55,90 615,90" fill="none" stroke="#3a414c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="47" y="95" text-anchor="end" fill="#99a2b0" font-size="13">400</text>
+<polyline points="55,440 615,440" fill="none" stroke="#99a2b0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="460" text-anchor="middle" fill="#99a2b0" font-size="13">0</text>
+<text x="230" y="460" text-anchor="middle" fill="#99a2b0" font-size="13">200</text>
+<text x="405" y="460" text-anchor="middle" fill="#99a2b0" font-size="13">400</text>
+<text x="580" y="460" text-anchor="middle" fill="#99a2b0" font-size="13">600</text>
+<polyline points="142.5,396.25 292.411,346.28" stroke="#4d9be8" stroke-width="2.5"/>
+<polygon points="300,343.75 287.04,342.734 290.242,352.339" fill="#4d9be8"/>
+<polyline points="142.5,396.25 400.2,52.65" stroke="#e0823d" stroke-width="2.5"/>
+<polygon points="405,46.25 393.766,52.792 401.866,58.866" fill="#e0823d"/>
+<circle cx="142.5" cy="396.25" r="4.5" fill="#d7dce3" stroke="#262b33" stroke-width="1.5"/>
+<text x="116.5" y="422.25" text-anchor="start" fill="#d7dce3" font-size="14">*sisu*</text>
+<circle cx="405" cy="46.25" r="4.5" fill="#d7dce3" stroke="#262b33" stroke-width="1.5"/>
+<text x="417" y="51.25" text-anchor="start" fill="#d7dce3" font-size="14">*raider*</text>
+<text x="310" y="348.75" text-anchor="start" fill="#d7dce3" font-size="14">(scale 60 *velocity*)</text>
+<text x="287.75" y="231.25" text-anchor="start" fill="#d7dce3" font-size="14">(v- *raider* *sisu*)</text>
+</svg>

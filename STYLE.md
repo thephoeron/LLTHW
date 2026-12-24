@@ -216,6 +216,10 @@ flowchart LR
 ```
 
 - **Introduce every diagram in the prose** ("If you were to draw the list `(1 2 3)` as boxes and arrows, it would look like this:"), and keep it small enough to take in at a glance.
+- **Draw graphs as SVG images.** *(decided by the Phoeron)* A graph shows numbers rather than structure: the curve of a function, the area under it, a vector, or a shape on a pair of axes.  Mermaid's charts can't shade an area, mark a point, or give both axes the same scale.
+- **Draw every graph with `graphs/graphs.lisp`**, never by hand.  It reads the functions from the exercises, so the graph always matches the code.  Images are written to `static/img/`, and named after the exercise, such as `1-27-20-secants.svg`.  Link them from the root, as `/static/img/1-27-20-secants.svg`, and describe what the graph shows in the alternative text.
+- **Label the lines in a graph directly**, and don't rely on colour alone to tell them apart.  Orange is for what the graph is about, blue for the steps that lead to it, and pale grey for the curve itself.
+- **Treat a graph like a block of source code.** *(decided by the Phoeron)* It's a panel with its own background, a thin border and monospaced labels, so that it looks equally good on a light page and on a dark one.
 
 ## 6. Typography and Formatting
 

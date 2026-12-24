@@ -194,7 +194,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-27-0-logic-and-more-math/">Logic and Advanced Math</a>
+        <a href="1-27-00-logic-and-more-math/">Logic and Advanced Math</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
