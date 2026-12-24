@@ -139,7 +139,7 @@ Where the ANSI standard falls short of your needs, it provides a mature and rich
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-05-0-clos/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-05-21-method-combinations/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-07-0-metaprogramming/">Next &raquo;</a><li>
 </ul>

@@ -233,7 +233,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-05-0-clos/">CLOS Object-Oriented Programming</a>
+        <a href="2-05-00-clos/">CLOS Object-Oriented Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

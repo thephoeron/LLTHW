@@ -102,5 +102,5 @@ The plumbing is always the same, though: take a state, do a step, pass the new s
 <ul class="pager">
   <li class="previous"><a href="/book/2-04-20-memoization/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-05-0-clos/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-05-00-clos/">Next &raquo;</a><li>
 </ul>
