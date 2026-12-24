@@ -126,7 +126,7 @@ After sixty seconds at a constant velocity, the *Sisu* has moved by sixty times 
 
 Seen from above, using only the first and third dimensions, the two calculations look like this:
 
-![The Sisu near the bottom left, with a short arrow to where it will be in sixty seconds, and a long arrow to the raider at the top](/static/img/1-27-12-ships.svg)
+<picture>![The Sisu near the bottom left, with a short arrow to where it will be in sixty seconds, and a long arrow to the raider at the top](/static/img/1-27-12-ships.svg)</picture>
 
 A vector can stand for a position, like the two dots, or for the way from one position to another, like the two arrows.  The numbers look the same, but it helps to keep track of which kind you have.
 

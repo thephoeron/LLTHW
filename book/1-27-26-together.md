@@ -224,7 +224,7 @@ NIL
 
 Open `cube.bmp`, and you will see the same cube at a much higher resolution, in green on dark blue.  In the REPL, it looks taller than it is, because most fonts have characters that are taller than they are wide.  With a smooth line for each edge, and a dot for each corner, it looks like this:
 
-![A cube in perspective, with twelve blue edges and eight orange corners](/static/img/1-27-26-cube.svg)
+<picture>![A cube in perspective, with twelve blue edges and eight orange corners](/static/img/1-27-26-cube.svg)</picture>
 
 Each corner goes through the same steps.  `place` turns it around the *y* axis, tilts it around the *x* axis, and moves it away from you, with the two rotations combined in a single matrix.  `screen-position` projects it onto the screen, and converts the result to a column and a row, turning it upside-down along the way, because the rows of a picture are counted from the top.  `draw-line` then goes from one corner to the next in steps small enough that there are no gaps.
 

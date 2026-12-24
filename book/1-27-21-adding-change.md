@@ -110,7 +110,7 @@ No matter how many steps you divide it into, the total change in `square` from 0
 
 The graph on the left shows the three changes, stacked on top of each other like stairs:
 
-![On the left, the curve of square with changes of 1, 3 and 5, which add up to 9.  On the right, the same curve, with the totals of 3 and of 30 differentials, which end at 6 and at 8.7](/static/img/1-27-21-totals.svg)
+<picture>![On the left, the curve of square with changes of 1, 3 and 5, which add up to 9.  On the right, the same curve, with the totals of 3 and of 30 differentials, which end at 6 and at 8.7](/static/img/1-27-21-totals.svg)</picture>
 
 In the second half of the example, and in the graph on the right, you are using much less information.  `total-differential` knows nothing about `square`, but only its derivative, which is `twice`, and it adds up the differentials in place of the actual changes.  At each step, it leaves out the remainder from Exercise 1.27.19, and since the remainders shrink faster than the steps do, the total of all of them shrinks to nothing as well.  With ten times as many steps, the error is ten times smaller, and with thirty steps, the line is already difficult to tell apart from the curve.
 

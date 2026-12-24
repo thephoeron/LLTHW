@@ -114,7 +114,7 @@ Multiplication does two things at the same time.  The distances are multiplied, 
 
 If you draw each of these numbers as an arrow from the middle of the map, the two quarter turns look like this:
 
-![Three arrows from the middle of the complex plane to a circle around it, at 3 and 4, at -4 and 3, and at -3 and -4, each a quarter turn from the last](/static/img/1-27-09-turns.svg)
+<picture>![Three arrows from the middle of the complex plane to a circle around it, at 3 and 4, at -4 and 3, and at -3 and -4, each a quarter turn from the last](/static/img/1-27-09-turns.svg)</picture>
 
 All three arrows reach the same circle, because the distance from the middle never changes.
 

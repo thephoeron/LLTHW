@@ -117,7 +117,7 @@ So you can separate the change in a function into two parts, one that is in prop
 
 For `square` at 3, with a `dx` of 1, the two parts look like this:
 
-![The curve of square from 3 to 4, with a straight line that touches it at 3.  The change of 7 is divided into 6, up to the straight line, and 1, from there to the curve](/static/img/1-27-19-differential.svg)
+<picture>![The curve of square from 3 to 4, with a straight line that touches it at 3.  The change of 7 is divided into 6, up to the straight line, and 1, from there to the curve](/static/img/1-27-19-differential.svg)</picture>
 
 When Leibniz published his method in 1684, he described it in much the same way: you may choose any `dx` you like, and the differential is the change you would get by following a straight line in the direction of the curve.  For a small enough step, the straight line is all you need.
 

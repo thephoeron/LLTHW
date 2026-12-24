@@ -114,7 +114,7 @@ CUBE
 
 The ratios are closing in on 6, and since you know from the last exercise that what's left over is exactly `dx`, you can be certain that they get as close to 6 as you like.  This number is the *derivative* of the function at that point.  It's a rate of change, and when you draw the function as a curve, it's also the slope of the curve.  If you draw a straight line through the two points on the curve that each ratio compares, starting with a `dx` of 2 so that the lines are far enough apart to see, it looks like this:
 
-![The curve of square, with straight lines from the point at 3 through the points at 5 and at 4, and a third line that touches the curve at 3](/static/img/1-27-20-secants.svg)
+<picture>![The curve of square, with straight lines from the point at 3 through the points at 5 and at 4, and a third line that touches the curve at 3](/static/img/1-27-20-secants.svg)</picture>
 
 Each of the blue lines starts from the point at 3, and its slope is the ratio for that `dx`.  As `dx` becomes smaller, the second point slides back along the curve towards the first, and the line turns towards the orange one, which only touches the curve at 3, and has the derivative as its slope.
 

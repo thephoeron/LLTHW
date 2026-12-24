@@ -148,7 +148,7 @@ Starting from 1, the guesses are 3/2, 17/12, and 577/408, and the last of these 
 
 These guesses are too close together to see in a graph, so this one starts from 3 instead:
 
-![The curve of root-of-two, with a straight line from the curve at 3 down to zero at 11/6, and another from the curve at 11/6 down to zero at 193/132](/static/img/1-27-23-newton.svg)
+<picture>![The curve of root-of-two, with a straight line from the curve at 3 down to zero at 11/6, and another from the curve at 11/6 down to zero at 193/132](/static/img/1-27-23-newton.svg)</picture>
 
 From each guess, you go up to the curve, and then follow the straight line back down to zero, to find the next one.
 
@@ -158,7 +158,7 @@ There are several ways for this to fail, so `find-zero` limits the number of ste
 
 `restless` is the most surprising of the three.  It does have a zero, but from 0, the next guess is very nearly 1, and from 1, the next guess is very nearly 0, so without a limit, it would go back and forth between them forever:
 
-![The curve of restless, which crosses zero to the left of -1, with a straight line from the curve at 0 down to 1, and another from the curve at 1 down to 0](/static/img/1-27-23-restless.svg)
+<picture>![The curve of restless, which crosses zero to the left of -1, with a straight line from the curve at 0 down to 1, and another from the curve at 1 down to 0](/static/img/1-27-23-restless.svg)</picture>
 
 The real zero is far to the left, on the other side of the hill.  A good starting point makes all the difference, and a rough sketch of the curve is often the best way to find one.
 

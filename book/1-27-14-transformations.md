@@ -136,7 +136,7 @@ The order also matters.  Reflecting the shape and then turning it gives you a di
 
 In this graph, the shape is numbered in the order that you move it:
 
-![A thin triangle, reflected and then turned, which ends up pointing upwards, and the same triangle, turned and then reflected, which ends up pointing downwards](/static/img/1-27-14-order.svg)
+<picture>![A thin triangle, reflected and then turned, which ends up pointing upwards, and the same triangle, turned and then reflected, which ends up pointing downwards](/static/img/1-27-14-order.svg)</picture>
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-27-13-between-vectors/">&laquo; Previous</a></li>

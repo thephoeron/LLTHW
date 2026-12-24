@@ -109,7 +109,7 @@ T
 
 To see what the answers mean, you can picture a circle with a radius of 1, and a point that travels around it counter-clockwise, starting from the right.  At any angle, the cosine is how far the point is to the right of the middle, and the sine is how far it is above it:
 
-![A circle with a radius drawn at 30 degrees, with its cosine along the bottom and its sine at the side, next to the waves that the two of them follow from 0 to 360 degrees](/static/img/1-27-11-waves.svg)
+<picture>![A circle with a radius drawn at 30 degrees, with its cosine along the bottom and its sine at the side, next to the waves that the two of them follow from 0 to 360 degrees](/static/img/1-27-11-waves.svg)</picture>
 
 As the point goes all the way around, each of them rises and falls in a wave, and the two waves have the same shape, a quarter turn apart.  At 30 degrees, the point is exactly as high on the circle as the orange dot is on the wave, which is one half.
 

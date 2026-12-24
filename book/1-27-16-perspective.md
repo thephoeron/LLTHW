@@ -94,7 +94,7 @@ The two loops follow a pair of rails that run straight into the distance, one st
 
 If you look down on yourself, the screen, and the rail to your right, you can see why:
 
-![The viewer, with a straight line to each of five points along a rail, and the places where those lines cross the screen, which get closer together as the points get further away](/static/img/1-27-16-rail.svg)
+<picture>![The viewer, with a straight line to each of five points along a rail, and the places where those lines cross the screen, which get closer together as the points get further away](/static/img/1-27-16-rail.svg)</picture>
 
 Each orange dot is where the line from your eye to a point on the rail crosses the screen, and their heights are the same ratios that you got from the second loop.  To leave enough room between them, the graph uses a larger scale for the distance to the side than for the distance ahead.
 
