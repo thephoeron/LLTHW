@@ -6,7 +6,7 @@
   <li class="active">LOOP and Iterate as Languages</li>
 </ol>
 
-## Exercise 1.30.17
+## Exercise 1.30.23
 
 # LOOP and Iterate as Languages
 
@@ -110,7 +110,7 @@ Finally, `(in-package :kitchen)` takes you back where you work.
 Rewrite one of your planner's loops in the other language, `loop` if it was Iterate or Iterate if it was `loop`, and keep whichever version reads better.  Then make sure every Iterate clause word you use is imported into your package, and check what happens to one that isn't.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-16-reports/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-22-reports/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-18-meal-plan-language/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-24-meal-plan-language/">Next &raquo;</a><li>
 </ul>

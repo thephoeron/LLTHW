@@ -6,7 +6,7 @@
   <li class="active">Generate and Test</li>
 </ol>
 
-## Exercise 1.30.12
+## Exercise 1.30.15
 
 # Generate and Test
 
@@ -190,7 +190,7 @@ With a budget of 35, every one of the eight plans fails, and `plan-week` returns
 Write a generator for your own planner's candidates, as a closure, and a planning function that tests each candidate against your rules, one test function per rule.  Find one set of rules that a plan can pass, and one that none can.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-11-diet-rules/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-14-diet-rules/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-13-fixing-bugs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-16-fixing-bugs/">Next &raquo;</a><li>
 </ul>

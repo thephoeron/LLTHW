@@ -6,13 +6,13 @@
   <li class="active">Working in a Live Image</li>
 </ol>
 
-## Exercise 1.30.9
+## Exercise 1.30.12
 
 # Working in a Live Image
 
-This is the first exercise of Challenge Two, Growing a Live Image.  Until now, you've started a fresh Lisp for each exercise and loaded your system into it.  From here until the end of Exercise 1.30.18, you'll do the opposite: start one Lisp, load your planner into it once, and keep that same Lisp running while you add to the planner, look inside it, break it and fix it.  The running Lisp, with everything you've loaded and made in it, is called your *image*, and growing a program inside a live image is how Lispers have always worked.
+This is the first exercise of Challenge Two, Growing a Live Image.  Until now, you've started a fresh Lisp for each exercise and loaded your system into it.  From here until the end of Exercise 1.30.24, you'll do the opposite: start one Lisp, load your planner into it once, and keep that same Lisp running while you add to the planner, look inside it, break it and fix it.  The running Lisp, with everything you've loaded and made in it, is called your *image*, and growing a program inside a live image is how Lispers have always worked.
 
-So start a fresh Lisp now, and don't quit it until the Challenge Three capstone is done.  If you have to stop part way, that's all right: start a new Lisp, load the system, and re-evaluate the forms in this exercise and Exercise 1.30.11 that set up your image, then carry on.  But try not to.  The capstone of this Challenge checks for it.
+So start a fresh Lisp now, and don't quit it until the Challenge Three capstone is done.  If you have to stop part way, that's all right: start a new Lisp, load the system, and re-evaluate the forms in this exercise and Exercise 1.30.14 that set up your image, then carry on.  But try not to.  The capstone of this Challenge checks for it.
 
 ### In the REPL
 
@@ -48,24 +48,24 @@ Between the second `ql:quickload` and the form before it, change `make-pantry` i
   "Make a pantry holding STOCK, given as ingredients and amounts in turn.
 The pantry is a function: call it with :HAVE, :EMPTY-P, :STOCK, :TAKE or
 :CONTENTS, and an ingredient and an amount where they're needed."
-  (let ((shelves (loop for (ingredient amount) on stock by #'cddr
-                       collect (cons ingredient amount))))
+  (let ((shelves (make-hash-table)))
+    (loop for (ingredient amount) on stock by #'cddr
+          do (setf (gethash ingredient shelves) amount))
     (lambda (message &optional ingredient (amount 0))
-      (let ((shelf (assoc ingredient shelves)))
-        (ecase message
-          (:have (if shelf (cdr shelf) 0))
-          (:empty-p (or (null shelf) (zerop (cdr shelf))))
-          (:stock (if shelf
-                      (incf (cdr shelf) amount)
-                      (progn (push (cons ingredient amount) shelves)
-                             amount)))
-          (:take (cond ((null shelf)
+      (ecase message
+        (:have (values (gethash ingredient shelves 0)))
+        (:empty-p (zerop (gethash ingredient shelves 0)))
+        (:stock (incf (gethash ingredient shelves 0) amount))
+        (:take (multiple-value-bind (have found) (gethash ingredient shelves)
+                 (cond ((not found)
                         (error "There's no ~(~A~) in the pantry." ingredient))
-                       ((< (cdr shelf) amount)
+                       ((< have amount)
                         (error "The pantry has only ~A ~(~A~), not ~A."
-                               (cdr shelf) ingredient amount))
-                       (t (decf (cdr shelf) amount))))
-          (:contents (copy-alist shelves)))))))
+                               have ingredient amount))
+                       (t (decf (gethash ingredient shelves) amount)))))
+        (:contents (loop for ingredient being the hash-keys of shelves
+                           using (hash-value amount)
+                         collect (cons ingredient amount)))))))
 ```
 
 ### What You Should See
@@ -133,7 +133,7 @@ How you reload depends on your editor.  With a plain editor and the REPL, as in 
 Start a fresh Lisp, load your planner, and make something at the REPL that matters, like a pantry, a budget or a partly built plan, with `defvar`.  Then change one of your functions, reload, and check that your data is still there.  Find something in your image that still runs the old code, and explain to yourself why.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-08-shopping-list/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-11-shopping-list/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-10-looking-inside/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-13-looking-inside/">Next &raquo;</a><li>
 </ul>

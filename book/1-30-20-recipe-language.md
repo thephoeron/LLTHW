@@ -6,7 +6,7 @@
   <li class="active">A Language for Recipes</li>
 </ol>
 
-## Exercise 1.30.15
+## Exercise 1.30.20
 
 # A Language for Recipes
 
@@ -168,7 +168,7 @@ This is why the planner keeps its ingredients and its recipes in different files
 Write a defining macro for your own planner's data, with a lambda list that makes its notation read naturally, and have it check its input as it expands.  Rewrite your data file in the new notation, and make sure anything the macro checks against is defined in an earlier file.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-14-growing-the-planner/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-19-growing-the-planner/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-16-reports/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-21-recipes-from-text/">Next &raquo;</a><li>
 </ul>

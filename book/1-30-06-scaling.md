@@ -114,7 +114,7 @@ T
 
 Both functions destructure each ingredient in a `loop` clause, `for (ingredient amount) in ...`, as you learned in Chapter 1.16.  `collect` builds the new list in `scale-recipe`, and `sum` adds up the cost in `recipe-points`.
 
-The next form scales the stew up to seven servings and back down to six, and gets back exactly the ingredients it started with.  The last two forms show why that matters.  With rationals, 6/7 times 7/6 is exactly 1, so three of them make 3.  With floats, the same arithmetic gives 2.9999998.  A floating-point number can't hold 6/7 exactly, and the error grows with every step.  A planner that scales recipes again and again would drift, and two shopping lists that should match wouldn't.  So the planner keeps every amount exact, and turns it into a float only when it prints it, in Exercise 1.30.16.
+The next form scales the stew up to seven servings and back down to six, and gets back exactly the ingredients it started with.  The last two forms show why that matters.  With rationals, 6/7 times 7/6 is exactly 1, so three of them make 3.  With floats, the same arithmetic gives 2.9999998.  A floating-point number can't hold 6/7 exactly, and the error grows with every step.  A planner that scales recipes again and again would drift, and two shopping lists that should match wouldn't.  So the planner keeps every amount exact, and turns it into a float only when it prints it, in Exercise 1.30.22.
 
 ### Your Own Planner
 
@@ -123,5 +123,5 @@ Add a way to scale your own items, if they have amounts, and a way to add up wha
 <ul class="pager">
   <li class="previous"><a href="/book/1-30-05-recipes/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-07-pantry/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-07-whole-measures/">Next &raquo;</a><li>
 </ul>

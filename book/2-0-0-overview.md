@@ -51,7 +51,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 30. [Detailed Review of Common Lisp](/book/2-30-0-review/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-21-cookbook-as-code/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-29-cookbook-as-code/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-01-0-programming-paradigms/">Next &raquo;</a><li>
 </ul>

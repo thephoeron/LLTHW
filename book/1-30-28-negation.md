@@ -6,13 +6,13 @@
   <li class="active">Diet Rules with Negation</li>
 </ol>
 
-## Extra Credit Exercise 1.30.20
+## Extra Credit Exercise 1.30.28
 
 # Diet Rules with Negation
 
 This exercise builds on Extra Credit Exercises 1.29.14 and 1.29.15, so your `datalog.lisp` has to have their negation, its safety rule and stratified evaluation.  If you skipped them, skip this one too.
 
-In Exercise 1.30.11, `suitable-recipes` asked Datalog for the unsuitable recipes and took them away in Lisp, because the Datalog of Chapter 1.29's regular exercises can't say "not".  Yours can.  First, change `ask` in `datalog.lisp` to evaluate with `stratified-eval`, as Exercise 1.29.15 changed `?-`; otherwise a rule with `not` in it would be evaluated in the wrong order.
+In Exercise 1.30.14, `suitable-recipes` asked Datalog for the unsuitable recipes and took them away in Lisp, because the Datalog of Chapter 1.29's regular exercises can't say "not".  Yours can.  First, change `ask` in `datalog.lisp` to evaluate with `stratified-eval`, as Exercise 1.29.15 changed `?-`; otherwise a rule with `not` in it would be evaluated in the wrong order.
 
 ### In the File
 
@@ -94,12 +94,12 @@ To load "meal-planner":
   Load 1 ASDF system:
     meal-planner
 ; Loading "meal-planner"
-[package iterate-conditions]......................
-[package iterate].................................
+..................................................
 [package datalog].................................
+[package octets]..................................
 [package recipes].................................
 [package menus]...................................
-[package kitchen]..
+[package kitchen]....
 ("meal-planner")
 
 * (in-package :kitchen)
@@ -138,7 +138,7 @@ The same eight recipes come back, but in the opposite order, because your Datalo
 If your Datalog has negation, move your own planner's "suits everyone" rule into it, with whatever extra rule its safety check needs, and check that it picks the same items as your Lisp version.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-19-running/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-27-dated-menu/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-21-cookbook-as-code/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-29-cookbook-as-code/">Next &raquo;</a><li>
 </ul>

@@ -6,7 +6,7 @@
   <li class="active">Diet Rules in Datalog</li>
 </ol>
 
-## Exercise 1.30.11
+## Exercise 1.30.14
 
 # Diet Rules in Datalog
 
@@ -130,7 +130,7 @@ The relation names are keywords, like the units in Exercise 1.30.4.  The facts a
 
 The rule says a recipe is unsuitable for a person if they avoid a category, an ingredient is in that category, and the recipe contains that ingredient.  `ask` and `?-` both answer it, and the only one who avoids anything is Molly, who rules out the pancakes, the porridge and the potato bake.  `?-` works from the kitchen because `kitchen` uses `datalog`.
 
-`suitable-recipes` needs the opposite: every recipe that *isn't* unsuitable.  The Datalog you built in Chapter 1.29's regular exercises can't say "not", so `suitable-recipes` asks for the unsuitable recipes and removes them from the cookbook in Lisp.  If you did Extra Credit Exercises 1.29.14 and 1.29.15, your Datalog can say "not", and Extra Credit Exercise 1.30.20 will show you how to move this rule into it.  Either way, eight of the eleven recipes are left, and your cookbook still has all eleven: the rules choose recipes; they don't change the cookbook.
+`suitable-recipes` needs the opposite: every recipe that *isn't* unsuitable.  The Datalog you built in Chapter 1.29's regular exercises can't say "not", so `suitable-recipes` asks for the unsuitable recipes and removes them from the cookbook in Lisp.  If you did Extra Credit Exercises 1.29.14 and 1.29.15, your Datalog can say "not", and Extra Credit Exercise 1.30.28 will show you how to move this rule into it.  Either way, eight of the eleven recipes are left, and your cookbook still has all eleven: the rules choose recipes; they don't change the cookbook.
 
 Notice also that `load-diet-facts` returns 33, the number of ingredient lines in the cookbook.  That's a quick check that it found every recipe.  If you added a recipe at the REPL, it would be counted too, because `load-diet-facts` reads `*recipes*` as it is in your image right now.
 
@@ -139,7 +139,7 @@ Notice also that `load-diet-facts` returns 33, the number of ingredient lines in
 Write your planner's rules in Datalog: a function that turns your items and your people into facts, at least one rule that combines three facts, and a function that uses `ask` to pick out the items that suit everyone.  Use keywords for your relation names.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-10-looking-inside/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-13-looking-inside/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-12-generate-and-test/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-15-generate-and-test/">Next &raquo;</a><li>
 </ul>

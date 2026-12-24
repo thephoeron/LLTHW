@@ -6,13 +6,13 @@
   <li class="active">Printing Your Cookbook as Code</li>
 </ol>
 
-## Extra Credit Exercise 1.30.21
+## Extra Credit Exercise 1.30.29
 
 # Printing Your Cookbook as Code
 
 This exercise builds on Extra Credit Exercise 1.18.28, so you need its logical blocks, conditional newlines and indentation.  If you skipped it, skip this one too.
 
-In Exercise 1.30.15 you turned a recipe written as code into data.  Now go the other way: turn the data back into code.  If you add a recipe at the REPL, it exists only in your image; if the planner can print every recipe as the `defrecipe` form that would define it, you can save your whole cookbook as a file and load it again.  Save this in a file called `saving.lisp`, and add it to the end of the components in `meal-planner.asd`.
+In Exercise 1.30.20 you turned a recipe written as code into data.  Now go the other way: turn the data back into code.  If you add a recipe at the REPL, it exists only in your image; if the planner can print every recipe as the `defrecipe` form that would define it, you can save your whole cookbook as a file and load it again.  Save this in a file called `saving.lisp`, and add it to the end of the components in `meal-planner.asd`.
 
 ### In the File
 
@@ -76,12 +76,12 @@ To load "meal-planner":
   Load 1 ASDF system:
     meal-planner
 ; Loading "meal-planner"
-[package iterate-conditions]......................
-[package iterate].................................
+..................................................
 [package datalog].................................
+[package octets]..................................
 [package recipes].................................
 [package menus]...................................
-[package kitchen]...
+[package kitchen]....
 ("meal-planner")
 
 * (in-package :kitchen)
@@ -120,7 +120,7 @@ T
 
 `print-recipe-form` builds a list that looks like the `defrecipe` form, then prints it with one `format` call.  `~:<` and `~:>` make a logical block that prints its own parentheses, and the directives inside it take their arguments from the list, as Exercise 1.18.28 showed.  `~1I` sets the block's indentation one column in from where the block's text starts, which is two columns from the parenthesis, the usual indentation for a body.  `~:@_` is a mandatory newline, so the ingredients always start on a new line, and the fill newlines `~:_` between them break only when the next ingredient won't fit, so a long recipe wraps like a paragraph.  `~(` lowercases the whole form, because that's how Lispers write code, and because the reader will turn it back into uppercase symbols anyway.
 
-`save-cookbook` writes an `in-package` form, so the file loads into the right package, then every recipe, oldest first, so loading the file adds them in the order they were first defined.  The last forms throw the cookbook away, load the file, and compare: eleven recipes, `equal` to the ones you started with.  The cookbook went from code to data in Exercise 1.30.15 and back to code here, without losing anything.
+`save-cookbook` writes an `in-package` form, so the file loads into the right package, then every recipe, oldest first, so loading the file adds them in the order they were first defined.  The last forms throw the cookbook away, load the file, and compare: eleven recipes, `equal` to the ones you started with.  The cookbook went from code to data in Exercise 1.30.20 and back to code here, without losing anything.
 
 This works only because `load` reads and evaluates the file one form at a time.  There are no ingredients defined in the saved file, so there's no `apple-pie` problem; the ingredients are already in the image from `larder.lisp`.  If you wanted to save ingredients too, you'd write them first, as `define-ingredient` forms, and `load` would define each one before the recipes that use it.
 
@@ -129,7 +129,7 @@ This works only because `load` reads and evaluates the file one form at a time. 
 Write a function that prints your own planner's data as the code that defines it, in your own notation, and use it to save your data to a file and load it back.  Check that what you load is `equal` to what you saved.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-20-negation/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-28-negation/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-0-0-overview/">Next &raquo;</a><li>
 </ul>

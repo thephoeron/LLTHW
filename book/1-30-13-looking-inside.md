@@ -6,7 +6,7 @@
   <li class="active">Looking Inside Your Data</li>
 </ol>
 
-## Exercise 1.30.10
+## Exercise 1.30.13
 
 # Looking Inside Your Data
 
@@ -107,7 +107,7 @@ The object is a proper list of length 3.
 Write a documentation string for every function your planner exports that does more than read a field, and read each one back with `documentation`.  Then `describe` one of your items and one of your closures, and `inspect` your way down into the most deeply nested piece of data your planner has.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-09-live-image/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-12-live-image/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-11-diet-rules/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-14-diet-rules/">Next &raquo;</a><li>
 </ul>

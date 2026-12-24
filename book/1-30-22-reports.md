@@ -6,7 +6,7 @@
   <li class="active">The Menu and the Shopping List with FORMAT</li>
 </ol>
 
-## Exercise 1.30.16
+## Exercise 1.30.22
 
 # The Menu and the Shopping List with FORMAT
 
@@ -60,19 +60,34 @@ Add `reports` to the components in `meal-planner.asd`, after `planner`, and relo
   :author "Your Name <you@example.com>"
   :license "MIT"
   :version "0.1.0"
-  :depends-on ("iterate")
+  :depends-on ("iterate" "cl-ppcre")
   :serial t
   :components ((:file "datalog")
                (:file "packages")
                (:file "ingredients")
                (:file "recipes")
+               (:file "text")
                (:file "pantry")
                (:file "shopping")
                (:file "rules")
                (:file "planner")
                (:file "reports")
                (:file "larder")
-               (:file "cookbook")))
+               (:file "cookbook"))
+  :in-order-to ((asdf:test-op (asdf:test-op "meal-planner/tests"))))
+
+(asdf:defsystem "meal-planner/tests"
+  :description "Tests for the meal planner."
+  :author "Your Name <you@example.com>"
+  :license "MIT"
+  :version "0.1.0"
+  :depends-on ("meal-planner" "fiveam")
+  :components ((:file "tests"))
+  :perform (asdf:test-op (operation system)
+             (unless (uiop:symbol-call :fiveam :run!
+                                       (uiop:find-symbol* :planner
+                                                          :meal-planner/tests))
+               (error "The tests for the meal planner failed."))))
 ```
 
 ### In the REPL
@@ -108,7 +123,7 @@ To load "meal-planner":
 [package datalog].................................
 [package recipes].................................
 [package menus]...................................
-[package kitchen]..
+[package kitchen]...
 ("meal-planner")
 
 * (defparameter *week*
@@ -162,7 +177,7 @@ NIL
 Write your planner's reports with `format`: one that lays your plan out in columns, and one for whatever your planner says you need.  Decide each line's content in Lisp and keep each control string simple, handle the empty case with `~:[`, and get your plurals right.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-15-recipe-language/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-21-recipes-from-text/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-17-loop-and-iterate/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-23-loop-and-iterate/">Next &raquo;</a><li>
 </ul>

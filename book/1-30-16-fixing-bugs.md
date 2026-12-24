@@ -6,7 +6,7 @@
   <li class="active">Fixing Bugs Without Restarting</li>
 </ol>
 
-## Exercise 1.30.13
+## Exercise 1.30.16
 
 # Fixing Bugs Without Restarting
 
@@ -161,7 +161,7 @@ The last form is the point of the exercise.  Through the error, the debugger, th
 Break one of your own planner's functions on purpose, by calling a helper that doesn't exist yet.  Run your planner, and when you land in the debugger, write the helper, reload, and choose `continue`.  Then trace one of your test functions while your planner runs, and `untrace` it.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-12-generate-and-test/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-15-generate-and-test/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-14-growing-the-planner/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-17-conditions/">Next &raquo;</a><li>
 </ul>

@@ -6,7 +6,7 @@
   <li class="active">A Pantry Made of Closures</li>
 </ol>
 
-## Exercise 1.30.7
+## Exercise 1.30.8
 
 # A Pantry Made of Closures
 
@@ -159,7 +159,7 @@ The last two forms make a second pantry.  Each call to `make-pantry` makes a new
 If your planner keeps track of something that changes, like a pantry, a budget that's being spent, or a list of what's already been chosen, make it a closure with messages of its own.  Make it refuse anything that would leave it in a state that doesn't make sense, and check that two of them stay separate.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-06-scaling/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-07-whole-measures/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-08-shopping-list/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-09-hash-shelves/">Next &raquo;</a><li>
 </ul>

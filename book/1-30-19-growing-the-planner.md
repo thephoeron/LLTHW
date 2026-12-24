@@ -6,16 +6,16 @@
   <li class="active">Capstone: Growing the Planner</li>
 </ol>
 
-## Exercise 1.30.14
+## Exercise 1.30.19
 
 # Capstone: Growing the Planner
 
-This is the capstone of Challenge Two.  As with the last capstone, there's no code to copy, only a goal and its checks.  This time there's one more rule: do it all in the image you've been growing since Exercise 1.30.9, without restarting it.
+This is the capstone of Challenge Two.  As with the last capstone, there's no code to copy, only a goal and its checks.  This time there's one more rule: do it all in the image you've been growing since Exercise 1.30.12, without restarting it.
 
 The goal is two new rules for `plan-week`, each given as keyword arguments, each with a test function of its own, and each passing when it isn't given, so that every call from the last three exercises still works exactly as before:
 
 * `:most-uses` is a number: no ingredient may appear in more of the plan's recipes than that.  A week of carrots every day is a week too many carrots.
-* `:pantry` and `:most-to-buy` go together: cooking the plan mustn't mean buying more than `:most-to-buy` different ingredients that the pantry doesn't already have.  When no pantry is given, it should act like an empty one.  You wrote the function that works this out in Exercise 1.30.8.
+* `:pantry` and `:most-to-buy` go together: cooking the plan mustn't mean buying more than `:most-to-buy` different ingredients that the pantry doesn't already have.  When no pantry is given, it should act like an empty one.  You wrote the function that works this out in Exercise 1.30.11.
 
 `plan-week` should still return the first plan, in the order the generator makes them, that passes every rule, with the number of plans it tried as its second value.  The names of the test functions, and how they work, are up to you.
 
@@ -103,7 +103,7 @@ NIL
 56
 ```
 
-The checks use the pantry you made in Exercise 1.30.9, which has eight eggs, so your results depend on your image as well as your code.  The last two forms put both new rules together, with five days and the same pantry: allowed to buy four ingredients, the planner finds a plan, but allowed only three, it tries all 56 plans and finds none.
+The checks use the pantry you made in Exercise 1.30.12, which has eight eggs, so your results depend on your image as well as your code.  The last two forms put both new rules together, with five days and the same pantry: allowed to buy four ingredients, the planner finds a plan, but allowed only three, it tries all 56 plans and finds none.
 
 If you'd restarted Lisp along the way, and only loaded the system, this is what you'd have seen:
 
@@ -133,14 +133,14 @@ T
 ;; Error (UNBOUND-VARIABLE): The variable *PANTRY* is unbound.
 ```
 
-In a fresh image, there are no diet facts, so `suitable-recipes` returns the whole cookbook and the first three checks get the wrong answers; then the fourth check needs `*pantry*`, which a fresh image doesn't have, and the error stops `run-checks` before it can report anything.  A fresh image is missing everything you built at the REPL, which is exactly why you keep your image running.  It's also why, in Exercise 1.30.19, you'll learn to rebuild one from scratch.
+In a fresh image, there are no diet facts, so `suitable-recipes` returns the whole cookbook and the first three checks get the wrong answers; then the fourth check needs `*pantry*`, which a fresh image doesn't have, and the error stops `run-checks` before it can report anything.  A fresh image is missing everything you built at the REPL, which is exactly why you keep your image running.  It's also why, in Exercise 1.30.25, you'll learn to rebuild one from scratch.
 
 ### Your Own Planner
 
 Add two new rules to your own planner, in your running image, without restarting it.  Write checks for both, including one that only passes in a planner that's already been given its data at the REPL, and run them until `run-checks` returns `NIL`.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-13-fixing-bugs/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-18-testing/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-15-recipe-language/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-20-recipe-language/">Next &raquo;</a><li>
 </ul>

@@ -166,7 +166,7 @@ T
 
 The last two forms are why the units are keywords.  The symbol `cup` typed in `kitchen` and the symbol `cup` typed in `recipes` are two different symbols, as you learned in Exercise 1.12.5, so they aren't `eq`, even though they print the same way.  If `larder.lisp` had said `:unit 'cup`, every unit would have been `KITCHEN::CUP`, and any code in `menus` that compared it with `'cup` would have quietly failed.  A keyword is the same symbol in every package, so `:cup` is `:cup` wherever you write it.  Use keywords for names that have to mean the same thing in more than one package.
 
-The ingredient names and categories are ordinary symbols in `kitchen`, and that's fine for now: the data and the code that reads it are all in the kitchen.  Keep this in mind, though.  It'll come back in Exercise 1.30.17.
+The ingredient names and categories are ordinary symbols in `kitchen`, and that's fine for now: the data and the code that reads it are all in the kitchen.  Keep this in mind, though.  It'll come back in Exercise 1.30.23.
 
 ### Your Own Planner
 

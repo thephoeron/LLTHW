@@ -6,7 +6,7 @@
   <li class="active">Capstone: A Language for Meal Plans</li>
 </ol>
 
-## Exercise 1.30.18
+## Exercise 1.30.24
 
 # Capstone: A Language for Meal Plans
 
@@ -105,7 +105,7 @@ No plan for ration-week passes every test.
 NIL
 ```
 
-`run-checks` prints each plan's output as it runs the checks, then returns `NIL`.  Calling the two functions yourself shows the same output, and the values the checks compared.  This is the same week you planned by hand in Exercise 1.30.16, and the same shopping list, so your language means exactly what the functions under it do.  `ration-week` can't be met, and says so in the plan's own terms.
+`run-checks` prints each plan's output as it runs the checks, then returns `NIL`.  Calling the two functions yourself shows the same output, and the values the checks compared.  This is the same week you planned by hand in Exercise 1.30.22, and the same shopping list, so your language means exactly what the functions under it do.  `ration-week` can't be met, and says so in the plan's own terms.
 
 If your expansion is wrong, read it with `macroexpand-1` before you change anything, as you did with `defrecipe` and `defrule`.  The most common problem is quoting: the people and the minimums need to be quoted in the expansion, so they reach `load-diet-facts` and `plan-week` as data, and the pantry needs to be left unquoted, so it's evaluated when the plan runs.  A pantry quoted by mistake reaches `shopping-list` as the symbol `*PANTRY*`, and `funcall` will look for a function by that name and tell you there isn't one.
 
@@ -114,7 +114,7 @@ If your expansion is wrong, read it with `macroexpand-1` before you change anyth
 Design a language for your own planner's whole job, from your data to its reports, the same way: write the notation you'd like first, then the macro, then at least two definitions in it, one that works and one that can't, and checks for both.  When `run-checks` returns `NIL`, Challenge Three is done.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-17-loop-and-iterate/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-23-loop-and-iterate/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-19-running/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-25-running/">Next &raquo;</a><li>
 </ul>

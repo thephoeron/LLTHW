@@ -6,7 +6,7 @@
   <li class="active">Capstone: The Shopping List</li>
 </ol>
 
-## Exercise 1.30.8
+## Exercise 1.30.11
 
 # Capstone: The Shopping List
 
@@ -162,7 +162,7 @@ If `run-checks` returns `NIL` the first time, try breaking your function on purp
 Write a capstone of your own for your planner's first real job, whatever it is: describe the goal in a sentence or two, write at least five checks for it, including at least one that would catch a mistake you think you're likely to make, and then write the function until `run-checks` returns `NIL`.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/1-30-07-pantry/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/1-30-10-documenting/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-30-09-live-image/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-30-12-live-image/">Next &raquo;</a><li>
 </ul>
