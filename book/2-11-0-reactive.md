@@ -21,7 +21,7 @@ This chapter will cover:
 * Which Common Lisp libraries for reactive programming are maintained, to be checked before outlining
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-10-0-interactive/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-10-21-rolling-back/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-12-0-data-persistence/">Next &raquo;</a><li>
 </ul>

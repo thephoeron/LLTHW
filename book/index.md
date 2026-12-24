@@ -253,7 +253,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-10-0-interactive/">Interactive Programming</a>
+        <a href="2-10-00-interactive/">Interactive Programming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
