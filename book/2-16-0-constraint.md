@@ -20,7 +20,7 @@ This chapter will cover:
 * Screamer, pointing forward to its use in Chapter 3.18
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-15-0-improved-text-adventure-engine/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-15-24-auto-save/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-17-0-probabilistic/">Next &raquo;</a><li>
 </ul>

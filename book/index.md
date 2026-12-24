@@ -274,7 +274,7 @@
       </li>
       <li>
         Midterm Project:
-        <a href="2-15-0-improved-text-adventure-engine/">An Improved Text Adventure Engine</a>
+        <a href="2-15-00-improved-text-adventure-engine/">An Improved Text Adventure Engine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

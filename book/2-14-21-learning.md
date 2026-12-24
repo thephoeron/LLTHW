@@ -106,5 +106,5 @@ This is the simplest kind of learning, and it has a known flaw: once a plan's re
 <ul class="pager">
   <li class="previous"><a href="/book/2-14-20-auctions/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-15-0-improved-text-adventure-engine/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-15-00-improved-text-adventure-engine/">Next &raquo;</a><li>
 </ul>
