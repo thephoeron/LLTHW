@@ -265,7 +265,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-13-0-logic-programming/">Logic Programming</a>
+        <a href="2-13-00-logic-programming/">Logic Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

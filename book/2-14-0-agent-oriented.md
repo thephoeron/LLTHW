@@ -20,7 +20,7 @@ This chapter will cover:
 * Classic agents up to, but not including, agents built on large language models, which Chapter 3.21 covers
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-13-0-logic-programming/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-13-21-explaining/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-15-0-improved-text-adventure-engine/">Next &raquo;</a><li>
 </ul>

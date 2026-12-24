@@ -85,5 +85,5 @@ Recursive queries make SQL powerful enough for most graph questions on modest da
 <ul class="pager">
   <li class="previous"><a href="/book/2-12-20-documents/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-13-0-logic-programming/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-13-00-logic-programming/">Next &raquo;</a><li>
 </ul>
