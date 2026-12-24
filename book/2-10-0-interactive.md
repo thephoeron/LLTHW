@@ -24,7 +24,7 @@ This chapter will cover:
 The running example can't be the web application of Chapter 1.22, which is Extra Credit.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-09-0-concurrency/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-09-21-stm/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-11-0-reactive/">Next &raquo;</a><li>
 </ul>

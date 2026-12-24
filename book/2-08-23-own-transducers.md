@@ -161,5 +161,5 @@ What's missing from this version is everything that makes a library: sources oth
 <ul class="pager">
   <li class="previous"><a href="/book/2-08-22-three-ways/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-09-0-concurrency/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-09-00-concurrency/">Next &raquo;</a><li>
 </ul>
