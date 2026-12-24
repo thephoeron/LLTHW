@@ -221,7 +221,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-02-0-imperative/">Imperative Programming</a>
+        <a href="2-02-00-imperative/">Imperative Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

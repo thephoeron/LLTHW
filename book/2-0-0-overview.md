@@ -20,7 +20,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 ### Chapters
 
 1. [Programming Paradigms](/book/2-01-00-programming-paradigms/)
-2. [Imperative Programming](/book/2-02-0-imperative/)
+2. [Imperative Programming](/book/2-02-00-imperative/)
 3. [Structured Programming](/book/2-03-0-structured/)
 4. [Pure Functional Programming](/book/2-04-0-pure-functional/)
 5. [CLOS Object-Oriented Programming](/book/2-05-0-clos/)

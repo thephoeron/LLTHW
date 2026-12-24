@@ -99,5 +99,5 @@ With the `prices` readtable in force, `$3.50` reads as 7/2 and `$0.25` as 1/4, s
 <ul class="pager">
   <li class="previous"><a href="/book/2-01-26-paradigms-as-data/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-02-0-imperative/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-02-00-imperative/">Next &raquo;</a><li>
 </ul>
