@@ -20,7 +20,7 @@ The Lisp community has filled in these gaps with libraries, some of them so wide
 
 There are thousands of libraries available, far more than any book could cover.  We will start with how to choose a library, and how to find your way around one you have never used before, and finish with how to keep the rest of your program from depending too closely on any one of them.
 
-The easiest way to discover new libraries is [Quickdocs](https://quickdocs.org/), a website that lists everything in Quicklisp.  You can search it, or browse it by category, and every library has a page of its own, with its README, its licence, and the other libraries that use it.  For the details of each function, there is also [Quickref](https://quickref.common-lisp.net/), which has an automatically generated reference manual for every library.
+The easiest way to discover new libraries is [Quickdocs](https://quickdocs.org/), a website that lists everything in Quicklisp.  You can search it, or browse it by category, and every library has a page of its own, with its README, its licence, and the other libraries that use it.  For the documentation itself, you can go to the manual that the developer has published, or to the library itself, using the tools that are already built into Lisp.
 
 This chapter contains:
 

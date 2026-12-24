@@ -14,10 +14,6 @@ There are thousands of libraries available through Quicklisp, which means that a
 
 The easiest place to start looking is [Quickdocs](https://quickdocs.org/), a website that lists everything in Quicklisp.  When you search for a word such as `json`, you get every library that has something to do with it, each with a page of its own showing its README, its author, its licence, the date of its last release, the libraries it depends on, and the libraries that depend on it.  Take a look at the page for Alexandria before you continue, since we will be using that library in the next few exercises.
 
-For the lambda list and docstring of every function in a library, there is also [Quickref](https://quickref.common-lisp.net/).  Its reference manuals are generated from the libraries themselves by a program called Declt, much like the manual you generated from your own docstrings in Exercise 1.24.16.
-
-<!-- To be verified by the author (2026-12-23): Quickref's address and its contents.  The site couldn't be read from where this exercise was written.  Quickdocs was checked on the same day, and shows READMEs, but no generated API documentation. -->
-
 You can also get some of the same information directly from Quicklisp at the REPL.
 
 ### In the REPL
