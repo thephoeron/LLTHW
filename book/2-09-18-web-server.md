@@ -11,9 +11,9 @@
 # A Concurrent Web Server
 
 
-A web server is concurrent by nature: requests arrive at any time, and a slow one shouldn't hold up the others.  Hunchentoot, from Chapter 1.22, handles each connection in a thread of its own, taken from a pool its *taskmaster* manages, so every handler you write for it is concurrent code, whether you meant it to be or not.  Two requests can run the same handler at the same moment, and anything the handler shares with other requests needs the care of Exercises 2.9.3 to 2.9.6.
+A web server is concurrent by nature: requests arrive at any time, and a slow one shouldn't hold up the others.  Hunchentoot, a web server written in Common Lisp, handles each connection in a thread of its own, taken from a pool its *taskmaster* manages, so every handler you write for it is concurrent code, whether you meant it to be or not.  Two requests can run the same handler at the same moment, and anything the handler shares with other requests needs the care of Exercises 2.9.3 to 2.9.6.
 
-Here's a handler that builds a report on a case from three slow lookups, run in parallel with `task-let`, and a counter of requests protected by a lock.  Requests come from Dexador, from Exercise 1.26.20, sent from several threads at once.
+Here's a handler that builds a report on a case from three slow lookups, run in parallel with `task-let`, and a counter of requests protected by a lock.  Requests come from Dexador, an HTTP client library, sent from several threads at once.
 
 ### In the REPL
 
@@ -140,6 +140,8 @@ Evaluation took:
 * (lparallel:end-kernel :wait t)
 (#<BT2:THREAD "lparallel" {12036E7803}> #<BT2:THREAD "lparallel" {12036E7B73}>)
 ```
+
+`hunchentoot:define-easy-handler` defines a handler, here named `case-report`, for the path `/report`, and fills each name in its parameter list, here `matter`, from the request's query string; whatever the handler returns is the response.  `hunchentoot:start` starts an *acceptor* listening on port 4242, and `:access-log-destination nil` stops it from logging every request.  `dex:get` sends a request and returns the response's body, its status code, its headers and the address, as four values, which `time` shows.  Chapter 1.22, which is Extra Credit, goes much further with Hunchentoot, but nothing here needs it.
 
 One request takes a little over a third of a second, not a whole second, because its three lookups run as tasks in parallel, in the lparallel kernel.  Three requests sent at once from three threads take longer, because there are three times as many lookups and only two workers in the kernel to run them, but much less than the three seconds they'd take one after another.  Hunchentoot ran the three handlers at the same time, each in its own thread.
 
