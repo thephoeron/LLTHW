@@ -21,7 +21,7 @@ This chapter will cover:
 * Choosing between a function, a macro, an inline function and a compiler macro
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-06-0-extended-types/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-06-21-inference/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-08-0-series/">Next &raquo;</a><li>
 </ul>

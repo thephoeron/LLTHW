@@ -237,7 +237,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-06-0-extended-types/">Extended Types</a>
+        <a href="2-06-00-extended-types/">Extended Types</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

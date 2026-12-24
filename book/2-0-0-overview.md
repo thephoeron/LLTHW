@@ -24,7 +24,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 3. [Structured Programming](/book/2-03-00-structured/)
 4. [Pure Functional Programming](/book/2-04-00-pure-functional/)
 5. [CLOS Object-Oriented Programming](/book/2-05-00-clos/)
-6. [Extended Types](/book/2-06-0-extended-types/)
+6. [Extended Types](/book/2-06-00-extended-types/)
 7. [Metaprogramming](/book/2-07-0-metaprogramming/)
 8. [Series, Generators, and Gatherers](/book/2-08-0-series/)
 9. [Concurrency](/book/2-09-0-concurrency/)
