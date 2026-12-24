@@ -14,13 +14,13 @@
 
 <!-- To be verified by the author (2026-12-12): this epigraph is taken from Wikiquote, which cites Citizen of the Galaxy, Chapter 15, p. 164; its wording and its speaker have not been checked against the book. Citizen of the Galaxy is also the source of the epigraphs of Chapters 1.6 and 1.27. Example names will come from the novel (Thorby, Baslim, the Sisu, Jubbul and others), checked against the Heinlein Society concordance when the chapter is drafted. -->
 
-<!-- Outline revised on 2026-12-12. Libraries: series 2.2.11 (Quicklisp release series-20131111-git) and cl-transducers 1.7.0 (system transducers, Quicklisp release cl-transducers-20261129-git), both loaded and checked in SBCL 2.6.11. -->
+<!-- Outline revised on 2026-12-12, and reviewed in Step A on 2026-12-24 (Decision 36: Series is the chapter's language; the PRODUCING exercise points back to Chapter 2.2 instead of an Extra Credit exercise). Libraries: series 2.2.11 (Quicklisp release series-20131111-git) and cl-transducers 1.7.0 (system transducers, Quicklisp release cl-transducers-20261129-git), both loaded and checked in SBCL 2.6.11. -->
 
 In Chapter 1.16 you met two ways to repeat yourself.  Mapping functions like `mapcar` say *what* you want done to every element, and they compose nicely: map one function over a list, filter the result, then add it up.  But each step builds a whole new list for the next step to read, only to throw it away.  Loops like `do` and `loop` build nothing they don't need, but they say *how*, one variable and one step at a time, and two loops don't compose into a third.  Richard C. Waters' *Series* library gives you both at once.  A *series* is a data type much like a sequence, and you write with it in the functional style you learned in Chapter 1.10; but when you compile your code, Series turns the whole expression into a single loop, with none of the intermediate lists.  That transformation is called *fusion*, or *deforestation*.  Series was described in Appendix A of the second edition of *Common Lisp: The Language*, though it never became part of the ANSI Standard, and it's still available through Quicklisp.
 
 Appendix B of the same book, by Crispin Perdue and Waters, adds *generators* and *gatherers*: input and output streams of values that you pull elements from, or push elements into, one at a time.  They are where the functional style stops, because taking an element from a generator changes it, and they are a good place to look at how other languages deal with the same problem.  Haskell confines mutable state with its `ST` monad, where Series rewards you for confining it to one lexical scope; Clojure's *transducers*, which share a name with one of Waters' kinds of series function but not its design, compose at run time instead of at compile time.  You'll try Clojure's model without leaving Lisp, through the cl-transducers library, and you'll write a small State monad of your own out of closures.
 
-By the end of this chapter, you'll be able to write data-processing code that reads like a chain of mapping functions and runs like a hand-written loop, and you'll know when it can't be fused and why.  Series does its fusing as a macro, while your code is being compiled; you'll see what the compiler does after that in Chapter 2.24.
+Series is this chapter's language, and the one in Part Two that you use rather than build: a language of series expressions, which its macros compile into loops, and check as they do, warning at macroexpansion time when an expression breaks the restrictions that fusion needs.  By the end of this chapter, you'll be able to write data-processing code that reads like a chain of mapping functions and runs like a hand-written loop, and you'll know when it can't be fused and why.  Series does its fusing as a macro, while your code is being compiled; you'll see what the compiler does after that in Chapter 2.24.
 
 This chapter will contain exercises on:
 
@@ -127,7 +127,7 @@ Defining a function that takes and returns series with Series' `defun` and the `
 
 **PRODUCING**
 
-Writing a new scanner or transducer from scratch with `producing`, `next-in`, `next-out` and `terminate-producing`.  Series requires the body to have the form `(loop (tagbody ...))`, so the exercise explains `tagbody` and `go` as far as it needs them, rather than depending on Extra Credit Exercise 1.16.24.
+Writing a new scanner or transducer from scratch with `producing`, `next-in`, `next-out` and `terminate-producing`.  Series requires the body to have the form `(loop (tagbody ...))`, which reads easily after `tagbody` and `go` in Chapter 2.2.
 
 ## Exercise 2.8.14
 
@@ -151,7 +151,7 @@ A generator and a gatherer written in plain Common Lisp as closures, pointing ba
 
 **A State Monad Made of Closures**
 
-Threading state through a computation without changing anything: a state action as a function from a state to a result and a new state, with `unit`, `bind`, `get-state`, `put-state` and `run-state` written as closures, pointing back to higher-order functions in Exercise 1.10.5 and multiple values.  Numbering items with a counter that is never assigned, and the same job done with a generator from Exercise 2.8.14, which does change.
+Threading state through a computation without changing anything: a state action as a function from a state to a result and a new state, with `unit`, `bind`, `get-state`, `put-state` and `run-state` written as closures, pointing back to higher-order functions in Exercise 1.10.5, multiple values, and the pure frame of Chapter 2.4.  Numbering items with a counter that is never assigned, and the same job done with a generator from Exercise 2.8.14, which does change.
 
 ## Exercise 2.8.18
 
