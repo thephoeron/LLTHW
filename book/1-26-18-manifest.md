@@ -6,7 +6,7 @@
   <li class="active">Putting Them Together</li>
 </ol>
 
-## Extra Credit Exercise 1.26.18
+## Exercise 1.26.18
 
 # Putting Them Together
 
