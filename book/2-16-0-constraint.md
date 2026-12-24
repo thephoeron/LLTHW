@@ -9,15 +9,148 @@
 
 # Constraint Programming
 
-**Revision Note:** *New chapter (Decision 36, 2026-12-23). The epigraph, introduction, topic list and exercise list are written in Step A, when this chapter is drafted.*
+> "If it can't be expressed in figures, it is not science; it is opinion."
+> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+
+<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Ishtar, Hamadryad, Galahad, Tamara, Minerva, and the twins Lapis Lazuli and Lorelei Lee), have not been checked against it. -->
+
+<!-- Outlined by Claude (2026-12-24), replacing the revision note.  Screamer is in the 2026-11-29 Quicklisp dist and loads on SBCL 2.6.11.  Exercises 2.16.1 to 2.16.18 are regular; 2.16.19 and 2.16.20 are Extra Credit, and build only on this chapter. -->
+
+Some problems are easier to describe than to solve.  Seating Lazarus Long's family at a banquet, so that the twins sit together, nobody sits next to someone they've quarrelled with, and Lazarus has the head of the table, is easy to state, and tedious to work out by hand.  *Constraint programming* is the paradigm that takes the statement as the program: you declare the unknowns, called *variables*, the values each may take, its *domain*, and the *constraints*, the conditions a solution must satisfy, and a general solver finds the values.  Like the logic programming of Chapter 2.13, it says what, and leaves how to the system; unlike it, its unknowns range over numbers and finite sets, and its solvers are built for search.
+
+This chapter builds a solver from the ground up: generating and testing every possibility, then *backtracking*, which abandons a partial assignment as soon as a constraint fails, then *propagation*, which removes values from domains that can't be part of any solution, and *heuristics* that choose which variable to try next.  Then it turns to Screamer, the Common Lisp library that adds nondeterminism and constraints to Lisp itself, and which Chapter 3.18 uses.
+
+The chapter's language is a `solve` form that names variables with their domains, states constraints as ordinary Lisp expressions over them, and compiles the problem for the solver, checking at macroexpansion time that every constraint mentions only declared variables, and that every domain has values.
 
 This chapter will cover:
 
 * Stating what must be true of a solution, and leaving the search to the program, as a paradigm
 * Variables, domains and constraints, building on logic programming (Chapter 2.13)
-* Backtracking and constraint propagation
-* A small DSL for constraint problems
-* Screamer, pointing forward to its use in Chapter 3.18
+* Generate and test, backtracking, and constraint propagation
+* Heuristics for the order of search, and optimization
+* Puzzles, scheduling and seating plans
+* Screamer: nondeterminism and constraint variables, pointing forward to its use in Chapter 3.18
+* A small DSL for constraint problems, with checks at macroexpansion time
+
+## Exercise 2.16.1
+
+**Constraint Programming**
+
+The paradigm: variables, domains and constraints, and a solver that finds values.
+
+## Exercise 2.16.2
+
+**Variables and Domains**
+
+Representing a problem's unknowns and the values each may take.
+
+## Exercise 2.16.3
+
+**Constraints**
+
+Conditions on some of the variables, as functions, and checking an assignment against them.
+
+## Exercise 2.16.4
+
+**Generate and Test**
+
+Trying every combination of values, and why it doesn't scale.
+
+## Exercise 2.16.5
+
+**Backtracking**
+
+Assigning one variable at a time, and abandoning an assignment as soon as a constraint fails.
+
+## Exercise 2.16.6
+
+**Constraint Propagation**
+
+Removing values that can't be part of any solution, with arc consistency.
+
+## Exercise 2.16.7
+
+**Choosing What to Try Next**
+
+Heuristics for the order of variables and values.
+
+## Exercise 2.16.8
+
+**Colouring a Map**
+
+The classic constraint problem, on the travellers' map of universes.
+
+## Exercise 2.16.9
+
+**Scheduling**
+
+Fitting the household's tasks into time slots, with precedences and shared resources.
+
+## Exercise 2.16.10
+
+**Optimization**
+
+Finding the best solution, not just any, with branch and bound.
+
+## Exercise 2.16.11
+
+**Constraints and Logic**
+
+How constraint programming relates to the logic programming of Chapter 2.13.
+
+## Exercise 2.16.12
+
+**Nondeterminism with Screamer**
+
+`either`, `fail` and `all-values`: choice points in ordinary Lisp code.
+
+## Exercise 2.16.13
+
+**Constraint Variables with Screamer**
+
+Variables whose domains Screamer narrows as constraints are asserted.
+
+## Exercise 2.16.14
+
+**A Language of Constraints**
+
+The `solve` form: variables with domains, and constraints as Lisp expressions.
+
+## Exercise 2.16.15
+
+**Compiling Constraints**
+
+Turning each constraint into a function of the variables it mentions, at macroexpansion time.
+
+## Exercise 2.16.16
+
+**Checking Constraints**
+
+Refusing constraints on undeclared variables, constraints on none, and empty domains, at macroexpansion time.
+
+## Exercise 2.16.17
+
+**A Seating Plan**
+
+Seating Lazarus Long's family at a banquet, with the chapter's language.
+
+## Exercise 2.16.18
+
+**What Constraints Cost**
+
+Exponential search in the worst case, and why the way a problem is stated matters.
+
+## Extra Credit Exercise 2.16.19
+
+**Global Constraints**
+
+`all-different` as one constraint, with stronger propagation than pairs of inequalities.
+
+## Extra Credit Exercise 2.16.20
+
+**Local Search**
+
+Min-conflicts: repairing a complete assignment instead of building one, for the n-queens problem.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-24-auto-save/">&laquo; Previous</a></li>
