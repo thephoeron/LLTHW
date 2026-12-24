@@ -6,7 +6,7 @@
   <li class="active">Testing with Random Data</li>
 </ol>
 
-## Extra Credit Exercise 1.20.17
+## Exercise 1.20.17
 
 # Testing with Random Data
 

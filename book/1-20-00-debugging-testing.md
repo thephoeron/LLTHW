@@ -42,7 +42,7 @@ This chapter contains:
 * [Regression Tests](/book/1-20-14-regression/)
 * [Code That's Easy to Test](/book/1-20-15-easy-to-test/)
 * [A Test System](/book/1-20-16-test-system/)
-* Extra Credit: [Testing with Random Data](/book/1-20-17-random-data/)
+* [Testing with Random Data](/book/1-20-17-random-data/)
 * Extra Credit: [Scientific Debugging with cl-falsify](/book/1-20-18-falsify/)
 * Extra Credit: [LDB, SBCL's Low-Level Debugger](/book/1-20-19-ldb/)
 * Extra Credit: [Interactive Debugging in Emacs and SLIME](/book/1-20-20-slime-debugging/)

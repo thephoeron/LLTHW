@@ -45,10 +45,10 @@ This chapter will contain exercises on:
 * Regression Tests
 * Code That's Easy to Test
 * A Test System
+* Testing with Random Data
 
 Extra Credit exercises on:
 
-* Testing with Random Data
 * Scientific Debugging with cl-falsify
 * LDB, SBCL's Low-Level Debugger
 * Interactive Debugging in Emacs and SLIME
@@ -149,7 +149,7 @@ Testing part of the text adventure from Chapter 1.15.  Binding `*query-io*` to s
 
 Putting the tests in a system of their own, next to the one from Exercise 1.15.12, and connecting the two so that `asdf:test-system` runs them.  Why the tests aren't part of the game's own system.
 
-## Extra Credit Exercise 1.20.17
+## Exercise 1.20.17
 
 **Testing with Random Data**
 
