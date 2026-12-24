@@ -34,7 +34,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 13. [Logic Programming](/book/2-13-00-logic-programming/)
 14. [Agent-Oriented Programming](/book/2-14-00-agent-oriented/)
 15. [An Improved Text Adventure Engine](/book/2-15-00-improved-text-adventure-engine/)
-16. [Constraint Programming](/book/2-16-0-constraint/)
+16. [Constraint Programming](/book/2-16-00-constraint/)
 17. [Probabilistic Programming](/book/2-17-0-probabilistic/)
 18. [Vector Lisps](/book/2-18-0-vector-lisps/)
 19. [Data-Parallel Lisps](/book/2-19-0-data-parallel-lisps/)

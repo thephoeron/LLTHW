@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 2.16 has been written as one file per exercise, starting at <code>2-16-00-constraint.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -20,7 +22,7 @@ Some problems are easier to describe than to solve.  Seating Lazarus Long's fami
 
 This chapter builds a solver from the ground up: generating and testing every possibility, then *backtracking*, which abandons a partial assignment as soon as a constraint fails, then *propagation*, which removes values from domains that can't be part of any solution, and *heuristics* that choose which variable to try next.  Then it turns to Screamer, the Common Lisp library that adds nondeterminism and constraints to Lisp itself, and which Chapter 3.18 uses.
 
-The chapter's language is a `solve` form that names variables with their domains, states constraints as ordinary Lisp expressions over them, and compiles the problem for the solver, checking at macroexpansion time that every constraint mentions only declared variables, and that every domain has values.
+The chapter's language is a `solve` form that names variables with their domains, states constraints as ordinary Lisp expressions over them, and compiles the problem for the solver, checking at macroexpansion time that no variable is declared twice, that no domain is plainly empty, and that every constraint mentions at least one of the variables.
 
 This chapter will cover:
 
@@ -78,7 +80,7 @@ Heuristics for the order of variables and values.
 
 **Colouring a Map**
 
-The classic constraint problem, on the travellers' map of universes.
+The classic constraint problem, on the fields of a farm.
 
 ## Exercise 2.16.9
 
@@ -126,7 +128,7 @@ Turning each constraint into a function of the variables it mentions, at macroex
 
 **Checking Constraints**
 
-Refusing constraints on undeclared variables, constraints on none, and empty domains, at macroexpansion time.
+Refusing duplicate variables, plainly empty domains, misspelled names in `distinct`, and constraints on no variable, at macroexpansion time.
 
 ## Exercise 2.16.17
 

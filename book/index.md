@@ -278,7 +278,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-16-0-constraint/">Constraint Programming</a>
+        <a href="2-16-00-constraint/">Constraint Programming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>

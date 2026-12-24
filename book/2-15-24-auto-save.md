@@ -167,5 +167,5 @@ Add auto-saving to your game, and play a few turns.  Then quit, load the auto-sa
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-23-accounts/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-16-0-constraint/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-16-00-constraint/">Next &raquo;</a><li>
 </ul>
