@@ -241,7 +241,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-07-0-metaprogramming/">Metaprogramming</a>
+        <a href="2-07-00-metaprogramming/">Metaprogramming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>

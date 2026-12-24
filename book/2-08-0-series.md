@@ -190,7 +190,7 @@ One small job written with `loop` from Chapter 1.16, Iterate from Chapter 1.17, 
 A minimal transducer protocol from scratch: reducing functions with init, step and completion arities, written with `&optional` from Chapter 1.9, a wrapper value for stopping early, and `map`, `filter` and `take` transducers of your own, checked against cl-transducers from Exercise 2.8.19.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-07-0-metaprogramming/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-07-21-compile-time/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-09-0-concurrency/">Next &raquo;</a><li>
 </ul>
