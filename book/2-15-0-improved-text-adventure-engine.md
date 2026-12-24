@@ -12,117 +12,174 @@
 > "Oratory is a null program."
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
-You've been working hard, and now it's time to reward yourself with some more fun!  We will now take everything that we've learned so far and put it together to make a Game Engine---one which you can use to create any text-based adventure you like, just by filling out a plain-text game script file.  This engine should also be general enough so that it can be extended later to include graphics and animation, but still lets you create your games with plain text files.
+<!-- To be verified by the author (2026-12-24): this epigraph's wording, and the names my game borrows from the book (Luna, Mike, the warrens), have not been checked against it. -->
 
-Let's consider a few aspects of games that make them the most fun.  First of all, the game world should be comprehensively interactive.  Players expect to be able to interact with everything they see as they journey through your game world---and they like to be rewarded for their curiosity.  This point holds for characters, objects, and rooms---so, as we are implementing our game engine, we need to implement it in such a way that everything is interactive, and the game world is built dynamically from the objects, characters, and rooms you provide, without you having to manually, and redundantly, describe each room that is entered by a player.  This kind of approach will also help you manage your environment better, since whenever an object is added to a room, or an NPC or enemy character enters a room, the player can experience these changes to the game world effectively in real-time.  Players also like when a game keeps track of their journey through the game world, and notifies them of changes since the last time they were there.  It is also a nice touch when the game differentiates between changes that the player made versus changes that other characters made to the environment.  Players also like puzzles to solve, and various tests of their skills and progress---these challenges typically should scale to their ability, as well as scaling against their progress.  Naturally, Players also expect NPCs to have at least a basic AI---so NPCs and enemies should be able to do anything the player can do in the game world, and come to these decisions on their own, or in response to player actions. Lastly, players also like to know that their progress can be saved, so that if they need to stop playing the game and get back to work, or a challenge bests them and they die, they can go back and pick up where they left off.
+<!-- Revised by Claude (2026-12-24), keeping the old introduction's points: a reward after hard work; an engine that builds games from plain-text scripts, general enough to extend later; a world in which everything is interactive and built dynamically; tracking the player's journey and what changed since a visit, and who changed it; puzzles; NPCs that can do what the player can, deciding for themselves; saved games; and CLOS for the engine.  Corrected: the old last paragraph said this isn't a book on AI and would use techniques without explanation; Chapter 2.14 now teaches the agents the NPCs are built from, so the chapter explains them.  As the Writing Plan records, the engine's own concepts become fully first-class here, taking Chapter 1.15's define-command all the way (the Phoeron, 2026-12-23), and Extra Credit Exercises 2.15.22 and 2.15.23 cover their web material in full rather than build on Chapter 1.22, which is Extra Credit (Decision 28).  The old Extra Credit title "An Asynchronous Web App and Database" is now "A Web App and a Database", since Hunchentoot is threaded, as Chapter 2.9 explains; marked for the author's review. -->
 
-I know that seems like a lot of work! But Lisp helps manage the difficulty.  To aid in our efforts, we will be using CLOS to write a fully object-oriented game engine---which will help us trim down the code to the minimum through class inheritence, generic functions, and methods specialized on those classes.  Our games will then be built dynamically at run time from the game scripts we provide.
+You've been working hard through the first half of Part Two, and it's time to reward yourself with some more fun.  In Chapter 1.15, you wrote a text adventure as one program, with its rooms and items and people written into the code.  This Midterm Project takes everything you've learned since, and builds a *game engine*: a program that plays any text adventure you like, built from a plain-text game script, so that writing a new game means writing a new script, not a new program.  The engine should also be general enough to grow later, with graphics, sound or a web page, while the games stay plain text.
 
-As a final note, it bears mentioning that this isn't a book on AI---so we'll simply be using the best techniques for the current job without much justification or explanation.  For a broader introduction to specialized topics, you can turn to the References section of this website.
+A good adventure makes everything in it interactive.  Players expect to be able to do something with everything they see, and like to be rewarded for their curiosity; so the engine builds the world dynamically, from its objects, characters and rooms, and describes it from what's actually there, rather than from fixed paragraphs.  When an object appears in a room, or a character walks in, the player sees it.  The engine keeps track of the player's journey, says what has changed since their last visit to a place, and distinguishes changes they made from changes others made.  It supports puzzles, with conditions and events.  Its characters, built as the agents of Chapter 2.14, can do anything the player can, and decide for themselves, with attitudes that change with how they're treated.  And games can be saved, and picked up again later, with the techniques of Chapter 2.12.
+
+That sounds like a lot of work, and Lisp makes it manageable.  The engine is written with CLOS, and goes further than Chapter 1.15 did in one direction in particular: there, `define-command` made commands feel like part of the language, but they were functions in a hash table; here, every concept of the engine, rooms, items, characters and commands included, is a first-class object, with a class, so that games can extend the engine with new kinds of thing, and new behaviour, by defining classes and methods.  The game script is the engine's language, read safely and checked before the game starts, and the `game` form lets you write a game in Lisp source, with the same checks done at macroexpansion time.
+
+As in Chapter 1.15, this chapter builds two games at once.  Mine is set in the warrens of Luna, after the novel this chapter's epigraph comes from, with a story of its own: you play a computer technician who must reach the Authority's computer before the Warden's men do.  Yours is the game you wrote in Chapter 1.15, moved onto the engine and made better, or a new one, if you'd rather.  Each exercise does one step of the engine, and of my game, and ends with the same step for yours.
+
+This chapter will cover:
+
+* Turning a game into an engine, and games into scripts
+* The engine's concepts as first-class CLOS objects, including commands, as funcallable instances
+* Parsing commands, and actions as generic functions
+* The game world: rooms, exits, items and characters, described from what's there
+* Tracking what the player has seen, and what changed since
+* The game script language, read safely, validated, and checked at macroexpansion time
+* Puzzles, conditions and events
+* Characters as agents, with attitudes
+* Saving and loading games
+* Playing through and testing a game
 
 ## Exercise 2.15.1
 
-**The Player and Character Classes**
+**From Game to Engine**
 
-```lisp
-
-```
+What an engine is, how a game script differs from a program, and the plan for this chapter's two games.
 
 ## Exercise 2.15.2
 
-**The Room and Object Classes**
+**First-Class Concepts**
 
-```lisp
-
-```
+A base class for everything in the game world, and a registry that finds any of it by name.
 
 ## Exercise 2.15.3
 
-**Actions**
+**Rooms, Items and Characters**
 
-```lisp
-
-```
+The class hierarchy of the game world, and the player as a character.
 
 ## Exercise 2.15.4
 
-**The Game World**
+**Commands as Objects**
 
-```lisp
-
-```
+Commands as funcallable instances, with names, synonyms and help, which games can subclass.
 
 ## Exercise 2.15.5
 
-**Navigation**
+**The Parser**
 
-```lisp
-
-```
+Turning a line of input into a command and the things it names.
 
 ## Exercise 2.15.6
 
-**Basic Agents**
+**Actions as Generic Functions**
 
-```lisp
-
-```
+Taking, dropping, opening and using, as generic functions with methods on the classes involved.
 
 ## Exercise 2.15.7
 
-**Agent Attitudes**
+**The Game World**
 
-```lisp
-
-```
+A world object holding everything, and the game loop that runs it.
 
 ## Exercise 2.15.8
 
-**Saved Game Files**
+**Navigation**
 
-```lisp
+Exits, doors and locks, and moving between rooms.
 
-```
+## Exercise 2.15.9
 
-## Extra Credit Exercise 2.15.9
+**Describing the World**
+
+Descriptions built from what's in a room, and what has changed since the player was last there, and who changed it.
+
+## Exercise 2.15.10
+
+**The Game Script**
+
+The script language: rooms, items, characters and exits, as forms in a plain-text file.
+
+## Exercise 2.15.11
+
+**Loading a Script**
+
+Reading a script safely, and building the world from it.
+
+## Exercise 2.15.12
+
+**Checking a Script**
+
+Validating a script before the game starts, and the `game` form, which does the same checks at macroexpansion time.
+
+## Exercise 2.15.13
+
+**Puzzles and Conditions**
+
+Locked doors, hidden items and conditions on actions, written in the script.
+
+## Exercise 2.15.14
+
+**Events**
+
+Things that happen on their own: triggers and timed events, after Chapter 2.11.
+
+## Exercise 2.15.15
+
+**Characters as Agents**
+
+Non-player characters that perceive, decide and act, after Chapter 2.14.
+
+## Exercise 2.15.16
+
+**Attitudes**
+
+Characters whose attitude to the player changes with how they're treated, and changes what they do.
+
+## Exercise 2.15.17
+
+**Saving Games**
+
+Writing the state of a game to a file that a person can read.
+
+## Exercise 2.15.18
+
+**Loading Saved Games**
+
+Restoring a game from a saved file into the world built from its script.
+
+## Exercise 2.15.19
+
+**Playing Through**
+
+Running a whole game from a list of commands, and reading the transcript.
+
+## Exercise 2.15.20
+
+**Testing a Game**
+
+Tests for the engine and for a game, with FiveAM, including a test that the game can be won.
+
+## Extra Credit Exercise 2.15.21
 
 **Multi-User Dungeons**
 
-```lisp
+Several players in one world, each in a thread of their own.
 
-```
+## Extra Credit Exercise 2.15.22
 
-## Extra Credit Exercise 2.15.10
+**A Web App and a Database**
 
-**An Asynchronous Web App and Database**
+Playing a game in a web browser, with the games kept in PostgreSQL.
 
-```lisp
-
-```
-
-## Extra Credit Exercise 2.15.11
+## Extra Credit Exercise 2.15.23
 
 **Accounts and Authentication**
 
-```lisp
+Players with accounts, and passwords stored safely.
 
-```
-
-## Extra Credit Exercise 2.15.12
+## Extra Credit Exercise 2.15.24
 
 **Auto-Save**
 
-```lisp
-
-```
-
-## Extra Credit Exercise 2.15.13
-
-**User-Created Assets**
-
-```lisp
-
-```
+Saving a game after every move, without slowing the player down.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-14-21-learning/">&laquo; Previous</a></li>
