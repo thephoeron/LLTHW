@@ -245,7 +245,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-08-0-series/">Series, Generators, and Gatherers</a>
+        <a href="2-08-00-series/">Series, Generators, and Gatherers</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>

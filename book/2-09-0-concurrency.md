@@ -105,7 +105,7 @@ Lastly, we will wrap up our first tour of concurrency in this chapter with a loo
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-08-0-series/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-08-23-own-transducers/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-10-0-interactive/">Next &raquo;</a><li>
 </ul>

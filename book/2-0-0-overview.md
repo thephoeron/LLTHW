@@ -26,7 +26,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 5. [CLOS Object-Oriented Programming](/book/2-05-00-clos/)
 6. [Extended Types](/book/2-06-00-extended-types/)
 7. [Metaprogramming](/book/2-07-00-metaprogramming/)
-8. [Series, Generators, and Gatherers](/book/2-08-0-series/)
+8. [Series, Generators, and Gatherers](/book/2-08-00-series/)
 9. [Concurrency](/book/2-09-0-concurrency/)
 10. [Interactive Programming](/book/2-10-0-interactive/)
 11. [Reactive Programming](/book/2-11-0-reactive/)

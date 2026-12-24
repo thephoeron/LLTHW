@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-24):</strong> Chapter 2.8 has been written as one file per exercise, starting at <code>2-08-00-series.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>

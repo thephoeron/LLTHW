@@ -109,5 +109,5 @@ Choose by when the value can be known.  A value that depends only on the macro's
 <ul class="pager">
   <li class="previous"><a href="/book/2-07-20-backquote/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-08-0-series/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-08-00-series/">Next &raquo;</a><li>
 </ul>
