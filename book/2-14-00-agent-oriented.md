@@ -1,0 +1,53 @@
+<ol class="breadcrumb">
+  <li><a href="/">Home</a></li>
+  <li><a href="/book/">Book</a></li>
+  <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
+  <li class="active">Agent-Oriented Programming</li>
+</ol>
+
+## Chapter 2.14
+
+# Agent-Oriented Programming
+
+> "A committee is a life form with six or more legs and no brain."
+> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+
+<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Minerva, Athene, Ishtar, Galahad, and the planet Secundus), the family relations used in Exercise 2.14.15, and the ship names in Exercise 2.14.20 (the Andy J is a guess),, have not been checked against it. -->
+
+<!-- Outlined by Claude (2026-12-24), replacing the revision note.  Agents built on large language models are left to Chapter 3.21.  Exercises 2.14.1 to 2.14.19 are regular; 2.14.20 and 2.14.21 are Extra Credit, and build only on this chapter. -->
+
+In 1993, Yoav Shoham proposed *agent-oriented programming* as a specialization of object-oriented programming.  An object has state and methods; an *agent* is an object whose state is described in mental terms, its *beliefs*, *capabilities* and *commitments*, and which acts on its own, in a loop of perceiving its world, deciding and acting, rather than only when a method is called.  Agents talk to each other with messages whose kinds are borrowed from speech, such as *inform*, *request* and *agree*, and a system of many agents can do together what none could alone.
+
+This chapter builds agents from the parts of earlier chapters: CLOS from Chapter 2.5 for the agents themselves, threads and queues from Chapter 2.9 for agents that run at the same time and send each other messages, and rules from Chapter 2.13 for agents that reason about what they believe.  It covers the classic designs: reactive agents that map situations to actions, the *belief-desire-intention* (BDI) model that most agent languages follow, and multi-agent systems that share out work, as the *contract net* does, with bids.  Agents built on large language models are a different story, which Chapter 3.21 tells.
+
+The examples come from *Time Enough for Love*, where Minerva, the computer that runs the planet Secundus, and her fellow computers look after Lazarus Long and his family.  The chapter's language is an `agent` form that describes an agent's beliefs and plans in one place, and checks at macroexpansion time that every plan's actions are ones the agent can perform, and that every goal it might adopt has a plan.
+
+This chapter contains:
+
+* [Agent-Oriented Programming](/book/2-14-01-agents/)
+* [Agents as Objects](/book/2-14-02-agents-as-objects/)
+* [The Agent Loop](/book/2-14-03-agent-loop/)
+* [Reactive Agents](/book/2-14-04-reactive/)
+* [Layers of Behaviour](/book/2-14-05-subsumption/)
+* [Beliefs](/book/2-14-06-beliefs/)
+* [Desires and Intentions](/book/2-14-07-desires-intentions/)
+* [Plans](/book/2-14-08-plans/)
+* [Commitment and Reconsideration](/book/2-14-09-commitment/)
+* [Speech Acts](/book/2-14-10-speech-acts/)
+* [Agents in Threads](/book/2-14-11-threads/)
+* [Conversations](/book/2-14-12-conversations/)
+* [The Contract Net](/book/2-14-13-contract-net/)
+* [Blackboards](/book/2-14-14-blackboards/)
+* [Agents That Reason](/book/2-14-15-reasoning/)
+* [A Language of Agents](/book/2-14-16-agent-language/)
+* [Checking Agents](/book/2-14-17-checking-agents/)
+* [Secundus](/book/2-14-18-secundus/)
+* [What Agents Cost](/book/2-14-19-costs/)
+* Extra Credit: [Auctions](/book/2-14-20-auctions/)
+* Extra Credit: [Learning from Experience](/book/2-14-21-learning/)
+
+<ul class="pager">
+  <li class="previous"><a href="/book/2-13-21-explaining/">&laquo; Previous</a></li>
+  <li><a href="/book/">Table of Contents</a></li>
+  <li class="next"><a href="/book/2-14-01-agents/">Next &raquo;</a><li>
+</ul>

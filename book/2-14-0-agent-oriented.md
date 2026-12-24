@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 2.14 has been written as one file per exercise, starting at <code>2-14-00-agent-oriented.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -12,7 +14,7 @@
 > "A committee is a life form with six or more legs and no brain."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Minerva, Athene, Galahad, Ishtar, and the planet Secundus), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Minerva, Athene, Ishtar, Galahad, and the planet Secundus), the family relations used in Exercise 2.14.15, and the ship names in Exercise 2.14.20 (the Andy J is a guess),, have not been checked against it. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  Agents built on large language models are left to Chapter 3.21.  Exercises 2.14.1 to 2.14.19 are regular; 2.14.20 and 2.14.21 are Extra Credit, and build only on this chapter. -->
 
