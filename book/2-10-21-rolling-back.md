@@ -105,5 +105,5 @@ Functions are the easy part, because a function is a value that can be kept and 
 <ul class="pager">
   <li class="previous"><a href="/book/2-10-20-reloading/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-11-0-reactive/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-11-00-reactive/">Next &raquo;</a><li>
 </ul>

@@ -145,7 +145,7 @@ Lastly, you can also dump an entire Lisp session to your file system, and run it
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-11-0-reactive/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-11-21-debounce/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-13-0-logic-programming/">Next &raquo;</a><li>
 </ul>

@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 2.11 has been written as one file per exercise, starting at <code>2-11-00-reactive.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -20,7 +22,7 @@ A spreadsheet is the most widely used programming language in the world, and mos
 
 Lazarus Long's ship, the *Dora*, has readings that change all the time: fuel, air, the number of people aboard, and her speed.  The questions worth asking about them, such as how many days the air will last, depend on several readings at once, and should be answered again whenever any of them changes.  This chapter builds the machinery for that from the bottom: observers, cells, formulas that track what they read, and streams of events, from Chapter 2.8's series and Chapter 2.9's threads.  Then it looks at Cells, the Common Lisp library that has done this since 1996.
 
-The chapter's language is a `sheet`, a group of named cells, some given values and some given formulas, in the spirit of a spreadsheet.  The macro works out which cells each formula reads, and refuses, at macroexpansion time, a formula that reads a cell the sheet doesn't have, or a group of formulas that read each other in a circle.
+The chapter's language is a `sheet`, a group of named cells, some given values and some given formulas, in the spirit of a spreadsheet.  The macro works out which cells each formula reads, and refuses, at macroexpansion time, a cell defined twice, formulas that read each other in a circle, and a body that sets a formula's value.
 
 This chapter will cover:
 
@@ -133,7 +135,7 @@ Expanding a sheet into cells and formulas that read them by name.
 
 **Checking Sheets**
 
-Refusing formulas that read unknown cells, and circles of formulas, at macroexpansion time.
+Refusing cells defined twice, circles of formulas, and setting a formula's value, at macroexpansion time.
 
 ## Exercise 2.11.18
 
