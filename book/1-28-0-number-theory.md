@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-24):</strong> Chapter 1.28 has been written as one file per exercise, starting at <code>1-28-00-number-theory.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -62,7 +66,7 @@ Extra Credit exercises on:
 
 **Starting a Library**
 
-An ASDF system for the chapter, with a package, a test system, and the functions from Exercises 1.27.5--1.27.8 as the first version of everything: `primep`, `primes-below`, `factorize`, `euclid` and `power-mod`.  They are slow, but simple enough to trust, so each faster version that follows is tested against them, with FiveAM and with random numbers from `cl-falsify`.
+An ASDF system for the chapter, with a package, a test system, and the functions from Exercises 1.27.5--1.27.8 as the first version of everything: `primep`, `primes-below`, `factorize`, `euclid` and `power-mod`.  They are slow, but simple enough to trust, so each faster version that follows is tested against them, with random numbers from FiveAM.
 
 ## Exercise 1.28.2
 
@@ -200,7 +204,7 @@ A single `factorize` that begins with the look-up table, tests for primes, and t
 
 **Counting to a Period**
 
-Peter Shor's reduction of factorization to the order of a number from Exercise 1.28.12, which is the only step that needs a quantum computer.  Finding the order by counting, on small numbers, recovering it from a simulated measurement with the continued fractions of Exercise 1.28.9, and everything else in the algorithm exactly as you would run it.  Chapter 3.14 simulates the quantum half.
+Peter Shor's reduction of factorization to the order of a number from Exercise 1.28.12, which is the only step that needs a quantum computer.  Finding the order by counting, on small numbers, and then by running the circuit for 15 on OPEN-BLACKFIRE, a quantum computer simulator, recovering the order from its measurements with the continued fractions of Exercise 1.28.9.  The hard limits of simulation, and Rigetti's QVM as another option.  Chapter 3.14 goes through the quantum half qubit by qubit.
 
 ## Exercise 1.28.25
 

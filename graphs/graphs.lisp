@@ -1,7 +1,7 @@
 ;;;; -*- Mode: LISP; Syntax: COMMON-LISP; Base: 10 -*-
 ;;;; file: graphs/graphs.lisp
 
-;;;; Draws the graphs in Chapter 1.27 as SVG images, in static/img/.
+;;;; Draws the graphs in Chapters 1.27 and 1.28 as SVG images, in static/img/.
 ;;;; The functions in the graphs are read from the exercises themselves, so
 ;;;; that the graphs always match the code in the book.
 ;;;;
@@ -59,11 +59,23 @@
 
 (defun read-forms (code)
   "Return a list of all the forms in the string CODE."
-  (let ((*package* (find-package '#:llthw-book-code)))
-    (with-input-from-string (in code)
-      (loop for form = (read in nil in)
-            until (eq form in)
-            collect form))))
+  (let ((*package* (find-package '#:llthw-book-code))
+        (forms '())
+        (start 0))
+    (loop
+      (multiple-value-bind (form end)
+          (handler-case (read-from-string code nil code :start start)
+            ;; A form that names a package the graphs don't load, such
+            ;; as (ql:quickload ...), has nothing to draw: skip it.
+            (reader-error ()
+              (let ((*read-suppress* t))
+                (values nil (nth-value 1 (read-from-string code nil code
+                                                           :start start))))))
+        (when (eq form code)
+          (return (nreverse forms)))
+        (when form
+          (push form forms))
+        (setf start end)))))
 
 (defun definition-p (form)
   "Return true if FORM defines a function or a parameter."
@@ -588,6 +600,52 @@
                     for (x y) = (on-screen corner)
                     do (dot out graph x y :color *orange*)))))))
 
+;;; Exercise 1.28.19
+
+(defun curve-root (a b)
+  "Return the real root of x^3 + Ax + B, when it has only one, by bisection."
+  (loop with low = -10d0
+        with high = 10d0
+        repeat 100
+        for middle = (/ (+ low high) 2)
+        do (if (minusp (+ (expt middle 3) (* a middle) b))
+               (setf low middle)
+               (setf high middle))
+        finally (return low)))
+
+(defun draw-curve ()
+  "Draw the sum of two points on the curve y^2 = x^3 - x + 1."
+  (let* ((graph (make-instance 'graph :left 60 :top 20 :width 540 :height 380
+                                      :x-range '(-3 4) :y-range '(-7 7)))
+         (p '(0 1))
+         (q '(3 5))
+         (sum (llthw-book-code::curve-add p q -1))
+         (third (list (first sum) (- (second sum))))
+         (start (curve-root -1 1)))
+    (flet ((upper (x)
+             (sqrt (max 0d0 (+ (expt x 3) (- x) 1))))
+           (line (x)
+             (+ 1 (* 4/3 x))))
+      (draw "1-28-19-curve" 640 440 "Adding two points on an elliptic curve"
+            (lambda (out)
+              (axes out graph '(-3 -2 -1 0 1 2 3 4) '(-6 -3 0 3 6))
+              (path out graph (curve-points #'line -3 4 1) :color *blue*)
+              (path out graph (append (reverse (curve-points (lambda (x) (- (upper x)))
+                                                             start 37/10))
+                                      (curve-points #'upper start 37/10))
+                    :width 2.5)
+              (path out graph (list third sum) :color *muted* :dash "4 5" :width 1.5)
+              (loop for (point text color right down anchor)
+                      in `((,p "(0, 1)" ,*ink* -10 -8 "end")
+                           (,q "(3, 5)" ,*ink* -10 -8 "end")
+                           (,third "third point" ,*blue* -12 6 "end")
+                           (,sum "the sum" ,*orange* -12 6 "end"))
+                    do (dot out graph (first point) (second point) :color color)
+                       (label out graph (first point) (second point) text
+                              :right right :down down :anchor anchor :color color))
+              (label out graph 37/10 (- (upper 37/10)) "y^2 = x^3 - x + 1"
+                     :right -16 :down 4 :anchor "end"))))))
+
 (defun draw-all ()
   "Read the exercises, and draw every graph.  Return a list of their names."
   (mapc #'load-exercise '("1-27-09-complex-plane" "1-27-10-close-enough"
@@ -596,8 +654,10 @@
                           "1-27-15-space" "1-27-16-perspective"
                           "1-27-19-change" "1-27-20-derivatives"
                           "1-27-21-adding-change" "1-27-22-areas"
-                          "1-27-23-newton" "1-27-26-together"))
+                          "1-27-23-newton" "1-27-26-together"
+                          "1-28-19-elliptic-curves"))
   (mapcar #'funcall (list #'draw-turns #'draw-waves #'draw-ships #'draw-order
                           #'draw-rail #'draw-differential #'draw-secants
                           #'draw-totals #'draw-areas #'draw-hidden-gap
-                          #'draw-newton #'draw-restless #'draw-cube)))
+                          #'draw-newton #'draw-restless #'draw-cube
+                          #'draw-curve)))

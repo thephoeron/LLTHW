@@ -50,7 +50,7 @@ Then, halfway through, we'll build our first application, a straight-forward tex
 25. [Binary Streams, Octet-Vectors, and Bit-Vectors](/book/1-25-00-binary-octets-bits/)
 26. [Essential Lisp Libraries](/book/1-26-00-essential-libraries/)
 27. [Logic and Advanced Math](/book/1-27-00-logic-and-more-math/)
-28. [Number Theory](/book/1-28-0-number-theory/)
+28. [Number Theory](/book/1-28-00-number-theory/)
 29. [Domain-Specific Languages](/book/1-29-00-dsl/)
 30. [Part One in Review](/book/1-30-00-review/)
 

@@ -108,5 +108,5 @@ There is a price for this, beyond the extra time that it takes.  The square of t
 <ul class="pager">
   <li class="previous"><a href="/book/1-27-28-magicl/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-28-0-number-theory/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-28-00-number-theory/">Next &raquo;</a><li>
 </ul>

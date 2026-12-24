@@ -198,7 +198,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-28-0-number-theory/">Number Theory</a>
+        <a href="1-28-00-number-theory/">Number Theory</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
