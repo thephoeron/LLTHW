@@ -22,7 +22,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 1. [Programming Paradigms](/book/2-01-00-programming-paradigms/)
 2. [Imperative Programming](/book/2-02-00-imperative/)
 3. [Structured Programming](/book/2-03-00-structured/)
-4. [Pure Functional Programming](/book/2-04-0-pure-functional/)
+4. [Pure Functional Programming](/book/2-04-00-pure-functional/)
 5. [CLOS Object-Oriented Programming](/book/2-05-0-clos/)
 6. [Extended Types](/book/2-06-0-extended-types/)
 7. [Metaprogramming](/book/2-07-0-metaprogramming/)

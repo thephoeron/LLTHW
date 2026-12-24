@@ -229,7 +229,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-04-0-pure-functional/">Pure Functional Programming</a>
+        <a href="2-04-00-pure-functional/">Pure Functional Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
