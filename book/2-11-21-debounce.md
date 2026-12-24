@@ -111,5 +111,5 @@ Throttling suits a display, which should keep moving while the fuel does, but ne
 <ul class="pager">
   <li class="previous"><a href="/book/2-11-20-weak-observers/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-12-0-data-persistence/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-12-00-data-persistence/">Next &raquo;</a><li>
 </ul>

@@ -30,7 +30,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 9. [Concurrency](/book/2-09-00-concurrency/)
 10. [Interactive Programming](/book/2-10-00-interactive/)
 11. [Reactive Programming](/book/2-11-00-reactive/)
-12. [Persistence and Databases](/book/2-12-0-data-persistence/)
+12. [Persistence and Databases](/book/2-12-00-data-persistence/)
 13. [Logic Programming](/book/2-13-0-logic-programming/)
 14. [Agent-Oriented Programming](/book/2-14-0-agent-oriented/)
 15. [An Improved Text Adventure Engine](/book/2-15-0-improved-text-adventure-engine/)

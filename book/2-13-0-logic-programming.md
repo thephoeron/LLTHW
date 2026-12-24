@@ -28,7 +28,7 @@ This chapter will cover:
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-12-0-data-persistence/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-12-21-graphs/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-14-0-agent-oriented/">Next &raquo;</a><li>
 </ul>
