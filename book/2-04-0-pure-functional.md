@@ -21,7 +21,7 @@ This chapter will cover:
 * The groundwork for Chapter 2.8's State monad made of closures
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-03-0-structured/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-03-21-guarded/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-05-0-clos/">Next &raquo;</a><li>
 </ul>

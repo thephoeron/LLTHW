@@ -98,5 +98,5 @@ Either one would give the BASIC of this chapter a computed `goto`, `(goto (* 10 
 <ul class="pager">
   <li class="previous"><a href="/book/2-02-20-interpreter/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-03-0-structured/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-03-00-structured/">Next &raquo;</a><li>
 </ul>

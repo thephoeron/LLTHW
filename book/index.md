@@ -222,10 +222,10 @@
       </li>
       <li>
         <a href="2-02-00-imperative/">Imperative Programming</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-03-0-structured/">Structured Programming</a>
+        <a href="2-03-00-structured/">Structured Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
