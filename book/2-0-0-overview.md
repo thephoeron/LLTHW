@@ -19,7 +19,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 
 ### Chapters
 
-1. [Programming Paradigms](/book/2-01-0-programming-paradigms/)
+1. [Programming Paradigms](/book/2-01-00-programming-paradigms/)
 2. [Imperative Programming](/book/2-02-0-imperative/)
 3. [Structured Programming](/book/2-03-0-structured/)
 4. [Pure Functional Programming](/book/2-04-0-pure-functional/)
@@ -53,5 +53,5 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 <ul class="pager">
   <li class="previous"><a href="/book/1-30-29-cookbook-as-code/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-0-programming-paradigms/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-00-programming-paradigms/">Next &raquo;</a><li>
 </ul>

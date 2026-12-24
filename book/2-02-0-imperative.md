@@ -56,7 +56,7 @@ First of all, when a function you write causes or relies upon side-effects in th
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-0-programming-paradigms/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-27-reader/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-03-0-structured/">Next &raquo;</a><li>
 </ul>

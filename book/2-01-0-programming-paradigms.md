@@ -1,3 +1,7 @@
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-24):</strong> Chapter 2.1 has been written as one file per exercise, starting at <code>2-01-00-programming-paradigms.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</p>
+</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -52,7 +56,7 @@ This chapter will contain exercises on:
 
 Extra Credit exercises on:
 
-* Van Roy's Taxonomy as Data
+* Paradigms as Data
 * Languages at the Reader
 
 ## Exercise 2.1.1
@@ -207,9 +211,9 @@ The creative extension principle as a working method: start with the simplest fr
 
 ## Extra Credit Exercise 2.1.26
 
-**Van Roy's Taxonomy as Data**
+**Paradigms as Data**
 
-Van Roy's diagram of paradigms, as Lisp data: each paradigm with the concept that it adds to the one below it.  Asking the data which paradigms are reached by adding named state, and which by adding concurrency.
+This chapter's tour as Lisp data, in the spirit of Van Roy's diagram: each paradigm with the one it builds on and the concept it adds.  Asking the data which concepts a paradigm is built from, which paradigms build on another, and which ones need named state.
 
 ## Extra Credit Exercise 2.1.27
 

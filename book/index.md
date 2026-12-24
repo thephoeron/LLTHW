@@ -217,7 +217,7 @@
     <a href="2-0-0-overview/">The Suffusion of Blue</a>
     <ul>
       <li>
-        <a href="2-01-0-programming-paradigms/">Programming Paradigms</a>
+        <a href="2-01-00-programming-paradigms/">Programming Paradigms</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
