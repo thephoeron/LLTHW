@@ -140,7 +140,7 @@ NIL
 
 Each conversation ended the way the protocol allows: the first with an agreement and a report that the library was clean, the second with a refusal, since Athene can't cook, and the third with an agreement and then a failure, since cleaning everything turned out to be too much.  The replies of each conversation arrived in order, because Athene handles one request at a time and sends its replies in order, and they were sorted out by their identifiers, whatever order the conversations interleaved in.
 
-A protocol is a contract between agents about which messages may follow which, and it's what makes agents written separately able to work together.  Here it's only in the code's habits; a stricter system would describe each protocol as a state machine, and refuse messages that break it, much as the chapter's language, later, refuses plans that use actions an agent doesn't have.
+A protocol is a contract between agents about which messages may follow which, and it's what makes agents written separately able to work together.  Here it's only in the code's habits; a stricter system would describe each protocol as a state machine, and refuse messages that break it, much as Hexapod, the chapter's language, refuses, later, plans that use actions an agent doesn't have.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-11-threads/">&laquo; Previous</a></li>

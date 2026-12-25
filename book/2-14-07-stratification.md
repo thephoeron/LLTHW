@@ -138,7 +138,7 @@ NIL
 
 `stratify` put both `hostile` rules in the lowest stratum and the `safe` rule above them, so `evaluate` derived that Barsoom and Lilliput are hostile, Lilliput because Barsoom's warlords can reach it, before it decided which universes are safe.  Run without strata, in the order written, the `safe` rule ran first, before any `hostile` fact existed, and called every universe safe, Barsoom included; nothing took that back.  The pair of rules that define safety and hostility by each other's absence was refused, with the predicate whose stratum would never stop rising.
 
-Stratified negation is the standard meaning of negation in Datalog, and it's what makes negated programs give one clear answer.  Programs that can't be stratified need other meanings, which logicians have defined, but which are harder to compute and harder to understand.  The chapter's language, in Exercise 2.14.17, checks stratification at macroexpansion time, so that a program like the last one never gets as far as running.
+Stratified negation is the standard meaning of negation in Datalog, and it's what makes negated programs give one clear answer.  Programs that can't be stratified need other meanings, which logicians have defined, but which are harder to compute and harder to understand.  Sorites, the chapter's language, in Exercise 2.14.17, checks stratification at macroexpansion time, so that a program like the last one never gets as far as running.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-14-06-negation/">&laquo; Previous</a></li>

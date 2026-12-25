@@ -18,7 +18,7 @@ The last two chapters were about commands: how to change the state of a program,
 
 Common Lisp doesn't enforce purity, which is why so much of Part One could mix the two styles freely.  But it has everything a pure program needs: functions as values and closures, from Chapters 1.10 and 1.11; lists that can share their structure instead of being copied; `reduce`, `mapcar` and the rest of Chapter 1.16; and libraries of persistent data structures, which keep every old version of themselves.  This chapter puts them together as a frame of its own, with the discipline that Haskell and other pure languages build in, and shows where the frame's limits are.
 
-Anne, Jubal Harshaw's Fair Witness in *Stranger in a Strange Land*, reports only what she has seen, the same way every time you ask, and never adds to it.  The chapter's language is a small pipeline language for her reports: queries over records, written as a chain of stages, compiled into a composition of pure functions, and refused at macroexpansion time if any stage tries to change what it was given.  Then, because the stages are pure, the compiler can rearrange and fuse them without changing the answer.  The epigraph is the frame's other lesson: a pure value can wait to be computed until somebody needs it.
+Anne, Jubal Harshaw's Fair Witness in *Stranger in a Strange Land*, reports only what she has seen, the same way every time you ask, and never adds to it.  The chapter's language is called Testimony, and it's a small pipeline language for her reports: queries over records, written as a chain of stages, compiled into a composition of pure functions, and refused at macroexpansion time if any stage tries to change what it was given.  Then, because the stages are pure, the compiler can rearrange and fuse them without changing the answer.  The epigraph is the frame's other lesson: a pure value can wait to be computed until somebody needs it.
 
 This chapter contains:
 
@@ -36,7 +36,7 @@ This chapter contains:
 * [Laziness](/book/2-04-12-laziness/)
 * [Lazy Streams](/book/2-04-13-streams/)
 * [Effects at the Edges](/book/2-04-14-edges/)
-* [A Pipeline Language for Anne](/book/2-04-15-pipeline-language/)
+* [Testimony: A Pipeline Language for Anne](/book/2-04-15-pipeline-language/)
 * [Compiling Pipelines](/book/2-04-16-compiling/)
 * [Checking for Purity](/book/2-04-17-purity-check/)
 * [Fusing Stages](/book/2-04-18-fusing/)

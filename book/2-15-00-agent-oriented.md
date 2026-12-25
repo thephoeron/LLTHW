@@ -20,7 +20,7 @@ In 1993, Yoav Shoham proposed *agent-oriented programming* as a specialization o
 
 This chapter builds agents from the parts of earlier chapters: CLOS from Chapter 2.5 for the agents themselves, threads and queues from Chapter 2.9 for agents that run at the same time and send each other messages, and rules from Chapter 2.14 for agents that reason about what they believe.  It covers the classic designs: reactive agents that map situations to actions, the *belief-desire-intention* (BDI) model that most agent languages follow, and multi-agent systems that share out work, as the *contract net* does, with bids.  Agents built on large language models are a different story, which Chapter 3.22 tells.
 
-The examples come from *Time Enough for Love*, where Minerva, the computer that runs the planet Secundus, and her fellow computers look after Lazarus Long and his family.  The chapter's language is an `agent` form that describes an agent's beliefs and plans in one place, and checks at macroexpansion time that every plan's actions are ones the agent can perform, and that every goal it might adopt has a plan.
+The examples come from *Time Enough for Love*, where Minerva, the computer that runs the planet Secundus, and her fellow computers look after Lazarus Long and his family.  The chapter's language is called Hexapod, in honour of the committee, with its six or more legs, but every agent described in it comes with a brain of its own.  It has an `agent` form that describes an agent's beliefs and plans in one place, and checks at macroexpansion time that every plan's actions are ones the agent can perform, and that every goal it might adopt has a plan.
 
 This chapter contains:
 
@@ -39,7 +39,7 @@ This chapter contains:
 * [The Contract Net](/book/2-15-13-contract-net/)
 * [Blackboards](/book/2-15-14-blackboards/)
 * [Agents That Reason](/book/2-15-15-reasoning/)
-* [A Language of Agents](/book/2-15-16-agent-language/)
+* [Hexapod: A Language of Agents](/book/2-15-16-agent-language/)
 * [Checking Agents](/book/2-15-17-checking-agents/)
 * [Secundus](/book/2-15-18-secundus/)
 * [What Agents Cost](/book/2-15-19-costs/)

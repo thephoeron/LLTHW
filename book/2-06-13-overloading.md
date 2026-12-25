@@ -96,7 +96,7 @@ VEC2
 
 The last form tries to redefine `+`, and SBCL refuses: the `common-lisp` package is locked, and changing the definition of one of its functions is undefined behaviour by the Standard anyway (CLHS 11.1.2.1.2).  Shadowing `+` in a package of your own is the other way, and some libraries do it for vector maths, at the cost of every arithmetic call in that package going through a generic function.
 
-Defining a function and a class both named `vec2` is fine: classes and functions are in separate namespaces, as Chapter 1.12 showed, and naming the constructor after the class is a common style.  The next exercise starts on the chapter's language, where every variant of a type gets a constructor named after it in just this way.
+Defining a function and a class both named `vec2` is fine: classes and functions are in separate namespaces, as Chapter 1.12 showed, and naming the constructor after the class is a common style.  The next exercise starts on Variorum, the chapter's language, where every variant of a type gets a constructor named after it in just this way.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-06-12-classes-as-types/">&laquo; Previous</a></li>

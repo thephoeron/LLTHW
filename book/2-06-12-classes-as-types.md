@@ -102,7 +102,7 @@ The struct and the class are types, and `find-class` finds a class for each of t
 
 `classify` dispatches on types with `typecase`, so it can test the range first and treat small integers specially.  The method version can't: a method's specializer has to be a class or an `eql`, and `(integer 0 10)` is neither, so SBCL rejects the method.
 
-That's the trade between the two kinds of dispatch.  `typecase` can test any type, but its cases are all in one place, and adding a case means editing it.  Methods can be added from anywhere, as Chapter 2.5 showed, but only on classes.  The chapter's language combines the two: variants that are classes, so that they can have methods, and a `match` that tests them like a `typecase`, with a check that no case is missing.
+That's the trade between the two kinds of dispatch.  `typecase` can test any type, but its cases are all in one place, and adding a case means editing it.  Methods can be added from anywhere, as Chapter 2.5 showed, but only on classes.  Variorum, the chapter's language, combines the two: variants that are classes, so that they can have methods, and a `match` that tests them like a `typecase`, with a check that no case is missing.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-06-11-function-types/">&laquo; Previous</a></li>

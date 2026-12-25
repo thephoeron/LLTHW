@@ -3,17 +3,17 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-05-00-clos/">CLOS Object-Oriented Programming</a></li>
-  <li class="active">A Prototype Language</li>
+  <li class="active">Changeling: A Prototype Language</li>
 </ol>
 
 ## Exercise 2.5.17
 
-# A Prototype Language
+# Changeling: A Prototype Language
 
 
-CLOS is one way to build objects; the language for this chapter takes the other.  In Self, and later in JavaScript, there are no classes at all.  An object is a set of slots and methods, and it can name another object as its *parent*.  You send an object a message; if it has a method for the message, the method runs, and if it doesn't, the message goes to its parent, and its parent's parent, until some object answers.  New objects are made by naming an old one as their parent and saying how they differ.  That's *prototype-based* programming, and building a small version of it shows, by contrast, what classes and generic functions do for you.
+CLOS is one way to build objects; Changeling, the language for this chapter, takes the other.  In Self, and later in JavaScript, there are no classes at all.  An object is a set of slots and methods, and it can name another object as its *parent*.  You send an object a message; if it has a method for the message, the method runs, and if it doesn't, the message goes to its parent, and its parent's parent, until some object answers.  New objects are made by naming an old one as their parent and saying how they differ.  That's *prototype-based* programming, and building a small version of it shows, by contrast, what classes and generic functions do for you.
 
-Designed on paper first, as Exercise 1.29.16 describes, the language needs three things:
+Designed on paper first, as Exercise 1.29.16 describes, Changeling needs three things:
 
 * `(prototype parent definition ...)` makes a new object.  A definition `(name value)` gives it a slot, and `(:method name lambda-list body ...)` gives it a method;
 * `(send object message argument ...)` delivers a message: the nearest method for it up the chain of parents runs, or, if there's none, the nearest slot of that name is returned;
@@ -27,7 +27,7 @@ Create `prototype.lisp`:
 ;;;; prototype.lisp -- objects without classes
 
 (defstruct (proto (:constructor make-proto (parent)))
-  "An object in the prototype language: a parent, and tables of slots and methods."
+  "An object in Changeling: a parent, and tables of slots and methods."
   parent
   (slots (make-hash-table))
   (methods (make-hash-table)))

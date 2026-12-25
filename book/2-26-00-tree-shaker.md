@@ -24,7 +24,7 @@ There are pros and cons to both approaches.  Many Lispers consider shipping the 
 
 Commercial Lisps take a more traditional approach, and provide a clear separation between developers and users.  So their binaries are stripped of everything that a user, in their view, should not have access to.
 
-Whether or not you care about providing your users the full power of Common Lisp as a part of the application run-time, writing a tree-shaker is an interesting exercise, and may give you a deeper understanding of Lisp's implementation and execution on the machine level, and of what the garbage collector actually does.  In principle, a tree-shaker is simple: decide what the application can reach, cut every link to everything else, and let the garbage collector take it away.  In practice, the hard part is the first step, since a Lisp program can reach code in ways no walk over its compiled code can see.  The best-known tree-shaker for SBCL was written by [Juho Snellman](http://jsnell.iki.fi/blog/archive/2005-07-06.html) in 2005, and Burton Samograd later published [a more recent one](https://gist.github.com/burtonsamograd/f08f561264ff94391300); SBCL has changed considerably since both, so this chapter writes its own, for the libraries an application loads rather than for SBCL itself, and measures what it gains.  The chapter's language is a `shake` form that states the roots of an application and what to keep, checked at macroexpansion time.
+Whether or not you care about providing your users the full power of Common Lisp as a part of the application run-time, writing a tree-shaker is an interesting exercise, and may give you a deeper understanding of Lisp's implementation and execution on the machine level, and of what the garbage collector actually does.  In principle, a tree-shaker is simple: decide what the application can reach, cut every link to everything else, and let the garbage collector take it away.  In practice, the hard part is the first step, since a Lisp program can reach code in ways no walk over its compiled code can see.  The best-known tree-shaker for SBCL was written by [Juho Snellman](http://jsnell.iki.fi/blog/archive/2005-07-06.html) in 2005, and Burton Samograd later published [a more recent one](https://gist.github.com/burtonsamograd/f08f561264ff94391300); SBCL has changed considerably since both, so this chapter writes its own, for the libraries an application loads rather than for SBCL itself, and measures what it gains.  The chapter's language is called Windfall, for whatever comes down when you shake the tree.  It has a `shake` form that states the roots of an application and what to keep, checked at macroexpansion time.
 
 <div class="alert alert-info">
   <p><strong>Before you begin:</strong> This chapter builds on Chapter 1.23, <em>Command-Line Utilities</em>, which is also Extra Credit, and on saving images, from Exercise 1.23.11.  Everything it does to an image, it does in a separate SBCL process, so the image you're working in is never damaged.</p>
@@ -42,7 +42,7 @@ This chapter contains:
 * [Full Garbage Collection](/book/2-26-08-gc/)
 * [Disabling the Debugger](/book/2-26-09-debugger/)
 * [NUKE-LISP-AND-DIE](/book/2-26-10-nuke/)
-* [A Language for Shaking](/book/2-26-11-language/)
+* [Windfall: A Language for Shaking](/book/2-26-11-language/)
 * [Packaging the Tree-Shaker](/book/2-26-12-packaging/)
 * Extra Credit: [Shaking a Bigger Program](/book/2-26-13-engine/)
 * Extra Credit: [What Commercial Lisps Do](/book/2-26-14-commercial/)

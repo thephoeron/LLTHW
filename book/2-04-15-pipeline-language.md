@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-04-00-pure-functional/">Pure Functional Programming</a></li>
-  <li class="active">A Pipeline Language for Anne</li>
+  <li class="active">Testimony: A Pipeline Language for Anne</li>
 </ol>
 
 ## Exercise 2.4.15
 
-# A Pipeline Language for Anne
+# Testimony: A Pipeline Language for Anne
 
 
-The language for this chapter's frame is a small query language for Anne's observations.  A Fair Witness reports what she saw and nothing more, so the language has the same rule: a query can select, sort, count and compute, but it can never change a record.  As in Chapters 2.2 and 2.3, design it on paper first, from the questions it has to answer, as Exercise 1.29.16 describes.
+Testimony, the language for this chapter's frame, is a small query language for Anne's observations.  A Fair Witness reports what she saw and nothing more, so her language has the same rule: a query can select, sort, count and compute, but it can never change a record.  As in Chapters 2.2 and 2.3, design it on paper first, from the questions it has to answer, as Exercise 1.29.16 describes.
 
 A query is a *pipeline*, a chain of stages.  The first stage gets the list of records; each stage passes its result to the next; the last stage's result is the answer.  Each stage is a pure function from a list of records to a new list of records, except `count`, which ends the chain with a number:
 
@@ -85,7 +85,7 @@ T
 
 The three queries are lists of stages, so before there's a compiler, you can already see their shapes: who was at the pool and when, in time order; how many times Mike was seen after ten o'clock; and the first three people Anne saw that day, by the hour.  The records are property lists, read with `getf`, so a keyword in a stage, like `:when`, will compile into `(getf record :when)`.
 
-What the language leaves out is the point.  There's no stage that sets a field, and `extend` adds a field to a *new* record instead of changing the old one, so every stage takes a list of records and returns a new list, and the records Anne was given are still there, unchanged, after any query.  That makes every stage a pure function, so a query is a composition of pure functions, and the next exercise compiles it into exactly that.  It also means the language can promise something the rest of Lisp can't, and Exercise 2.4.17 makes the compiler keep that promise.
+What Testimony leaves out is the point.  There's no stage that sets a field, and `extend` adds a field to a *new* record instead of changing the old one, so every stage takes a list of records and returns a new list, and the records Anne was given are still there, unchanged, after any query.  That makes every stage a pure function, so a query is a composition of pure functions, and the next exercise compiles it into exactly that.  It also means that Testimony can promise something the rest of Lisp can't, and Exercise 2.4.17 makes the compiler keep that promise.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-04-14-edges/">&laquo; Previous</a></li>

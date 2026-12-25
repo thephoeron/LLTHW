@@ -3,22 +3,22 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-27-00-foreign-libs/">Foreign Libraries in Lisp</a></li>
-  <li class="active">A Language for Foreign Dependencies</li>
+  <li class="active">Bonafides: A Language for Foreign Dependencies</li>
 </ol>
 
 ## Exercise 2.27.14
 
-# A Language for Foreign Dependencies
+# Bonafides: A Language for Foreign Dependencies
 
 
-An application that uses foreign libraries depends on files it doesn't ship and can't install itself, with different names on every platform.  If one is missing, a user finds out when the program first calls into it, which may be long after it started, with an error from deep inside a binding.  The chapter's language is `foreign-requirements`, a form that declares every foreign library an application needs, in one place: a name for each, its file on each platform, and a C function that returns its version, as a string.
+An application that uses foreign libraries depends on files it doesn't ship and can't install itself, with different names on every platform.  If one is missing, a user finds out when the program first calls into it, which may be long after it started, with an error from deep inside a binding.  Bonafides, the chapter's language, is `foreign-requirements`, a form that declares every foreign library an application needs, in one place: a name for each, its file on each platform, and a C function that returns its version, as a string.
 
 The form expands into a `cffi:define-foreign-library` for each library, and records the requirements, so that `check-foreign-requirements`, called when the program starts, can load each one and ask its version, and report every library, found or missing, before the program does anything else.  A version function that the library doesn't have is reported too, rather than called: calling a null pointer would crash the image.  Missing libraries are reported together, with what was tried, so a user fixes them all at once.
 
 Create `requirements.lisp`:
 
 ```lisp
-;;;; requirements.lisp --- FOREIGN-REQUIREMENTS, a declaration of an application's foreign libraries
+;;;; requirements.lisp --- Bonafides: FOREIGN-REQUIREMENTS, a declaration of an application's foreign libraries
 
 (defvar *foreign-requirements* '()
   "The foreign libraries the application needs: a list of each one's name and its version function.")

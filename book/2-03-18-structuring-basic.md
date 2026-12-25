@@ -11,7 +11,7 @@
 # Structuring Mike's BASIC
 
 
-Exercise 2.3.14 rewrote one state machine by hand with the method of Böhm and Jacopini.  This exercise writes a function that applies the method to any program in Mike's BASIC from Chapter 2.2, and translates it into Dora's language: one `while` loop, which runs while a variable called `line-number` has a value, with an `if` for each line inside it.  Each `if` runs its line's statement and sets `line-number` to the line that comes next, so each `goto` becomes a `set`, and `gosub` and `return` keep their return addresses in a list called `return-stack`.
+Exercise 2.3.14 rewrote one state machine by hand with the method of Böhm and Jacopini.  This exercise writes a function that applies the method to any program in Mike's BASIC from Chapter 2.2, and translates it into Shipshape: one `while` loop, which runs while a variable called `line-number` has a value, with an `if` for each line inside it.  Each `if` runs its line's statement and sets `line-number` to the line that comes next, so each `goto` becomes a `set`, and `gosub` and `return` keep their return addresses in a list called `return-stack`.
 
 The ifs aren't chained with `:else`.  When one line sets `line-number` to a line further down, the `if` for that line runs later in the same pass, which is what the BASIC program would have done next anyway, and a jump backwards waits for the next pass.
 
@@ -19,7 +19,7 @@ Add to the end of `dora.lisp`:
 
 ```lisp
 (defun basic-to-dora (lines)
-  "Translate LINES, a program in Mike's BASIC, into Dora's language, as one
+  "Translate LINES, a program in Mike's BASIC, into Shipshape, as one
 WHILE loop over a variable that holds the next line's number."
   (flet ((next (number)
            (first (second (member number lines :key #'first)))))
@@ -45,7 +45,7 @@ WHILE loop over a variable that holds the next line's number."
                                  (end `((set line-number nil))))))))))
 
 (defmacro structured-basic (&body lines)
-  "Run LINES, a program in Mike's BASIC, by translating it into Dora's language."
+  "Run LINES, a program in Mike's BASIC, by translating it into Shipshape."
   `(dora ,@(basic-to-dora lines)))
 ```
 

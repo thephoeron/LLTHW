@@ -3,17 +3,17 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-11-00-interactive/">Interactive Programming</a></li>
-  <li class="active">A Language of Patches</li>
+  <li class="active">Retcon: A Language of Patches</li>
 </ol>
 
 ## Exercise 2.11.16
 
-# A Language of Patches
+# Retcon: A Language of Patches
 
 
 A real fix is rarely one `defun`.  The fix in Exercise 2.11.11 was one function, but a change to how the catapult aims might need a new function, a changed one, and a new method, all of which belong together: applied together, described together, and, if it goes wrong, taken out together.  Typed one form at a time at the REPL, they're just a series of changes to the image, and nothing records that they were one fix, or what they replaced.
 
-The chapter's language gives a fix a name.  A `live-patch` form holds the definitions of one fix, in the ordinary forms you'd write anyway, `defun`, `defmethod` and the rest, and records, before it applies them, what each function was before, under the patch's name.  It's a macro, so it can look at the definitions before any of them runs, which the next exercise uses to refuse the changes that wouldn't work in a running image.
+Retcon, the chapter's language, gives a fix a name.  A `live-patch` form holds the definitions of one fix, in the ordinary forms you'd write anyway, `defun`, `defmethod` and the rest, and records, before it applies them, what each function was before, under the patch's name.  It's a macro, so it can look at the definitions before any of them runs, which the next exercise uses to refuse the changes that wouldn't work in a running image.
 
 Create `patch.lisp`:
 
@@ -154,7 +154,7 @@ NIL
 :STOPPED
 ```
 
-The expansion is the definitions themselves, wrapped in a `progn`, after a form that records the function each one replaces, read from the image just before the definitions run.  So a `live-patch` does exactly what the definitions would do on their own, which keeps the language honest: it adds a name and a record, and changes nothing else about how Lisp works.
+The expansion is the definitions themselves, wrapped in a `progn`, after a form that records the function each one replaces, read from the image just before the definitions run.  So a `live-patch` does exactly what the definitions would do on their own, which keeps Retcon honest: it adds a name and a record, and changes nothing else about how Lisp works.
 
 The patch applied two definitions, a new function and a changed one, and the catapult picked up both with the next load.  The record shows the patch's name and what it replaced: `gentle-p` had no definition before, so its entry is `nil`, and `launch-speed`'s entry is the old function, which Extra Credit Exercise 2.11.21 will put back.  `defined-name` sorts definitions by kind, and only functions are recorded for now.
 

@@ -22,7 +22,7 @@ Many of these types have their own functions for working with them, and you've m
 
 Where the ANSI standard falls short of your needs, it provides a mature and rich type definition system.  You can also, if needs must, mercilessly abuse CLOS to define your more complicated, structured types with classes---which also allows you to use generic functions and methods to provide operator overloading for them.
 
-That's what the chapter's language does.  Languages in the ML family, like Haskell, OCaml and Rust, describe their data with *algebraic data types*: a type is a fixed set of variants, each with its own fields, and a `match` on a value of that type must handle every variant, or the compiler refuses it.  You'll build the same thing in Lisp, out of CLOS classes with a metaclass of their own, with a `match` that checks at macroexpansion time that every variant is covered.
+That's what the chapter's language does.  It's called Variorum, after the kind of edition that prints every known variant of a text, with none left out.  Languages in the ML family, like Haskell, OCaml and Rust, describe their data with *algebraic data types*: a type is a fixed set of variants, each with its own fields, and a `match` on a value of that type must handle every variant, or the compiler refuses it.  You'll build the same thing in Lisp, out of CLOS classes with a metaclass of their own, with a `match` that checks at macroexpansion time that every variant is covered.
 
 This chapter contains:
 
@@ -40,7 +40,7 @@ This chapter contains:
 * [Classes as Types](/book/2-06-12-classes-as-types/)
 * [Operator Overloading](/book/2-06-13-overloading/)
 * [Algebraic Data Types](/book/2-06-14-adts/)
-* [A Language for Data Types](/book/2-06-15-language/)
+* [Variorum: A Language for Data Types](/book/2-06-15-language/)
 * [Defining Data Types with CLOS](/book/2-06-16-define-data/)
 * [Matching on Variants](/book/2-06-17-match/)
 * [Checking Every Case](/book/2-06-18-checking/)

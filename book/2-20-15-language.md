@@ -3,17 +3,17 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-20-00-data-parallel-lisps/">Data-Parallel Lisps</a></li>
-  <li class="active">A Language of Parallel Expressions</li>
+  <li class="active">Lockstep: A Language of Parallel Expressions</li>
 </ol>
 
 ## Exercise 2.20.15
 
-# A Language of Parallel Expressions
+# Lockstep: A Language of Parallel Expressions
 
 
 An expression like `(+!! (*!! 2 x) (mod!! x 4))` takes three steps, and makes two pvars that exist only to be used once and thrown away.  A data-parallel machine is faster if each processor works the whole expression out at once, from its own values, in one step: double its `x`, take its `x` modulo 4, add the two, and store the result.  Combining several elementwise operations into one pass like this is called *fusion*, and it's what compilers for graphics processors spend much of their effort on.
 
-The chapter's language is a `parallel` form that does it.  `(parallel (x) (+ (* 2 x) (mod x 4)))` names the pvars the expression uses, and writes the expression with Common Lisp's ordinary operators, as if `x` were a number; the macro compiles it into one loop over the processors, in which each active processor evaluates the expression with its own values.  The symbol `address` stands for each processor's own address, as `self-address!!` would.  And `if` really is `if`: each processor evaluates only the branch it takes, which `if!!` couldn't do.
+Lockstep, the chapter's language, has a `parallel` form that does it.  `(parallel (x) (+ (* 2 x) (mod x 4)))` names the pvars the expression uses, and writes the expression with Common Lisp's ordinary operators, as if `x` were a number; the macro compiles it into one loop over the processors, in which each active processor evaluates the expression with its own values.  The symbol `address` stands for each processor's own address, as `self-address!!` would.  And `if` really is `if`: each processor evaluates only the branch it takes, which `if!!` couldn't do.
 
 Create `parallel.lisp`:
 

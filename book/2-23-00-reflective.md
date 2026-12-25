@@ -20,7 +20,7 @@ A program that can examine itself is *introspective*: Chapter 1.24 asked Lisp fo
 
 Brian Cantwell Smith built the first such language, 3-Lisp, in his 1982 thesis at MIT.  In 3-Lisp, a *reflective procedure* doesn't receive its arguments' values: it receives the expressions themselves, the environment they were to be evaluated in, and the continuation waiting for their value, all *reified*, made into ordinary data, and it runs one level up, as part of the interpreter that was running the program.  When it's done, it *reflects*, handing a value back to the continuation, and the program continues one level down.  And since the interpreter at that level is itself a program, it can be reflected on as well, from a level above it: 3-Lisp is conceptually an infinite *tower* of interpreters, each running the one below.
 
-This chapter writes that tower in Common Lisp, small enough to read in an evening: an interpreter for a little Lisp, rewritten in the continuation-passing style of Exercise 1.10.13 so that its continuations can be handed to programs, then reflective procedures, then the tower, built lazily, a level at a time, only when a program reaches up for it.  An interpreter for the little Lisp written in itself shows the price of interpreting interpreters, and a compiler that collapses the levels shows how to stop paying it, and why reflection limits how far it can.  The chapter's language is a `tower` form that checks a program in the little Lisp at macroexpansion time, before any level of the tower runs it, and the chapter ends with the questions no level of any tower can answer about programs in general.
+This chapter writes that tower in Common Lisp, small enough to read in an evening: an interpreter for a little Lisp, rewritten in the continuation-passing style of Exercise 1.10.13 so that its continuations can be handed to programs, then reflective procedures, then the tower, built lazily, a level at a time, only when a program reaches up for it.  An interpreter for the little Lisp written in itself shows the price of interpreting interpreters, and a compiler that collapses the levels shows how to stop paying it, and why reflection limits how far it can.  The chapter's language is called Ouroboros, after the snake that eats its own tail, which is also the ring on the bartender's finger in the story that this chapter's epigraph comes from.  It has a `tower` form that checks a program in the little Lisp at macroexpansion time, before any level of the tower runs it, and the chapter ends with the questions no level of any tower can answer about programs in general.
 
 This chapter contains:
 
@@ -36,7 +36,7 @@ This chapter contains:
 * [Changing the Interpreter from Inside](/book/2-23-10-changing/)
 * [The Tower](/book/2-23-11-tower/)
 * [An Infinite Tower, Lazily](/book/2-23-12-lazily/)
-* [A Language for the Tower](/book/2-23-13-language/)
+* [Ouroboros: A Language for the Tower](/book/2-23-13-language/)
 * [Checking at Macroexpansion Time](/book/2-23-14-checking/)
 * [A Meta-Circular Interpreter](/book/2-23-15-meta/)
 * [Collapsing the Tower](/book/2-23-16-collapse/)

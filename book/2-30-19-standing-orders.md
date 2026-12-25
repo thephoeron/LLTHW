@@ -26,7 +26,7 @@ This is the capstone of Challenge Three, and of the project's code.  Every ship 
 * A `standing-orders` form returns `T`.
 * And it's checked at macroexpansion time, like every language in Part Two: it signals an error, before anything is set, for an order that isn't one of the three, a station named by anything but a symbol, a station given twice, a qualification or a rank that isn't one, by the types of Exercise 2.30.3, a rest or fatigue that isn't a single positive whole number, and orders with no station at all.
 
-The checks test the language's effects through the rest of the project, `standing-candidates` and `plan-day` included, and its refusals with `macroexpand-1`, which is where a mistake should be found.
+The checks test the effects of your standing orders through the rest of the project, `standing-candidates` and `plan-day` included, and its refusals with `macroexpand-1`, which is where a mistake should be found.
 
 Create `standing-orders.lisp`:
 

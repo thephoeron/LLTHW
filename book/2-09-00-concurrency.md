@@ -20,7 +20,7 @@ In 1984, Richard Gabriel and John McCarthy proposed Qlisp, a Lisp with a few pow
 
 *Concurrency* is about structure: a program made of several threads of control, whose steps can interleave.  *Parallelism* is about speed: running those steps at the same moment, on different processors.  This chapter covers both, from the dangers of shared state that Exercise 2.1.15 showed, through the tools that tame them, to the higher-level ideas of futures, promises and channels, and the single-threaded alternative, an event loop.  Lastly, we will wrap up our first tour of concurrency with a concurrent web server, using Hunchentoot, a web server that already gives each request a thread of its own.
 
-The chapter's language is Qlisp's idea, revived: a `task-let` whose bindings are tasks, computed in parallel as futures, where a task that mentions another waits for it.  The macro works out the order from the names, and refuses, at macroexpansion time, a set of tasks that wait for each other in a cycle, which would be a deadlock if it ran.
+The chapter's language is called Counterpoint, after the art of writing several independent melodies that sound at the same time, and still have to meet.  It's Qlisp's idea, revived: a `task-let` whose bindings are tasks, computed in parallel as futures, where a task that mentions another waits for it.  The macro works out the order from the names, and refuses, at macroexpansion time, a set of tasks that wait for each other in a cycle, which would be a deadlock if it ran.
 
 This chapter contains:
 
@@ -38,7 +38,7 @@ This chapter contains:
 * [Parallel Mapping](/book/2-09-12-pmap/)
 * [Channels](/book/2-09-13-channels/)
 * [Event Loops](/book/2-09-14-event-loops/)
-* [A Language of Tasks](/book/2-09-15-task-language/)
+* [Counterpoint: A Language of Tasks](/book/2-09-15-task-language/)
 * [Compiling Tasks into Futures](/book/2-09-16-compiling-tasks/)
 * [Checking for Deadlock](/book/2-09-17-deadlock-check/)
 * [A Concurrent Web Server](/book/2-09-18-web-server/)

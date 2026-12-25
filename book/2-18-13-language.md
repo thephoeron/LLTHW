@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-18-00-probabilistic/">Probabilistic Programming</a></li>
-  <li class="active">A Language of Models</li>
+  <li class="active">Hindsight: A Language of Models</li>
 </ol>
 
 ## Exercise 2.18.13
 
-# A Language of Models
+# Hindsight: A Language of Models
 
 
-Every model so far has been a function of no arguments, written out with `lambda`, `let*`, `observe` and `factor`.  The chapter's language gives models a form of their own, which says what a model is made of: random variables, bound in turn, each of which can depend on those before it; observations and weights over them; and the value the model returns.
+Every model so far has been a function of no arguments, written out with `lambda`, `let*`, `observe` and `factor`.  Hindsight, the chapter's language, gives models a form of their own, which says what a model is made of: random variables, bound in turn, each of which can depend on those before it; observations and weights over them; and the value the model returns.
 
 ```lisp
 (model ((condition-p (flip 1/100))
@@ -25,7 +25,7 @@ Every model so far has been a function of no arguments, written out with `lambda
 Create `model.lisp`:
 
 ```lisp
-;;;; model.lisp --- a language of probabilistic models, compiled for prob.lisp
+;;;; model.lisp --- Hindsight: a language of probabilistic models, compiled for prob.lisp
 
 (defun clause-form (clause)
   "Return the Lisp form for CLAUSE, (:OBSERVE TEST) or (:WEIGH WEIGHT)."

@@ -22,7 +22,7 @@ That starts with thinking through every piece of data the program needs.  Imagin
 
 Lisp offers more ways to persist than most languages.  Its printer and reader can write most data as text and read it back, and because code is data too, a program can store code as well, which is as dangerous as it is powerful, so stored code has to be validated before it's evaluated.  Libraries can store almost any object, including instances of your own classes, and a whole image can be saved and started again later, with everything that was in its memory, though that has its own caveats.  *Memoization*, keeping the results of expensive calls so that a repeated call can look its answer up, is a small, private kind of persistence, and pays off most when calls are expensive and repeated often.  *Object prevalence* keeps all of a program's data in memory and logs every change to disk.  And a relational database, PostgreSQL here, stores data where many programs can share it, queried with SQL, which Postmodern lets you write as Lisp.
 
-The chapter's example is the ledger of the company that ships labourers to Venus in *Logic of Empire*, where Humphrey Wingate finds out what his contract means.  Its language is a query form for stored objects, `find-records`, which compiles a query into ordinary Lisp over the records, and checks at macroexpansion time that every slot it names exists in the records' class.
+The chapter's example is the ledger of the company that ships labourers to Venus in *Logic of Empire*, where Humphrey Wingate finds out what his contract means.  The chapter's language is called Audit, since questioning the company's books is what Wingate needed somebody to do.  It's a query form for stored objects, `find-records`, which compiles a query into ordinary Lisp over the records, and checks at macroexpansion time that every slot it names exists in the records' class.
 
 This chapter contains:
 
@@ -42,7 +42,7 @@ This chapter contains:
 * [Relational Databases](/book/2-13-14-relational/)
 * [S-SQL](/book/2-13-15-s-sql/)
 * [Database Access Objects](/book/2-13-16-dao/)
-* [A Language of Queries](/book/2-13-17-query-language/)
+* [Audit: A Language of Queries](/book/2-13-17-query-language/)
 * [Checking Queries](/book/2-13-18-checking-queries/)
 * [What Persistence Costs](/book/2-13-19-costs/)
 * Extra Credit: [Documents in PostgreSQL](/book/2-13-20-documents/)

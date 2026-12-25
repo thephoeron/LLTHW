@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-29-00-packaging-libs/">Packaging Lisp Libraries</a></li>
-  <li class="active">A Language for Release Checks</li>
+  <li class="active">Preflight: A Language for Release Checks</li>
 </ol>
 
 ## Exercise 2.29.14
 
-# A Language for Release Checks
+# Preflight: A Language for Release Checks
 
 
-Before each release, the same questions: is the version a proper SemVer version, is the metadata Quicklisp needs all there, are the README and the license where they should be, is every export documented, and do the tests pass, in a fresh Lisp, not just in yours?  Every one of them is something Lisp can check, and asking a program is faster and more reliable than remembering to ask yourself.  The questions differ a little from project to project, though, which makes them worth a small language: a `release-checks` form names a system and lists its checks, each a keyword and its arguments, and running it prints a line for each check and returns true only if every one passed.
+Before each release, the same questions: is the version a proper SemVer version, is the metadata Quicklisp needs all there, are the README and the license where they should be, is every export documented, and do the tests pass, in a fresh Lisp, not just in yours?  Every one of them is something Lisp can check, and asking a program is faster and more reliable than remembering to ask yourself.  The questions differ a little from project to project, though, which makes them worth a small language, Preflight: a `release-checks` form names a system and lists its checks, each a keyword and its arguments, and running it prints a line for each check and returns true only if every one passed.
 
 ```lisp
 (release-checks "durations"
@@ -22,7 +22,7 @@ Before each release, the same questions: is the version a proper SemVer version,
   (:tests "run-tests.lisp"))
 ```
 
-Each kind of check is a method on a generic function, `check`, specialized on its keyword with an `eql` specializer, so a project with a check of its own adds a method rather than editing the language.  The language is a development tool, not part of the library, so it lives in a file of its own in the project, `release.lisp`, in a package of its own, loaded when it's needed, and not by either system.
+Each kind of check is a method on a generic function, `check`, specialized on its keyword with an `eql` specializer, so a project with a check of its own adds a method rather than editing the language.  Preflight is a development tool, not part of the library, so it lives in a file of its own in the project, `release.lisp`, in a package of its own, loaded when it's needed, and not by either system.
 
 Create `release.lisp`:
 
@@ -172,7 +172,7 @@ Every check passed for `durations`: its version is SemVer, its metadata is all t
 
 Pointed at CL-PPCRE, one of the most widely used libraries in Quicklisp, the same checks found the kind of thing a release check is for, easy to leave out even in good company: its system definition has no home page or bug tracker, though every export is documented and its changelog is where it should be.  It's no less an excellent library for that, but a tool, or a person, reading its metadata won't find where to report a bug.
 
-The expansion is one call, with the clauses quoted as data: the language's work happens when it runs.  That leaves its mistakes to be found when it runs, too, which the next exercise changes.
+The expansion is one call, with the clauses quoted as data: Preflight's work happens when it runs.  That leaves its mistakes to be found when it runs, too, which the next exercise changes.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-29-13-docs/">&laquo; Previous</a></li>

@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-09-00-concurrency/">Concurrency</a></li>
-  <li class="active">A Language of Tasks</li>
+  <li class="active">Counterpoint: A Language of Tasks</li>
 </ol>
 
 ## Exercise 2.9.15
 
-# A Language of Tasks
+# Counterpoint: A Language of Tasks
 
 
-The language for this chapter's frame goes back to Qlisp.  Gabriel and McCarthy's `qlet` was a `let` whose bindings were computed in parallel, and it captured the commonest pattern in parallel programs: several values that can be computed independently, followed by a computation that uses them.  `task-let` is the same idea with dependencies: each binding is a *task*, and a task whose expression uses another task's name waits for that task's value, so that tasks form a graph, and everything that can run at the same time does.
+Counterpoint, the language for this chapter's frame, goes back to Qlisp.  Gabriel and McCarthy's `qlet` was a `let` whose bindings were computed in parallel, and it captured the commonest pattern in parallel programs: several values that can be computed independently, followed by a computation that uses them.  `task-let` is the same idea with dependencies: each binding is a *task*, and a task whose expression uses another task's name waits for that task's value, so that tasks form a graph, and everything that can run at the same time does.
 
 As in every chapter of Part Two, design it on paper first, from what it has to describe, as Exercise 1.29.16 describes.  The pre-flight checks of a ship are a good example: some checks are independent, and the decision to launch needs all of them.
 

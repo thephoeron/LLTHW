@@ -20,7 +20,7 @@ Most programs are written, compiled, run, stopped, changed and run again.  A Lis
 
 The running example is a program that never stops: the schedule of Luna's catapult, which a thread of its own keeps working through, load after load, while you change it from the REPL, as Mannie keeps Mike running while he works on him.  The threads come from Chapter 2.9.  *Live hacking*, fixing a bug in a running program without crashing or restarting it, is the chapter's goal; the term has nothing to do with breaking into other people's software.
 
-Not every change takes effect in a running program, and the chapter is as much about why as how: inlined functions, macros already expanded, redefined structures, closures holding old functions, and threads still running old code.  The chapter's language is a `live-patch` form that groups the changes of one fix, and checks at macroexpansion time for the kinds of change that a running image would quietly ignore.
+Not every change takes effect in a running program, and the chapter is as much about why as how: inlined functions, macros already expanded, redefined structures, closures holding old functions, and threads still running old code.  The chapter's language is called Retcon, which is short for *retroactive continuity*: what a writer does when they change the established facts of a story that's still being told, and expect everyone to carry on as if it had always been that way.  Its `live-patch` form groups the changes of one fix, and checks at macroexpansion time for the kinds of change that a running image would quietly ignore, or as a reader of comic books might put it, for plot holes.
 
 This chapter contains:
 
@@ -39,7 +39,7 @@ This chapter contains:
 * [Inlined Functions](/book/2-11-13-inline/)
 * [Macros Already Expanded](/book/2-11-14-macros/)
 * [Redefined Structures](/book/2-11-15-structures/)
-* [A Language of Patches](/book/2-11-16-patch-language/)
+* [Retcon: A Language of Patches](/book/2-11-16-patch-language/)
 * [Checking Patches](/book/2-11-17-checking-patches/)
 * [Keeping Source and Image in Step](/book/2-11-18-source-and-image/)
 * [What Interactive Programming Costs](/book/2-11-19-costs/)

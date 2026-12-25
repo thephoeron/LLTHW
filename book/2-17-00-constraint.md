@@ -20,7 +20,7 @@ Some problems are easier to describe than to solve.  Seating Lazarus Long's fami
 
 This chapter builds a solver from the ground up: generating and testing every possibility, then *backtracking*, which abandons a partial assignment as soon as a constraint fails, then *propagation*, which removes values from domains that can't be part of any solution, and *heuristics* that choose which variable to try next.  Then it turns to Screamer, the Common Lisp library that adds nondeterminism and constraints to Lisp itself, and which Chapter 3.19 uses.
 
-The chapter's language is a `solve` form that names variables with their domains, states constraints as ordinary Lisp expressions over them, and compiles the problem for the solver, checking at macroexpansion time that no variable is declared twice, that no domain is plainly empty, and that every constraint mentions at least one of the variables.
+The chapter's language is called Slipstick, which is an old name for the slide rule, the tool that Heinlein's engineers reach for whenever something has to be expressed in figures.  It has a `solve` form that names variables with their domains, states constraints as ordinary Lisp expressions over them, and compiles the problem for the solver, checking at macroexpansion time that no variable is declared twice, that no domain is plainly empty, and that every constraint mentions at least one of the variables.
 
 This chapter contains:
 
@@ -37,7 +37,7 @@ This chapter contains:
 * [Constraints and Logic](/book/2-17-11-constraints-logic/)
 * [Nondeterminism with Screamer](/book/2-17-12-screamer/)
 * [Constraint Variables with Screamer](/book/2-17-13-screamer-constraints/)
-* [A Language of Constraints](/book/2-17-14-language/)
+* [Slipstick: A Language of Constraints](/book/2-17-14-language/)
 * [Compiling Constraints](/book/2-17-15-compiling/)
 * [Checking Constraints](/book/2-17-16-checking/)
 * [A Seating Plan](/book/2-17-17-seating/)

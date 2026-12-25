@@ -13,12 +13,12 @@
 
 The problem from the chapter's introduction: Lazarus Long's family at a banquet, around one round table with nine seats, numbered 1 to 9, where seat 9 is next to seat 1.  Lazarus has seat 1, as head of the table; the twins, Lapis Lazuli and Lorelei Lee, sit together; Ira sits next to his daughter Hamadryad, and Ishtar next to Galahad; Minerva sits next to Lazarus; and Tamara and Minerva aren't seated together.  The preferences are this exercise's invention, not the book's.
 
-That's the whole of the program, once the language is there: a function saying which seats are next to each other, and a `solve` form that's little more than the paragraph above.
+That's the whole of the program, once Slipstick is there: a function saying which seats are next to each other, and a `solve` form that's little more than the paragraph above.
 
 Create `banquet.lisp`:
 
 ```lisp
-;;;; banquet.lisp --- seating Lazarus Long's family, stated with the language in solve.lisp
+;;;; banquet.lisp --- seating Lazarus Long's family, stated in Slipstick, from solve.lisp
 
 (defparameter *seats* 9
   "How many seats there are around the table.")

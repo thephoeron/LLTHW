@@ -94,7 +94,7 @@ SBCL sees the conflict when it compiles `load-twice`, before anyone calls it, an
 
 `typep` refuses a function type, with an error that says it's not a valid type for that, because checking it would mean knowing everything a function can return.  Function types are for the compiler, not for run-time tests.
 
-Declaring the type of a function is a contract with the compiler, and a check on everyone who calls it.  It's the closest Common Lisp comes, outside the chapter's own language, to the signatures that statically typed languages require: optional, but used by the compiler wherever you write one.
+Declaring the type of a function is a contract with the compiler, and a check on everyone who calls it.  It's the closest Common Lisp comes, outside of Variorum, the chapter's own language, to the signatures that statically typed languages require: optional, but used by the compiler wherever you write one.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-06-10-sets-bits/">&laquo; Previous</a></li>

@@ -20,7 +20,7 @@ One of the great things about Lisp is that you can write a full application with
 
 Another great thing about Lisp is that you can also optimize your applications to the point of absurdity, in the same language and often in the same file, without rewriting the hot spots in C.  When Edi Weitz released CL-PPCRE, compiled with CMUCL it outperformed Perl's regular-expression engine, which is written in highly optimized C, on his benchmarks.  That's what we'll be covering here---the tools the Common Lisp compiler offers that you'll need to milk your computer for every last GHz, and the tools you'll need to find out where those cycles are going in the first place.
 
-In principle, the standard gives you the means to tell the compiler what you know about your program: declarations of types, of how much speed matters against safety and debugging, of which functions to inline, and `eval-when` to say when code runs at all.  In practice, how much a compiler does with that knowledge, and the tools for measuring what it did, belong to the implementation, so the profilers, the counts of bytes consed, the garbage collector and the efficiency notes in this chapter are SBCL's, and each exercise that uses one names what LispWorks offers instead.  We will be covering profiling your code-base, minimizing extraneous consing, static type declarations, reviewing the disassembly of your compiled code, and garbage collection, on a catapult simulator of the kind Mike might have run for Luna, starting slow and generic and ending fast; the techniques are available to every chapter after this one, wherever performance matters.  The chapter's language is a `compare` form, which runs several versions of the same computation and reports what each one cost, checked at macroexpansion time.
+In principle, the standard gives you the means to tell the compiler what you know about your program: declarations of types, of how much speed matters against safety and debugging, of which functions to inline, and `eval-when` to say when code runs at all.  In practice, how much a compiler does with that knowledge, and the tools for measuring what it did, belong to the implementation, so the profilers, the counts of bytes consed, the garbage collector and the efficiency notes in this chapter are SBCL's, and each exercise that uses one names what LispWorks offers instead.  We will be covering profiling your code-base, minimizing extraneous consing, static type declarations, reviewing the disassembly of your compiled code, and garbage collection, on a catapult simulator of the kind Mike might have run for Luna, starting slow and generic and ending fast; the techniques are available to every chapter after this one, wherever performance matters.  The chapter's language is called Touchstone, after the stone that gold was once rubbed on, next to a sample known to be pure, to find out whether it was real.  It has a `compare` form, which runs several versions of the same computation and reports what each one cost, checked at macroexpansion time.
 
 This chapter contains:
 
@@ -38,7 +38,7 @@ This chapter contains:
 * [EVAL-WHEN](/book/2-24-12-eval-when/)
 * [DISASSEMBLE](/book/2-24-13-disassemble/)
 * [Inlining and Compiler Macros](/book/2-24-14-inlining/)
-* [A Language for Benchmarks](/book/2-24-15-language/)
+* [Touchstone: A Language for Benchmarks](/book/2-24-15-language/)
 * [Checking at Macroexpansion Time](/book/2-24-16-checking/)
 * [Garbage Collection](/book/2-24-17-gc/)
 * [The Fast Version](/book/2-24-18-fast/)

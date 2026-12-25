@@ -20,7 +20,7 @@ The expansion is wrapped in `eval-when`, so that the classes exist at compile ti
 Create `data.lisp`:
 
 ```lisp
-;;;; data.lisp -- algebraic data types as CLOS classes
+;;;; data.lisp -- Variorum: algebraic data types as CLOS classes
 
 (defclass data-class (standard-class)
   ((variants :initform '() :accessor data-variants

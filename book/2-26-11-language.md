@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-26-00-tree-shaker/">Extra Credit: Write a Tree-Shaker</a></li>
-  <li class="active">A Language for Shaking</li>
+  <li class="active">Windfall: A Language for Shaking</li>
 </ol>
 
 ## Exercise 2.26.11
 
-# A Language for Shaking
+# Windfall: A Language for Shaking
 
 
-`nuke-lisp-and-die` takes functions, package names and a file, and finds out only at the end of a long build, in another process, whether any of them was wrong: a root that isn't a function, a package to keep that was never loaded, a top-level function that isn't among the roots, and so would be called in an image the walk didn't start from.  The chapter's language is `shake`, a form that states the same things as clauses, `:roots`, `:keep`, `:toplevel`, `:output` and `:executable`, and checks them against the image at macroexpansion time, before anything is pruned, then expands into a call to `nuke-lisp-and-die`.
+`nuke-lisp-and-die` takes functions, package names and a file, and finds out only at the end of a long build, in another process, whether any of them was wrong: a root that isn't a function, a package to keep that was never loaded, a top-level function that isn't among the roots, and so would be called in an image the walk didn't start from.  Windfall, the chapter's language, is `shake`, a form that states the same things as clauses, `:roots`, `:keep`, `:toplevel`, `:output` and `:executable`, and checks them against the image at macroexpansion time, before anything is pruned, then expands into a call to `nuke-lisp-and-die`.
 
 The checks are against the image the form is expanded in, which is the image being shaken, since `shake` is used in a build script, after the application is loaded: the roots must name functions that exist, the packages to keep must exist, the output must be a file name, and each clause must appear once.
 

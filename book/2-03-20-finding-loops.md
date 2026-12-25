@@ -11,7 +11,7 @@
 # Finding the Loops in BASIC
 
 
-The translation in Exercise 2.3.18 works on every program, because it never looks at what a program does.  A better translator looks for the structures that a BASIC programmer had in mind and wrote with jumps.  The commonest is the loop that tests at the bottom: a run of lines, starting at some line `L`, that ends with `if test goto L`.  That's a `repeat` loop in Dora's language, which runs until the test is false, and when the lines inside it are free of other jumps, or are loops of the same kind themselves, the whole program comes out as a person would have written it.
+The translation in Exercise 2.3.18 works on every program, because it never looks at what a program does.  A better translator looks for the structures that a BASIC programmer had in mind and wrote with jumps.  The commonest is the loop that tests at the bottom: a run of lines, starting at some line `L`, that ends with `if test goto L`.  That's a `repeat` loop in Shipshape, which runs until the test is false, and when the lines inside it are free of other jumps, or are loops of the same kind themselves, the whole program comes out as a person would have written it.
 
 The function here works from the top of the program down.  For each line, it looks for the last line that jumps back to it; if there is one, the lines between become the body of a `repeat`, translated the same way.  Any jump it can't explain as the end of a loop stops it with an error.
 
@@ -19,7 +19,7 @@ Add to the end of `dora.lisp`:
 
 ```lisp
 (defun structure-lines (lines)
-  "Return LINES, a program in Mike's BASIC, as statements in Dora's language,
+  "Return LINES, a program in Mike's BASIC, as statements in Shipshape,
 with each backward IF ... GOTO turned into a REPEAT loop.  Signal an error
 for a jump that this method can't untangle."
   (if (null lines)

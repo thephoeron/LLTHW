@@ -19,7 +19,7 @@ A mistake in a model rarely signals an error when it runs: it gives a distributi
 * a model with no `:return`, with more than one, or with one that isn't last;
 * an observation or weight that mentions no variable, which can't depend on the model's choices, and so either always holds, and does nothing, or never does, and rejects every run.
 
-A variable that nothing after it mentions isn't an error, since its choice still happens, but it has no effect on the answer, so it gets a warning.  The errors are of the language's own condition type, `model-error`, which names the part of the model at fault.
+A variable that nothing after it mentions isn't an error, since its choice still happens, but it has no effect on the answer, so it gets a warning.  The errors are of Hindsight's own condition type, `model-error`, which names the part of the model at fault.
 
 Add to the end of `model.lisp`:
 

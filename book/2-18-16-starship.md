@@ -18,7 +18,7 @@ The numbers are this exercise's invention, not the book's.  A healthy ship is by
 Create `dora.lisp`:
 
 ```lisp
-;;;; dora.lisp --- diagnosing the starship Dora, stated with the language in model.lisp
+;;;; dora.lisp --- diagnosing the starship Dora, stated in Hindsight, from model.lisp
 
 (defparameter *faults* '(none fuel-pump sensor drive)
   "The states the ship can be in.")

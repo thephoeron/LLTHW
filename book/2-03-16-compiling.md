@@ -11,7 +11,7 @@
 # Compiling Dora's Language
 
 
-Each statement in Dora's language has a direct translation into Lisp.  `set` becomes `setf`, `print` becomes `format`, and `if` becomes `if` with a `progn` on each side.  The loops become `loop` inside a `block`: the block gets the loop's name, or a name made by `gensym` if it has none, and `exit` becomes `return-from` that block.  The compiler passes a list of the names of the loops around each statement down as it goes, innermost first, so that an `exit` with no name knows which loop it leaves.
+Each statement in Shipshape has a direct translation into Lisp.  `set` becomes `setf`, `print` becomes `format`, and `if` becomes `if` with a `progn` on each side.  The loops become `loop` inside a `block`: the block gets the loop's name, or a name made by `gensym` if it has none, and `exit` becomes `return-from` that block.  The compiler passes a list of the names of the loops around each statement down as it goes, innermost first, so that an `exit` with no name knows which loop it leaves.
 
 Create `dora.lisp`:
 
@@ -82,7 +82,7 @@ loops around it, innermost first."
     (nreverse variables)))
 
 (defmacro dora (&body statements)
-  "Compile STATEMENTS, a program in Dora's language, into Lisp, and run it."
+  "Compile STATEMENTS, a program in Shipshape, into Lisp, and run it."
   `(let ,(mapcar (lambda (variable) (list variable 0))
                  (program-variables statements))
      ,@(compile-statements statements '())
@@ -188,7 +188,7 @@ The expansion of the countdown is a `let` for `i`, a `setf`, and a `block` aroun
 
 The primes program counts the 10 primes from 2 to 30, with an `exit` that leaves the inner `for` as soon as a divisor turns up, and the crate search finds 45 and 37 at positions 2 and 2 and leaves both loops at once, through the outer loop's name.  `program-variables` finds `prime` and `d` inside the loops as well as `count` and `n`, so all four get bindings, even though they're set inside the structure.
 
-The next exercise adds checks.  As it stands, an `exit` that names a loop that isn't there compiles into a `return-from` that Lisp rejects with its own message, about a block, which says nothing about Dora's language.
+The next exercise adds checks.  As it stands, an `exit` that names a loop that isn't there compiles into a `return-from` that Lisp rejects with its own message, about a block, which says nothing about Shipshape.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-03-15-language/">&laquo; Previous</a></li>

@@ -133,7 +133,7 @@ T
 
 The first two prototypes are refused while they're being expanded, with errors that name the slot and say what's wrong.  The third passes, though it uses the same `age` slot, because it has a parent, and the parent might have an `age`; if it doesn't, the error comes from `slot-of` when `introduce` runs.
 
-That's the honest limit of checking a prototype language: since inheritance is decided at run time, by whatever object the parent expression returns, most of what CLOS checks when it compiles a method, which classes have which slots and accessors, can't be known in advance.  Classes give the compiler a fixed description of an object to check against; prototypes give you an object to change instead.
+That's the honest limit of checking a prototype language like Changeling: since inheritance is decided at run time, by whatever object the parent expression returns, most of what CLOS checks when it compiles a method, which classes have which slots and accessors, can't be known in advance.  Classes give the compiler a fixed description of an object to check against; prototypes give you an object to change instead.
 
 The counter shows the macro and `@` working together with `incf`: `(@ count)` expands into a call to `slot-of`, which has a `setf` function, so every modify macro from Exercise 2.2.2 works on it, and the counter keeps its state in its own slot.
 

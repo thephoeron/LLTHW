@@ -18,7 +18,7 @@
 
 Now that you've got a solid grounding in writing, optimizing, debugging and testing your Lisp software, it's time to learn all about packaging your code for the wild---namely with ASDF, to be distributed through Quicklisp, Lisp's library manager.  You've been using ASDF system files and Quicklisp to manage your projects since Part One, but now it's time to take a closer look at the structure of these ASDF files, and all the awesome power they can hold.
 
-But, as the famous saying goes, with great power comes great responsibility---there's a right way of packaging your libraries, and there are certain limitations as to what sort of project qualifies for inclusion in Quicklisp.  We'll be covering all this and more, by packaging a small library of our own from its first line to its submission: `durations`, which reads and writes lengths of time the way configuration files and command lines write them, like `1h30m`, with its metadata, its dependencies, its components, its tests, run by a build that fails when they do and measured for coverage, its documentation, and a language for checking that a release is ready, checked at macroexpansion time.
+But, as the famous saying goes, with great power comes great responsibility---there's a right way of packaging your libraries, and there are certain limitations as to what sort of project qualifies for inclusion in Quicklisp.  We'll be covering all this and more, by packaging a small library of our own from its first line to its submission: `durations`, which reads and writes lengths of time the way configuration files and command lines write them, like `1h30m`, with its metadata, its dependencies, its components, its tests, run by a build that fails when they do and measured for coverage, its documentation, and a language for checking that a release is ready, checked at macroexpansion time.  The language is called Preflight, after the list that a pilot goes through before every takeoff, however many times they've flown.
 
 This chapter contains:
 
@@ -35,7 +35,7 @@ This chapter contains:
 * [Continuous Integration](/book/2-29-11-ci/)
 * [Code Coverage](/book/2-29-12-coverage/)
 * [Documentation and Versions](/book/2-29-13-docs/)
-* [A Language for Release Checks](/book/2-29-14-language/)
+* [Preflight: A Language for Release Checks](/book/2-29-14-language/)
 * [Checking at Macroexpansion Time](/book/2-29-15-checking/)
 * [Submitting to Quicklisp](/book/2-29-16-submitting/)
 * Extra Credit: [Package-Inferred Systems](/book/2-29-17-inferred/)

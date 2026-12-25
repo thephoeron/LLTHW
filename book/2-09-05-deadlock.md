@@ -123,7 +123,7 @@ The two `try-transfer` threads each took their first lock and slept long enough 
 
 `ordered-transfer` takes the locks in the order of the account names, whichever way the money moves, so both threads go for Eunice's lock first.  One gets it, the other waits for it, and there's no cycle: both transfers succeed, one after the other.  The balances depend on which `try-transfer` got through earlier, but no money appeared or vanished: the two accounts still hold 1,010 between them.
 
-Deadlocks are easier to prevent than to find, and lock ordering is the standard prevention.  But it relies on every piece of code that takes two locks following the same rule, which no compiler checks.  The chapter's language, from Exercise 2.9.15, finds a different kind of deadlock, between tasks that wait for each other's results, and refuses it at macroexpansion time.
+Deadlocks are easier to prevent than to find, and lock ordering is the standard prevention.  But it relies on every piece of code that takes two locks following the same rule, which no compiler checks.  Counterpoint, the chapter's language, from Exercise 2.9.15, finds a different kind of deadlock, between tasks that wait for each other's results, and refuses it at macroexpansion time.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-09-04-locks/">&laquo; Previous</a></li>

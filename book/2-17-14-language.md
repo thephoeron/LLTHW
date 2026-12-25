@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-17-00-constraint/">Constraint Programming</a></li>
-  <li class="active">A Language of Constraints</li>
+  <li class="active">Slipstick: A Language of Constraints</li>
 </ol>
 
 ## Exercise 2.17.14
 
-# A Language of Constraints
+# Slipstick: A Language of Constraints
 
 
-Every problem so far has been stated with calls to `make-instance`, `add-variable` and `add-constraint`, and every constraint has been written twice: once as a list of variables, and once as the parameters of a function, which must name the same variables in the same order.  That's bookkeeping, and getting it wrong gives wrong answers, not errors.  The chapter's language states a problem as directly as it can be said:
+Every problem so far has been stated with calls to `make-instance`, `add-variable` and `add-constraint`, and every constraint has been written twice: once as a list of variables, and once as the parameters of a function, which must name the same variables in the same order.  That's bookkeeping, and getting it wrong gives wrong answers, not errors.  Slipstick, the chapter's language, states a problem as directly as it can be said:
 
 ```lisp
 (solve ((x 1 10) (y 1 10))
@@ -21,12 +21,12 @@ Every problem so far has been stated with calls to `make-instance`, `add-variabl
 
 Each variable is declared with its domain, either as a range, `(x 1 10)`, or as a list computed by any form, `(colour :in '(red green blue))`.  Each constraint is a Lisp expression that uses the variables as if they were ordinary variables, which, inside the functions the macro writes, they are.  `solve` returns the first solution, and `solve-all` every one.  One constraint is built in, `(distinct a b c ...)`, which says that the variables it names all differ, and stands for a constraint on every pair of them.
 
-The first version of the language compiles each constraint into a function of all the problem's variables, which is the simplest thing that works.
+The first version of Slipstick compiles each constraint into a function of all the problem's variables, which is the simplest thing that works.
 
 Create `solve.lisp`:
 
 ```lisp
-;;;; solve.lisp --- a language of constraint problems, compiled for the solver in solver.lisp
+;;;; solve.lisp --- Slipstick: a language of constraint problems, compiled for the solver in solver.lisp
 
 (defun range (from to)
   "Return a list of the integers from FROM to TO, inclusive."

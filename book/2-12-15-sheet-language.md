@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-12-00-reactive/">Reactive Programming</a></li>
-  <li class="active">A Language of Sheets</li>
+  <li class="active">Weathervane: A Language of Sheets</li>
 </ol>
 
 ## Exercise 2.12.15
 
-# A Language of Sheets
+# Weathervane: A Language of Sheets
 
 
-The cells library works, but a group of cells written with it is noisy: every cell needs a variable, every read a `cell-value`, and every change a `setf` of `cell-value`.  A spreadsheet is quieter.  Each cell has a name, and a formula reads other cells by their names, as if they were variables.  The chapter's language brings that to Lisp: a `sheet` form names its cells in a list of bindings, like `let`'s, where a binding whose form mentions another cell of the sheet is a formula, and any other binding is an input.  In the body, and in the formulas, each cell's name reads its value, and `setf` of an input's name sets it.
+The cells library works, but a group of cells written with it is noisy: every cell needs a variable, every read a `cell-value`, and every change a `setf` of `cell-value`.  A spreadsheet is quieter.  Each cell has a name, and a formula reads other cells by their names, as if they were variables.  Weathervane, the chapter's language, brings that to Lisp: a `sheet` form names its cells in a list of bindings, like `let`'s, where a binding whose form mentions another cell of the sheet is a formula, and any other binding is an input.  In the body, and in the formulas, each cell's name reads its value, and `setf` of an input's name sets it.
 
 ```lisp
 (sheet ((air 3000)

@@ -11,7 +11,7 @@
 # Checking at Macroexpansion Time
 
 
-`foreign-requirements` is a declaration, and a declaration is only useful if it's right.  Most of what can be wrong with one is visible in the form itself: a library without a name, a platform other than the three families this language uses, such as `:linux`, a file name that isn't a string, a library with no files at all, a missing version function, and the same library declared twice.  `check-requirements` checks each, at macroexpansion time, and signals a `requirements-error` naming the library at fault, so a mistake in the declaration stops the build, where a programmer sees it, instead of reaching a user as a library that seems to be missing.
+`foreign-requirements` is a declaration, and a declaration is only useful if it's right.  Most of what can be wrong with one is visible in the form itself: a library without a name, a platform other than the three families that Bonafides uses, such as `:linux`, a file name that isn't a string, a library with no files at all, a missing version function, and the same library declared twice.  `check-requirements` checks each, at macroexpansion time, and signals a `requirements-error` naming the library at fault, so a mistake in the declaration stops the build, where a programmer sees it, instead of reaching a user as a library that seems to be missing.
 
 Add to the end of `requirements.lisp`:
 

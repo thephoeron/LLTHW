@@ -23,7 +23,7 @@ Create `tests.lisp`:
 ;;;; tests.lisp --- tests for prob.lisp and model.lisp, with FiveAM
 
 (fiveam:def-suite chance
-  :description "Tests of random choices, inference, and the language of models.")
+  :description "Tests of random choices, inference, and Hindsight.")
 
 (fiveam:in-suite chance)
 

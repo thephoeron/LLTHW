@@ -18,7 +18,7 @@
 
 Like many other languages these days, Lisp allows you to call foreign code libraries, compiled from C or from any language that can present a C interface, as if they were native code.  Lisp implementations were among the first to offer this, and by the early 1990s nearly every Common Lisp implementation had what it called a "foreign function interface", the name most languages now use for it, though each implementation's was its own, since the ANSI standard says nothing about calling foreign code at all.  Today CFFI, the Common Foreign Function Interface, gives you one portable interface on top of all of them.
 
-The database libraries of Chapter 2.13 were written entirely in Lisp, speaking PostgreSQL's network protocol themselves; many other libraries in Quicklisp aren't, and bind code written in C, with all the care about foreign memory, floating-point traps and threads that working through C takes.  In this chapter we will be exploring how such bindings work, from CFFI's own functions up, and a variety of libraries available in Quicklisp that bind foreign code, so that you can get a feel for working with Lisp in a diverse ecosystem of code from many different sources---SQLite, the embedded database a great deal of the software you use already has inside it; libyaml, through cl-yaml; and even Python libraries, through a bridge to a Python process of their own.  The chapter's language is a `foreign-requirements` form that declares the foreign libraries an application needs, on each platform, and checks the declaration at macroexpansion time, so that a missing library is found when the program starts, with a clear message, rather than the first time it's called.
+The database libraries of Chapter 2.13 were written entirely in Lisp, speaking PostgreSQL's network protocol themselves; many other libraries in Quicklisp aren't, and bind code written in C, with all the care about foreign memory, floating-point traps and threads that working through C takes.  In this chapter we will be exploring how such bindings work, from CFFI's own functions up, and a variety of libraries available in Quicklisp that bind foreign code, so that you can get a feel for working with Lisp in a diverse ecosystem of code from many different sources---SQLite, the embedded database a great deal of the software you use already has inside it; libyaml, through cl-yaml; and even Python libraries, through a bridge to a Python process of their own.  The chapter's language is called Bonafides, from the Latin for "in good faith", and the word for whatever a stranger can show you to prove who they are.  It has a `foreign-requirements` form that declares the foreign libraries an application needs, on each platform, and checks the declaration at macroexpansion time, so that a missing library is found when the program starts, with a clear message, rather than the first time it's called.
 
 This chapter contains:
 
@@ -35,7 +35,7 @@ This chapter contains:
 * [Threads, Traps and Foreign Code](/book/2-27-11-traps/)
 * [A Python Bridge](/book/2-27-12-python/)
 * [Python Libraries from Lisp](/book/2-27-13-python-libraries/)
-* [A Language for Foreign Dependencies](/book/2-27-14-language/)
+* [Bonafides: A Language for Foreign Dependencies](/book/2-27-14-language/)
 * [Checking at Macroexpansion Time](/book/2-27-15-checking/)
 * [Shipping Foreign Libraries](/book/2-27-16-shipping/)
 * Extra Credit: [Embedding Python](/book/2-27-17-embedding/)

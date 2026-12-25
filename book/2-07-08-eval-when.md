@@ -119,7 +119,7 @@ Compiling `units.lisp` fails at `crate-mass`, where the compiler expands `in-bas
 
 The three situations mean: `:compile-toplevel`, evaluate the form while compiling the file; `:load-toplevel`, compile it into the file so it's evaluated when the file is loaded; `:execute`, evaluate it when it isn't being compiled from a file, as at the REPL.  The three together, as here, mean "everywhere", which is what a macro's helpers need.
 
-The same applies to anything else a macro uses at compile time: constants, variables, and classes, which is why `define-data` in Exercise 2.6.16 wrapped its classes in `eval-when`.  A common layout puts macro helpers in a file of their own, loaded before the files that use the macros, which ASDF's `:serial t` from Chapter 1.20 makes easy.
+The same applies to anything else a macro uses at compile time: constants, variables, and classes, which is why Variorum's `define-data`, in Exercise 2.6.16, wrapped its classes in `eval-when`.  A common layout puts macro helpers in a file of their own, loaded before the files that use the macros, which ASDF's `:serial t` from Chapter 1.20 makes easy.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-07-07-symbol-macrolet/">&laquo; Previous</a></li>

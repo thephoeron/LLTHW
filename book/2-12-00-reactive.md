@@ -20,7 +20,7 @@ A spreadsheet is the most widely used programming language in the world, and mos
 
 Lazarus Long's ship, the *Dora*, has readings that change all the time: fuel, air, the number of people aboard, and her speed.  The questions worth asking about them, such as how many days the air will last, depend on several readings at once, and should be answered again whenever any of them changes.  This chapter builds the machinery for that from the bottom: observers, cells, formulas that track what they read, and streams of events, from Chapter 2.8's series and Chapter 2.9's threads.  Then it looks at Cells, the Common Lisp library that has done this since 1996.
 
-The chapter's language is a `sheet`, a group of named cells, some given values and some given formulas, in the spirit of a spreadsheet.  The macro works out which cells each formula reads, and refuses, at macroexpansion time, a cell defined twice, formulas that read each other in a circle, and a body that sets a formula's value.
+The chapter's language is called Weathervane, because it turns whenever the wind does, without being told.  It has one form, a `sheet`, a group of named cells, some given values and some given formulas, in the spirit of a spreadsheet.  The macro works out which cells each formula reads, and refuses, at macroexpansion time, a cell defined twice, formulas that read each other in a circle, and a body that sets a formula's value.
 
 This chapter contains:
 
@@ -38,7 +38,7 @@ This chapter contains:
 * [Events from Another Thread](/book/2-12-12-thread-events/)
 * [Functional Reactive Programming](/book/2-12-13-frp/)
 * [Cells, the Library](/book/2-12-14-cells-library/)
-* [A Language of Sheets](/book/2-12-15-sheet-language/)
+* [Weathervane: A Language of Sheets](/book/2-12-15-sheet-language/)
 * [Compiling Sheets](/book/2-12-16-compiling-sheets/)
 * [Checking Sheets](/book/2-12-17-checking-sheets/)
 * [The Dora's Dashboard](/book/2-12-18-dashboard/)

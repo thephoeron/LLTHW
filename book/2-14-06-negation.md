@@ -89,7 +89,7 @@ NIL
 NIL
 ```
 
-Barsoom is hostile, and the rest are safe.  The two unsafe rules show the two ways to break the safety rule: a negation whose variable nothing binds, and a head variable, `?who`, that the body never mentions.  Neither rule can be evaluated with a finite answer, and an engine should refuse them before it tries, as the chapter's language will.
+Barsoom is hostile, and the rest are safe.  The two unsafe rules show the two ways to break the safety rule: a negation whose variable nothing binds, and a head variable, `?who`, that the body never mentions.  Neither rule can be evaluated with a finite answer, and an engine should refuse them before it tries, as Sorites, the chapter's language, will.
 
 `safe-rule-p` collects variables with `loop`'s `append`, which copies the lists it joins.  `mapcan` would be shorter, but it joins lists destructively, and `remove-if-not` is allowed to return a tail of the list it was given, so `mapcan` could join the rule's own literals together, and quietly change the rule it was only meant to check.
 

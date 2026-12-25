@@ -13,7 +13,7 @@
 
 Before the engine builds a world, it should check the whole script, and report every problem at once, in the script's terms.  `script-problems` collects them as strings.  It checks the form of each line: a known kind, a keyword name, a description string, and no name defined twice.  And it checks the references between forms, which no single form can check alone: that every thing is in a place or person the script defines, that every exit leads to a place and goes through a door, if it names one, and that a door's key is an item, and that the game's player is a person.  `check-script` signals one error listing them all.
 
-Scripts written as files are data, checked when they're read.  The chapter's language also lets you write a game in Lisp source, with the `game` macro, which takes the same forms, unquoted, and runs the same checks *at macroexpansion time*, so a game with a broken reference doesn't compile.  Its expansion builds the world from the forms, quoted, as data; and since forms written in source are read in your package, not as keywords, the macro converts every symbol in them to a keyword first.
+Scripts written as files are data, checked when they're read.  Promptbook, the chapter's language, also lets you write a game in Lisp source, with the `game` macro, which takes the same forms, unquoted, and runs the same checks *at macroexpansion time*, so a game with a broken reference doesn't compile.  Its expansion builds the world from the forms, quoted, as data; and since forms written in source are read in your package, not as keywords, the macro converts every symbol in them to a keyword first.
 
 Add to the end of `script.lisp`:
 
@@ -78,7 +78,7 @@ Add to the end of `script.lisp`:
         (t tree)))
 
 (defmacro game (&body forms)
-  "Build the world of the game described by FORMS, written in the game script language, and return its title.
+  "Build the world of the game described by FORMS, written in Promptbook, and return its title.
 Refuse, at macroexpansion time, a game whose script has problems."
   (let ((script (keywordize forms)))
     (check-script script)
@@ -164,7 +164,7 @@ NIL
 
 The Luna script has no problems, and builds as before.  The broken script has seven, all reported at once, each in the script's own words, from the lamp defined twice to a player who isn't a person, including an exit that leads to `cellar`, which is a door, not a place; and none of them would have been caught by `build-world`'s `destructuring-bind`.  The `game` form with an exit to a place that doesn't exist was refused while the macro expanded, and the correct one built its world, with its symbols turned into keywords, which `find-thing` found.
 
-Writing the checks once, in `script-problems`, and calling them from both `check-script` and the `game` macro, means a game gets the same checks whether it's written as a script or in Lisp source; the only difference is when they run.  That's the pattern of every language in Part Two, applied to the engine's own language.
+Writing the checks once, in `script-problems`, and calling them from both `check-script` and the `game` macro, means a game gets the same checks whether it's written as a script or in Lisp source; the only difference is when they run.  That's the pattern of every language in Part Two, applied to the engine's own.
 
 ### Your Own Game
 

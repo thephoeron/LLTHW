@@ -18,7 +18,7 @@
 
 This chapter looks at metaprogramming as a frame of its own, and at the rest of the machinery: when macros run and in what environment, how to keep them hygienic by hand, macros that write macros, local macros and symbol macros, compiler macros that rewrite calls for speed, `eval-when` for code the compiler needs, reader macros that change the syntax itself, kept safe in named readtables, and code walking, which is where metaprogramming gets hard.  What looks like magic from the outside is engineering once you can see the expansion, and `macroexpand` is always there to show it.
 
-The chapter's language is a language of *rewrite rules*: patterns that describe a piece of code, and templates that say what to put in its place.  A `with-rewrites` form applies the rules to the code inside it before it's compiled, simplifying arithmetic for Minerva's calculations, and refuses rules that could never work or would never stop.  It's a small optimizing compiler, written as data, and the same idea, on a larger scale, is how compilers, term-rewriting systems and computer algebra work.
+The chapter's language is called Grimoire, after a magician's book of spells, since one man's magic is another man's engineering.  Its spells are *rewrite rules*: patterns that describe a piece of code, and templates that say what to put in its place.  A `with-rewrites` form applies the rules to the code inside it before it's compiled, simplifying arithmetic for Minerva's calculations, and refuses rules that could never work or would never stop.  It's a small optimizing compiler, written as data, and the same idea, on a larger scale, is how compilers, term-rewriting systems and computer algebra work.
 
 This chapter contains:
 
@@ -36,7 +36,7 @@ This chapter contains:
 * [Named Readtables](/book/2-07-12-named-readtables/)
 * [Environments](/book/2-07-13-environments/)
 * [Code Walking](/book/2-07-14-code-walking/)
-* [A Language of Rewrite Rules](/book/2-07-15-rewrite-language/)
+* [Grimoire: A Language of Rewrite Rules](/book/2-07-15-rewrite-language/)
 * [Matching Patterns](/book/2-07-16-matching/)
 * [Rewriting Code](/book/2-07-17-rewriting/)
 * [Checking Rules](/book/2-07-18-checking/)

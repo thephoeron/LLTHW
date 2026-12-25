@@ -20,7 +20,7 @@ Some concerns don't belong to any one part of a program.  Logging every order a 
 
 Common Lisp has had the essential mechanism since before the paradigm had a name.  Flavors, on the Lisp Machine, had *daemons*, methods that ran before and after a primary method, and CLOS inherited them as `:before`, `:after` and `:around` methods, from Chapter 2.5: code that a generic function runs without its primary methods knowing.  Gregor Kiczales, one of the authors of the Metaobject Protocol, went on to lead the team at Xerox PARC that named aspect-oriented programming and built AspectJ for Java.
 
-This chapter starts from methods as advice, adds advice to ordinary functions with the cl-advice library, then builds the rest of the paradigm with the MOP of Chapter 2.21: *join points*, the places advice can apply, *pointcuts*, which pick them out, and *weaving*, which applies an aspect to every join point a pointcut picks, and *unweaving*, which takes it away again.  Method combinations, defined with `define-method-combination`, give another way to build aspects into the object system itself.  The chapter's language is an `aspect` form that states a pointcut and its advice, checked at macroexpansion time, and woven by a function.
+This chapter starts from methods as advice, adds advice to ordinary functions with the cl-advice library, then builds the rest of the paradigm with the MOP of Chapter 2.21: *join points*, the places advice can apply, *pointcuts*, which pick them out, and *weaving*, which applies an aspect to every join point a pointcut picks, and *unweaving*, which takes it away again.  Method combinations, defined with `define-method-combination`, give another way to build aspects into the object system itself.  The chapter's language is called Reveille, after the bugle call that gets a whole camp out of bed at once, without anyone going from bunk to bunk.  It has an `aspect` form that states a pointcut and its advice, checked at macroexpansion time, and woven by a function.
 
 This chapter contains:
 
@@ -36,7 +36,7 @@ This chapter contains:
 * [Method Combinations](/book/2-22-10-method-combinations/)
 * [Contracts as a Method Combination](/book/2-22-11-contracts/)
 * [Mixins as Aspects](/book/2-22-12-mixins/)
-* [A Language of Aspects](/book/2-22-13-language/)
+* [Reveille: A Language of Aspects](/book/2-22-13-language/)
 * [Checking Aspects](/book/2-22-14-checking/)
 * [Aspects for a Dynamic Extent](/book/2-22-15-dynamic/)
 * [The Roughnecks' Drill](/book/2-22-16-drill/)

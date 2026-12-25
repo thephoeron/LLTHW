@@ -3,78 +3,82 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-21-00-mop/">The Metaobject Protocol</a></li>
-  <li class="active">Algebraic Data Types</li>
+  <li class="active">Quiddity: A Language of Kinds</li>
 </ol>
 
 ## Exercise 2.21.15
 
-# Algebraic Data Types
+# Quiddity: A Language of Kinds
 
 
-An *algebraic data type* is a type made of named *variants*, each with its own fields: a shape is a circle, with a radius, or a rectangle, with a width and a height; a message in the household is a letter, with a sender, or a telegram, with a sender and a cost.  Languages in the ML family, Haskell, OCaml, F#, Rust and Swift, build their programs on them, with `match` forms that take a value apart by variant, and check that every variant is handled.
+The *quiddity* of a thing is its "whatness": whatever makes it the kind of thing that it is, and not some other kind.  It's a word from medieval philosophy, and the name of this chapter's language, which describes what things are, and then holds them to it.
 
-The chapter's language brings them to Common Lisp as first-class CLOS classes.  `define-data` is a definer, which this book usually avoids, but an algebraic data type is the case where one is right: it adds something the canonical definers don't have, the type's list of variants and each variant's list of fields, recorded in a metaclass of its own, `data-class`, so that `match`, in the next exercise, can check its clauses against them.  Each type is an abstract class, each variant a subclass with a slot and a reader for each field, and each variant gets a constructor of the same name, a predicate, and a printer, all ordinary functions and methods, so the types work with `typep`, generic functions and everything else in CLOS.
+You already have a language for that, up to a point.  Variorum, from Chapter 2.6, describes algebraic data types: a type is a fixed set of *variants*, each with its own fields, and `match` refuses to compile unless it handles every one of them.  Its types are classes of a metaclass, `data-class`, but all that the metaclass does is remember the names of the variants and fields.  It has no say in what happens to the objects.  You can put anything that you like in a field, and a letter whose sender is the number 4 is still a letter as far as Variorum is concerned.
 
-Create `data.lisp`:
+Quiddity's metaclass, `kind-class`, is a subclass of Variorum's.  In `define-kind`, a field can be written with a type, `(cost (integer 0))`, and it can be any type specifier from Chapter 2.6.  The macro only copies the type into the slot's `:type` option, which `defclass` has always had.  The standard says that this option declares what the slot will always contain, but leaves undefined what happens when a program stores something else, so you can't count on it to check anything.  You don't need a slot option of your own for this one, as you did in Exercise 2.21.13, because every slot definition already records its type.  All that's missing is the check, and that's a single method on the slot-access protocol.
+
+Copy `data.lisp` from Exercise 2.6.18 into this chapter's folder, and create `quiddity.lisp`:
 
 ```lisp
-;;;; data.lisp --- algebraic data types as first-class CLOS classes
+;;;; quiddity.lisp --- Quiddity: data types that keep their fields' types, and their variants to themselves
 
-(defclass data-class (standard-class)
-  ((variants :initform '() :accessor data-variants
-             :documentation "For a data type, the names of its variants, in order.")
-   (fields :initform '() :accessor data-fields
-           :documentation "For a variant, the names of its fields, in order."))
-  (:documentation "The metaclass of algebraic data types and their variants."))
+(defclass kind-class (data-class) ()
+  (:documentation "The metaclass of Quiddity's data types and their variants."))
 
-(defmethod c2mop:validate-superclass ((class data-class) (superclass standard-class))
-  t)
+(define-condition field-error (type-error)
+  ((field :initarg :field :reader field-error-field :documentation "The name of the field.")
+   (variant :initarg :variant :reader field-error-variant :documentation "The name of the variant it belongs to."))
+  (:report (lambda (condition stream)
+             (format stream "~S can't be the ~S of a ~S, which has to be of type ~S."
+                     (type-error-datum condition) (field-error-field condition)
+                     (field-error-variant condition) (type-error-expected-type condition))))
+  (:documentation "Signalled when a value of the wrong type is about to be stored in a field."))
 
-(defun field-reader (variant field)
-  "Return the name of the reader of VARIANT's FIELD: the two names joined by a hyphen."
-  (intern (format nil "~A-~A" (symbol-name variant) (symbol-name field))))
+(defmethod (setf c2mop:slot-value-using-class) :before (value (class kind-class) object slot)
+  (declare (ignore object))
+  (unless (typep value (c2mop:slot-definition-type slot))
+    (error 'field-error :datum value :expected-type (c2mop:slot-definition-type slot)
+                        :field (c2mop:slot-definition-name slot) :variant (class-name class))))
 
-(defun field-initarg (field)
-  "Return the initarg for FIELD: its name as a keyword."
-  (intern (symbol-name field) :keyword))
+(defun field-name (field)
+  "Return the name of FIELD, which is written as a name or as (name type)."
+  (if (consp field) (first field) field))
 
-(defun predicate-name (variant)
-  "Return the name of VARIANT's predicate: its name followed by -P."
-  (intern (format nil "~A-P" (symbol-name variant))))
+(defun field-type (field)
+  "Return the type of FIELD, which is T if it's written as a name alone."
+  (if (consp field) (second field) t))
 
-(defun variant-forms (type variant fields)
-  "Return the forms that define VARIANT of TYPE, with FIELDS: its class, constructor, predicate and printer."
-  `((defclass ,variant (,type)
-      ,(loop for field in fields
-             collect `(,field :initarg ,(field-initarg field) :reader ,(field-reader variant field)
-                              :documentation ,(format nil "The ~(~A~) of a ~(~A~)." field variant)))
-      (:metaclass data-class)
-      (:documentation ,(format nil "The ~(~A~) variant of the data type ~(~A~)." variant type)))
-    (setf (data-fields (find-class ',variant)) ',fields)
-    (defun ,variant ,fields
-      ,(format nil "Return a new ~(~A~) of ~{~A~^, ~}." variant (or fields '("no fields")))
-      (make-instance ',variant ,@(loop for field in fields append (list (field-initarg field) field))))
-    (defun ,(predicate-name variant) (object)
-      ,(format nil "Return true if OBJECT is a ~(~A~)." variant)
-      (typep object ',variant))
-    (defmethod print-object ((object ,variant) stream)
-      (format stream "#<~S~{ ~S~}>" ',variant
-              (list ,@(loop for field in fields collect `(,(field-reader variant field) object)))))))
+(defun variant-forms (kind variant fields)
+  "Return the forms that define VARIANT of KIND, with FIELDS, as Variorum does, but typed."
+  (let ((names (mapcar #'field-name fields)))
+    `((defclass ,variant (,kind)
+        ,(loop for field in fields
+               for name = (field-name field)
+               collect `(,name :initarg ,name :type ,(field-type field)
+                               :reader ,(intern (format nil "~A-~A" variant name))))
+        (:metaclass kind-class))
+      (setf (data-fields (find-class ',variant)) ',names)
+      (defun ,variant ,names
+        ,(format nil "Make a ~A of kind ~A." variant kind)
+        (make-instance ',variant ,@(loop for name in names append `(',name ,name))))
+      (defun ,(intern (format nil "~A-P" variant)) (object)
+        ,(format nil "Return true if OBJECT is a ~A." variant)
+        (typep object ',variant))
+      ,(variant-printer variant names))))
 
-(defmacro define-data (type &body variants)
-  "Define the algebraic data type TYPE, whose VARIANTS are each a list of a name and field names:
-an abstract class for TYPE, and for each variant a subclass with a reader for each field, a
-constructor of the variant's name, and a predicate; record the variants and fields in their
-classes, of the metaclass DATA-CLASS, for MATCH."
-  `(eval-when (:compile-toplevel :load-toplevel :execute)
-     (defclass ,type () ()
-       (:metaclass data-class)
-       (:documentation ,(format nil "The algebraic data type ~(~A~), whose variants are ~{~(~A~)~^, ~}."
-                                type (mapcar #'first variants))))
-     ,@(loop for (variant . fields) in variants
-             append (variant-forms type variant fields))
-     (setf (data-variants (find-class ',type)) ',(mapcar #'first variants))
-     ',type))
+(defmacro define-kind (name &body variants)
+  "Define NAME as a data type with VARIANTS, each (variant field...), where a
+field is a name or (name type).  A documentation string can come first."
+  (let ((documentation (when (stringp (first variants)) (pop variants))))
+    `(eval-when (:compile-toplevel :load-toplevel :execute)
+       (defclass ,name () ()
+         (:metaclass kind-class)
+         ,@(when documentation `((:documentation ,documentation))))
+       (setf (data-variants (find-class ',name)) ',(mapcar #'first variants))
+       ,@(loop for (variant . fields) in variants
+               append (variant-forms name variant fields))
+       ',name)))
+
 ```
 
 ### In the REPL
@@ -84,33 +88,40 @@ classes, of the metaclass DATA-CLASS, for MATCH."
 
 (load "data.lisp")
 
-(define-data message
-  (letter sender)
-  (telegram sender cost)
+(load "quiddity.lisp")
+
+(define-kind message
+  "Something that arrives at Jubal's house."
+  (letter (sender string))
+  (telegram (sender string) (cost (integer 0)))
   (grokking))
 
 (list (letter "Jill") (telegram "Ben" 3) (grokking))
 
-(telegram-cost (telegram "Ben" 3))
+(telegram "Ben" -3)
 
-(list (letter-p (letter "Jill")) (letter-p (grokking)) (typep (telegram "Ben" 3) 'message))
+(letter 4)
 
-(data-variants (find-class 'message))
+(defparameter *telegram* (telegram "Ben" 3))
 
-(data-fields (find-class 'telegram))
+(setf (slot-value *telegram* 'cost) "a lot")
 
-(class-name (class-of (find-class 'telegram)))
+(with-slots (cost) *telegram*
+  (incf cost 1/2))
 
-(documentation 'telegram 'function)
+(with-slots (cost) *telegram*
+  (incf cost 2))
 
-(defgeneric postage (message)
-  (:documentation "Return what MESSAGE cost to send."))
+(defun describe-message (message)
+  "Return a description of MESSAGE."
+  (match message
+    ((letter from) (format nil "A letter from ~A." from))
+    ((telegram from cost) (format nil "A telegram from ~A, which cost ~D." from cost))
+    ((grokking) "Mike has grokked it in fullness.")))
 
-(defmethod postage ((message letter)) 1)
+(mapcar #'describe-message (list (letter "Jill") *telegram* (grokking)))
 
-(defmethod postage ((message telegram)) (telegram-cost message))
-
-(mapcar #'postage (list (letter "Jill") (telegram "Ben" 3)))
+(macroexpand-1 '(match message ((letter from) from)))
 ```
 
 ### What You Should See
@@ -122,53 +133,63 @@ classes, of the metaclass DATA-CLASS, for MATCH."
 * (load "data.lisp")
 T
 
-* (define-data message
-    (letter sender)
-    (telegram sender cost)
+* (load "quiddity.lisp")
+T
+
+* (define-kind message
+    "Something that arrives at Jubal's house."
+    (letter (sender string))
+    (telegram (sender string) (cost (integer 0)))
     (grokking))
 MESSAGE
 
 * (list (letter "Jill") (telegram "Ben" 3) (grokking))
-(#<LETTER "Jill"> #<TELEGRAM "Ben" 3> #<GROKKING>)
+((LETTER "Jill") (TELEGRAM "Ben" 3) (GROKKING))
 
-* (telegram-cost (telegram "Ben" 3))
-3
+* (telegram "Ben" -3)
+;; Error (FIELD-ERROR): -3 can't be the COST of a TELEGRAM, which has to be of type (INTEGER 0).
 
-* (list (letter-p (letter "Jill")) (letter-p (grokking)) (typep (telegram "Ben" 3) 'message))
-(T NIL T)
+* (letter 4)
+;; Error (FIELD-ERROR): 4 can't be the SENDER of a LETTER, which has to be of type STRING.
 
-* (data-variants (find-class 'message))
-(LETTER TELEGRAM GROKKING)
+* (defparameter *telegram* (telegram "Ben" 3))
+*TELEGRAM*
 
-* (data-fields (find-class 'telegram))
-(SENDER COST)
+* (setf (slot-value *telegram* 'cost) "a lot")
+;; Error (FIELD-ERROR): "a lot" can't be the COST of a TELEGRAM, which has to be of type (INTEGER 0).
 
-* (class-name (class-of (find-class 'telegram)))
-DATA-CLASS
+* (with-slots (cost) *telegram*
+    (incf cost 1/2))
+;; Error (FIELD-ERROR): 7/2 can't be the COST of a TELEGRAM, which has to be of type (INTEGER 0).
 
-* (documentation 'telegram 'function)
-"Return a new telegram of SENDER, COST."
+* (with-slots (cost) *telegram*
+    (incf cost 2))
+5
 
-* (defgeneric postage (message)
-    (:documentation "Return what MESSAGE cost to send."))
-#<STANDARD-GENERIC-FUNCTION POSTAGE (0)>
+* (defun describe-message (message)
+    "Return a description of MESSAGE."
+    (match message
+      ((letter from) (format nil "A letter from ~A." from))
+      ((telegram from cost) (format nil "A telegram from ~A, which cost ~D." from cost))
+      ((grokking) "Mike has grokked it in fullness.")))
+DESCRIBE-MESSAGE
 
-* (defmethod postage ((message letter)) 1)
-#<STANDARD-METHOD POSTAGE (LETTER) {120595FCF3}>
+* (mapcar #'describe-message (list (letter "Jill") *telegram* (grokking)))
+("A letter from Jill." "A telegram from Ben, which cost 5."
+ "Mike has grokked it in fullness.")
 
-* (defmethod postage ((message telegram)) (telegram-cost message))
-#<STANDARD-METHOD POSTAGE (TELEGRAM) {12059A5413}>
-
-* (mapcar #'postage (list (letter "Jill") (telegram "Ben" 3)))
-(1 3)
+* (macroexpand-1 '(match message ((letter from) from)))
+;; Error (SIMPLE-ERROR): This match on MESSAGE doesn't handle TELEGRAM, GROKKING.
 ```
 
-Each variant has a constructor, readers named for the variant and field, a predicate, and a printer that shows the variant and its fields.  A telegram is a `message`, by `typep`, because its class is a subclass of the type's class.  The type's class records its three variants, and each variant's class its fields, as metaobjects of class `data-class`; the generated functions have docstrings, made from the names.  And the types are ordinary classes as far as the rest of CLOS is concerned, so a generic function can have methods for each variant.
+Every way of storing a value goes through the same method: the constructor, `slot-value`, and `with-slots` in the last few forms.  A refused value never reaches the object, so the telegram still cost 3 when the 2 was added to it.  `field-error` is a subclass of the standard's `type-error`, so that code which already handles type errors will handle these, and it adds the name of the field, and of the variant that it belongs to.
 
-`define-data` puts everything inside `eval-when`, so that when a file of definitions is compiled, the classes and their records exist at compile time, for `match` forms later in the same file, as well as when it's loaded.  A variant with no fields, `grokking`, is a constructor of no arguments, which makes a fresh instance each time; it could have been a single shared value, as some languages make such variants, at the cost of treating it differently from the others.
+`match` is Variorum's, and you haven't changed a line of it.  It asks whether a class is a `data-class`, and looks up its variants and fields, and a `kind-class` is a `data-class` that has them.  Metaclasses are classes, and inheritance works for them in the same way that it does for everything else: Quiddity is a Variorum that also checks its fields, written as one subclass and one method.
+
+`define-kind` is a definer, a kind of macro that this book usually avoids, but an algebraic data type is a case where the style guide in Exercise 1.1.7 allows one, as in Exercise 2.6.15.  Most of the code above is there to generate the same constructors, readers and predicates that `define-data` does.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-21-14-history/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-21-16-matching/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-21-16-sealed/">Next &raquo;</a><li>
 </ul>

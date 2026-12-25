@@ -131,7 +131,7 @@ SNEAKY
 T
 ```
 
-The first two forms show the walk: a pure expression has no impure operator, and one with an `incf` anywhere inside it does.  The next two queries are refused while they're being expanded, and the error quotes the stage and the operator, in the language's own terms.  `format` counts as impure, because printing is an effect; a query that wants to print its results hands them to the shell from Exercise 2.4.14.  The query with `'(setf incf)` passes, because those symbols are quoted data, not operators.
+The first two forms show the walk: a pure expression has no impure operator, and one with an `incf` anywhere inside it does.  The next two queries are refused while they're being expanded, and the error quotes the stage and the operator, in Testimony's own terms.  `format` counts as impure, because printing is an effect; a query that wants to print its results hands them to the shell from Exercise 2.4.14.  The query with `'(setf incf)` passes, because those symbols are quoted data, not operators.
 
 The last query shows where the check stops.  `sneaky` changes a global variable every time it's called, but the check only sees the name `sneaky`, which isn't on the list, so the query compiles, and the count in `*peeks*` would change every time the query ran.  Purity is a property of what a function does, all the way down through every function it calls, and a check that looks at the text of one expression can't know that.  Languages that enforce purity, like Haskell, do it in their type systems, so that every function carries the fact that it has effects in its type.
 

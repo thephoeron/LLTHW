@@ -16,7 +16,7 @@ Each stage of Anne's language compiles into a `lambda` that takes a list of reco
 Create `anne.lisp`:
 
 ```lisp
-;;;; anne.lisp -- a pure pipeline language for Anne's reports
+;;;; anne.lisp -- Testimony, a pure pipeline language for Anne's reports
 
 (defun field-expression (expression record)
   "Return EXPRESSION with each keyword replaced by a lookup of that field in

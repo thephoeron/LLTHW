@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-14-00-logic-programming/">Logic Programming</a></li>
-  <li class="active">A Language of Rules</li>
+  <li class="active">Sorites: A Language of Rules</li>
 </ol>
 
 ## Exercise 2.14.15
 
-# A Language of Rules
+# Sorites: A Language of Rules
 
 
-The Datalog engine works, but writing a program for it means quoting lists of facts and rules, adding them to a database by hand, and remembering to stratify.  The chapter's language puts a whole program in one form.  A `rules` form contains *statements*: a fact is written as itself, `(door home oz)`, and a rule is written with `<-`, Prolog's arrow, before its head and body, `(<- (safe ?u) (universe ?u) (not (hostile ?u)))`, read "safe ?u if universe ?u and not hostile ?u".  The form's value is a database with every fact the program implies, ready for `query`.
+The Datalog engine works, but writing a program for it means quoting lists of facts and rules, adding them to a database by hand, and remembering to stratify.  Sorites, the chapter's language, puts a whole program in one form.  A `rules` form contains *statements*: a fact is written as itself, `(door home oz)`, and a rule is written with `<-`, Prolog's arrow, before its head and body, `(<- (safe ?u) (universe ?u) (not (hostile ?u)))`, read "safe ?u if universe ?u and not hostile ?u".  The form's value is a database with every fact the program implies, ready for `query`.
 
 ```lisp
 (rules
@@ -22,12 +22,12 @@ The Datalog engine works, but writing a program for it means quoting lists of fa
   (<- (safe ?u) (universe ?u) (not (hostile ?u))))
 ```
 
-This exercise writes the part of the language that reads its statements: `parse-statements` sorts them into facts and rules, turning each rule into the engine's form, a list of a head and its body.
+This exercise writes the part of Sorites that reads its statements: `parse-statements` sorts them into facts and rules, turning each rule into the engine's form, a list of a head and its body.
 
 Create `rules.lisp`:
 
 ```lisp
-;;;; rules.lisp --- the rules form: a Datalog program as one form, checked at macroexpansion time
+;;;; rules.lisp --- Sorites: a Datalog program as one form, checked at macroexpansion time
 
 (defun rule-statement-p (statement)
   "Return true if STATEMENT is a rule, written (<- head body...)."
@@ -89,7 +89,7 @@ T
 
 The facts stayed as they were, and each rule lost its arrow, becoming the list of a head and a body that `semi-naive-evaluate` expects.  The rules then stratify as in Exercise 2.14.7, `hostile` below `safe`.
 
-The arrow is the only syntax the language adds, and it's there so that a fact and a rule can't be confused: without it, a rule would be a list whose first element is a list, which is easy to misread.  Everything else is the engine's own representation, written out, so a program in the language is plain data, which is what lets the macro in the next exercise do all its work at macroexpansion time.
+The arrow is the only syntax that Sorites adds, and it's there so that a fact and a rule can't be confused: without it, a rule would be a list whose first element is a list, which is easy to misread.  Everything else is the engine's own representation, written out, so a program in Sorites is plain data, which is what lets the macro in the next exercise do all its work at macroexpansion time.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-14-14-negation-as-failure/">&laquo; Previous</a></li>

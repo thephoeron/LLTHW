@@ -165,7 +165,7 @@ MASS
 483
 ```
 
-Each bad `match` is refused at macroexpansion time, with an error that says what's wrong in the language's terms: a variant left out, a pattern with two names for a one-field variant, a variant of the wrong type, and a name that isn't a variant at all.  Inside a `defun`, the same errors would come when the function was compiled, so a `match` that forgets a variant never runs.
+Each bad `match` is refused at macroexpansion time, with an error that says what's wrong in Variorum's terms: a variant left out, a pattern with two names for a one-field variant, a variant of the wrong type, and a name that isn't a variant at all.  Inside a `defun`, the same errors would come when the function was compiled, so a `match` that forgets a variant never runs.
 
 `mass` handles both kinds of cargo and passes the check.  Patterns have to name every field, so the fields a clause doesn't use are declared ignored, which also keeps SBCL from warning about unused variables.
 

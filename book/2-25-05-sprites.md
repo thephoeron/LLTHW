@@ -3,17 +3,17 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-25-00-2d-game/">Extra Credit: Write a 2D Game</a></li>
-  <li class="active">Sprites</li>
+  <li class="active">Cross-Stitch: A Language of Sprites</li>
 </ol>
 
 ## Exercise 2.25.5
 
-# Sprites
+# Cross-Stitch: A Language of Sprites
 
 
 A *sprite* is a small picture that moves around the screen: the player, a character, an item on the floor.  Games usually load sprites from image files, drawn in a paint program; this one draws them as text, which is how the earliest home-computer games often wrote their graphics, in their source code, as rows of characters standing for pixels.  It needs no files, keeps the art next to the code that uses it, and a sprite can be read, and changed, in any text editor.
 
-The chapter's language is `sprite`, a form that takes a *palette*, a list of characters and the colour each stands for, `:none` for a transparent pixel, and then the rows of the picture, as strings.  It's a macro, so the strings are turned into a sprite at macroexpansion time, once, when the code is compiled, and the running game only ever sees the finished sprite: a structure with its width, its height, and a vector of its pixels, each a list of red, green and blue, or `nil`.  The work is done by a function, `build-sprite`, which the next exercises use at run time too.
+Cross-Stitch, the chapter's language, is `sprite`, a form that takes a *palette*, a list of characters and the colour each stands for, `:none` for a transparent pixel, and then the rows of the picture, as strings.  It's a macro, so the strings are turned into a sprite at macroexpansion time, once, when the code is compiled, and the running game only ever sees the finished sprite: a structure with its width, its height, and a vector of its pixels, each a list of red, green and blue, or `nil`.  The work is done by a function, `build-sprite`, which the next exercises use at run time too.
 
 A sprite made at macroexpansion time is a *literal* in the compiled code, like a quoted list, and `compile-file` has to know how to write a structure into a fasl file to be loaded again later; `make-load-form` says how, and `make-load-form-saving-slots` gives the obvious answer, saving each slot.  Without it, a file using `sprite` would load fine as source and fail to compile.
 

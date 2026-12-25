@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-16-00-improved-text-adventure-engine/">An Improved Text Adventure Engine</a></li>
-  <li class="active">The Game Script</li>
+  <li class="active">Promptbook: The Game Script</li>
 </ol>
 
 ## Exercise 2.16.10
 
-# The Game Script
+# Promptbook: The Game Script
 
 
-Everything so far has been built at the REPL with `make-instance`.  A game should be a *script*: a plain-text file that describes the world, which the engine reads and builds.  This engine's scripts are written as Lisp forms, so the Lisp reader can read them, but they're data, never evaluated, and they use only a few kinds of form, which make up the *script language*:
+Everything so far has been built at the REPL with `make-instance`.  A game should be a *script*: a plain-text file that describes the world, which the engine reads and builds.  This engine's scripts are written as Lisp forms, so the Lisp reader can read them, but they're data, never evaluated, and they use only a few kinds of form, which make up Promptbook, the engine's language:
 
 * `(game "title" :player name)`, which names the game and the person the player plays;
 * `(place name "description" :exits ((direction place) ...))`, with a door's name after the place for an exit through a door;

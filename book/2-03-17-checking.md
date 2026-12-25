@@ -11,7 +11,7 @@
 # Checking Exits
 
 
-The structure of Dora's language makes it easy to check.  A walk down the program, statement by statement, can carry two things with it: the names of the loops around the current statement, and the variables that some `set` or `for` has given a value so far.  With those, two of the commonest mistakes can be caught before the program runs: an `exit` that names a loop it isn't inside, or that isn't inside any loop at all, and a variable that's used before anything sets it.  This is the same kind of check as Exercise 2.2.17, and it's simpler, because in a structured program, which loops surround a statement is written in the program's shape.
+The structure of Shipshape makes it easy to check.  A walk down the program, statement by statement, can carry two things with it: the names of the loops around the current statement, and the variables that some `set` or `for` has given a value so far.  With those, two of the commonest mistakes can be caught before the program runs: an `exit` that names a loop it isn't inside, or that isn't inside any loop at all, and a variable that's used before anything sets it.  This is the same kind of check as Exercise 2.2.17, and it's simpler, because in a structured program, which loops surround a statement is written in the program's shape.
 
 The variable check goes in the order the statements are written, so a variable has to be set by an earlier statement, or by an earlier one in an enclosing structure, before a later one can use it.
 
@@ -82,7 +82,7 @@ Replace `dora` in `dora.lisp` with:
 
 ```lisp
 (defmacro dora (&body statements)
-  "Check STATEMENTS, a program in Dora's language, compile it into Lisp, and
+  "Check STATEMENTS, a program in Shipshape, compile it into Lisp, and
 run it."
   (check-program statements)
   `(let ,(mapcar (lambda (variable) (list variable 0))
@@ -156,7 +156,7 @@ T
 NIL
 ```
 
-Each of the four bad programs is refused while it's being expanded, and the error quotes the statement at fault and says what's wrong with it in the language's own terms: a loop name, a variable, a `set`.  The good program passes the check, since `(exit outer)` is inside a loop named `outer`, and finds that 2 times 2 is 4.
+Each of the four bad programs is refused while it's being expanded, and the error quotes the statement at fault and says what's wrong with it in Shipshape's own terms: a loop name, a variable, a `set`.  The good program passes the check, since `(exit outer)` is inside a loop named `outer`, and finds that 2 times 2 is 4.
 
 The walk is the same shape as the compiler in the last exercise, which is the advantage of a structured language: the list of loops around a statement that the compiler needs to choose a block is exactly what the check needs to know whether an exit is valid.  In Mike's BASIC, checking that a `goto` went somewhere sensible meant collecting every line number first; here, the structure carries the answer down to the statement that asks.
 

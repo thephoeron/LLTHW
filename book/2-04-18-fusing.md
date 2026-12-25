@@ -13,7 +13,7 @@
 
 Because every stage is pure, the compiler can rearrange a query without changing its answer, by the laws of Exercise 2.4.3.  Two `where` stages in a row keep the records that pass both tests, so they can become one `where` that tests with `and`, in one pass instead of two.  A `where` followed by a `select` can be done in one pass too, testing each record and selecting its fields at once, without building the list in between.  This is *fusion*, and pure languages' compilers do it all the time.
 
-The fusing is a function from a list of stages to a list of stages, run before compiling.  It introduces one stage the language doesn't have, `where-select`, which only the compiler writes.
+The fusing is a function from a list of stages to a list of stages, run before compiling.  It introduces one stage that Testimony doesn't have, `where-select`, which only the compiler writes.
 
 Add to the end of `anne.lisp`:
 

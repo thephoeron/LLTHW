@@ -3,24 +3,24 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-23-00-reflective/">Reflective Programming</a></li>
-  <li class="active">A Language for the Tower</li>
+  <li class="active">Ouroboros: A Language for the Tower</li>
 </ol>
 
 ## Exercise 2.23.13
 
-# A Language for the Tower
+# Ouroboros: A Language for the Tower
 
 
 Each run so far has shared one tower, kept in `*levels*`, so a definition made in one call to `run` was there in the next, and so was any change a reflective procedure made to a level.  That's how a REPL behaves, and it's not how a program wants to be run: a program wants a tower of its own, made fresh, so that what it finds there is what it put there.
 
-The chapter's language is a form, `tower`, which takes a program in the little Lisp, written directly in its body, and runs it, form by form, at level 0 of a new tower, by binding `*levels*`, `*steps*` and `*deadline*` around the run.  It returns the value of the last form, and the number of steps the whole program took.  The body can start with a list of options, written as a list beginning with a keyword, which no form of the little Lisp can be: `(:fuel 1000)` stops the program after a thousand steps, and returns `:out-of-fuel` instead of a value.
+Ouroboros, the chapter's language, is a form, `tower`, which takes a program in the little Lisp, written directly in its body, and runs it, form by form, at level 0 of a new tower, by binding `*levels*`, `*steps*` and `*deadline*` around the run.  It returns the value of the last form, and the number of steps the whole program took.  The body can start with a list of options, written as a list beginning with a keyword, which no form of the little Lisp can be: `(:fuel 1000)` stops the program after a thousand steps, and returns `:out-of-fuel` instead of a value.
 
 `tower` is a macro so that the program is written as code, not as a quoted list, and so that it can be checked before it runs, which the next exercise adds.  The work is done by a function, `run-tower`, which other code can call with a list of forms built at run time.
 
 Create `language.lisp`:
 
 ```lisp
-;;;; language.lisp --- TOWER, a form that runs a program in the little Lisp in a tower of its own
+;;;; language.lisp --- Ouroboros: TOWER, a form that runs a program in the little Lisp in a tower of its own
 
 (defun run-tower (forms &key fuel)
   "Run FORMS, of the little Lisp, in turn at level 0 of a new tower, and return the value of the

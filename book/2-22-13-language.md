@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-22-00-aspect-oriented/">Aspect-Oriented Programming</a></li>
-  <li class="active">A Language of Aspects</li>
+  <li class="active">Reveille: A Language of Aspects</li>
 </ol>
 
 ## Exercise 2.22.13
 
-# A Language of Aspects
+# Reveille: A Language of Aspects
 
 
-The `aspect` class of Exercise 2.22.9 is made with `make-instance` and a list of keyword arguments, and its advice is a function whose parameters must be what `weave` will pass it, which nothing checks.  The chapter's language states an aspect the way aspect-oriented languages do, as a pointcut and its advice, with the advice's parameters written where they're used:
+The `aspect` class of Exercise 2.22.9 is made with `make-instance` and a list of keyword arguments, and its advice is a function whose parameters must be what `weave` will pass it, which nothing checks.  Reveille, the chapter's language, states an aspect the way aspect-oriented languages do, as a pointcut and its advice, with the advice's parameters written where they're used:
 
 ```lisp
 (aspect "logging"

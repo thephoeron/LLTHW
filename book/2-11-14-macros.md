@@ -119,7 +119,7 @@ NIL
 
 The wheat was launched by the `launch` that had the first macro's expansion, so its log has no "Launched" line, even though the new macro was already defined.  Evaluating the same `defun` again expanded the new macro, and the rice got both lines.
 
-In a project, this is why changing a macro means recompiling every file that uses it, and why ASDF, which only knows about files, can't do it for you unless the files that use the macro say they depend on the file that defines it.  In a running image, it means evaluating every function that uses the macro again.  SBCL can tell you which those are, through `sb-introspect:who-macroexpands`, for code compiled from files, but that's an extension, and the Standard offers no way to ask.  The chapter's language, in Exercise 2.11.17, refuses to redefine a macro in a live patch for this reason, and says what to do instead.
+In a project, this is why changing a macro means recompiling every file that uses it, and why ASDF, which only knows about files, can't do it for you unless the files that use the macro say they depend on the file that defines it.  In a running image, it means evaluating every function that uses the macro again.  SBCL can tell you which those are, through `sb-introspect:who-macroexpands`, for code compiled from files, but that's an extension, and the Standard offers no way to ask.  Retcon, the chapter's language, in Exercise 2.11.17, refuses to redefine a macro in a live patch for this reason, and says what to do instead.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-11-13-inline/">&laquo; Previous</a></li>

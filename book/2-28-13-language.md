@@ -3,17 +3,17 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-28-00-ffi/">Extra Credit: Write a Foreign Function Interface</a></li>
-  <li class="active">A Language for GSL Calls</li>
+  <li class="active">Dragoman: A Language for GSL Calls</li>
 </ol>
 
 ## Exercise 2.28.13
 
-# A Language for GSL Calls
+# Dragoman: A Language for GSL Calls
 
 
 Every function in the binding so far has been written the same way: a `defcfun` for the foreign function, with its types; a `with-foreign-object` for each result GSL writes through a pointer; a call; `check-status` on the status; and `mem-ref` or `foreign-slot-value` to read each result back.  For a binding to a library of over a thousand functions, the pattern is the binding, and the pattern is worth a language of its own, as GSL's calls are described in GSL's manual: a function's name, what it returns, and each argument, with the ones it writes into marked as outputs.
 
-`gsl-call` is that language, as a form that makes one call:
+Dragoman is that language, and `gsl-call` is a form in it that makes one call:
 
 ```lisp
 (gsl-call "gsl_poly_solve_quadratic" :int (:double a) (:double b) (:double c) (:out :double) (:out :double))

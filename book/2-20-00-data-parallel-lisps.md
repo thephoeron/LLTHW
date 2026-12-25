@@ -20,7 +20,7 @@ Chapter 2.9 made a program do several things at once, each in its own thread, wi
 
 The idea's Lisp history runs through the Connection Machine, built by Thinking Machines in the 1980s with up to 65,536 tiny processors, and its languages: *Lisp, Common Lisp with *parallel variables*, values that have one element in every processor; and Connection Machine Lisp, described by Guy Steele and Danny Hillis in 1986, whose *xappings* generalize arrays and whose α and β operators apply functions across them and reduce them.  STARSIM, Thinking Machines' *Lisp simulator, is preserved in the CMU AI Repository.
 
-This chapter builds a small *Lisp of its own, on the vectors of Chapter 2.19: a simulated machine whose parallel variables are vectors with one element per processor, elementwise operations, contexts that select which processors act, reductions, scans, grid and router communication, and xappings.  The chapter's language is a `parallel` form that compiles an elementwise expression over parallel variables into a single pass, checking at macroexpansion time that every operator is one that works elementwise and every variable is declared.
+This chapter builds a small *Lisp of its own, on the vectors of Chapter 2.19: a simulated machine whose parallel variables are vectors with one element per processor, elementwise operations, contexts that select which processors act, reductions, scans, grid and router communication, and xappings.  The chapter's language is called Lockstep, since every processor takes the same step at the same time.  It has a `parallel` form that compiles an elementwise expression over parallel variables into a single pass, checking at macroexpansion time that every operator is one that works elementwise and every variable is declared.
 
 This chapter contains:
 
@@ -38,7 +38,7 @@ This chapter contains:
 * [\*Lisp and STARSIM](/book/2-20-12-starlisp/)
 * [Xappings](/book/2-20-13-xappings/)
 * [Alpha and Beta](/book/2-20-14-alpha-beta/)
-* [A Language of Parallel Expressions](/book/2-20-15-language/)
+* [Lockstep: A Language of Parallel Expressions](/book/2-20-15-language/)
 * [Checking Parallel Expressions](/book/2-20-16-checking/)
 * [Sorting in Parallel](/book/2-20-17-sorting/)
 * [What Parallelism Costs](/book/2-20-18-costs/)

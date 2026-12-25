@@ -19,7 +19,7 @@ A mistake in a problem's statement usually shows up as a wrong answer, or no ans
 * a `distinct` with fewer than two variables, or with something in it that isn't one of the problem's variables, which is almost always a misspelling;
 * a constraint that mentions none of the problem's variables, which can only be always true, and so pointless, or always false.
 
-A variable that no constraint mentions isn't an error, since it may be there to list its possible values, but it's often a mistake, so it gets a warning.  The errors are of a condition type of the language's own, `problem-error`, which says what's wrong and with which part, signalled while the macro expands, so a file with a bad problem in it fails to compile, pointing at the problem.
+A variable that no constraint mentions isn't an error, since it may be there to list its possible values, but it's often a mistake, so it gets a warning.  The errors are of a condition type of Slipstick's own, `problem-error`, which says what's wrong and with which part, signalled while the macro expands, so a file with a bad problem in it fails to compile, pointing at the problem.
 
 Add to the end of `solve.lisp`:
 

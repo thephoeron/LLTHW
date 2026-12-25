@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-15-00-agent-oriented/">Agent-Oriented Programming</a></li>
-  <li class="active">A Language of Agents</li>
+  <li class="active">Hexapod: A Language of Agents</li>
 </ol>
 
 ## Exercise 2.15.16
 
-# A Language of Agents
+# Hexapod: A Language of Agents
 
 
-A BDI agent is mostly data: its first beliefs, its desires, and its plans, which Exercises 2.15.7 and 2.15.8 passed to `make-instance` as quoted lists.  The chapter's language puts that data in one form that reads like a description of the agent, with one more part, its *actions*: the things it can do, which its `act` method knows how to carry out.  An `agent` form names the agent's class, which supplies `perceive` and `act`, and its name, and then gives each part by keyword.
+A BDI agent is mostly data: its first beliefs, its desires, and its plans, which Exercises 2.15.7 and 2.15.8 passed to `make-instance` as quoted lists.  Hexapod, the chapter's language, puts that data in one form that reads like a description of the agent, with one more part, its *actions*: the things it can do, which its `act` method knows how to carry out.  An `agent` form names the agent's class, which supplies `perceive` and `act`, and its name, and then gives each part by keyword.
 
 ```lisp
 (agent housekeeper "Minerva"
@@ -26,7 +26,7 @@ The list of actions isn't used when the agent runs; it's there so that the next 
 Create `agent-language.lisp`:
 
 ```lisp
-;;;; agent-language.lisp --- the agent form: a BDI agent described in one place
+;;;; agent-language.lisp --- Hexapod: a BDI agent described in one place
 
 (defmacro agent (class name &key actions beliefs desires plans (commitment :open))
   "Return a new agent of CLASS, a kind of BDI-AGENT, called NAME, with the given beliefs, desires and plans.

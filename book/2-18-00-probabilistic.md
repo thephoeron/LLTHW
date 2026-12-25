@@ -20,7 +20,7 @@ A probabilistic program is an ordinary program that makes random choices, read i
 
 The idea has its roots in Lisp.  Church, from 2008, was a probabilistic language with a pure Scheme at its core, in which a model is a program, conditioning is a function call, and inference is a general procedure that works on any program; its descendants, such as WebPPL and Anglican, and the libraries built on the same ideas, carry it on.  This chapter builds a small language of the same kind in Common Lisp: random choices drawn from a reproducible source, observations, and three ways of inferring from them, by rejecting runs, by enumerating every run, and by weighting runs by how well they fit.
 
-The chapter's language is a `model` form that binds random variables in turn, states observations and weights over them, and returns a value, compiled to check each observation as early as its variables allow, with checks at macroexpansion time that each observation mentions at least one variable, that no variable is bound twice, and that a model returns exactly one value, last.
+The chapter's language is called Hindsight.  Probability has a reputation for being about the future, but most of the questions in this chapter run the other way: something has already happened, and you want to know what probably caused it.  Hindsight isn't 20/20, either.  In Exercise 2.18.7, a good test for a rare condition comes back positive, and the chance that the client has it is still only 2 in 13; what the language can do is tell you exactly how good your hindsight is.  Hindsight has a `model` form that binds random variables in turn, states observations and weights over them, and returns a value, compiled to check each observation as early as its variables allow, with checks at macroexpansion time that each observation mentions at least one variable, that no variable is bound twice, and that a model returns exactly one value, last.
 
 This chapter contains:
 
@@ -36,7 +36,7 @@ This chapter contains:
 * [Generative Models](/book/2-18-10-generative/)
 * [Continuous Values](/book/2-18-11-continuous/)
 * [Likelihood Weighting](/book/2-18-12-weighting/)
-* [A Language of Models](/book/2-18-13-language/)
+* [Hindsight: A Language of Models](/book/2-18-13-language/)
 * [Compiling Models](/book/2-18-14-compiling/)
 * [Checking Models](/book/2-18-15-checking/)
 * [Diagnosing a Starship](/book/2-18-16-starship/)

@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-13-00-data-persistence/">Persistence and Databases</a></li>
-  <li class="active">A Language of Queries</li>
+  <li class="active">Audit: A Language of Queries</li>
 </ol>
 
 ## Exercise 2.13.17
 
-# A Language of Queries
+# Audit: A Language of Queries
 
 
-S-SQL made SQL into Lisp forms.  The chapter's language goes the other way: it brings a small query language, modelled on SQL's `select`, to objects in memory, such as the contracts that cl-store, cl-prevalence or a DAO gives back.  A `find-records` form names a class and a list of its instances, and takes three clauses, any of which can be left out: `:where`, a condition; `:order-by`, a slot and a predicate to sort by; and `:select`, the slots to return.  In the condition, each slot's name stands for that slot of the record being tested, as a column's name does in SQL.
+S-SQL made SQL into Lisp forms.  Audit, the chapter's language, goes the other way: it brings a small query language, modelled on SQL's `select`, to objects in memory, such as the contracts that cl-store, cl-prevalence or a DAO gives back.  A `find-records` form names a class and a list of its instances, and takes three clauses, any of which can be left out: `:where`, a condition; `:order-by`, a slot and a predicate to sort by; and `:select`, the slots to return.  In the condition, each slot's name stands for that slot of the record being tested, as a column's name does in SQL.
 
 ```lisp
 (find-records (contract *contracts*)
@@ -25,7 +25,7 @@ The macro expands into ordinary Lisp: `remove-if-not` with a function of one rec
 Create `query.lisp`:
 
 ```lisp
-;;;; query.lisp --- find-records: a small query language for objects in memory
+;;;; query.lisp --- Audit: a small query language for objects in memory
 
 (defun slot-names (class-name)
   "Return the names of the slots of the class called CLASS-NAME."

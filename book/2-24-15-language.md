@@ -3,22 +3,22 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-24-00-compiler/">The Compiler</a></li>
-  <li class="active">A Language for Benchmarks</li>
+  <li class="active">Touchstone: A Language for Benchmarks</li>
 </ol>
 
 ## Exercise 2.24.15
 
-# A Language for Benchmarks
+# Touchstone: A Language for Benchmarks
 
 
-Every comparison so far has been written by hand: a `measure` for each version, the results read off and compared by eye, and the answers checked, or not, separately.  The chapter's language is a form, `compare`, that does all of it the same way every time.  It takes a list of options, for `measure`, and then the versions, each a name and the forms that compute it; it checks that every version gives the same results as the first, since a faster version that gives a different answer is a different program; it measures each one; and it prints a table of the fastest time, the bytes consed per run, and the speed-up over the first version, returning the names from fastest to slowest.
+Every comparison so far has been written by hand: a `measure` for each version, the results read off and compared by eye, and the answers checked, or not, separately.  Touchstone, the chapter's language, is a form, `compare`, that does all of it the same way every time.  It takes a list of options, for `measure`, and then the versions, each a name and the forms that compute it; it checks that every version gives the same results as the first, since a faster version that gives a different answer is a different program; it measures each one; and it prints a table of the fastest time, the bytes consed per run, and the speed-up over the first version, returning the names from fastest to slowest.
 
 `compare` is a macro so that the versions can be written as code, and each turned into a closure, and so that its syntax can be checked before anything runs, which the next exercise adds.  The work is done by a function, `compare-versions`, which takes the versions as a list of names and closures.
 
 Create `compare.lisp`:
 
 ```lisp
-;;;; compare.lisp --- COMPARE, a language for comparing versions of a computation
+;;;; compare.lisp --- Touchstone: COMPARE, a language for comparing versions of a computation
 
 (defun compare-versions (versions &key (runs 5) (warmup 1))
   "Check that every version in VERSIONS, a list of names and closures, returns the same values as

@@ -82,7 +82,7 @@ NIL
 
 `safe` finds Home and Oz, as Datalog's negation did, because `(universe ?u)` binds `?u` before the negation is tried.  `careless` has the same two goals in the other order, and finds nothing: `(not (hostile ?u))`, tried with `?u` unbound, asks whether anything at all is hostile, finds Barsoom, and fails, for every universe.  Asked about Oz specifically, with nothing unbound, it gets the right answer.
 
-That's the safety rule of Exercise 2.14.6 again, and here it depends on the order of goals, which is why Prolog programmers learn to put negations after the goals that bind their variables.  Datalog's checks, applied to the whole rule before it runs, avoid the trap entirely, and the chapter's language, which compiles to Datalog, makes them part of the language.
+That's the safety rule of Exercise 2.14.6 again, and here it depends on the order of goals, which is why Prolog programmers learn to put negations after the goals that bind their variables.  Datalog's checks, applied to the whole rule before it runs, avoid the trap entirely, and Sorites, the chapter's language, which compiles to Datalog, makes them part of the language.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-14-13-lists/">&laquo; Previous</a></li>

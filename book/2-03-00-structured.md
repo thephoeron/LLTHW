@@ -18,7 +18,7 @@ In the last chapter, a program was a list of orders and a set of labels, and any
 
 *Structured programming* is imperative programming with its control flow put where you can find it in the dark.  Every piece of the program has one way in and one way out, and the only jumps are the ones the structure names: leaving a loop early, returning from a function, or unwinding to a handler when something goes wrong.  You've been writing this way since Part One, with `if`, `cond`, `dolist` and `loop`; this chapter looks at those tools as a frame of their own, at the structured exits Common Lisp adds to them, `block`, `return-from`, `catch`, `throw` and `unwind-protect`, and at how to reason about a program written with them.
 
-The chapter's language is a small structured language for Dora, the computer of Lazarus Long's ship, with `if`, `while`, `repeat` and named exits, and nothing else: no line numbers and no `goto`.  The macro that compiles it checks that every exit names a loop it's inside.  Then it does what Böhm and Jacopini proved could be done, and turns Mike's BASIC programs from Chapter 2.2 into Dora's language, jumps and all.
+The chapter's language is called Shipshape, a sailor's word for having everything in its proper place, so that you can find it in the dark, as the epigraph advises.  It's a small structured language for Dora, the computer of Lazarus Long's ship, with `if`, `while`, `repeat` and named exits, and nothing else: no line numbers and no `goto`.  The macro that compiles it checks that every exit names a loop it's inside.  Then it does what Böhm and Jacopini proved could be done, and turns Mike's BASIC programs from Chapter 2.2 into Shipshape, jumps and all.
 
 This chapter contains:
 
@@ -36,7 +36,7 @@ This chapter contains:
 * [Loop Invariants](/book/2-03-12-invariants/)
 * [Stepwise Refinement](/book/2-03-13-refinement/)
 * [Böhm and Jacopini by Hand](/book/2-03-14-bohm-jacopini/)
-* [A Language for Dora](/book/2-03-15-language/)
+* [Shipshape: A Language for Dora](/book/2-03-15-language/)
 * [Compiling Dora's Language](/book/2-03-16-compiling/)
 * [Checking Exits](/book/2-03-17-checking/)
 * [Structuring Mike's BASIC](/book/2-03-18-structuring-basic/)

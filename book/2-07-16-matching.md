@@ -13,7 +13,7 @@
 
 A pattern matcher takes a pattern and a form, and returns the *bindings* of the pattern variables, the form each one matched, or says that the form doesn't match.  It's a recursive function on two trees at once.  A pattern variable matches anything, unless it was already bound, in which case it has to match the same thing again; any other atom matches only itself; and a cons matches a cons whose `car` and `cdr` match.  A template is filled by the reverse: every pattern variable in it is replaced by what it was bound to.
 
-Both functions go in the file for the language, with `pattern-variable-p` from the last exercise.
+Both functions go in Grimoire's file, with `pattern-variable-p` from the last exercise.
 
 Create `rewrite.lisp`:
 
@@ -112,7 +112,7 @@ The first match binds `?x` to the whole form `(* volume 1)`, and returns `T` as 
 
 `fill-template` puts the bindings back into a template, and the last form uses both functions as a rule would: it matches a product over a sum, and fills a template that distributes the product, `(+ (* a b) (* a c))`.
 
-That's all a pattern matcher needs to be: two short recursive functions.  Real matchers, like the one in the trivia library, add more kinds of pattern, such as patterns that match any number of elements, or test a predicate; this one is enough for the language, and the next exercise puts it to work on code.
+That's all a pattern matcher needs to be: two short recursive functions.  Real matchers, like the one in the trivia library, add more kinds of pattern, such as patterns that match any number of elements, or test a predicate; this one is enough for Grimoire, and the next exercise puts it to work on code.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-07-15-rewrite-language/">&laquo; Previous</a></li>
