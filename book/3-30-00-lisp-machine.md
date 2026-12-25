@@ -12,7 +12,7 @@
 > "Revolution is an art that I pursue rather than a goal I expect to achieve. Nor is this a source of dismay; a lost cause can be as spiritually satisfying as a victory."
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Revised on 2026-12-25 for Decision 49: the hardware is the reader's own 64-bit machine from Chapter 3.25, and no longer a CADR. Not tested: that the machine fits on an affordable FPGA board, and how fast it runs there. The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Revised on 2026-12-25 for Decision 49: the hardware is the reader's own 64-bit machine from Chapter 3.25, and no longer a CADR. Surveyed on 2026-12-25 from their repositories, and not run: both Verilisps and muir-fpga. Not tested: that the machine fits on an affordable FPGA board, and how fast it runs there. The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Note:** *the exercises in this chapter will require specialized hardware components to complete, and due to the prohibitive cost and lack of availability for some readers, it should be considered optional*.
 
@@ -40,7 +40,8 @@ This chapter contains:
 
 * The problem: designing a processor around a language
 * The CADR, and the emulators usim (CADR) and LambdaDelta (LMI Lambda)
-* Existing FPGA work: a Verilog CADR and a VHDL model in progress, and what makes a CADR hard to rebuild
+* The CADR on an FPGA, and what makes it hard to rebuild: **muir-fpga** (AGPL 3), in SystemVerilog, whose README reports running at the speed of the original to within about five per cent; an older Verilog port of the original netlist; and a VHDL model in progress
+* Writing hardware in Common Lisp, in two ways that share a name: Ryos Suzuki's **verilisp** (MIT), macros that write Verilog, and Simon Dobson's **Verilisp** (GPL 3), a compiler from a subset of Lisp to Verilog.  Neither is in Quicklisp, and the reader's own DSL for Verilog follows from comparing them.
 * What a processor of your own can leave out, and what it can't
 
 ## Project 3.30.2
