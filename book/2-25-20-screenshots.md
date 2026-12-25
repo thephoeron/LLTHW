@@ -119,5 +119,5 @@ Saving a screenshot at a known point in a walkthrough, and comparing it with the
 <ul class="pager">
   <li class="previous"><a href="/book/2-25-19-worlds/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-26-0-tree-shaker/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-26-00-tree-shaker/">Next &raquo;</a><li>
 </ul>

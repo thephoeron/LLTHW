@@ -320,7 +320,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="2-26-0-tree-shaker/">Write a Tree-Shaker</a>
+        <a href="2-26-00-tree-shaker/">Write a Tree-Shaker</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

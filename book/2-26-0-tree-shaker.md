@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 2.26 has been written as one file per exercise, starting at <code>2-26-00-tree-shaker.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -98,15 +100,15 @@ Errors in a shaken image, and a top level that handles them.
 
 ## Exercise 2.26.10
 
-**A Language for Shaking**
+**NUKE-LISP-AND-DIE**
 
-`shake`: an application's roots, what to keep, and where to save it.
+Shaking and saving, in one function.
 
 ## Exercise 2.26.11
 
-**NUKE-LISP-AND-DIE**
+**A Language for Shaking**
 
-Shaking and saving, checked at macroexpansion time, in one form.
+`shake`: an application's roots, what to keep, and where to save it, checked at macroexpansion time.
 
 ## Exercise 2.26.12
 

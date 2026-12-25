@@ -89,7 +89,7 @@ We have already seen some foreign libraries in action---such as `lispbuilder-sdl
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-26-0-tree-shaker/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-26-14-commercial/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-28-0-ffi/">Next &raquo;</a><li>
 </ul>
