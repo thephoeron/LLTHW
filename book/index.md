@@ -455,7 +455,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-28-00-window-system/">A Window System for Your LispOS</a>
+        <a href="3-28-00-window-system/">A Window System for Your LispOS: Who Owns the Screen</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>

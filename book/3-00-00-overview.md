@@ -44,7 +44,7 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 25. [Compilers: Having All the Data](/book/3-25-00-compilers/)
 26. [A Simple LispOS](/book/3-26-00-lispos/)
 27. [A Text Interface for Your LispOS: Text That Knows What It Is](/book/3-27-00-text-interface/)
-28. [A Window System for Your LispOS](/book/3-28-00-window-system/)
+28. [A Window System for Your LispOS: Who Owns the Screen](/book/3-28-00-window-system/)
 29. [An Editor for Your LispOS](/book/3-29-00-editor/)
 30. [Build Your Own Lisp Machine](/book/3-30-00-lisp-machine/)
 
