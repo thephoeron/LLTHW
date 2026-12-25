@@ -459,7 +459,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-29-00-editor/">An Editor for Your LispOS</a>
+        <a href="3-29-00-editor/">An Editor for Your LispOS: Changing the Tool While You Use It</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
