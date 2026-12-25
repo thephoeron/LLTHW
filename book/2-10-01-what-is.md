@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">What Is a Coroutine?</li>
 </ol>
 
@@ -14,7 +14,7 @@ When one function calls another, the two of them aren't equals: the caller waits
 
 You *resume* a coroutine to make it run, and it *yields* when it stops, usually with a value for whoever resumed it.  An *asymmetric* coroutine always yields to the code that resumed it, so there's still a caller of a sort, while a *symmetric* one names the coroutine that runs next, and nobody is in charge.  A *stackless* coroutine can only yield from its own code, and a *stackful* one can also yield from inside any function that it calls.  You will have built every one of these by the end of this chapter.
 
-A coroutine isn't a thread.  A thread can be interrupted between any two steps, which is where the races of Exercise 2.9.3 come from, but a coroutine only ever stops at a `yield`, and only one of them runs at a time.
+Taking turns like this is what makes a program cooperative, and a coroutine isn't a thread.  A thread can be interrupted between any two steps, which is where the races of Exercise 2.9.3 come from, but a coroutine only ever stops at a `yield`, and only one of them runs at a time.
 
 The nearest thing you already have is a closure that remembers its state, from Exercise 1.10.6.
 
@@ -74,7 +74,7 @@ The counter remembers `watch` from one call to the next, but not where it was in
 `stand-watch` has two different steps, and nothing can come between them.  Once you call it for Solomon, he takes over the drive and hands it on before Hideo's call begins, and there is no way for you to stop Solomon's watch in the middle, let Hideo do something, and then go back.  To do that, a function has to remember its place as well as its variables.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-10-00-coroutines/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-10-00-cooperative/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-10-02-state-machine/">Next &raquo;</a><li>
 </ul>

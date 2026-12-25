@@ -164,7 +164,7 @@ A thread that watches the source files' write dates and reloads the ones that ch
 Using the record that `live-patch` keeps to put the old definitions back.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-10-0-coroutines/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-10-0-cooperative/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-12-0-reactive/">Next &raquo;</a><li>
 </ul>

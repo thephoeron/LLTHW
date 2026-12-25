@@ -6,7 +6,7 @@
   <li class="active">Choosing a Paradigm</li>
 </ol>
 
-## Exercise 2.1.25
+## Exercise 2.1.26
 
 # Choosing a Paradigm
 
@@ -119,7 +119,7 @@ Both versions give the same total and the same two warnings.  But look at what t
 The second version adds that concept, and the complication disappears.  `check-orders*` is a single `reduce` again, and the warnings travel out of band, through the condition system, to whoever has a handler for them.  The caller collects them here, but another caller could print them, or ignore them, or turn them into errors, without a change to the code that signals them.  Notice that the change was made in one place, where the problem was, and the rest of the program stayed in its frame.  That's how you'll choose paradigms in the rest of Part Two: one frame at a time, where the problem asks for it.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-24-combining/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-25-combining/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-26-paradigms-as-data/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-27-paradigms-as-data/">Next &raquo;</a><li>
 </ul>

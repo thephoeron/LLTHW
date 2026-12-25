@@ -6,7 +6,7 @@
   <li class="active">Agent-Oriented Programming</li>
 </ol>
 
-## Exercise 2.1.19
+## Exercise 2.1.20
 
 # Agent-Oriented Programming
 
@@ -86,7 +86,7 @@ The thermostat heats from 16 until it's more than a degree above its target, res
 Every agent, from a thermostat to a team of robots, has the same loop at its heart, perceive, decide, act, and the interesting part is always the decision.  Chapter 2.15 covers agent-oriented programming in full: agents with beliefs, desires and intentions, agents that plan, and many agents that cooperate by sending each other messages, up to, but not including, the agents built on large language models, which Part Three takes up.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-18-logic/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-19-logic/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-20-constraints/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-21-constraints/">Next &raquo;</a><li>
 </ul>

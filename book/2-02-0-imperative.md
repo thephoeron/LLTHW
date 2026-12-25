@@ -178,7 +178,7 @@ The same BASIC run by an interpreter instead of compiled: a loop that keeps a pr
 A computed `go`, which `tagbody` doesn't have, built from `case` and from a vector of closures.  Dispatching on a number without a chain of tests, and how the compiler handles a `case` over small integers.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-27-reader/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-28-reader/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-03-0-structured/">Next &raquo;</a><li>
 </ul>

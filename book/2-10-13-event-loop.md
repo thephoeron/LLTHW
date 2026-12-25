@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">An Event Loop without Callbacks</li>
 </ol>
 
@@ -84,7 +84,7 @@ SCHEDULE
 
 * (defun run-events ()
     "Resume coroutines in order of their times.  Each one yields how long to wait
-  before it's resumed again."
+before it's resumed again."
     (loop while *events*
           do (destructuring-bind (time . coroutine) (pop *events*)
                (setf *now* time)

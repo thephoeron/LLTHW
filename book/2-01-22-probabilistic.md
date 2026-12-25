@@ -6,7 +6,7 @@
   <li class="active">Probabilistic Programming</li>
 </ol>
 
-## Exercise 2.1.21
+## Exercise 2.1.22
 
 # Probabilistic Programming
 
@@ -105,7 +105,7 @@ The distribution of two dice comes out exactly: one chance in 36 of a 2, six in 
 `combine` is what makes this a frame rather than a calculation.  It takes any function on ordinary values and lifts it to distributions, so `#'+` could just as well be `#'max`, or a function that scores a hand of cards, and the code that uses the distributions never has to think about the probabilities.  Exact enumeration like this stops working when there are too many combinations to list, and that's where real probabilistic languages use sampling and inference instead.  Chapter 2.18 covers probabilistic programming in full: distributions as a monad, sampling, conditioning on what you've observed, and a small probabilistic language of your own.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-20-constraints/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-21-constraints/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-22-arrays/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-23-arrays/">Next &raquo;</a><li>
 </ul>

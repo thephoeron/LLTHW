@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">Taking Turns</li>
 </ol>
 
@@ -10,7 +10,7 @@
 
 # Taking Turns
 
-So far, whoever wants a value resumes the coroutine that has it.  A *scheduler* resumes coroutines for no other reason than to let them run.  The simplest kind is called *round-robin*: it keeps a queue, resumes the coroutine at the front until it next stops, and puts it back at the end of the queue unless it's done.  This is *cooperative multitasking*, which ran whole operating systems before computers could interrupt a program, and it depends on every task giving up its turn.
+So far, whoever wants a value resumes the coroutine that has it.  A *scheduler* resumes coroutines for no other reason than to let them run.  The simplest kind is called *round-robin*: it keeps a queue, resumes the coroutine at the front until it next stops, and puts it back at the end of the queue unless it's done.  This is *cooperative multitasking*, which gave this chapter's paradigm its name.  It ran whole operating systems before it was usual for them to interrupt a program, and it depends on every task giving up its turn.
 
 Six relativists keep the *Sheffield*'s drive running with their minds, and none of them can do it for very long.
 
@@ -58,7 +58,7 @@ T
 
 * (defun run-in-turn (coroutines)
     "Resume each of COROUTINES in turn, until they're all done, and return how
-  many turns it took."
+many turns it took."
     (loop with queue = coroutines
           while queue
           do (let ((coroutine (pop queue)))

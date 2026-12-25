@@ -253,7 +253,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-10-00-coroutines/">Coroutines</a>
+        <a href="2-10-00-cooperative/">Cooperative Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

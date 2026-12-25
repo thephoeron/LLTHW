@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">Checking Yields</li>
 </ol>
 
@@ -10,9 +10,9 @@
 
 # Checking Yields
 
-As it stands, `convert-form` treats every operator that it doesn't know as a function.  Put a `yield` inside a `lambda`, and the macro will happily evaluate the lambda list as an argument.  Like every other language in Part Two, this one can do better, and refuse the program while it's being expanded.
+As it stands, `convert-form` treats every operator that it doesn't know as a function.  Put a `yield` inside a `lambda`, and the macro will happily evaluate the lambda list as an argument.  Like every other language in Part Two, Fermata can do better, and refuse the program while it's being expanded.
 
-A `yield` can't be resumed from inside just any form.  A `lambda` belongs to a different function, which may not be called until long after the coroutine has stopped, or ever.  The cleanup forms of an `unwind-protect` run whenever control leaves it, and stopping leaves it, so a file would be closed the first time that the coroutine yielded.  The binding of a special variable is undone in the same way, and wouldn't be there when the coroutine carried on.  As for every other macro and special operator, the language doesn't know what they do, so it can't promise anything about them.
+A `yield` can't be resumed from inside just any form.  A `lambda` belongs to a different function, which may not be called until long after the coroutine has stopped, or ever.  The cleanup forms of an `unwind-protect` run whenever control leaves it, and stopping leaves it, so a file would be closed the first time that the coroutine yielded.  The binding of a special variable is undone in the same way, and wouldn't be there when the coroutine carried on.  As for every other macro and special operator, Fermata doesn't know what they do, so it can't promise anything about them.
 
 `macro-function` and `special-operator-p` are enough to find the operators that aren't functions.  Whether a variable is special is a question about the environment that the macro is expanded in, from Exercise 2.7.13, and the Standard has no function to answer it.  The authors of the Standard considered one, and described it in the second edition of *Common Lisp the Language*, and most implementations provide it.  The `trivial-cltl2` library gives it one portable name, `variable-information`.
 
@@ -38,7 +38,7 @@ At the top of `coroutines.lisp`, after the first comment, load the library, and 
          :format-arguments (list (first form)
                                  (or reason
                                      (cdr (assoc (first form) *reasons*))
-                                     "the language of coroutines doesn't include it"))))
+                                     "Fermata doesn't include it"))))
 
 (defun check-bindings (bindings body form)
   "Signal an error if one of BINDINGS is of a special variable, or BODY starts
@@ -180,7 +180,7 @@ T
 
 * (macroexpand-1 '(coroutine ()
                     (push (yield :next) *log*)))
-;; Error (COROUTINE-ERROR): A coroutine can't stop inside PUSH: the language of coroutines doesn't include it.
+;; Error (COROUTINE-ERROR): A coroutine can't stop inside PUSH: Fermata doesn't include it.
 
 * (macroexpand-1 '(coroutine ()
                     (dotimes (i 3) (yield i) (return-from search i))))
@@ -201,10 +201,10 @@ FUEL-USED
 NIL
 
 * (resume (fuel-used "fuel.txt"))
-;; Error (STREAM-ERROR): #<SB-SYS:FD-STREAM for "file /home/you/coroutines/fuel.txt" {120360F693}> is closed
+;; Error (STREAM-ERROR): #<SB-SYS:FD-STREAM for "file /home/you/coroutines/fuel.txt" {120360E713}> is closed
 ```
 
-Each refusal names the form that the `yield` is inside, and the reason that it can't be there.  The `push` is only a macro that the language doesn't include, and `setq` with `cons` would do the same job.  You could add a method for it, or for any other macro whose meaning you know.  The last of them is a mistake of a different kind, a `return-from` with no block to leave.
+Each refusal names the form that the `yield` is inside, and the reason that it can't be there.  The `push` is only a macro that Fermata doesn't include, and `setq` with `cons` would do the same job.  You could add a method for it, or for any other macro whose meaning you know.  The last of them is a mistake of a different kind, a `return-from` with no block to leave.
 
 `fuel-used` is accepted, and then it fails.  There's no `yield` inside the `with-open-file`, only a whole coroutine, which is a perfectly good value for it to return.  By the time that you resume it, `with-open-file` has closed the stream.  No check at macroexpansion time can catch this one in general, since the macro can only see the code that's written inside it, and not what will be left of the code around it when the coroutine runs.  You will come back to that in Exercise 2.10.15.
 

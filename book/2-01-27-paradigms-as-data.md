@@ -6,12 +6,12 @@
   <li class="active">Paradigms as Data</li>
 </ol>
 
-## Extra Credit Exercise 2.1.26
+## Extra Credit Exercise 2.1.27
 
 # Paradigms as Data
 
 
-Van Roy draws the paradigms as a diagram, in which each one is reached from a simpler one by adding a single concept.  You can do something similar with this chapter's tour, and since this is Lisp, the diagram can be data that you query, rather than a picture.  Here is each paradigm from Exercises 2.1.9 to 2.1.23, with the paradigm it builds on and the concept it adds.  The choices are this chapter's, not Van Roy's: his diagram is much larger, and draws some of these lines differently.
+Van Roy draws the paradigms as a diagram, in which each one is reached from a simpler one by adding a single concept.  You can do something similar with this chapter's tour, and since this is Lisp, the diagram can be data that you query, rather than a picture.  Here is each paradigm from Exercises 2.1.9 to 2.1.24, with the paradigm it builds on and the concept it adds.  The choices are this chapter's, not Van Roy's: his diagram is much larger, and draws some of these lines differently.
 
 ### In the REPL
 
@@ -22,6 +22,7 @@ Van Roy draws the paradigms as a diagram, in which each one is reached from a si
     (structured         imperative   structured-exits)
     (object-oriented    imperative   dispatch-on-classes)
     (concurrent         imperative   independence)
+    (cooperative        imperative   suspension)
     (reactive           functional   dependencies)
     (dataflow           functional   fusion)
     (logic              functional   search)
@@ -66,6 +67,7 @@ concept it adds.")
       (structured         imperative   structured-exits)
       (object-oriented    imperative   dispatch-on-classes)
       (concurrent         imperative   independence)
+      (cooperative        imperative   suspension)
       (reactive           functional   dependencies)
       (dataflow           functional   fusion)
       (logic              functional   search)
@@ -100,12 +102,12 @@ BUILT-ON
 (CLOSURES CODE-AS-DATA SELF-DESCRIPTION ADVICE)
 
 * (built-on 'imperative)
-(STRUCTURED OBJECT-ORIENTED CONCURRENT AGENT-ORIENTED)
+(STRUCTURED OBJECT-ORIENTED CONCURRENT AGENT-ORIENTED COOPERATIVE)
 
 * (remove-if-not (lambda (paradigm)
                    (member 'named-state (concepts-of paradigm)))
                  (mapcar #'first *paradigms*))
-(IMPERATIVE STRUCTURED OBJECT-ORIENTED CONCURRENT AGENT-ORIENTED)
+(IMPERATIVE STRUCTURED OBJECT-ORIENTED CONCURRENT COOPERATIVE AGENT-ORIENTED)
 ```
 
 `concepts-of` follows the chain back to the root, so an agent-oriented program, on this map, is built from closures, named state, independence and goals.  `built-on` follows it the other way, and finds every paradigm in the tour that rests on the imperative one.  The last question is Van Roy's favourite: which paradigms need named state?  Exactly the ones on the imperative branch.  The functional branch, with logic, constraints, probability and the rest, gets by without it, which is why those paradigms can be described so simply, and why mixing state into them needs care.
@@ -113,7 +115,7 @@ BUILT-ON
 The data is the interesting part.  Change one line, say to make the object-oriented frame build on the functional one, as some languages do, and every answer that depends on it changes with it.  That's a small taste of what Exercise 2.1.8 called a language for a domain: a description that the program can reason about, here a description of programs themselves.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-25-choosing/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-26-choosing/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-27-reader/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-28-reader/">Next &raquo;</a><li>
 </ul>

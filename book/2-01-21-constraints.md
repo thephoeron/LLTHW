@@ -6,7 +6,7 @@
   <li class="active">Constraint Programming</li>
 </ol>
 
-## Exercise 2.1.20
+## Exercise 2.1.21
 
 # Constraint Programming
 
@@ -85,7 +85,7 @@ With three colours, the search finds a painting where no two neighbouring rooms 
 The code that describes the problem, `*walls*` and `consistent-p`, says nothing about how to search, and `solve` says nothing about rooms or walls.  That separation is the constraint frame, and it's what lets real solvers be clever.  They can prune the choices for every room as soon as one is made, choose the most constrained room first, and handle thousands of variables.  Chapter 2.17 covers constraint programming in full: propagation, search strategies, constraints over numbers, and a small constraint language of your own.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-19-agents/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-20-agents/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-21-probabilistic/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-22-probabilistic/">Next &raquo;</a><li>
 </ul>

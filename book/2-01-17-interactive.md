@@ -6,7 +6,7 @@
   <li class="active">Interactive Programming</li>
 </ol>
 
-## Exercise 2.1.16
+## Exercise 2.1.17
 
 # Interactive Programming
 
@@ -94,7 +94,7 @@ PRICE-OF
 `*old-report*` shows the other side.  It captured the *function object* from `#'price-of` when it was made, during the winter, and keeps calling that object, so after the third redefinition, it still charges the winter price, while `*report*` has moved on.  Calling a function by its name is how you opt in to redefinition; holding on to the object is how you opt out.  Chapter 2.11 covers interactive programming in full: what you can and can't redefine in a running image, updating instances when their class changes, and keeping a long-running image healthy.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-15-concurrency/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-16-cooperative/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-17-reactive/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-18-reactive/">Next &raquo;</a><li>
 </ul>

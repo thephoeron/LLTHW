@@ -6,7 +6,7 @@
   <li class="active">Array Programming</li>
 </ol>
 
-## Exercise 2.1.22
+## Exercise 2.1.23
 
 # Array Programming
 
@@ -77,7 +77,7 @@ Multiplying the quantities by the prices is one call to `map`, and the total is 
 The difference between this and real array programming is what happens underneath.  Here, `map` still loops over the elements one at a time, and each intermediate vector is built in full.  An array language, or a library like Petalisp, sees the whole expression, fuses the operations, and runs them on many elements at once, on a vector unit or a GPU.  Chapter 2.19 covers vector Lisps, including April, an APL that compiles to Common Lisp, and Chapter 2.20 covers data-parallel Lisps, which spread array operations across many processors.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-21-probabilistic/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-22-probabilistic/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-23-reflection-aspects/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-24-reflection-aspects/">Next &raquo;</a><li>
 </ul>

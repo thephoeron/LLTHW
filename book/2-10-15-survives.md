@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">What Survives a Yield</li>
 </ol>
 
@@ -133,7 +133,7 @@ FUEL-USED
 
 The compiled coroutine runs on your thread, as part of the call to `resume`, so it sees whichever binding is in effect when it's resumed: `:solomon` the first time, and `:hideo` the second.  The threaded one runs on a thread of its own, which has never heard of your `let`, as in Exercise 2.9.8, and sees the global value both times.  Neither of these is wrong, but the same body gives you a different answer in each.
 
-A binding that the coroutine makes for itself is the other way around.  On a thread, it stays with the thread, and is still there after the `yield`, without anyone else seeing it.  In a compiled coroutine, it would be undone at the first `yield`, which is why the macro refuses it.
+A binding that the coroutine makes for itself is the other way around.  On a thread, it stays with the thread, and is still there after the `yield`, without anyone else seeing it.  In a compiled coroutine, it would be undone at the first `yield`, which is why Fermata refuses it.
 
 The drive is switched off once in both of its watches, when the coroutine finishes, or when you close it.  It would never be switched off if you forgot to do either, since a suspended thread doesn't unwind its stack.  In ordinary code, `unwind-protect` makes a promise that doesn't depend on anyone remembering anything, and inside of a coroutine, it can't.
 

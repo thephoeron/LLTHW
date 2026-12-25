@@ -11,7 +11,7 @@
 # Named Readtables
 
 
-The named-readtables library, in Quicklisp, gives readtables names, the way packages have names, and a way for a file to say which one it's written in.  `named-readtables:defreadtable` defines a readtable by merging existing ones and adding macro characters, and `named-readtables:in-readtable` at the top of a file sets `*readtable*` for the rest of that file only, as `in-package` does for packages.  Exercise 2.1.27 used it once; this exercise puts the `#[` syntax from the last exercise into a named readtable, and a file of its own.
+The named-readtables library, in Quicklisp, gives readtables names, the way packages have names, and a way for a file to say which one it's written in.  `named-readtables:defreadtable` defines a readtable by merging existing ones and adding macro characters, and `named-readtables:in-readtable` at the top of a file sets `*readtable*` for the rest of that file only, as `in-package` does for packages.  Exercise 2.1.28 used it once; this exercise puts the `#[` syntax from the last exercise into a named readtable, and a file of its own.
 
 Create `ranges.lisp`:
 

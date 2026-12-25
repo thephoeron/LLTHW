@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">Compiling Sequences</li>
 </ol>
 
@@ -10,16 +10,16 @@
 
 # Compiling Sequences
 
-The compiler is a function, `convert`, that takes a form and a continuation, and returns code that evaluates the form and passes its value to the continuation.  At macroexpansion time, a continuation is code too: either the name of a variable that holds a function, or a `lambda` form with one argument.  Most of the work is in putting the right `lambda` in the right place.
+Fermata's compiler is a function, `convert`, that takes a form and a continuation, and returns code that evaluates the form and passes its value to the continuation.  At macroexpansion time, a continuation is code too: either the name of a variable that holds a function, or a `lambda` form with one argument.  Most of the work is in putting the right `lambda` in the right place.
 
-There are three rules.  When a form has no `yield` in it, `convert` leaves it alone, and `continue-with` hands its value on.  When it does have one, `convert-form` takes it apart according to its operator, with one method for each operator that the language knows, specialized on the operator's symbol with `eql` as in Chapter 2.5, so that later exercises can add to the language without changing what's here.  Anything else is a function call, whose arguments `convert-arguments` evaluates one at a time, from left to right, giving each value a name before it goes on to the next.
+There are three rules.  When a form has no `yield` in it, `convert` leaves it alone, and `continue-with` hands its value on.  When it does have one, `convert-form` takes it apart according to its operator, with one method for each operator that Fermata knows, specialized on the operator's symbol with `eql` as in Chapter 2.5, so that later exercises can add to Fermata without changing what's here.  Anything else is a function call, whose arguments `convert-arguments` evaluates one at a time, from left to right, giving each value a name before it goes on to the next.
 
 There's a trap in `let`.  The continuation is the code that comes after the `let`, and if you wrote it inside of the new binding, it would see that binding too, and use the wrong variable whenever the two had the same name.  It's the variable capture of Exercise 1.11.18, made by your own compiler.  `share-continuation` avoids it, by giving the continuation a name of its own before any of the variables are bound, so that its code stays outside, where it belongs.
 
 Add to the end of `coroutines.lisp`:
 
 ```lisp
-;;; The compiler
+;;; Fermata, a language of coroutines
 
 (defvar *coroutine* nil
   "The name of the variable that holds the coroutine being compiled.")

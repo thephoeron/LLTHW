@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">Symmetric Coroutines</li>
 </ol>
 
@@ -131,7 +131,7 @@ The first pair is stopped by the check that you wrote in Exercise 2.10.4.  Joel 
 
 The second pair has the conversation that the first one couldn't.  When Joel transfers to Evelyn, he's suspended, like any coroutine that has yielded, so there's nothing to stop her from transferring back.  `dispatch` returns when Joel finishes, and Evelyn is left suspended, in the middle of her code, because nobody ever transferred to her again.
 
-Ana Lúcia de Moura and Roberto Ierusalimschy proved that symmetric and asymmetric coroutines can each express everything that the other can.  You have just seen half of that: `transfer` is an ordinary `yield`, along with a loop that knows what to do with it.  The last form is the other half.  The generator never yields to a caller, because it doesn't have one, but with `*caller*` to remember who asked, transferring to it is the same as resuming it, and transferring back is the same as yielding.  You can choose between the two by which of them makes your program easier to read.
+Ana Lúcia de Moura and Roberto Ierusalimschy proved that symmetric and asymmetric coroutines can each express everything that the other can.  You have just seen half of that: `transfer` needs nothing from Fermata but an ordinary `yield`, along with a loop that knows what to do with it.  The last form is the other half.  The generator never yields to a caller, because it doesn't have one, but with `*caller*` to remember who asked, transferring to it is the same as resuming it, and transferring back is the same as yielding.  You can choose between the two by which of them makes your program easier to read.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-10-18-waiting-parser/">&laquo; Previous</a></li>

@@ -1,4 +1,4 @@
-<div class="alert alert-warning">Marked for the author's review (2026-12-25): Chapter 2.10 has been written as one file per exercise, starting at <code>2-10-00-coroutines.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+<div class="alert alert-warning">Marked for the author's review (2026-12-25): Chapter 2.10 has been written as one file per exercise, starting at <code>2-10-00-cooperative.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
 
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>

@@ -6,7 +6,7 @@
   <li class="active">Combining Paradigms</li>
 </ol>
 
-## Exercise 2.1.24
+## Exercise 2.1.25
 
 # Combining Paradigms
 
@@ -119,7 +119,7 @@ The core decides everything: what the bill is, and which coins make up the chang
 The shell is the only place with a global variable and a `format`, and it's short enough to check by reading.  Anything that needs testing lives in the core.  The export list is the boundary: code outside `till` can only see `bill` and `change`, and both of them are safe to call from anywhere.  Paradigm-Oriented Programming in Common Lisp is mostly this, a frame for each part of a program, and a boundary between them that the language can see.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-23-reflection-aspects/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-24-reflection-aspects/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-25-choosing/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-26-choosing/">Next &raquo;</a><li>
 </ul>

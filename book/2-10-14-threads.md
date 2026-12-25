@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">Coroutines on Threads</li>
 </ol>
 
@@ -10,7 +10,7 @@
 
 # Coroutines on Threads
 
-A coroutine made by the `coroutine` macro is stackless: only code that the macro can see is able to yield, and a function that it calls can't.  To yield from anywhere, a coroutine needs a stack of its own, so that all of the calls in progress can stay where they are while it waits.  Common Lisp has one way to get another stack, and that's to start a thread.
+Fermata's coroutines are stackless: only code that its macro can see is able to yield, and a function that it calls can't.  To yield from anywhere, a coroutine needs a stack of its own, so that all of the calls in progress can stay where they are while it waits.  Common Lisp has one way to get another stack, and that's to start a thread.
 
 Two threads would normally run at the same time, and here only one of them ever will.  Control goes back and forth with a pair of *semaphores*.  A semaphore is a counter that you can signal, which adds one to it, or wait on, which waits until it's more than zero and then takes one away.  Unlike the condition variables of Exercise 2.9.7, it remembers a signal that comes before anyone is waiting for it, so there's no moment when one could be lost.  `resume` signals the coroutine's turn and waits for its answer, and `yield` signals the answer and waits for its next turn.
 
@@ -174,11 +174,11 @@ COROUTINE-THREADS
 (#<THREADED-COROUTINE DONE> 0)
 ```
 
-`mapc` calls `yield` for each deck, from the middle of its own code, which knows nothing about coroutines.  That's what being *stackful* gives you.  The macro had to refuse the same `mapc` in Exercise 2.10.9, because it would have had to rewrite `mapc` itself.
+`mapc` calls `yield` for each deck, from the middle of its own code, which knows nothing about coroutines.  That's what being *stackful* gives you.  Fermata had to refuse the same `mapc` in Exercise 2.10.9, because it would have had to rewrite `mapc` itself.
 
 Outside of a coroutine, there's nothing for `yield` to stop, and you get a `coroutine-error`.  The division by zero happened on the coroutine's thread, where it would have landed you in a debugger for a thread that you never asked for, so `run-on-thread` catches it, and `resume` signals it again on the thread that was waiting for the answer.
 
-The watch has an endless loop in it, and would never finish by itself.  A coroutine made by the macro is only a structure and some closures, and if you drop it, the garbage collector takes care of it.  A thread isn't garbage as long as it hasn't ended, even one that's waiting for a signal that will never come, so if you drop one of these coroutines before it's done, its thread stays, along with its stack.  `close-coroutine` wakes it up for one last time, and `wait-for-turn` leaves the coroutine's code with the `throw` of Exercise 2.3.10, which lets the thread come to its end.
+The watch has an endless loop in it, and would never finish by itself.  One of Fermata's coroutines is only a structure and some closures, and if you drop it, the garbage collector takes care of it.  A thread isn't garbage as long as it hasn't ended, even one that's waiting for a signal that will never come, so if you drop one of these coroutines before it's done, its thread stays, along with its stack.  `close-coroutine` wakes it up for one last time, and `wait-for-turn` leaves the coroutine's code with the `throw` of Exercise 2.3.10, which lets the thread come to its end.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-10-13-event-loop/">&laquo; Previous</a></li>

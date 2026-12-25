@@ -2,7 +2,7 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
   <li class="active">Delegation</li>
 </ol>
 
@@ -14,7 +14,7 @@ A coroutine often wants to hand its work to another coroutine for a while: yield
 
 `yield-from` is that loop.  It passes each value from the inner coroutine out, and each value that comes in from `resume` back down to it, and when the inner coroutine is done, its last value becomes the value of the `yield-from` form.  In the meantime, the outer coroutine might as well not be there.
 
-As it's only another form translated into ones that the language already has, it takes a single method, and its name in `must-convert-p`.  In `coroutines.lisp`, replace the function:
+As it's only another form translated into ones that Fermata already has, it takes a single method, and its name in `must-convert-p`.  In `coroutines.lisp`, replace the function:
 
 ```lisp
 (defun must-convert-p (form)

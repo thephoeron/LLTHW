@@ -96,5 +96,5 @@ Locks fix the problem by putting the threads back in order, one at a time, for t
 <ul class="pager">
   <li class="previous"><a href="/book/2-01-14-series/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-16-interactive/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-16-cooperative/">Next &raquo;</a><li>
 </ul>

@@ -2,15 +2,15 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-10-00-coroutines/">Coroutines</a></li>
-  <li class="active">A Language of Coroutines</li>
+  <li><a href="/book/2-10-00-cooperative/">Cooperative Programming</a></li>
+  <li class="active">Fermata: A Language of Coroutines</li>
 </ol>
 
 ## Exercise 2.10.5
 
-# A Language of Coroutines
+# Fermata: A Language of Coroutines
 
-You now know what the macro has to write.  As in Exercise 1.29.16, the next step is to decide on paper what you want to be able to write instead, and for coroutines, that's as close as possible to an ordinary function:
+You now know what the macro has to write.  As in Exercise 1.29.16, the next step is to decide on paper what you want to be able to write instead, and for coroutines, that's as close as possible to an ordinary function.  This is Fermata:
 
 * `(coroutine (first-value) ...)` returns a new coroutine, in the same way that `lambda` returns a function.  Its body is ordinary Common Lisp, and nothing in it runs until the coroutine is resumed for the first time.  The optional variable is bound to the value passed to that first `resume`.
 * `(yield value)` stops the coroutine with `value`, and can appear anywhere that a value can.  When the coroutine is resumed, the `yield` form's own value is whatever was passed to `resume`.
@@ -81,7 +81,7 @@ The `dolist` expands into a `block`, a `let`, and a `tagbody`, and you could tur
 
 As code that runs straight through, that's correct, and it's faster.  In a coroutine, every `yield` leaves the function that the cons belongs to, and the closure that carries on afterwards would still be using it.  The Standard says that the consequences are undefined when an object with dynamic extent is used after its extent is over, and in practice, the memory it was in may already hold something else.
 
-An implementation can expand its own macros into anything that has the right effect in ordinary code, and has no reason to keep your coroutines in mind when it does.  The macro for this chapter's language therefore only looks inside forms whose meaning the Standard gives, translates each of them itself, and refuses a `yield` anywhere else.
+An implementation can expand its own macros into anything that has the right effect in ordinary code, and has no reason to keep your coroutines in mind when it does.  Fermata therefore only looks inside forms whose meaning the Standard gives, translates each of them itself, and refuses a `yield` anywhere else.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-10-04-life/">&laquo; Previous</a></li>

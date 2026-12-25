@@ -6,7 +6,7 @@
   <li class="active">Reflective and Aspect-Oriented Programming</li>
 </ol>
 
-## Exercise 2.1.23
+## Exercise 2.1.24
 
 # Reflective and Aspect-Oriented Programming
 
@@ -92,7 +92,7 @@ WEAVE-LOG
 That's the whole idea of aspects, in miniature: behaviour added *around* existing code, from outside it.  `trace`, which you've used since Chapter 1.20, does the same thing for you.  Real aspect systems need more than this one wrapper: a way to say which functions an aspect applies to, a way to combine several aspects on one function, and an order to run them in.  CLOS has much of that built in, as `:before`, `:after` and `:around` methods on generic functions.  Chapter 2.21 covers the Metaobject Protocol, which reflection on objects is built on, Chapter 2.22 covers aspect-oriented programming, and Chapter 2.23 covers reflective programming in full.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-01-22-arrays/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-01-23-arrays/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-01-24-combining/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-01-25-combining/">Next &raquo;</a><li>
 </ul>
