@@ -12,22 +12,22 @@
 > "The difference between science and the fuzzy subjects is that science requires reasoning, while those other subjects merely require scholarship."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Introduction rewritten on 2026-12-25 for the current plan: the reader's own LispOS on the emulated CADR (Decisions 13, 14, 46 and 47), with Mezzano as a contrast in the Case Study. The old notes, on a case study of Mezzano and on needing an additional computer, are removed, since neither applies any longer. -->
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Introduction rewritten on 2026-12-25 for the current plan: the reader's own LispOS, with Mezzano as a contrast in the Case Study (Decision 47), and revised the same day for Decision 49: it runs on the reader's own 64-bit machine from Chapter 3.25, and is written in the Common Lisp that the reader's compiler accepts. The CADR and Lisp Machine Lisp are covered as history. Tested so far: the prototype of 3.25 has a clock and a screen, and nothing else in this chapter's Project is tested; the way to show the screen in a window on the host is still to be chosen. The old notes, on a case study of Mezzano and on needing an additional computer, are removed, since neither applies any longer. -->
 
 The elegance, power and expressiveness of Lisp often encourage students of the language to wish for a more complete, live-hackable environment than Emacs and SLIME can offer on their own.  They usually start with a window manager written in Lisp, such as StumpWM, or by replacing their command-line shell with the Lisp REPL, and quickly come to the conclusion that the whole operating system could be written in Lisp, too.  Well, it's not quite so easy as that... but it has been done before, and by some of the same people who shaped the language you've been learning in this book.
 
-In the 1970s, the Artificial Intelligence Lab at MIT built a computer to run Lisp, and then wrote its operating system in Lisp as well.  In principle, this meant that there was nothing on the machine you couldn't read, change and recompile while it was running, from the process scheduler to the editor---in practice, the microcode sat underneath it all, and changing the wrong function could still take the whole system down with it.  That machine is the CADR, which you already have running in an emulator from Chapter 3.25, so you won't need a spare computer for this chapter, and when you take your own system down, all it costs you is starting the emulator again.
+In the 1970s, the Artificial Intelligence Lab at MIT built a computer to run Lisp, and then wrote its operating system in Lisp as well.  In principle, this meant that there was nothing on the machine you couldn't read, change and recompile while it was running, from the process scheduler to the editor---in practice, the microcode sat underneath it all, and changing the wrong function could still take the whole system down with it.  You have an advantage over them: the machine underneath yours is a program too, the one that you wrote in Chapter 3.25, so there's no microcode you can't read, you won't need a spare computer for this chapter, and when you take your own system down, all it costs you is starting the machine again.
 
-In this chapter, we will review what an operating system has to do, and how the MIT Lisp Machine did it, before you write a simplified one of your own in Lisp Machine Lisp, the CADR's native language and a direct ancestor of Common Lisp.  You'll begin with the kernel, and work your way up through memory, processes, I/O and a file system, until you can draw your own characters on the CADR's screen and type at your own REPL, with a full terminal shell inside of it.  Windows, menus and the mouse all come later, in the next two chapters, which build their user interfaces on the shell that you finish here.
+In this chapter, we will review what an operating system has to do, and how the MIT Lisp Machine did it, before you write a simplified one of your own, in the Common Lisp that your own compiler understands.  You'll begin by giving your machine some devices to talk to, and then a kernel, and work your way up through memory, processes, I/O and a file system, until you can draw your own characters on the machine's screen and type at your own REPL, with a full terminal shell inside of it.  Windows, menus and the mouse all come later, in the next two chapters, which build their user interfaces on the shell that you finish here.
 
 <div class="alert alert-info">
-  <p><strong>Implementation:</strong> This chapter's Project is written in Lisp Machine Lisp and runs on the usim CADR emulator from Chapter 3.25, because it reconstructs the MIT Lisp Machine system.</p>
+  <p><strong>Implementation:</strong> This chapter's Project runs on the 64-bit Lisp Machine from Chapter 3.25, and is compiled by the compiler that you wrote there. The machine itself still runs in the Common Lisp you've been using.</p>
 </div>
 
 This chapter contains:
 
 * Case Study 3.26.1: The MIT Lisp Machine System
-* Project 3.26.2: A Simplified Lisp Machine System for the CADR
+* Project 3.26.2: A Lisp Operating System for Your 64-Bit Machine
 * Example Implementation 3.26.3
 
 ## Case Study 3.26.1
@@ -36,38 +36,48 @@ This chapter contains:
 
 * The problem: an operating system written in Lisp from the ground up
 * The MIT Lisp Machine system, recovered and maintained by the LM-3 project
-* Lisp Machine Lisp's place in the design of Common Lisp
+* The CADR underneath it, to run in usim (Chapter 3.25): a screen with a bit for every pixel, a mouse, a disk, and the network from Exercise 1.25.20
+* Lisp Machine Lisp, the language it's written in, and its place in the design of Common Lisp
+* What to keep from it, and what a machine of your own lets you do differently
 * Mezzano: a modern operating system in Common Lisp for x86-64, and how it differs from the reader's LispOS
 
 ## Project 3.26.2
 
-**A Simplified Lisp Machine System for the CADR**
+**A Lisp Operating System for Your 64-Bit Machine**
 
 ### Requirements
 
-* Written in Lisp Machine Lisp
-* Boots on the usim CADR emulator
-* Provides a kernel, processes, I/O and a file system
+* Written in the subset of Common Lisp that the compiler of Chapter 3.25 compiles, growing the compiler where the system needs more
+* Boots on the 64-bit Lisp Machine of Chapter 3.25, from a disk image
+* Provides a kernel, memory management with a garbage collector, processes, I/O and a file system
+* Reaches the devices only through a small, documented set of addresses and interrupts, so that Chapter 3.30 can replace the machine with hardware
 * Ends with a full terminal shell within a REPL, which Chapters 3.27 and 3.28 extend with full user interfaces
 
 ### Tools
 
-* Open source: usim and the LM-3 system sources, set up in Chapter 3.25
-* A host computer that runs usim
+* The machine and compiler from Chapter 3.25
+* A window on the host computer to show the machine's screen, and to collect its keyboard and mouse: SDL 2 through cl-sdl2 (open source) or CAPI (LispWorks), to be tested before drafting
+* For reading along: the LM-3 system sources
 
 ### Building It
 
 #### The Scope of Operating Systems
 
-#### The CADR's Memory, Interrupts and Devices
+#### Devices for Your Machine
 
-#### Lisp Machine Lisp
+* A screen, a keyboard, a mouse, a clock and a disk, all reached through memory addresses, and interrupts to say when one of them needs attention
+* Moving blocks of pixels: why the CADR had an operation for it, and why your machine wants one too
+* Changing the machine, and then the compiler, from Chapter 3.25, without breaking either
 
 #### The Kernel
 
 #### Memory Management
 
+* A garbage collector: finding everything that's still in use, starting from the stack and the symbols, on a machine whose words already say what they are
+
 #### Processes
+
+* The clock interrupts whatever's running, so no process can keep the machine to itself
 
 #### I/O
 
@@ -75,7 +85,7 @@ This chapter contains:
 
 #### A Character Terminal on a Bitmap Screen
 
-* The CADR's display is a bitmap, with every character drawn by software, so the terminal is part of the Project: a font, a grid of characters, a cursor that can be moved, scrolling, and the keyboard
+* The machine's screen is only pixels, as the CADR's was, with every character drawn by software, so the terminal is part of the Project: a font, a grid of characters, a cursor that can be moved, scrolling, and the keyboard
 
 #### The REPL
 

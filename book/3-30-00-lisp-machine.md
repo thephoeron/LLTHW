@@ -12,7 +12,7 @@
 > "Revolution is an art that I pursue rather than a goal I expect to achieve. Nor is this a source of dismay; a lost cause can be as spiritually satisfying as a victory."
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Revised on 2026-12-25 for Decision 49: the hardware is the reader's own 64-bit machine from Chapter 3.25, and no longer a CADR. Not tested: that the machine fits on an affordable FPGA board, and how fast it runs there. The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Note:** *the exercises in this chapter will require specialized hardware components to complete, and due to the prohibitive cost and lack of availability for some readers, it should be considered optional*.
 
@@ -25,13 +25,13 @@ But over the past decade, there has been a shift back towards specialized hardwa
 As we have already covered in previous chapters, it's common knowledge that Lisp can be defined in Lisp---so it stands to reason to also implement the architecture of a Lisp Machine in Lisp, that can be output to the synthesizable Verilog code that will be written to the FPGA or used to fabricate an ASIC.  And by implementing the core constructs of the language as the machine language of a Lisp Machine, you eliminate one of the most troublesome aspects of compiler design and optimization.
 
 <div class="alert alert-info">
-  <p><strong>Implementation:</strong> This chapter targets an FPGA CADR, and the usim emulator that you set up in Chapter 3.25. Hardware output is verified on the board named in the Tools section.</p>
+  <p><strong>Implementation:</strong> This chapter targets an FPGA board, with the 64-bit Lisp Machine from Chapter 3.25 as the model that the hardware is tested against. Hardware output is verified on the board named in the Tools section.</p>
 </div>
 
 This chapter contains:
 
 * Case Study 3.30.1: Hardware Built for Lisp
-* Project 3.30.2: An FPGA CADR That Boots Your LispOS
+* Project 3.30.2: Your 64-Bit Lisp Machine, in Hardware
 * Example Implementation 3.30.3
 
 ## Case Study 3.30.1
@@ -40,16 +40,18 @@ This chapter contains:
 
 * The problem: designing a processor around a language
 * The CADR, and the emulators usim (CADR) and LambdaDelta (LMI Lambda)
-* Existing FPGA work: a Verilog CADR and a VHDL model in progress
+* Existing FPGA work: a Verilog CADR and a VHDL model in progress, and what makes a CADR hard to rebuild
+* What a processor of your own can leave out, and what it can't
 
 ## Project 3.30.2
 
-**An FPGA CADR That Boots Your LispOS**
+**Your 64-Bit Lisp Machine, in Hardware**
 
 ### Requirements
 
-* Implements the CADR on an FPGA
-* Boots the LispOS from Chapter 3.26
+* Implements the 64-bit Lisp Machine of Chapter 3.25 on an FPGA, instruction for instruction
+* Gives the same results as the virtual machine, on the same tests
+* Boots the LispOS from Chapter 3.26, from the same disk image
 
 ### Tools
 
@@ -71,13 +73,17 @@ This chapter contains:
 
 #### A DSL for Verilog
 
-#### The CADR's Microcode and Memory Model
+#### The Machine's Instructions, in Hardware
+
+#### Memory, and the Devices of Chapter 3.26
+
+#### Testing the Hardware Against the Virtual Machine
 
 #### Booting the LispOS on the FPGA
 
 ### Alternate Path
 
-*Optional.* RISC-V as an alternate path: run the reader's operating system ideas on QEMU and an open RISC-V soft core instead of the CADR.
+*Optional.* RISC-V as an alternate path: run the reader's operating system ideas on QEMU and an open RISC-V soft core instead of a processor of their own.
 
 ## Example Implementation 3.30.3
 

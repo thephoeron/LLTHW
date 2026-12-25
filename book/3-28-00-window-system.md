@@ -15,7 +15,7 @@ This chapter will cover:
 
 * The window system of the MIT Lisp Machine, Genera's Dynamic Windows, and the Common Lisp Interface Manager (CLIM) that came after them
 * What changes when the characters of Chapter 3.27 become pixels: fonts, drawing, overlapping windows and the mouse
-* A Project in Lisp Machine Lisp, on the emulated CADR, that puts a full window system underneath the same programs
+* A Project on the 64-bit Lisp Machine of Chapter 3.25 that puts a full window system underneath the same programs
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-27-00-text-interface/">&laquo; Previous</a></li>

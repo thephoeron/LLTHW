@@ -15,7 +15,7 @@ This chapter will cover:
 
 * Zmacs, the editor of the Lisp Machines, and its place in the history of Lisp
 * Why Emacs, more than any other editor, became such an important part of a Lisp programmer's daily life
-* A Project in Lisp Machine Lisp: an editor that knows about Lisp, and runs on both of the LispOS's interfaces, the text interface of Chapter 3.27 and the window system of Chapter 3.28
+* A Project on the 64-bit Lisp Machine of Chapter 3.25: an editor that knows about Lisp, and runs on both of the LispOS's interfaces, the text interface of Chapter 3.27 and the window system of Chapter 3.28
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-28-00-window-system/">&laquo; Previous</a></li>
