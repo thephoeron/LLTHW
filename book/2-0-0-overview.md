@@ -38,7 +38,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 17. [Probabilistic Programming](/book/2-17-00-probabilistic/)
 18. [Vector Lisps](/book/2-18-00-vector-lisps/)
 19. [Data-Parallel Lisps](/book/2-19-00-data-parallel-lisps/)
-20. [Vector Databases](/book/2-20-0-vector-databases/)
+20. [Vector Databases](/book/2-20-00-vector-databases/)
 21. [The Metaobject Protocol](/book/2-21-0-mop/)
 22. [Aspect-Oriented Programming](/book/2-22-0-aspect-oriented/)
 23. [Reflective Programming](/book/2-23-0-reflective/)

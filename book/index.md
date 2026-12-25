@@ -294,7 +294,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-20-0-vector-databases/">Vector Databases</a>
+        <a href="2-20-00-vector-databases/">Vector Databases</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
