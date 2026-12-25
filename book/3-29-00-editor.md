@@ -18,6 +18,8 @@
 
 <!-- Tested on 2026-12-25: a prototype of Stages 1, 2 and 4 to 7, in portable Common Lisp. A buffer of linked lines agrees with a plain string after each of 20,000 random edits, marks included, and undoing all of them leaves it empty. Moving over a form ends at the same character as the reader does, on all 137 top-level forms of the prototypes' own source files. A command typed into the editor is compiled, and used, without restarting it. The same buffer is shown in the 3.27 interface and in the 3.28 one, in Teal, with its definitions as presentations. The tests catch mistakes that were put in on purpose, and SBCL 2.6.11 and Clozure CL 1.13 give the same results. Not tested: any of it on the 64-bit machine; Stages 3, 8 and 9; a real keyboard; large files, which this design makes slow in places; and Extra Credit Project 3.29.4.
 
+Extra Credit Project 3.29.4 was asked for by the Phoeron on 2026-12-25, in place of a connection to a Lisp outside of the LispOS. It's designed from the System 303 sources in sys/network/chaos: chsaux.lisp has the EVAL service, which is on unless it's switched off, and qfile.lisp the FILE service. Only the form of a packet inside of UDP has been tested, against the example in ozd's documentation; ozd itself was built, but not run. Everything else in it is untested. Stage 6 needs a person: the usual bridge to the global Chaosnet doesn't allow language models to read its source or its documentation, so nothing here comes from them, and the Phoeron checks that Stage himself, and asks the people who run the network whether they'd like to have the book's readers on it.
+
 Screenshots follow STYLE.md, Section 5, from Stage 3 on: the editor in the text interface first, and then in Teal.
 
 The Lisp Machine's editor is counted in the System 303 sources: 42,831 lines, and 524 commands, in sys/zwei. The history comes from encyclopedia articles and the Software Preservation Group's Emacs pages, and is checked against primary sources when drafting: Weinreb's thesis on EINE (1979), Greenberg's own account of Multics Emacs, and Stallman's paper on EMACS (1981). The survey is the Common Lisp Community Survey of 2024. -->
@@ -37,7 +39,7 @@ This chapter contains:
 * Case Study 3.29.1: Why Lisp Programmers Live in Emacs
 * Project 3.29.2: An Editor That Knows Lisp
 * Example Implementation 3.29.3
-* Extra Credit Project 3.29.4: Your Own SLIME
+* Extra Credit Project 3.29.4: A Lisp on the Chaosnet
 
 ## Case Study 3.29.1
 
@@ -142,13 +144,18 @@ This chapter contains:
 
 ## Extra Credit Project 3.29.4
 
-**Your Own SLIME**
+**A Lisp on the Chaosnet**
 
-* The goal: your editor, connected to a Common Lisp that runs outside of your LispOS, such as the one that runs your machine, so that you can use it for the work you do every day.
-* Stage 1, a protocol: how SLIME divides the work between the editor and *Swank*, the part that's loaded into the Lisp, and what the messages between them look like.  Swank is in the public domain, and is already written, so that you only need the other half.
-* Stage 2, a way out: a connection from inside of the LispOS to the host, as one more device from Chapter 3.26.
-* Stage 3, the commands that matter most: compiling a definition, evaluating a form, argument lists, completion, and a REPL.
-* Stage 4, errors: showing the other Lisp's debugger in one of your own windows, with its restarts as a menu.
+* The goal: your LispOS on the network that was made for Lisp Machines, with your editor as the way in.  You'll open files that are on another machine, and compile definitions into a Lisp that's running on another machine, as you do with SLIME today, and as people did at MIT over forty years ago.
+* Your editor already compiles into the Lisp that it runs in, since Stage 6.  What's new here is that the Lisp at the other end can be a second LispOS, running next to the first one, on the next desk, or a long way away.
+* **Tools:** **ozd** (AGPL 3), which stands in for the machine that kept the files for MIT's Lisp Machines, and passes packets between yours; and MIT's own description of the network, *Chaosnet* (AI Memo 628, 1981).
+* Stage 1, packets: a network device for your machine, whose packets travel inside of UDP on the host.  If you've done Exercise 1.25.20, you've already made one, but everything you need is here.
+* Stage 2, asking: `STATUS` and `TIME`, which fit a question in one packet and its answer in another, and setting your machine's clock from the network, as a Lisp Machine did whenever it was switched on.
+* Stage 3, connections: packets that are numbered, acknowledged, and sent again when they get lost, and a test network that loses some of them on purpose.
+* Stage 4, files: the `FILE` service, and opening, editing and saving a file on another machine, with the same keys as one of your own.
+* Stage 5, your own SLIME: `EVAL`, a service that the Lisp Machine really had, which reads a form, evaluates it, and prints a list of the values.  The definition under your cursor goes to the other machine, and its answer, or its error, comes back into your editor.
+  * On the Lisp Machine, it was switched on for everybody.  Yours starts switched off, and then only answers the machines that you've listed, because anybody who can reach it can do anything at all to your system.
+* Stage 6, the real thing: Chaosnet is still running, between old computers and simulated ones, looked after by people who do it for the love of it.  To join, you ask them for an address, and set up a bridge from your own network to theirs.  Read their pages first, introduce yourself, and leave `EVAL` switched off.
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-28-00-window-system/">&laquo; Previous</a></li>
