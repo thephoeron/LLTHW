@@ -12,7 +12,7 @@
 > "For modern man one of the most troubling aspects of eternity lies in getting used to the slippery quality of time."
 > <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Screenshots follow STYLE.md, Section 5 (decided on 2026-12-25): each stage of a game as it grows, 2D and 3D alike. The Project is only a 3D game so far. The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Revision Note:** *Chapter 2.28 already includes an FFI library for the Oculus Rift, so this chapter can focus on integration into a Lisp game engine.*
 

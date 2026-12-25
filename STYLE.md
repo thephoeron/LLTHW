@@ -221,6 +221,8 @@ flowchart LR
 - **Put every graph inside a `<picture>` tag**, as `<picture>![...](/static/img/...)</picture>` on a line of its own.  *(decided by the Phoeron)* Otherwise, GitHub turns the image into a link, which takes the reader out of the book to a page with nothing on it but the image.
 - **Label the lines in a graph directly**, and don't rely on colour alone to tell them apart.  Orange is for what the graph is about, blue for the steps that lead to it, and pale grey for the curve itself.
 - **Treat a graph like a block of source code.** *(decided by the Phoeron)* It's a panel with its own background, a thin border and monospaced labels, so that it looks equally good on a light page and on a dark one.
+- **Show a graphical program as it grows, in screenshots.** *(decided by the Phoeron)* Desktop applications (Chapter 3.4), 2D and 3D games (Chapter 3.9), and the LispOS from the moment that it draws its own characters (Chapters 3.26, 3.28 and 3.29) end each stage of their Project that changes the screen with a picture of it.
+- **A screenshot comes from the program itself,** running the code of its own stage, and is never drawn or touched up by hand.  It comes after the code that makes it (Section 4).  Name the file, link it, wrap it in a `<picture>` tag and describe it in the alternative text, just as for a graph, but save it as a PNG.  Where a program looks different on each platform, say which one the picture shows, and leave out anything that belongs to the author's own computer (Section 4).
 
 ## 6. Typography and Formatting
 
