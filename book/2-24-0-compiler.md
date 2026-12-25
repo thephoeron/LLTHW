@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 2.24 has been written as one file per exercise, starting at <code>2-24-00-compiler.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -12,7 +14,7 @@
 > "I will accept the rules that you feel necessary to your freedom. I am free, no matter what rules surround me. If I find them tolerable, I tolerate them; if I find them too obnoxious, I break them. I am free because I know that I alone am morally responsible for everything I do."
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the names taken from the book for the chapter's examples (Mike, Mannie, Wyoh, Prof, the catapult), alongside the existing epigraph. -->
+<!-- To be verified by the author (2026-12-24): the names taken from the book for the chapter's examples (Mike, Mannie, Wyoh, Prof, the catapult), alongside the existing epigraph; and, from memory, the CL-PPCRE benchmark against Perl in the introduction, and CMUCL's `purify` in Exercise 2.24.20. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the old exercise stubs, and revising the old introduction; the author's review of the revised introduction is requested.  The chapter's profiling, consing and garbage-collection tools are SBCL's, since the standard says nothing about them, and each exercise that uses one says so and names what LispWorks offers instead.  Exercises 2.24.1 to 2.24.18 are regular; 2.24.19 and 2.24.20 are Extra Credit, and build only on this chapter and on Exercise 1.23.11. -->
 

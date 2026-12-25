@@ -310,7 +310,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-24-0-compiler/">The Compiler</a>
+        <a href="2-24-00-compiler/">The Compiler</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

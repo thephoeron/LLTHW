@@ -42,7 +42,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 21. [The Metaobject Protocol](/book/2-21-00-mop/)
 22. [Aspect-Oriented Programming](/book/2-22-00-aspect-oriented/)
 23. [Reflective Programming](/book/2-23-00-reflective/)
-24. [The Compiler](/book/2-24-0-compiler/)
+24. [The Compiler](/book/2-24-00-compiler/)
 25. [Write a 2D Game](/book/2-25-0-2d-game/)
 26. [Write a Tree-Shaker](/book/2-26-0-tree-shaker/)
 27. [Foreign Libraries in Lisp](/book/2-27-0-foreign-libs/)
