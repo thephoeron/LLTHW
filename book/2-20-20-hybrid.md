@@ -107,5 +107,5 @@ The constant of 60 keeps a first place from counting for too much more than a se
 <ul class="pager">
   <li class="previous"><a href="/book/2-20-19-quantization/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-21-0-mop/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-21-00-mop/">Next &raquo;</a><li>
 </ul>

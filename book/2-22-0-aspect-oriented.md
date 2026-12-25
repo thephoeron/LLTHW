@@ -20,7 +20,7 @@ This chapter will cover:
 * Whether a maintained aspect-oriented library exists for Common Lisp, to be checked before outlining
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-21-0-mop/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-21-20-funcallable/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-23-0-reflective/">Next &raquo;</a><li>
 </ul>
