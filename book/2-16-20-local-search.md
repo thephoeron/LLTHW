@@ -126,5 +126,5 @@ Three queens on a three by three board have no solution, and min-conflicts can't
 <ul class="pager">
   <li class="previous"><a href="/book/2-16-19-global/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-17-0-probabilistic/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-17-00-probabilistic/">Next &raquo;</a><li>
 </ul>

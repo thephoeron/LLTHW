@@ -19,7 +19,7 @@ This chapter will cover:
 * Existing examples, such as RLisp, and Clojure's vector syntax, described in prose
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-17-0-probabilistic/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-17-20-learning/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-19-0-data-parallel-lisps/">Next &raquo;</a><li>
 </ul>

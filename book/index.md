@@ -282,7 +282,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-17-0-probabilistic/">Probabilistic Programming</a>
+        <a href="2-17-00-probabilistic/">Probabilistic Programming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
