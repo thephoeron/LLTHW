@@ -11,7 +11,7 @@
 # Code-Walking
 
 
-Compiled code refers to the functions it calls.  In SBCL, a call to a global function by name goes through an *fdefn*, a small object holding the name's current definition, and the code object for the calling function keeps a list of the fdefns, functions and other constants it uses.  `sb-introspect:find-function-callees`, from the contrib module `sb-introspect`, returns the functions a function's code refers to that way, which is enough to walk an application's code: start from its *roots*, the functions it starts in, and follow every callee, and every callee's callees, until there's nothing new.  It's a breadth-first search, as in Chapter 2.13, over a graph whose edges are calls.
+Compiled code refers to the functions it calls.  In SBCL, a call to a global function by name goes through an *fdefn*, a small object holding the name's current definition, and the code object for the calling function keeps a list of the fdefns, functions and other constants it uses.  `sb-introspect:find-function-callees`, from the contrib module `sb-introspect`, returns the functions a function's code refers to that way, which is enough to walk an application's code: start from its *roots*, the functions it starts in, and follow every callee, and every callee's callees, until there's nothing new.  It's a search of a graph whose edges are calls, which has to visit each function once, in whatever order; this one takes them from a list used as a stack, so it goes depth first.
 
 `reachable-functions` does the walk, keeping every function it's seen in a hash table, which is both the answer and the record that stops it going round a cycle.
 
