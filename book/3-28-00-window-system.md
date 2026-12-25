@@ -16,7 +16,7 @@
 
 <!-- Epigraph to complete and verify against the story: Quintus Teal, on what a house is; the sentence goes on, and this shortened version only stands in for it until the Phoeron supplies the full text from his own copy. It's the first epigraph from this story. Code examples take their names from it (STYLE.md, Section 4), confirmed when the chapter is drafted. -->
 
-<!-- Tested on 2026-12-25: a prototype of Stages 1, 3 and 6, in Common Lisp, draws three overlapping windows on a screen of 1024 by 768 pixels. The types, contexts, translators and commands of the 3.27 prototype are loaded without changes; only the drawing and one function, from a place on the screen to a record, are new. After each of 400 random moves, the screen is the same, pixel for pixel, as painting everything again, in SBCL 2.6.11 and Clozure CL 1.13; with the repair of uncovered areas left out, all 400 differ. Moving one window copies 72,600 pixels and paints 58,140, against 786,432 for the whole screen. Not tested: any of it on the 64-bit machine; Stages 2, 4, 5, and 7 to 9; and Extra Credit Project 3.28.4. The font was the public domain Fixed font from X11, from Ubuntu's console-setup package, whose licence is checked before anything is printed from it.
+<!-- Tested on 2026-12-25: a prototype of Stages 1, 3 and 6, in Common Lisp, draws three overlapping windows on a screen of 1024 by 768 pixels. The types, contexts, translators and commands of the 3.27 prototype are loaded without changes; only the drawing and one function, from a place on the screen to a record, are new. After each of 400 random moves, the screen is the same, pixel for pixel, as painting everything again, in SBCL 2.6.11 and Clozure CL 1.13; with the repair of uncovered areas left out, all 400 differ. Moving one window copies 72,600 pixels and paints 58,140, against 786,432 for the whole screen. Not tested: any of it on the 64-bit machine; Stages 2, 4, 5, and 7 to 9; and Extra Credit Project 3.28.4. The style, Teal, was chosen by the Phoeron from four sketches the same day: its window drawing is 19 lines, it also works with one bit to a pixel, and windows with tabs, which are two rectangles each, match a full repaint after 300 random moves. It's named after Quintus Teal, and its colours are ink 1E1C28, paper FCFCFF, desk 8A86A0, accent 5E4882 and face CECADA. What it borrows from BeOS, OS/2 and Genera is from general knowledge, to be checked against their manuals when drafting. The font was the public domain Fixed font from X11, from Ubuntu's console-setup package, whose licence is checked before anything is printed from it.
 
 The Lisp Machine's window system is described from its manual (tumbleweed.nu/r/lm-3/uv/wind1.1.html), and counted in the System 303 sources: 43,350 lines and 249 flavors in sys/window. The dates for X11 come from news coverage, and are checked against GNOME's and KDE's own announcements when drafting. -->
 
@@ -116,6 +116,7 @@ This chapter contains:
 * Putting pixels under the interface of Chapter 3.27: new drawing, one new function that finds the text under the mouse, and nothing else
 * The shell, the file manager and the process viewer, side by side
 * Pop-up menus, which borrow the screen for a moment and give it back
+* A look of its own, called *Teal*, made of nothing but filled rectangles and text: titles as tabs, an idea from BeOS; several pages to a window, from the notebooks of OS/2; and from Genera, thin lines, boxes around whatever you can point to, and a line at the bottom that says what the mouse would do.  It's one function and one list of colours, so it's also the easiest part of the system to replace with a look of your own.
 
 #### Stage 7: Who's Drawing, and Who's Listening
 
@@ -132,7 +133,8 @@ This chapter contains:
 #### Stage 9: A Desktop of Your Own
 
 * Lines, curves and pictures, which can be presentations just as well as text can
-* A system menu, a line along the bottom of the screen that says what the machine is doing, and what the mouse would do if you clicked it
+* A system menu, and more for the line at the bottom of the screen to say: what the machine is doing, and for whom
+* Tabs that slide along the top of their window, so that a title can always be moved out from behind something else
 * A program that couldn't have been written in characters: a font editor, for the font you're reading
 * What Chapter 3.29 builds on: a window with a history, a selection, and commands with keys of their own
 
