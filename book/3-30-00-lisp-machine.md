@@ -12,7 +12,7 @@
 > "Revolution is an art that I pursue rather than a goal I expect to achieve. Nor is this a source of dismay; a lost cause can be as spiritually satisfying as a victory."
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Revised on 2026-12-25 for Decision 49: the hardware is the reader's own 64-bit machine from Chapter 3.25, and no longer a CADR. Surveyed on 2026-12-25 from their repositories, and not run: both Verilisps and muir-fpga. Not tested: that the machine fits on an affordable FPGA board, and how fast it runs there. The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Revised on 2026-12-25 for Decision 49: the hardware is the reader's own 64-bit machine from Chapter 3.25, and no longer a CADR. Surveyed on 2026-12-25 from their repositories, and not run: both Verilisps and muir-fpga. Size test on 2026-12-25, with Yosys 0.33 and nextpnr 0.6: a first version of the 3.25 machine in Verilog-2005 takes about 2,500 lookup tables, carry logic included, which is 3% of an ECP5-85F and 6% of an ECP5-45F. In simulation it gives the same results and instruction counts as the virtual machine, and runs the self-compiling compiler. With on-chip memories and a 1024 by 768 screen of one bit to a pixel, it places and routes on both chips and meets 50 MHz, at about seven cycles an instruction. If each memory access waits twelve more cycles, as slow external memory might, that becomes about forty, so the Project needs a cache for the top of the stack, and an operation that moves blocks of pixels. Not tested: a real board, a controller for external memory, and HDMI output. The board is not chosen yet. The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
 
 **Note:** *the exercises in this chapter will require specialized hardware components to complete, and due to the prohibitive cost and lack of availability for some readers, it should be considered optional*.
 
@@ -77,7 +77,13 @@ This chapter contains:
 
 #### The Machine's Instructions, in Hardware
 
+* A first version that does one small step in each clock cycle, and is easy to check against the virtual machine
+* Where the time goes: almost every instruction waits for the stack, so the top of the stack belongs on the chip
+
 #### Memory, and the Devices of Chapter 3.26
+
+* A controller for the memory on the board, and a cache in front of it
+* The screen, and an operation that moves blocks of pixels, since drawing them one instruction at a time is too slow in hardware of this size
 
 #### Testing the Hardware Against the Virtual Machine
 
