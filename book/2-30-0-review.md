@@ -2,35 +2,197 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li class="active">Detailed Review of Common Lisp</li>
+  <li class="active">Term Project: Part Two in Review</li>
 </ol>
 
-## Chapter 2.30
+## Chapter 2.30 --- Term Project
 
-# Detailed Review of Common Lisp
+# Part Two in Review
 
 > "The best things in life are beyond money; their price is agony and sweat and devotion... and the price demanded for the most precious of all things in life is life itself---ultimate cost for perfect value."
 > <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
 
-Brutal though it may have been, you have reached the end of Part Two.  There is just one final challenge before you move on to the industry-themed practical challenges of Part Three---and that's to make your peace with the Common Lisp HyperSpec, and even learn to love it. The HyperSpec is, of course, the de-facto official specification of the Common Lisp language freely available to the public, its text at least partly extracted from the original standards document, ANSI X3.226 (which is now available in a revised version as <a href="http://webstore.ansi.org/RecordDetail.aspx?sku=ANSI%20INCITS%20226-1994%20(R2004)" target="_blank">ANSI INCITS 226-1994 (R2004)</a>). If you'd prefer to use the official ANSI standard as your choice of reference over the HyperSpec, I don't think anyone in the Lisp community would fault you.
+<!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged, and the names the project takes from Starship Troopers: the Rodger Young, Lieutenant Rasczak, Sergeant Jelal, Ace, Carmen, Shujumi, Johnnie Rico and Dizzy Flores, with the ranks and skills the project gives them, which are the project's own. -->
 
-Lisp as a language gets a lot of flak from outsiders and newcomers to the language, simply because the HyperSpec looks like it hasn't been updated since 1994.  As it so happens, it was created in 1996, so design-wise it looked old and out of date even then---and the current version is actually much improved over the original release, which had a silver background, and a harsh aqua banner with a slogan reading, "the very definition of class."  But given that the HyperSpec is best viewed within Emacs beside your code in a text-based browser, so you can get right at the documentation text without any interference, it doesn't much matter what the HyperSpec looks like.  What matters is that, aside from the ANSI Standard itself, it is the most complete reference manual to the language available.  And it's free.
+<!-- Outlined by Claude (2026-12-24), replacing the old HyperSpec review with a Term Project in Chapter 1.30's style, as the Writing Plan's note on this chapter (Decision 33) asks, and revising the old introduction; the author's review of the revised introduction is requested.  The old introduction's account of the HyperSpec becomes the project's last regular exercise, Making Peace with the HyperSpec, which keeps its challenge to read the HyperSpec through.  Left out of the revision: the HyperSpec's original design (a silver background, an aqua banner and its slogan), which couldn't be checked.  The old title, Detailed Review of Common Lisp, and the contents page's Detailed Syntax Review, become Part Two in Review.  The project uses only Part Two's regular chapters and its Midterm Project, as STYLE.md's rules for a Term Project say; it adopts the Datalog engine of Chapter 2.13, the probabilistic programming library of Chapter 2.17 and the cells of Chapter 2.11, from the files you wrote there.  Exercises 2.30.1 to 2.30.22 are regular; 2.30.23 and 2.30.24 are Extra Credit, and build only on this chapter. -->
 
-What the HyperSpec is not, however, is a tutorial or implementation guide---*this* book, Learn Lisp the Hard Way, has been your tutorial; the last tutorial you need to start your career as a professional Lisp Hacker is how to use the CLHS, and appreciate the magnitude and detail of that document.  So that's what we'll cover here:
+Brutal though it may have been, you have reached the end of Part Two.  There is just one final challenge before you move on to the industry-themed practical challenges of Part Three, and it's the same challenge that ended Part One: a Term Project, which brings the whole Part together in one program.  Part Two has been a tour of paradigms---imperative, structured, pure functional, object-oriented, logic, constraint, probabilistic, reactive, agent-oriented, aspect-oriented and reflective programming, with concurrency, persistence and the metaobject protocol along the way---and Common Lisp's great strength is that you don't have to choose between them.  A real program uses whichever one suits each of its parts, and this one will use a dozen.
 
-* The organization and structure of the CLHS
-* Navigating the Chapters, Master Index, and Glossary
-* Understanding formal definitions of Common Lisp symbols
-* Searching the CLHS on the Web
-* Accessing the CLHS with Emacs+SLIME
+The project is a *watch bill* for a starship: the table that says who stands which watch, at which station, all day.  Mine is for the *Rodger Young*, and the troopers of Rasczak's Roughnecks, from this chapter's epigraph; yours can be any schedule of people, duties, rules and limits you like.  Like Chapter 1.30, it's built in three *Challenges*, each a stage of the project whose guidance tapers to a *capstone* that leaves the design and the code to you:
 
-The final challenge before you move on to Part Three is this:
+* **Challenge One: Modelling the Ship.**  A pure functional core, classes and types for the crew, a metaclass that keeps a log of every change, and persistence.
+* **Challenge Two: Reasoning About Duty.**  Rules in Datalog, schedules by constraint programming, the odds of a repair, and series of watches without end.
+* **Challenge Three: The Ship Underway.**  Crew members as agents in threads, a reactive status board, aspects, changes to a running program, and a language of standing orders, checked at macroexpansion time.
 
-* Read through all chapters of the CLHS three times, carefully, making notes for yourself as you go
-* Study and memorize all symbols in the Common Lisp language, noting their class and type, and other interesting features about them
-* Review the formal definitions of all symbols until, from memory, you can write down on paper the semantics of every symbol
+And then the last challenge of all, from the original version of this chapter: to make your peace with the Common Lisp HyperSpec, and even learn to love it.  *This* book has been your tutorial; the HyperSpec is the reference you'll use for the rest of your career as a Lisp Hacker, and the project's last regular exercise turns it on your own program.
 
-Only once you've fully internalized the Common Lisp HyperSpec, can you proudly boast that you're a Lisp Hacker; and then you can move on to Part Three.  Good luck, and see you there!
+This chapter will cover:
+
+* Term Projects and Challenges, in Part Two
+* Setting up a project from the start as Chapter 2.29 taught
+* Pure functional data with FSet, CLOS classes, extended types, and a metaclass of your own
+* Persistence with cl-store
+* Logic programming with your Datalog engine from Chapter 2.13
+* Constraint programming with Screamer
+* Probabilistic estimates with your library from Chapter 2.17
+* Series, unbounded
+* Agents in threads, reactive cells, and aspects
+* Interactive changes to a running program, and making it fast
+* A language of standing orders, checked at macroexpansion time
+* Packaging, tests, and a release
+* Making your peace with the HyperSpec
+
+## Exercise 2.30.1
+
+**Term Projects in Part Two**
+
+Your project, and how this Term Project works.
+
+## Exercise 2.30.2
+
+**Setting Up the Project**
+
+A system in `~/common-lisp/`, and your earlier chapters' engines, adopted.
+
+### Challenge One: Modelling the Ship
+
+## Exercise 2.30.3
+
+**Types for the Crew**
+
+Ranks and qualifications as types.
+
+## Exercise 2.30.4
+
+**The Crew as Objects**
+
+A CLOS class, and the crew mustered.
+
+## Exercise 2.30.5
+
+**Slots That Keep a Log**
+
+A metaclass that records every change.
+
+## Exercise 2.30.6
+
+**A Pure Watch Bill**
+
+Watch bills as immutable maps, with FSet.
+
+## Exercise 2.30.7
+
+**Saving the Ship**
+
+The crew and a watch bill, stored and restored.
+
+## Exercise 2.30.8
+
+**Capstone: The Roster**
+
+Who is qualified for each station.
+
+### Challenge Two: Reasoning About Duty
+
+## Exercise 2.30.9
+
+**Rules in Datalog**
+
+Who can stand which station, as logic.
+
+## Exercise 2.30.10
+
+**One Watch by Constraints**
+
+Manning every station at once, with Screamer.
+
+## Exercise 2.30.11
+
+**The Odds of a Repair**
+
+Estimates from your probabilistic programming library.
+
+## Exercise 2.30.12
+
+**Watches Without End**
+
+An unbounded series of watches.
+
+## Exercise 2.30.13
+
+**Capstone: A Day's Watch Bill**
+
+Every watch of a day, with rest and fatigue.
+
+### Challenge Three: The Ship Underway
+
+## Exercise 2.30.14
+
+**The Crew as Agents**
+
+Standing watch in threads.
+
+## Exercise 2.30.15
+
+**A Live Status Board**
+
+Reactive cells for the bridge.
+
+## Exercise 2.30.16
+
+**Orders as Aspects**
+
+Logging and checking every relief, without touching it.
+
+## Exercise 2.30.17
+
+**Changing a Running Ship**
+
+Redefining code while threads run it.
+
+## Exercise 2.30.18
+
+**Making It Fast**
+
+Measuring, then caching.
+
+## Exercise 2.30.19
+
+**Capstone: Standing Orders**
+
+A language for the ship's rules, checked at macroexpansion time.
+
+### Finishing the Project
+
+## Exercise 2.30.20
+
+**Packaging the Watch Bill**
+
+Tests, a test script, and release checks.
+
+## Exercise 2.30.21
+
+**Making Peace with the HyperSpec**
+
+Your program's Common Lisp, by the HyperSpec's own index.
+
+## Exercise 2.30.22
+
+**Running from a Fresh Image**
+
+The whole project, from nothing.
+
+## Extra Credit Exercise 2.30.23
+
+**A Thousand Days**
+
+Simulating many days at once, in parallel.
+
+## Extra Credit Exercise 2.30.24
+
+**Searching the Log**
+
+Finding orders like a given one, with vectors.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-29-18-distributions/">&laquo; Previous</a></li>

@@ -337,7 +337,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-30-0-review/">Detailed Syntax Review</a>
+        <a href="2-30-0-review/">Term Project: Part Two in Review</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>
