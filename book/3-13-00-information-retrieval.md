@@ -133,7 +133,7 @@ This chapter contains:
 * Combining link-based scores with BM25, and measuring whether it helps on your site
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-12-20-hybrid/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-12-00-vector-databases/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/3-14-00-scientific-computing/">Next &raquo;</a><li>
 </ul>

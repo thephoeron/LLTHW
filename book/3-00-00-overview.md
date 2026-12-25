@@ -28,7 +28,7 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 9. [Game Development](/book/3-09-00-gaming/)
 10. [Audio and Music](/book/3-10-00-audio/)
 11. [Data Analysis and Statistics](/book/3-11-00-data/)
-12. [Vector Databases](/book/3-12-00-vector-databases/)
+12. [Vector Databases: More Like This One](/book/3-12-00-vector-databases/)
 13. [Information Retrieval: Building a Search Engine](/book/3-13-00-information-retrieval/)
 14. [Scientific and Numerical Computing](/book/3-14-00-scientific-computing/)
 15. [Quantum Computing](/book/3-15-00-quantum-computing/)

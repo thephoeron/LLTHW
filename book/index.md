@@ -391,7 +391,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-12-00-vector-databases/">Vector Databases</a>
+        <a href="3-12-00-vector-databases/">Vector Databases: More Like This One</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
