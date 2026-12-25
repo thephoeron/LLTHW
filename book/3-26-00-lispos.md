@@ -50,7 +50,8 @@ This chapter contains:
 
 * Written in Lisp Machine Lisp
 * Boots on the usim CADR emulator
-* Provides a kernel, a shell, I/O and a file system
+* Provides a kernel, processes, I/O and a file system
+* Ends with a full terminal shell within a REPL, which Chapters 3.27 and 3.28 extend with full user interfaces
 
 ### Tools
 
@@ -67,17 +68,31 @@ This chapter contains:
 
 #### The Kernel
 
-#### The Shell
+#### Memory Management
+
+#### Processes
 
 #### I/O
 
 #### File Systems
 
-#### Memory Management
+#### A Character Terminal on a Bitmap Screen
 
-#### Processes
+* The CADR's display is a bitmap, with every character drawn by software, so the terminal is part of the Project: a font, a grid of characters, a cursor that can be moved, scrolling, and the keyboard
 
-#### Window Managers and Graphical User Interfaces
+#### The REPL
+
+* A read-eval-print loop on the terminal, with line editing, a history, and errors that leave you in a debugger, not at a dead screen
+
+#### A Full Shell Within the REPL
+
+* Commands are Lisp functions, and what they return are Lisp objects, so the REPL composes them without pipes or parsing text
+* Working with files and directories, starting and stopping processes, running and loading programs, and asking the system about itself
+* Completion and help, for commands and Lisp functions alike
+
+#### What the Next Two Chapters Build On
+
+* The shell only talks to the terminal through a small, documented protocol, so that Chapter 3.27 can put a text interface on it, and Chapter 3.28 a window system underneath, without rewriting the shell
 
 ### Example Implementation
 

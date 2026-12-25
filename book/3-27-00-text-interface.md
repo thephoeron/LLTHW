@@ -15,7 +15,7 @@ This chapter will cover:
 
 * What a text-based interface needs, and how modern ones are built, in Common Lisp and elsewhere
 * *Presentations*, from Genera: output that remembers the object it stands for, and its type
-* A Project in Lisp Machine Lisp, on the emulated CADR, that gives the LispOS of Chapter 3.26 windows, menus and presentations, on a grid of characters
+* A Project in Lisp Machine Lisp, on the emulated CADR, that extends the terminal shell of Chapter 3.26 with windows, menus and presentations, on the same grid of characters
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-26-00-lispos/">&laquo; Previous</a></li>
