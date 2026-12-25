@@ -12,9 +12,9 @@
 > "Whatever the answers are, here's one monkey that's going to keep on climbing, and looking around him to see what he can see, as long as the tree holds out."
 > <footer>Robert A. Heinlein, <em>Methuselah's Children</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged. -->
+<!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged.  Also to be checked (2026-12-25): the names of the New Frontiers, Captain King, Lazarus, Mary, Zaccur and Eleanor in Exercise 2.26.15, taken from memory. -->
 
-<!-- Outlined by Claude (2026-12-24), replacing the old exercise stubs, and revising the old introduction; the author's review of the revised introduction is requested.  Corrected: the old introduction gave sizes (over 80 MB for an SBCL executable, under 1 MB for a commercial one) that couldn't be checked here; SBCL 2.6.11's own core is about 35 MB, and the commercial figure is left out.  The tree-shaker works on the libraries an application loads, not on SBCL itself, whose internals aren't safe to prune from outside.  This chapter is Extra Credit, and builds on Chapter 1.23, which is also Extra Credit.  Exercises 2.26.1 to 2.26.12 are regular within it; 2.26.13 and 2.26.14 are Extra Credit, and build only on this chapter. -->
+<!-- Outlined by Claude (2026-12-24), replacing the old exercise stubs, and revising the old introduction; the author's review of the revised introduction is requested.  Corrected: the old introduction gave sizes (over 80 MB for an SBCL executable, under 1 MB for a commercial one) that couldn't be checked here; SBCL 2.6.11's own core is about 35 MB, and the commercial figure is left out.  The tree-shaker works on the libraries an application loads, not on SBCL itself, whose internals aren't safe to prune from outside.  This chapter is Extra Credit, and builds on Chapter 1.23, which is also Extra Credit.  Exercises 2.26.1 to 2.26.12 are regular within it; 2.26.13 to 2.26.16 are Extra Credit, and build only on this chapter; the last two were added on 2026-12-25, and 2.26.16 uses internals of SBCL 2.6.11. -->
 
 You've probably noticed in Chapter 1.23, when you built executables of your Lisp programs to distribute or share, that their size on your file system was somewhat larger than you expected---tens of megabytes even for a simple command-line application, and more with every library it loaded.  If you were to deliver this same Lisp application with a commercial implementation of ANSI Common Lisp, however, such as LispWorks with its `deliver` function, you would usually get a much smaller application.  What gives, right?  That's a pretty big discrepancy!
 
@@ -46,6 +46,8 @@ This chapter contains:
 * [Packaging the Tree-Shaker](/book/2-26-12-packaging/)
 * Extra Credit: [Shaking a Bigger Program](/book/2-26-13-engine/)
 * Extra Credit: [What Commercial Lisps Do](/book/2-26-14-commercial/)
+* Extra Credit: [Letting the Collector Decide](/book/2-26-15-collector/)
+* Extra Credit: [What SBCL Remembers](/book/2-26-16-remembers/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-25-20-screenshots/">&laquo; Previous</a></li>

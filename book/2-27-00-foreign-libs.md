@@ -42,7 +42,7 @@ This chapter contains:
 * Extra Credit: [Bindings Elsewhere](/book/2-27-18-elsewhere/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-26-14-commercial/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-26-16-remembers/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-27-01-foreign-code/">Next &raquo;</a><li>
 </ul>

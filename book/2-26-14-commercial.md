@@ -13,7 +13,7 @@
 
 LispWorks' `deliver`, from Chapter 1.23's last exercise, is the best-known tree-shaker for Common Lisp, and it works on the whole image, LispWorks itself included, which this chapter's shaker doesn't dare.  It takes a *delivery level*, an integer from 0 to 5: level 0 removes little and is the safest, and each level above it removes more, at more risk of removing something the application needs, so LispWorks' own advice is to start at 0 and raise the level once delivery works.  The tree-shaker proper only runs from level 2 upward, unless you ask for it with the keyword `:shake-shake-shake`.
 
-What makes it interesting is that it doesn't walk any code.  Delivery records the links that keep things in an image by default, from packages to their symbols, and from the object system to its classes and methods, and then breaks them all, and collects the garbage.  Whatever the application really uses is still held by the application itself, so it survives, and Delivery puts back the links to the survivors.  The garbage collector has already had to solve the problem of what can be reached from what, so LispWorks lets it answer the question that this chapter answers with `reachable-functions`.  It follows data as easily as code: a function whose name is only found in a quoted list would be missed by our walk, but not by the collector, which keeps the list, and the symbol in it, and the function that the symbol names.
+What makes it interesting is that it doesn't walk any code.  Delivery records the links that keep things in an image by default, from packages to their symbols, and from the object system to its classes and methods, and then breaks them all, and collects the garbage.  Whatever the application really uses is still held by the application itself, so it survives, and Delivery puts back the links to the survivors.  The garbage collector has already had to solve the problem of what can be reached from what, so LispWorks lets it answer the question that this chapter answers with `reachable-functions`.  It follows data as easily as code: a function whose name is only found in a quoted list would be missed by our walk, but not by the collector, which keeps the list, and the symbol in it, and the function that the symbol names.  The next exercise tries it out in SBCL.
 
 Like this chapter's shaker, it can't see a function whose name is put together at run time, and it has keyword arguments to say what to keep, which its *Delivery User Guide* lists in full, along with a chapter on troubleshooting the problems shaking causes.
 
@@ -75,5 +75,5 @@ If you have LispWorks, try delivering tally at level 0 and at level 5, and compa
 <ul class="pager">
   <li class="previous"><a href="/book/2-26-13-engine/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-27-00-foreign-libs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-26-15-collector/">Next &raquo;</a><li>
 </ul>
