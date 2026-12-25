@@ -71,5 +71,5 @@ If you have LispWorks, try delivering tally at level 0 and at level 5, and compa
 <ul class="pager">
   <li class="previous"><a href="/book/2-26-13-engine/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-27-0-foreign-libs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-27-00-foreign-libs/">Next &raquo;</a><li>
 </ul>

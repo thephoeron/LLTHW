@@ -324,7 +324,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-27-0-foreign-libs/">Foreign Libraries in Lisp</a>
+        <a href="2-27-00-foreign-libs/">Foreign Libraries in Lisp</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
