@@ -326,6 +326,18 @@ Be especially strict with yourself about one kind of macro, and that's the custo
 
 When there's no new kind of object, you don't need a new definer.  One that only bundles up the options you always give to `defclass`, or that wraps some boilerplate around a `defun`, will save you some typing, but everybody else has to find out what it does before they can read your code, and their tools may not even recognize it as a definition.  Use the definer that the standard already gives you, and put whatever was being repeated into a function.
 
+`deftype` has a narrower purpose than its name suggests, and you should only use it to name a combination of types that already exist, such as the integers from 1 to 6, or a string or a symbol.  Exercise 2.6.4 covers it in full.  When you want a new kind of object, define a class or a structure.
+
+## Kinds of Macros
+
+Common Lisp has several kinds of macro, and each of them has its own way of going wrong, so they have a few rules of their own.  You won't meet most of them until Chapter 2.7, which shows you the reasons behind these rules; until then, all you need to know is that they're here.
+
+* **Ordinary macros**, defined with `defmacro`, shouldn't depend on side effects while they're being expanded, because the standard doesn't say when a macro is expanded, or how many times (Exercise 2.7.2).  They also shouldn't depend on what a backquoted form looks like inside, before it's evaluated, because every implementation can read backquote in its own way (Exercise 2.7.20).
+* **Local macros**, defined with `macrolet`, can be used as freely as you like.  They're defined right next to the code that uses them, and nobody else ever has to know about them (Exercise 2.7.6).
+* **Symbol macros** look exactly like variables, so they should behave like them.  Use them as another name for a place, and never to disguise something slow, or something with side effects (Exercise 2.7.7).
+* **Compiler macros** are for optimization, and nothing else.  No implementation has to use them, and none is allowed to where the function is declared `notinline`, so the code that one returns has to mean exactly the same thing as the call that it replaces (Exercise 2.7.9).
+* **Reader macros** change the syntax of Lisp itself, so have a good reason for each one, and write it down.  Never change the standard readtable, which has undefined consequences; make a copy of it, and change that instead.  Then choose a character to follow `#`, if you can, in preference to taking over a whole character for yourself (Exercises 2.7.11 and 2.7.12).
+
 ## Cross-Platform Development
 
 Lisp is, by nature, a cross-platform development language; but each implementation of Common Lisp contains implementation-dependent extensions, and platform-specific functionality that is unavoidable.  Generally speaking, you should make every effort to write cross-platform, cross-implementation software, so that it "just works" everywhere.  When a problem requires implementation or platform specific code to solve, take the extra five minutes to find out how to make it work on other platforms.  If you need to, refer to the source code of other popular cross-platform libraries, to see how they approach the problem.
