@@ -12,7 +12,7 @@
 > "The bird is not stupid; he simply did not have all the data."
 > <footer>Robert A. Heinlein, <em>The Puppet Masters</em></footer>
 
-<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), and revised the same day for Decision 49. Scope: how the open-source Lisp compilers work, and what made the best ones the best; the Project is a 64-bit virtual Lisp Machine of the reader's own, with a compiler for it that ends up compiling itself. Chapters 3.26 to 3.30 go on using both. The CADR and usim are the historical example in the Case Study, and the target of the Extra Credit Project. Requires Chapters 1.20, 2.7 and 2.24, and points back to Chapter 3.7. -->
+<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), and revised the same day for Decision 49; approved by the Phoeron on 2026-12-25. Scope: how the open-source Lisp compilers work, and what made the best ones the best; the Project is a 64-bit virtual Lisp Machine of the reader's own, with a compiler for it that ends up compiling itself. Chapters 3.26 to 3.30 go on using both. The CADR and usim are the historical example in the Case Study, and the target of the Extra Credit Project. Requires Chapters 1.20, 2.7 and 2.24, and points back to Chapter 3.7. -->
 
 <!-- Epigraph to complete and verify against the book: the full quotation begins one sentence earlier, with a bird and a glass window, and needs that sentence to make sense. This shortened version only stands in for it until the Phoeron supplies the text from his own copy (the WIST quotations site gives The Puppet Masters, 1951, with no chapter). Code examples take their names from The Puppet Masters (STYLE.md, Section 4), confirmed against the book when the chapter is drafted. -->
 

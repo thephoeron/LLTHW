@@ -53,6 +53,7 @@ This chapter contains:
 * Implements the 64-bit Lisp Machine of Chapter 3.25 on an FPGA, instruction for instruction
 * Gives the same results as the virtual machine, on the same tests
 * Boots the LispOS from Chapter 3.26, from the same disk image
+* Written as Common Lisp that generates plain Verilog-2005, which open-source and vendor tools both accept
 
 ### Tools
 
