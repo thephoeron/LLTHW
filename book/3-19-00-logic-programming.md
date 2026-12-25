@@ -125,9 +125,17 @@ This chapter contains:
 
 **Higher-Order Logic Programming**
 
-* Why first-order unification can't reason about functions and binders, and what higher-order logic programming adds, as in λProlog
-* A small λProlog-style interpreter using higher-order pattern unification, the decidable fragment Miller described as Lλ (Miller, 1991)
-* Writing a program that manipulates other programs, such as a simplifier for lambda terms, in the interpreter
+* Why first-order unification can't reason about functions and binders, and what higher-order logic programming adds, as in λProlog.
+* The goal: a λProlog-style interpreter in Common Lisp, built as a library in two layers, so that Extra Credit Project 3.20.3 can load it and build a theorem prover on top.  The *term kernel* knows about types, terms and substitution, and nothing about logic; the *engine* knows how to unify terms and search for proofs, and only uses the term kernel through its exported functions.
+* The starting point: eLP, the Ergo Lambda Prolog of Conal Elliott, Frank Pfenning and Dale Miller, version 0.15 of 1990, written in Common Lisp and kept in the CMU AI Repository.  Read it next to Elliott and Pfenning's *A Semi-Functional Implementation of a Higher-Order Logic Programming Language*, which rebuilds its design step by step.
+* Stage 1, the term kernel: simple types with type variables, terms with binders, substitution that never captures a variable, normal forms, and type inference.  Everything in both projects rests on this layer, so it gets the most tests, with the random data of Exercise 1.20.17.
+* Stage 2, unification: higher-order *pattern* unification, the decidable fragment that Miller described as Lλ (Miller, 1991), and what to do with the problems that fall outside of it: put them off until more is known, or give up after a limit.
+* Stage 3, the engine: hereditary Harrop formulas, with goals that contain implications and quantifiers, searched depth-first, as in Stage 1 of the main Project.
+* Stage 4, programs about programs: a simplifier for lambda terms, and type inference for a small language, both as λProlog programs.
+
+<!-- eLP's licence is unknown: its page in the CMU AI Repository gives none. Until the terms are found, or its authors give permission, the book only describes and links to eLP, and prints none of its code. The archive's own files still have to be read for terms; the site's rules don't allow automated access to that directory, so this needs a copy from the author. -->
+
+<!-- The two layers are shared with Extra Credit Project 3.20.3 (decided by the Phoeron, 2026-12-25). Tested so far: only a small pattern unifier without types or pruning, written in ACL2 for Chapter 3.20. -->
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-18-00-pathfinding/">&laquo; Previous</a></li>
