@@ -16,9 +16,11 @@
 
 <!-- Epigraph to complete and verify against the book: the full quotation begins one sentence earlier, with a bird and a glass window, and needs that sentence to make sense. This shortened version only stands in for it until the Phoeron supplies the text from his own copy (the WIST quotations site gives The Puppet Masters, 1951, with no chapter). Code examples take their names from The Puppet Masters (STYLE.md, Section 4), confirmed against the book when the chapter is drafted. -->
 
-<!-- Tested on 2026-12-25, before writing this outline: a prototype of Stages 2 to 5, in 199 lines of Common Lisp on SBCL 2.6.11, compiles seven small functions to the assembler's list format and runs them in a simulator, with the same results as SBCL; for the factorial function, its ten instructions are the same as the Lisp Machine compiler's own, in a disassembly published at pqnelson.github.io (org-notes, comp-sci, lisp, machine). The format was read from the assembler's source, SYS: SYS; QCLAP, in System 303. Not tested: building or running usim, handing the lists to the machine's assembler (Stage 6), and everything from Stage 7 on. The prototype's comparison instructions are made up for the simulator; the machine's leave their result in the indicators. -->
+<!-- Tested on 2026-12-25 with SBCL 2.6.11, and with usim and System 303 from github.com/blakemcbride/MIT-CADR: a prototype of Stages 2 to 5, in 199 lines of Common Lisp, compiles seven small functions and runs them in its simulator, with the same results as SBCL. Four of them (FACT, FIB, and one each for LET and SETQ) were assembled by the assembler on the emulated Lisp Machine, COMPILER:QLAPP, and all seven calls gave the same results as SBCL there too, a bignum included; DISASSEMBLE on the machine shows the same ten instructions for FACT as its own compiler. The assembler needs COMPILER:FUNCTIONS-REFERENCED and COMPILER:LAST-ERROR-FUNCTION bound. For Extra Credit Project 3.25.4, a prototype in 123 lines reaches the fixed point.
 
-<!-- To be supplied by the author: a sentence that describes EigenLisp, whose compiler targets a virtual machine. -->
+Not working yet: sharing files with the Lisp Machine, so the code was typed in through the keyboard. usim was built with its X11 backend, because SDL3 has no package on Ubuntu 24.04; there, mouse movement halts the machine (fixed locally, by checking that the mouse interrupt is enabled in mouse.c), and no Chaosnet packets leave it. Stages 1 and 6 have to be tested again with the SDL3 backend. Not tested: everything from Stage 7 on. -->
+
+<!-- EigenLisp is described from its design specification (github.com/EigenLisp/design-specification, read on 2026-12-25), for the author to correct. -->
 
 Everybody who has read their first disassembly has thought that the compiler was being stupid.  You wrote `(+ x 1)`, knowing full well that `x` was a small integer, and got back a call to a general addition function that's ready for ratios, bignums and complex numbers.  In principle, the compiler could have used a single instruction.  In practice, nobody told it what you knew---and in Chapter 2.24, you saw what happened once you did.
 
@@ -35,6 +37,7 @@ This chapter contains:
 * Case Study 3.25.1: What the Best Compilers Know
 * Project 3.25.2: A Common Lisp to Lisp Machine Compiler
 * Example Implementation 3.25.3
+* Extra Credit Project 3.25.4: A Self-Hosting Virtual Lisp Machine
 
 ## Case Study 3.25.1
 
@@ -56,7 +59,7 @@ This chapter contains:
 * A virtual machine as the target, an established architecture for a compiler, and what it trades away for portability, small code and a simpler compiler:
   * The Java Virtual Machine, shared by Java, Scala, Clojure and, in Common Lisp, ABCL
   * Common Lisp compilers with a virtual machine of their own: the bytecode of CLISP, CMUCL's byte-code compiler alongside its native one, and Clasp's bytecode machine
-  * The author's own EigenLisp, in passing
+  * The author's own EigenLisp, a Common Lisp for scientific computing, whose virtual Lisp Machine is designed to run bytecode on every platform, with native code where the platform allows it, and whose compiler is built up from a small seed instead of being cross-compiled by another Lisp
   * The Virtual Lisp Machine (VLM) of Symbolics, which emulated a Lisp Machine's instruction set on the DEC Alpha, so that Genera could move there without being ported; the closest relative of this chapter's Project
   * More recent compiler suites: GraalVM with its Truffle framework, and WebAssembly, a virtual machine designed as a compilation target
   * What isn't a virtual machine in this sense: LLVM, in spite of its name, and the virtual machine representation inside CMUCL's native compiler, which only exists while it's compiling
@@ -82,7 +85,7 @@ This chapter contains:
 ### Tools
 
 * **usim** (2-clause BSD), and the LM-3 project's System 303: disk image, sources and manuals, set up here and used through Chapter 3.30.  The terms for the system software are still to be confirmed, since its source tree carries no licence file.
-* A host computer that runs usim, with a C compiler and SDL
+* A host computer that runs usim, with a C compiler and SDL 3
 * For a first look, or where usim won't build: **webcadr**, a CADR emulator that runs in a web browser (licence checked when drafting)
 * FiveAM, for the tests
 
@@ -99,6 +102,7 @@ This chapter contains:
 * The CADR has two instruction sets: the *microcode*, which the hardware runs, and the *macrocode*, which the microcode runs, and which is this compiler's target
 * A stack, a few places that an instruction can find its operand, and a *destination* that says where the result goes, including straight into the last argument of a call, or out of the function
 * Reading the factorial function, one instruction at a time
+* Where the truth is: the comment at the top of the assembler's source names some of the instructions differently from the table that the assembler looks them up in, and only the table is right
 
 #### Stage 3: The Smallest Compiler That Works
 
@@ -119,7 +123,7 @@ This chapter contains:
 
 #### Stage 6: Onto the Machine
 
-* Writing the lists to a file, and a loader of a few lines in Lisp Machine Lisp, which passes them to the machine's assembler
+* Writing the lists to a file, and a loader of a few lines in Lisp Machine Lisp, which passes them to the machine's assembler, with the few variables bound that its own compiler would have set
 * Where Common Lisp and Lisp Machine Lisp disagree, and which of the two your compiler has to follow
 * Running the same tests again, this time on the CADR
 
@@ -139,11 +143,24 @@ This chapter contains:
 #### Stage 9: Against the Competition
 
 * Your compiler and the Lisp Machine's, on the same functions: number of instructions, size, and time on the emulator
-* Where to go from here: an assembler of your own, that writes the machine's compiled file format directly; proving the compiler correct, with what you learned in Chapter 3.20; and Chapter 3.26, where the machine gets an operating system of yours
+* Where to go from here: a machine and a language of your own, in the Extra Credit Project; an assembler that writes the machine's compiled file format directly; proving the compiler correct, with what you learned in Chapter 3.20; and Chapter 3.26, where the machine gets an operating system of yours
 
 ## Example Implementation 3.25.3
 
 *To be written with the chapter.*
+
+## Extra Credit Project 3.25.4
+
+**A Self-Hosting Virtual Lisp Machine**
+
+* The goal: a virtual Lisp Machine of your own design, small enough to hold in your head, and a compiler for it that's written in the language it compiles.  EigenLisp is built the same way, on a much larger scale, and its design specification is worth reading next to this Project.
+* If you can't run usim, this is also another way to write a compiler and see it work, in nothing but your own Lisp.
+* Stage 1, the machine: a stack, arguments, calls, and as few primitives as you can get away with.  An operation earns its place in the machine if it can't be written with the others, or if it's too slow when it is; everything else belongs in Lisp, on top.
+* Stage 2, the compiler, in its own language: the compiler of the main Project, cut down until it only uses what it can compile itself.  With no `loop`, no `let` and no macros, the functions of Chapter 2.4 are all you need.
+* Stage 3, the seed: the first compiler has nobody to compile it, so a small evaluator runs it once, which is enough.  Compare that with SBCL, which borrows another Common Lisp for the job, and with CMUCL, which needs a copy of itself.
+* Stage 4, the fixed point: have the compiler that the seed produced compile its own source, and then have the result do it again.  When the output stops changing, the compiler can reproduce itself, and you don't need the seed again.
+* Stage 5, growing it: teach the compiler `let`, then closures, then macros, using each new feature in the compiler only after the compiler before it can compile it.
+* What the fixed point doesn't tell you: a compiler can reproduce its own mistakes perfectly, and even hide something that isn't in its source any longer (Ken Thompson, *Reflections on Trusting Trust*, 1984).  Proving it correct is another matter, and Chapter 3.20 is the place to start.
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-24-00-production-systems/">&laquo; Previous</a></li>
