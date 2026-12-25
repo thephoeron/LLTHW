@@ -286,7 +286,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-18-0-vector-lisps/">Vector Lisps</a>
+        <a href="2-18-00-vector-lisps/">Vector Lisps</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

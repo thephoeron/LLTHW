@@ -109,5 +109,5 @@ The mean isn't the fraction of heads, 0.7, but pulled towards a half, because th
 <ul class="pager">
   <li class="previous"><a href="/book/2-17-19-mcmc/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-18-0-vector-lisps/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-18-00-vector-lisps/">Next &raquo;</a><li>
 </ul>

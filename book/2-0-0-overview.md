@@ -36,7 +36,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 15. [An Improved Text Adventure Engine](/book/2-15-00-improved-text-adventure-engine/)
 16. [Constraint Programming](/book/2-16-00-constraint/)
 17. [Probabilistic Programming](/book/2-17-00-probabilistic/)
-18. [Vector Lisps](/book/2-18-0-vector-lisps/)
+18. [Vector Lisps](/book/2-18-00-vector-lisps/)
 19. [Data-Parallel Lisps](/book/2-19-0-data-parallel-lisps/)
 20. [Vector Databases](/book/2-20-0-vector-databases/)
 21. [The Metaobject Protocol](/book/2-21-0-mop/)

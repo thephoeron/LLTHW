@@ -19,7 +19,7 @@ This chapter will cover:
 * Building on the vector techniques of Chapter 2.18
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-18-0-vector-lisps/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-18-20-tail-calls/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-20-0-vector-databases/">Next &raquo;</a><li>
 </ul>
