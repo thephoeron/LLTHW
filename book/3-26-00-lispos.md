@@ -27,7 +27,8 @@ In this chapter, we will review what an operating system has to do, and how the 
 This chapter contains:
 
 * Case Study 3.26.1: The MIT Lisp Machine System
-* Project 3.26.1: A Simplified Lisp Machine System for the CADR
+* Project 3.26.2: A Simplified Lisp Machine System for the CADR
+* Example Implementation 3.26.3
 
 ## Case Study 3.26.1
 
@@ -38,7 +39,7 @@ This chapter contains:
 * Lisp Machine Lisp's place in the design of Common Lisp
 * Mezzano: a modern operating system in Common Lisp for x86-64, and how it differs from the reader's LispOS
 
-## Project 3.26.1
+## Project 3.26.2
 
 **A Simplified Lisp Machine System for the CADR**
 
@@ -90,7 +91,7 @@ This chapter contains:
 
 * The shell only talks to the terminal through a small, documented protocol, so that Chapter 3.27 can put a text interface on it, and Chapter 3.28 a window system underneath, without rewriting the shell
 
-### Example Implementation
+## Example Implementation 3.26.3
 
 *To be written with the chapter.*
 

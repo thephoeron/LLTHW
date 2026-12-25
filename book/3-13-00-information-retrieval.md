@@ -25,8 +25,9 @@ In this chapter you'll build a search engine for a website of your choice.  You'
 This chapter contains:
 
 * Case Study 3.13.1: Search at Every Scale
-* Project 3.13.1: A Search Engine for a Website
-* Extra Credit Project 3.13.2: Ranking by Links
+* Project 3.13.2: A Search Engine for a Website
+* Example Implementation 3.13.3
+* Extra Credit Project 3.13.4: Ranking by Links
 
 <!-- Implementation alert box to add when drafting (STYLE.md, Section 9): the commercial variant uses LispWorks Enterprise 8.1 with Common SQL and SQLite, with transcripts from LispWorks; the open-source variant uses SBCL with PostgreSQL. -->
 
@@ -41,7 +42,7 @@ This chapter contains:
 * Open source, third-party: **Apache Lucene** and **Apache Solr** (Apache 2.0); **OpenSearch** (Apache 2.0), the Linux Foundation fork of Elasticsearch; **Elasticsearch**, whose source is now available under AGPLv3 alongside the Server Side Public License and the Elastic License 2.0; and the full-text search built into **PostgreSQL** and **SQLite**, used in the Project as baselines.
 * Commercial: **LispWorks Common SQL** (part of LispWorks Enterprise; licensed per user), with its symbolic SQL syntax; hosted search services such as **Elastic Cloud** and **Algolia** (each under its vendor's terms).
 
-## Project 3.13.1
+## Project 3.13.2
 
 **A Search Engine for a Website**
 
@@ -119,11 +120,11 @@ This chapter contains:
 * Precision, recall and mean average precision
 * Comparing your engine with the database's built-in full-text search, and explaining the differences
 
-### Example Implementation
+## Example Implementation 3.13.3
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.13.2
+## Extra Credit Project 3.13.4
 
 **Ranking by Links**
 

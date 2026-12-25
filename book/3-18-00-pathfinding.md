@@ -23,8 +23,9 @@ In this chapter you'll build a router for real roads.  You'll download map data 
 This chapter contains:
 
 * Case Study 3.18.1: Routing the World's Roads
-* Project 3.18.1: A Road Router for OpenStreetMap Data
-* Extra Credit Project 3.18.2: Pathfinding for Game Characters
+* Project 3.18.2: A Road Router for OpenStreetMap Data
+* Example Implementation 3.18.3
+* Extra Credit Project 3.18.4: Pathfinding for Game Characters
 
 ## Case Study 3.18.1
 
@@ -36,7 +37,7 @@ This chapter contains:
 * Open source routers for OpenStreetMap data: **OSRM** (Simplified BSD; contraction hierarchies and multi-level Dijkstra); **GraphHopper** (Apache 2.0; Dijkstra, A\*, their bidirectional variants, and contraction hierarchies); **Valhalla** (MIT; tiled routing data and dynamic costing).
 * Commercial routing services: **Google Maps Platform Routes API**, **HERE Routing**, and the **TomTom Routing API** (each pay-per-use under its vendor's terms), which add live traffic and their own map data.
 
-## Project 3.18.1
+## Project 3.18.2
 
 **A Road Router for OpenStreetMap Data**
 
@@ -110,11 +111,11 @@ This chapter contains:
 * Writing routes as GeoJSON with the JSON library from Chapter 3.11, and viewing them in any map viewer that reads GeoJSON
 * Comparing routes, distances and times with OSRM or GraphHopper, and explaining the differences
 
-### Example Implementation
+## Example Implementation 3.18.3
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.18.2
+## Extra Credit Project 3.18.4
 
 **Pathfinding for Game Characters**
 

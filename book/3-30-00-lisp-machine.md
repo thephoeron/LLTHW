@@ -31,7 +31,8 @@ As we have already covered in previous chapters, it's common knowledge that Lisp
 This chapter contains:
 
 * Case Study 3.30.1: Hardware Built for Lisp
-* Project 3.30.1: An FPGA CADR That Boots Your LispOS
+* Project 3.30.2: An FPGA CADR That Boots Your LispOS
+* Example Implementation 3.30.3
 
 ## Case Study 3.30.1
 
@@ -41,7 +42,7 @@ This chapter contains:
 * The CADR, and the emulators usim (CADR) and LambdaDelta (LMI Lambda)
 * Existing FPGA work: a Verilog CADR and a VHDL model in progress
 
-## Project 3.30.1
+## Project 3.30.2
 
 **An FPGA CADR That Boots Your LispOS**
 
@@ -74,13 +75,13 @@ This chapter contains:
 
 #### Booting the LispOS on the FPGA
 
-### Example Implementation
-
-*To be written with the chapter.*
-
 ### Alternate Path
 
 *Optional.* RISC-V as an alternate path: run the reader's operating system ideas on QEMU and an open RISC-V soft core instead of the CADR.
+
+## Example Implementation 3.30.3
+
+*To be written with the chapter.*
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-29-00-editor/">&laquo; Previous</a></li>

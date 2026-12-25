@@ -25,8 +25,9 @@ In this chapter you'll write a constraint-based scheduler.  It will fit activiti
 This chapter contains:
 
 * Case Study 3.22.1: Lisp in Space
-* Project 3.22.1: A Constraint-Based Scheduler
-* Extra Credit Project 3.22.2: Long-Range Observatory Scheduling
+* Project 3.22.2: A Constraint-Based Scheduler
+* Example Implementation 3.22.3
+* Extra Credit Project 3.22.4: Long-Range Observatory Scheduling
 
 <!-- Implementation alert box to add when drafting (STYLE.md, Section 9): the commercial variant uses LispWorks Enterprise 8.1 with KnowledgeWorks, with transcripts from LispWorks; the open-source variant uses SBCL. -->
 
@@ -41,7 +42,7 @@ This chapter contains:
 * Open source, in Lisp: **Screamer** (MIT), from Chapter 3.19.  Third-party, used only to validate the Project's results: **Google OR-Tools** with its CP-SAT solver (Apache 2.0).
 * Commercial, in Lisp: **KnowledgeWorks** (part of LispWorks Enterprise; licensed per user).  Third-party, mentioned as the commercial standard for industrial scheduling: **IBM ILOG CP Optimizer** (part of IBM ILOG CPLEX Optimization Studio).
 
-## Project 3.22.1
+## Project 3.22.2
 
 **A Constraint-Based Scheduler**
 
@@ -112,11 +113,11 @@ This chapter contains:
 * Solving the same problems with OR-Tools CP-SAT and comparing the results
 * Testing schedules automatically against every constraint
 
-### Example Implementation
+## Example Implementation 3.22.3
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.22.2
+## Extra Credit Project 3.22.4
 
 **Long-Range Observatory Scheduling**
 

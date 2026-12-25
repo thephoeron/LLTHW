@@ -27,7 +27,8 @@ In this chapter, we will be modelling a basic 3+1n Spacetime, to get you thinkin
 This chapter contains:
 
 * Case Study 3.9.1: Commercial Games in Lisp
-* Project 3.9.1: A 3D Game
+* Project 3.9.2: A 3D Game
+* Example Implementation 3.9.3
 
 ## Case Study 3.9.1
 
@@ -37,7 +38,7 @@ This chapter contains:
 * Kandria and Eternia: Pet Whisperer, commercial games built on the Trial engine
 * Open source: Trial; cl-sdl2
 
-## Project 3.9.1
+## Project 3.9.2
 
 **A 3D Game**
 
@@ -66,7 +67,7 @@ This chapter contains:
 
 #### Shipping the Game
 
-### Example Implementation
+## Example Implementation 3.9.3
 
 *To be written with the chapter.*
 

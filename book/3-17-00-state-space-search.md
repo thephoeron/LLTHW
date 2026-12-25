@@ -25,8 +25,9 @@ In this chapter you'll write a small model checker: a program that explores ever
 This chapter contains:
 
 * Case Study 3.17.1: Finding the Bug Testing Missed
-* Project 3.17.1: An Explicit-State Model Checker
-* Extra Credit Project 3.17.2: Searching in Bounded Memory
+* Project 3.17.2: An Explicit-State Model Checker
+* Example Implementation 3.17.3
+* Extra Credit Project 3.17.4: Searching in Bounded Memory
 
 ## Case Study 3.17.1
 
@@ -40,7 +41,7 @@ This chapter contains:
 * Commercial: hardware formal verification suites that explore the reachable states of chip designs: **Cadence Jasper**, **Synopsys VC Formal** and **Siemens Questa Formal** (each licensed by its vendor).
 * The same algorithms elsewhere, briefly: puzzles such as the 15-puzzle, route finding (Chapter 3.18), theorem proving and logic programming (Chapter 3.19), and planning (Chapter 3.21).
 
-## Project 3.17.1
+## Project 3.17.2
 
 **An Explicit-State Model Checker**
 
@@ -110,11 +111,11 @@ This chapter contains:
 * State-space reductions used by real model checkers, as reading: partial-order reduction, symmetry reduction, and bitstate hashing (the last is the Extra Credit Project)
 * Where the next chapters take this: A\* on real maps in Chapter 3.18, depth-first search with backtracking in Chapter 3.19, and states and operators as plans in Chapter 3.21
 
-### Example Implementation
+## Example Implementation 3.17.3
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.17.2
+## Extra Credit Project 3.17.4
 
 **Searching in Bounded Memory**
 

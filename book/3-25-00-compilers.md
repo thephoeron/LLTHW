@@ -20,7 +20,8 @@
 This chapter contains:
 
 * Case Study 3.25.1: How Lisp Compilers Work
-* Project 3.25.1: A Common Lisp to Lisp Machine Compiler
+* Project 3.25.2: A Common Lisp to Lisp Machine Compiler
+* Example Implementation 3.25.3
 
 ## Case Study 3.25.1
 
@@ -37,7 +38,7 @@ This chapter contains:
   * More recent compiler suites: GraalVM with its Truffle framework, and WebAssembly, a virtual machine designed as a compilation target
   * What isn't a virtual machine in this sense: LLVM, in spite of its name, and the virtual machine representation inside CMUCL's native compiler, which only exists while it's compiling
 
-## Project 3.25.1
+## Project 3.25.2
 
 **A Common Lisp to Lisp Machine Compiler**
 
@@ -63,7 +64,7 @@ This chapter contains:
 
 *The remaining stages are set in the full outline.*
 
-### Example Implementation
+## Example Implementation 3.25.3
 
 *To be written with the chapter.*
 

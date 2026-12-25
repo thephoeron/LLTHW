@@ -19,7 +19,8 @@
 This chapter contains:
 
 * Case Study 3.3.1: Programs as Literature
-* Project 3.3.1: A Literate Lisp Library
+* Project 3.3.2: A Literate Lisp Library
+* Example Implementation 3.3.3
 
 ## Case Study 3.3.1
 
@@ -29,7 +30,7 @@ This chapter contains:
 * Knuth's WEB: tangling and weaving
 * Open source: CLWEB, a WEB-style system for Common Lisp; Org-babel in Emacs
 
-## Project 3.3.1
+## Project 3.3.2
 
 **A Literate Lisp Library**
 
@@ -54,7 +55,7 @@ This chapter contains:
 
 #### Typesetting the Result with Chapter 3.2's Tools
 
-### Example Implementation
+## Example Implementation 3.3.3
 
 *To be written with the chapter.*
 

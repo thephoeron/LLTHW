@@ -23,7 +23,8 @@ There are a number of libraries already available in Quicklisp to make the writi
 This chapter contains:
 
 * Case Study 3.6.1: Shipping Lisp Binaries
-* Project 3.6.1: A Suite of Command-Line Utilities
+* Project 3.6.2: A Suite of Command-Line Utilities
+* Example Implementation 3.6.3
 
 ## Case Study 3.6.1
 
@@ -33,7 +34,7 @@ This chapter contains:
 * Open source: Deploy, UIOP, command-line parsing libraries
 * Commercial: LispWorks Delivery
 
-## Project 3.6.1
+## Project 3.6.2
 
 **A Suite of Command-Line Utilities**
 
@@ -61,7 +62,7 @@ This chapter contains:
 
 #### Delivery in LispWorks
 
-### Example Implementation
+## Example Implementation 3.6.3
 
 *To be written with the chapter.*
 

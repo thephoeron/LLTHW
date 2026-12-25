@@ -29,7 +29,8 @@ That being said, mobile development is primarily a commercial endeavour, so in t
 This chapter contains:
 
 * Case Study 3.5.1: Lisp on the Phone
-* Project 3.5.1: A Cross-Platform Mobile App, for iOS and Android
+* Project 3.5.2: A Cross-Platform Mobile App, for iOS and Android
+* Example Implementation 3.5.3
 
 ## Case Study 3.5.1
 
@@ -39,7 +40,7 @@ This chapter contains:
 * Open source: ECL with LQML (QML for Qt5 and Qt6)
 * Commercial: LispWorks for Android Runtime and LispWorks for iOS Runtime, which build non-GUI libraries for native apps
 
-## Project 3.5.1
+## Project 3.5.2
 
 **A Cross-Platform Mobile App, for iOS and Android**
 
@@ -67,7 +68,7 @@ This chapter contains:
 
 #### LispWorks for Mobile Runtime: a Lisp Library in a Native App
 
-### Example Implementation
+## Example Implementation 3.5.3
 
 *To be written with the chapter.*
 

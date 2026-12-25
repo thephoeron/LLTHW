@@ -35,7 +35,8 @@ Also, include an exercise that shows how to set up a secure load-balanced cloud 
 This chapter contains:
 
 * Case Study 3.1.1: Serving Real Traffic
-* Project 3.1.1: A Production Web Application
+* Project 3.1.2: A Production Web Application
+* Example Implementation 3.1.3
 
 ## Case Study 3.1.1
 
@@ -45,7 +46,7 @@ This chapter contains:
 * How it is solved today, and where Lisp web stacks are used in production
 * Open source: Hunchentoot; Clack and Lack with Woo; Reblocks; Radiance
 
-## Project 3.1.1
+## Project 3.1.2
 
 **A Production Web Application**
 
@@ -80,7 +81,7 @@ This chapter contains:
 
 #### Deploying a Secure Lisp Web Application in the Cloud
 
-### Example Implementation
+## Example Implementation 3.1.3
 
 *To be written with the chapter.*
 

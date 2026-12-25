@@ -266,9 +266,9 @@ A Part Three chapter follows Section 2's layout, with its sections taking the pl
 | --- | --- |
 | `3-02-00-typesetting.md` | the chapter page: `## Chapter 3.2`, title, epigraph, introduction, list of sections |
 | `3-02-01-slug.md` | `## Case Study 3.2.1` |
-| `3-02-02-slug.md` | `## Project 3.2.1` |
-| `3-02-03-slug.md` | `## Example Implementation 3.2.1` |
-| `3-02-04-slug.md` | `## Extra Credit Project 3.2.2` |
+| `3-02-02-slug.md` | `## Project 3.2.2` |
+| `3-02-03-slug.md` | `## Example Implementation 3.2.3` |
+| `3-02-04-slug.md` | `## Extra Credit Project 3.2.4` |
 
 Each file has the breadcrumb and pager of an exercise file, and its title as a level-one heading under the section heading.  The chapter page lists the sections under "This chapter contains:", with links, as in Section 2.  The bodies follow this shape *(decided)*:
 
@@ -281,7 +281,7 @@ The industry problem: who has it, what it costs them, and why it is hard. How it
 ````
 
 ````markdown
-## Project 3.2.1
+## Project 3.2.2
 
 # Title
 
@@ -299,15 +299,16 @@ The guided steps, each with its own `####` sub-heading, code and explanation.
 ````
 
 ````markdown
-## Example Implementation 3.2.1
+## Example Implementation 3.2.3
 
 # Title
 
-A walkthrough of a complete, working solution to Project 3.2.1, followed by suggestions for improving it.
+A walkthrough of a complete, working solution to Project 3.2.2, followed by suggestions for improving it.
 ````
 
-- **One or more sets per chapter.** Most chapters have a single Case Study, Project and Example Implementation.  A chapter may add more sets, numbered 3.N.2, 3.N.3 and so on; a Case Study, its Project and its Example Implementation share a number.
-- **Extra Credit Projects** come after the last set, each in its own file under `## Extra Credit Project 3.21.2`, and need no Case Study of their own. *(decided by the Phoeron)* An Extra Credit Project may have its own Example Implementation file, sharing its number.
+- **Every section has a number of its own.** *(decided by the Phoeron)* Sections are numbered in reading order, like exercises, and the number matches the file name: Case Study 3.N.1, Project 3.N.2, Example Implementation 3.N.3, and then any further sets and Extra Credit Projects from 3.N.4 on.  No two sections share a number.  While a chapter is still an outline on a single page, its sections already have the headings and numbers that their files will have.
+- **One or more sets per chapter.** Most chapters have a single Case Study, Project and Example Implementation.  A chapter may add more sets after the first.
+- **Extra Credit Projects** come after the last set, each in its own file under `## Extra Credit Project 3.21.4`, and need no Case Study of their own. *(decided by the Phoeron)* An Extra Credit Project may have its own Example Implementation file, which comes straight after it and takes the next number.
 - **Alternate paths** that the reader may take instead, such as RISC-V in place of the CADR in Chapter 3.30, go in a final `### Alternate Path` section inside the Project, kept short and marked optional.
 - **Large Projects may be built in stages.** Within `### Building It`, use `#### Stage 1: ...`, `#### Stage 2: ...` so the reader has a working result at the end of each stage.
 - **The Example Implementation comes after its Project,** never before, so readers attempt the work first.  It must run as printed, and its output follows the transcript rules in Section 4.

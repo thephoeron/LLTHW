@@ -23,8 +23,9 @@ Every Martian day, the teams running NASA's Mars rovers had to turn a pile of sc
 This chapter contains:
 
 * Case Study 3.21.1: A Day on Mars
-* Project 3.21.1: A Planner for a Rover's Science Day
-* Extra Credit Project 3.21.2: Partial-Order Planning
+* Project 3.21.2: A Planner for a Rover's Science Day
+* Example Implementation 3.21.3
+* Extra Credit Project 3.21.4: Partial-Order Planning
 
 <!-- Implementation alert box to add when drafting (STYLE.md, Section 9): the commercial variant uses LispWorks Enterprise 8.1 with KnowledgeWorks, with transcripts from LispWorks; the open-source variant uses SBCL. -->
 
@@ -40,7 +41,7 @@ This chapter contains:
 * Open source: **SHOP3** (Mozilla Public License), the HTN planner written in Common Lisp, in Quicklisp, and tested on SBCL, CCL, Allegro CL and LispWorks; planners in other languages, such as Fast Downward and PANDA, mentioned for comparison (licences checked when drafting).
 * Commercial: no commercial general-purpose planner was found to compare with SHOP3.  Industry tends to adapt research planners, and game studios build HTN planners in-house.  The commercial variant of the Project therefore pairs SHOP3 with **KnowledgeWorks** (part of LispWorks Enterprise; licensed per user).
 
-## Project 3.21.1
+## Project 3.21.2
 
 **A Planner for a Rover's Science Day**
 
@@ -114,11 +115,11 @@ This chapter contains:
 * The classical planner and SHOP3 side by side on the same days
 * Activities with durations and resources: what a scheduler needs from a planner, which is where Chapter 3.22 begins
 
-### Example Implementation
+## Example Implementation 3.21.3
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.21.2
+## Extra Credit Project 3.21.4
 
 **Partial-Order Planning**
 
