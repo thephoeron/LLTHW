@@ -78,5 +78,5 @@ Choosing a binding is choosing which of those costs your program can afford, and
 <ul class="pager">
   <li class="previous"><a href="/book/2-27-17-embedding/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-28-0-ffi/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-28-00-ffi/">Next &raquo;</a><li>
 </ul>

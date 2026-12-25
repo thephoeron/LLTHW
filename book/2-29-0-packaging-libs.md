@@ -129,7 +129,7 @@ But, as the famous saying goes, with great power comes great responsibility---th
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-28-0-ffi/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-28-18-generating/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-30-0-review/">Next &raquo;</a><li>
 </ul>

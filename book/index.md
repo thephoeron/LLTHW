@@ -329,7 +329,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="2-28-0-ffi/">Write a Foreign Function Interface</a>
+        <a href="2-28-00-ffi/">Write a Foreign Function Interface</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
