@@ -25,7 +25,7 @@ But over the past decade, there has been a shift back towards specialized hardwa
 As we have already covered in previous chapters, it's common knowledge that Lisp can be defined in Lisp---so it stands to reason to also implement the architecture of a Lisp Machine in Lisp, that can be output to the synthesizable Verilog code that will be written to the FPGA or used to fabricate an ASIC.  And by implementing the core constructs of the language as the machine language of a Lisp Machine, you eliminate one of the most troublesome aspects of compiler design and optimization.
 
 <div class="alert alert-info">
-  <p><strong>Implementation:</strong> This chapter targets an FPGA CADR and the usim emulator. Hardware output is verified on the board named in the Tools section.</p>
+  <p><strong>Implementation:</strong> This chapter targets an FPGA CADR, and the usim emulator that you set up in Chapter 3.25. Hardware output is verified on the board named in the Tools section.</p>
 </div>
 
 This chapter contains:

@@ -12,7 +12,7 @@
 > "Everything in excess! To enjoy the flavor of life, take big bites. Moderation is for monks."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: state-space search only. Information retrieval is Chapter 3.13. Chapters 3.18 (Pathfinding), 3.19 (Logic Programming), 3.21 (Planning) and 3.22 (Scheduling) build on this chapter. -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: state-space search only. Information retrieval is Chapter 3.13. Chapters 3.18 (Pathfinding), 3.19 (Logic Programming), 3.20 (Theorem Proving), 3.21 (Planning) and 3.22 (Scheduling) build on this chapter. -->
 
 <!-- Epigraph to verify: wording and source (Time Enough for Love, the Notebooks of Lazarus Long) are from memory and have not been checked against the book. Code examples take their names from Time Enough for Love (STYLE.md, Section 4); the names are confirmed against the book when the chapter is drafted. -->
 
@@ -39,7 +39,7 @@ This chapter contains:
 * Heuristic search in verification: directed model checking replaces blind depth-first search with A\* and other heuristic algorithms, to find errors faster and produce shorter, more readable counterexamples (Edelkamp, Lluch-Lafuente and Leue, HSF-SPIN, 2001).
 * Open source: **SPIN** (BSD 3-Clause since version 6.4.5); **TLA+ tools**, including TLC (MIT).  Java PathFinder, NASA's model checker for Java, is mentioned with the Remote Agent story (licence to be checked when drafting).
 * Commercial: hardware formal verification suites that explore the reachable states of chip designs: **Cadence Jasper**, **Synopsys VC Formal** and **Siemens Questa Formal** (each licensed by its vendor).
-* The same algorithms elsewhere, briefly: puzzles such as the 15-puzzle, route finding (Chapter 3.18), theorem proving and logic programming (Chapter 3.19), and planning (Chapter 3.21).
+* The same algorithms elsewhere, briefly: puzzles such as the 15-puzzle, route finding (Chapter 3.18), logic programming (Chapter 3.19), theorem proving (Chapter 3.20), and planning (Chapter 3.21).
 
 ## Project 3.17.2
 
