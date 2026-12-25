@@ -11,7 +11,7 @@
 # First-Class Concepts
 
 
-In Chapter 1.15, `define-command` made new commands feel like part of the language, but behind it, a command was a function in a hash table, and a room was whatever your code said it was.  This engine goes all the way: every concept it has, a room, an item, a person, a door, even a command, is a *first-class object*, an instance of a class, with slots that describe it and methods that say what it does.  A game can extend the engine by defining subclasses and methods, and the engine can find, list, print, save and examine any of its concepts in the same ways.
+In Chapter 1.15, `defcommand` made new commands feel like part of the language, but behind it, a command was a function in a hash table, and a room was whatever your code said it was.  This engine goes all the way: every concept it has, a room, an item, a person, a door, even a command, is a *first-class object*, an instance of a class, with slots that describe it and methods that say what it does.  A game can extend the engine by defining subclasses and methods, and the engine can find, list, print, save and examine any of its concepts in the same ways.
 
 Everything in the world starts from one class, `thing`, with a name, a description and a location, which is the name of the place or person it's in.  Names are keywords, such as `:pass-card`, so that the engine and its scripts agree on them whatever package they're read in.  Every thing is registered, under its name, in `*things*`, when it's made, by an `:after` method on `initialize-instance`, from Chapter 2.5, so that nothing can be made without being found.
 

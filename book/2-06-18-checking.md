@@ -74,13 +74,13 @@ last clause (otherwise body...) handles any other variant."
 
 (load "data.lisp")
 
-(define-data shape
+(defdata shape
   "A flat shape."
   (circle radius)
   (rect width height)
   (triangle base height))
 
-(define-data cargo
+(defdata cargo
   "Something Lazarus's ship carries."
   (crate contents mass)
   (passenger name))
@@ -120,14 +120,14 @@ last clause (otherwise body...) handles any other variant."
 * (load "data.lisp")
 T
 
-* (define-data shape
+* (defdata shape
     "A flat shape."
     (circle radius)
     (rect width height)
     (triangle base height))
 SHAPE
 
-* (define-data cargo
+* (defdata cargo
     "Something Lazarus's ship carries."
     (crate contents mass)
     (passenger name))

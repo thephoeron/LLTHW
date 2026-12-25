@@ -192,6 +192,8 @@ T
 NIL
 ```
 
+Macros that define something, the way that `defun` defines a function, are called *definers*, and their names follow a convention too, although you won't find it written down in the standard.  When the thing being defined has a name of one word, put `def` in front of it, without a hyphen, as in `defclass`, `defstruct` and `deftype`.  When its name is already hyphenated, put `define-` in front of it instead, as in `define-method-combination`.  `defsetf` and `define-setf-expander` show you both at once.  The only one of the standard's own definers to break the pattern is `define-condition`.  So if you ever write a definer for the commands of a game, call it `defcommand`, and not `define-command`.
+
 ## Parentheses, Indentation, and Whitespace
 
 Parentheses should all close on the same line, when ending multiple forms; while balancing parentheses on separate lines from your code, to demarcate a code block, is common practice in other languages, it is not the case in Common Lisp.  If you are having trouble matching the parentheses in your head, use a source-code editor which highlights matching opening or closing parens.  And since in Lisp, all non-atomic forms are lists, and wrapped in a pair of parentheses, it is also worthwhile to use tools to find unmatched parens.
@@ -319,6 +321,10 @@ One multi-paradigm approach to programming that we have found useful is straight
 * When writing functions, program functionally.  Avoid writing functions that cause side-effects or are destructive, in-place operations; but if you have to, name them appropriately so that it is obvious.
 * Use macros when abstracting.  The point of macros is compile-time code-transformation.  Your macros will be more generally useful when you decompose logic from them into pure functions, and use them for their intended purpose.
 * When you need to track state, and thus cause side-effects, you should use CLOS classes and methods---they were designed with that purpose in mind.
+
+Be especially strict with yourself about one kind of macro, and that's the custom definer.  Only write one when your program has a new kind of *first-class object* to define: something that Common Lisp doesn't already know about, that has a name of its own, and that the rest of your program can look up, use and replace as a thing in itself.  It doesn't matter how the object is implemented.  The data types that you'll define in Chapters 2.6 and 2.21 really are CLOS classes, with a metaclass of their own, while a command in the text adventure of Chapter 1.15 is only a function in a hash table, and is a first-class object purely as a concept.  Either way, your program has gained a new noun, and a definer is the right way to introduce it.
+
+When there's no new kind of object, you don't need a new definer.  One that only bundles up the options you always give to `defclass`, or that wraps some boilerplate around a `defun`, will save you some typing, but everybody else has to find out what it does before they can read your code, and their tools may not even recognize it as a definition.  Use the definer that the standard already gives you, and put whatever was being repeated into a function.
 
 ## Cross-Platform Development
 

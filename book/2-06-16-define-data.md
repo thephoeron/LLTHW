@@ -11,7 +11,7 @@
 # Defining Data Types with CLOS
 
 
-`define-data` turns each data type into a CLOS class, and each variant into a subclass of it, so that every variant is a subtype of its data type, and methods can specialize on either.  Both get a metaclass of their own, `data-class`, a subclass of `standard-class` with two extra slots: the list of variants, kept on the data type's class, and the list of fields, kept on each variant's.  That's what lets the `match` of the next two exercises find a type's variants at macroexpansion time, by asking its class.
+`defdata` turns each data type into a CLOS class, and each variant into a subclass of it, so that every variant is a subtype of its data type, and methods can specialize on either.  Both get a metaclass of their own, `data-class`, a subclass of `standard-class` with two extra slots: the list of variants, kept on the data type's class, and the list of fields, kept on each variant's.  That's what lets the `match` of the next two exercises find a type's variants at macroexpansion time, by asking its class.
 
 A new metaclass needs one method from the Metaobject Protocol: `validate-superclass`, which tells CLOS that a class of the new metaclass may have superclasses of the standard one, and the reverse.  Chapter 2.21 explains the protocol; here it's one method, written through closer-mop, so that it's portable.
 
@@ -39,7 +39,7 @@ Create `data.lisp`:
              (list ,@(loop for field in fields
                            collect `(slot-value object ',field))))))
 
-(defmacro define-data (name &body variants)
+(defmacro defdata (name &body variants)
   "Define NAME as an algebraic data type with VARIANTS, each (variant field...).
 Each variant becomes a subclass of NAME, with a positional constructor named
 for the variant, a predicate ending in -P, and a reader for each field."
@@ -76,7 +76,7 @@ for the variant, a predicate ending in -P, and a reader for each field."
 
 (load "data.lisp")
 
-(define-data shape
+(defdata shape
   "A flat shape."
   (circle radius)
   (rect width height)
@@ -111,7 +111,7 @@ for the variant, a predicate ending in -P, and a reader for each field."
 * (load "data.lisp")
 T
 
-* (define-data shape
+* (defdata shape
     "A flat shape."
     (circle radius)
     (rect width height)
@@ -146,7 +146,7 @@ SHAPE
 6.283185307179586d0
 ```
 
-One `define-data` made four classes, three constructors, three predicates and five readers.  The variants print as the calls that make them, `(CIRCLE 3)`, so a printed shape reads like code; and every variant is a subtype of `shape`, but not the reverse.
+One `defdata` made four classes, three constructors, three predicates and five readers.  The variants print as the calls that make them, `(CIRCLE 3)`, so a printed shape reads like code; and every variant is a subtype of `shape`, but not the reverse.
 
 The data type's class is an instance of `data-class`, the new metaclass, and it knows its variants, in order; each variant's class knows its fields.  That's the information `match` will use, kept where any code can find it with `find-class`.  `documentation` finds the type's docstring, which `defclass` stored, and `perimeter` shows that ordinary generic functions work on the variants, because they're classes.
 

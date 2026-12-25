@@ -20,7 +20,7 @@ A data type's variants can hold values of the same type, which makes it *recursi
 
 (load "data.lisp")
 
-(define-data expr
+(defdata expr
   "An arithmetic expression."
   (num value)
   (add left right)
@@ -46,7 +46,7 @@ A data type's variants can hold values of the same type, which makes it *recursi
 
 (list (evaluate *expression*) (show *expression*))
 
-(define-data expr
+(defdata expr
   "An arithmetic expression, now with negation."
   (num value)
   (add left right)
@@ -68,7 +68,7 @@ A data type's variants can hold values of the same type, which makes it *recursi
 * (load "data.lisp")
 T
 
-* (define-data expr
+* (defdata expr
     "An arithmetic expression."
     (num value)
     (add left right)
@@ -100,7 +100,7 @@ SHOW
 * (list (evaluate *expression*) (show *expression*))
 (15 "(1 + 2 * (3 + 4))")
 
-* (define-data expr
+* (defdata expr
     "An arithmetic expression, now with negation."
     (num value)
     (add left right)

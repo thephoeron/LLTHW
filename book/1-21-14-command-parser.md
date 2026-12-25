@@ -138,7 +138,7 @@ NIL
 
 The result is a short list, such as `(:take "medkit")`, that says what the player wants, and nothing about how they said it.  That makes a clean line between understanding a command and carrying it out.  It also makes the parser very easy to test, as you saw in Exercise 1.20.15: it takes a string, and returns a list.
 
-This doesn't replace `define-command`, from Exercise 1.15.7.  There, each command was defined on its own, and you could add a new one without touching the others.  Here, all of the sentences are in one place, where you can see how they fit together.  A bigger game would use both, with the parser in front.
+This doesn't replace `defcommand`, from Exercise 1.15.7.  There, each command was defined on its own, and you could add a new one without touching the others.  Here, all of the sentences are in one place, where you can see how they fit together.  A bigger game would use both, with the parser in front.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-21-13-more-trivia/">&laquo; Previous</a></li>

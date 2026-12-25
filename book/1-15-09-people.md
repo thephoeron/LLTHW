@@ -66,7 +66,7 @@
 
 ;;; Commands
 
-(define-command talk (name)
+(defcommand talk (name)
   (let ((person (find-person name)))
     (if (and person
              (member (funcall person :place)

@@ -136,7 +136,7 @@ From text to lists: `trivia` and its `match`, with patterns that look like the d
 
 **A Command Parser**
 
-Regex and data patterns together: `split` turns what a player types into words, and `match` turns the words into an action, including "pick up the medkit" and "take medkit" for the same thing.  Compared with the text adventure's `define-command`, and tested as in Exercise 1.20.15.
+Regex and data patterns together: `split` turns what a player types into words, and `match` turns the words into an action, including "pick up the medkit" and "take medkit" for the same thing.  Compared with the text adventure's `defcommand`, and tested as in Exercise 1.20.15.
 
 ## Exercise 1.21.15
 

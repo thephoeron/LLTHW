@@ -40,7 +40,7 @@ A game is more exciting with enemies that hunt the player.  Real game AI is a la
 
 ;;; Commands
 
-(define-command fire ()
+(defcommand fire ()
   (let ((here (getf *player* :location)))
     (if (and (carrying-p "rifle") (member here *bugs*))
         (progn

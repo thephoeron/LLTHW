@@ -143,13 +143,13 @@ Types made of variants, the *sum*, each made of fields, the *product*, as in ML 
 
 **A Language for Data Types**
 
-The language for this chapter's frame, designed on paper first as in Exercise 1.29.16: `define-data`, which names a type and its variants, each with its fields, and `match`, which takes a value apart by variant and binds its fields.  The data types it has to describe: shapes, cargo, and expressions.
+The language for this chapter's frame, designed on paper first as in Exercise 1.29.16: `defdata`, which names a type and its variants, each with its fields, and `match`, which takes a value apart by variant and binds its fields.  The data types it has to describe: shapes, cargo, and expressions.
 
 ## Exercise 2.6.16
 
 **Defining Data Types with CLOS**
 
-`define-data` as a macro that makes a CLOS class for the type and a subclass for each variant, all with a metaclass of their own, defined with closer-mop and `validate-superclass`, and for each variant a constructor that takes its fields by position, a predicate, readers, and a `print-object` method that prints the variant as the call that made it.  The definer the style guide allows, because its types have to be first-class.
+`defdata` as a macro that makes a CLOS class for the type and a subclass for each variant, all with a metaclass of their own, defined with closer-mop and `validate-superclass`, and for each variant a constructor that takes its fields by position, a predicate, readers, and a `print-object` method that prints the variant as the call that made it.  The definer the style guide allows, because its types have to be first-class.
 
 ## Exercise 2.6.17
 

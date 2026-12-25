@@ -15,7 +15,7 @@ The *quiddity* of a thing is its "whatness": whatever makes it the kind of thing
 
 You already have a language for that, up to a point.  Variorum, from Chapter 2.6, describes algebraic data types: a type is a fixed set of *variants*, each with its own fields, and `match` refuses to compile unless it handles every one of them.  Its types are classes of a metaclass, `data-class`, but all that the metaclass does is remember the names of the variants and fields.  It has no say in what happens to the objects.  You can put anything that you like in a field, and a letter whose sender is the number 4 is still a letter as far as Variorum is concerned.
 
-Quiddity's metaclass, `kind-class`, is a subclass of Variorum's.  In `define-kind`, a field can be written with a type, `(cost (integer 0))`, and it can be any type specifier from Chapter 2.6.  The macro only copies the type into the slot's `:type` option, which `defclass` has always had.  The standard says that this option declares what the slot will always contain, but leaves undefined what happens when a program stores something else, so you can't count on it to check anything.  You don't need a slot option of your own for this one, as you did in Exercise 2.21.13, because every slot definition already records its type.  All that's missing is the check, and that's a single method on the slot-access protocol.
+Quiddity's metaclass, `kind-class`, is a subclass of Variorum's.  In `defkind`, a field can be written with a type, `(cost (integer 0))`, and it can be any type specifier from Chapter 2.6.  The macro only copies the type into the slot's `:type` option, which `defclass` has always had.  The standard says that this option declares what the slot will always contain, but leaves undefined what happens when a program stores something else, so you can't count on it to check anything.  You don't need a slot option of your own for this one, as you did in Exercise 2.21.13, because every slot definition already records its type.  All that's missing is the check, and that's a single method on the slot-access protocol.
 
 Copy `data.lisp` from Exercise 2.6.18 into this chapter's folder, and create `quiddity.lisp`:
 
@@ -66,7 +66,7 @@ Copy `data.lisp` from Exercise 2.6.18 into this chapter's folder, and create `qu
         (typep object ',variant))
       ,(variant-printer variant names))))
 
-(defmacro define-kind (name &body variants)
+(defmacro defkind (name &body variants)
   "Define NAME as a data type with VARIANTS, each (variant field...), where a
 field is a name or (name type).  A documentation string can come first."
   (let ((documentation (when (stringp (first variants)) (pop variants))))
@@ -90,7 +90,7 @@ field is a name or (name type).  A documentation string can come first."
 
 (load "quiddity.lisp")
 
-(define-kind message
+(defkind message
   "Something that arrives at Jubal's house."
   (letter (sender string))
   (telegram (sender string) (cost (integer 0)))
@@ -136,7 +136,7 @@ T
 * (load "quiddity.lisp")
 T
 
-* (define-kind message
+* (defkind message
     "Something that arrives at Jubal's house."
     (letter (sender string))
     (telegram (sender string) (cost (integer 0)))
@@ -186,7 +186,7 @@ Every way of storing a value goes through the same method: the constructor, `slo
 
 `match` is Variorum's, and you haven't changed a line of it.  It asks whether a class is a `data-class`, and looks up its variants and fields, and a `kind-class` is a `data-class` that has them.  Metaclasses are classes, and inheritance works for them in the same way that it does for everything else: Quiddity is a Variorum that also checks its fields, written as one subclass and one method.
 
-`define-kind` is a definer, a kind of macro that this book usually avoids, but an algebraic data type is a case where the style guide in Exercise 1.1.7 allows one, as in Exercise 2.6.15.  Most of the code above is there to generate the same constructors, readers and predicates that `define-data` does.
+`defkind` is a definer, which the style guide in Exercise 1.1.7 saves for new kinds of first-class object, and it has one to define, as `defdata` did in Exercise 2.6.15.  Most of the code above is there to generate the same constructors, readers and predicates that `defdata` does.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-21-14-history/">&laquo; Previous</a></li>

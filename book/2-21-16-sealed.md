@@ -44,7 +44,7 @@ The first few forms below use Variorum on its own, to show you what goes wrong. 
 
 (load "data.lisp")
 
-(define-data mail
+(defdata mail
   (postcard sender)
   (parcel sender weight))
 
@@ -73,7 +73,7 @@ The first few forms below use Variorum on its own, to show you what goes wrong. 
 
 (load "quiddity.lisp")
 
-(define-kind message
+(defkind message
   "Something that arrives at Jubal's house."
   (letter (sender string))
   (telegram (sender string) (cost (integer 0))))
@@ -91,7 +91,7 @@ The first few forms below use Variorum on its own, to show you what goes wrong. 
 
 (make-instance 'message)
 
-(define-kind message
+(defkind message
   "Something that arrives at Jubal's house."
   (letter (sender string))
   (telegram (sender string) (cost (integer 0)))
@@ -113,7 +113,7 @@ The first few forms below use Variorum on its own, to show you what goes wrong. 
 * (load "data.lisp")
 T
 
-* (define-data mail
+* (defdata mail
     (postcard sender)
     (parcel sender weight))
 MAIL
@@ -152,7 +152,7 @@ T
 * (load "quiddity.lisp")
 T
 
-* (define-kind message
+* (defkind message
     "Something that arrives at Jubal's house."
     (letter (sender string))
     (telegram (sender string) (cost (integer 0))))
@@ -176,7 +176,7 @@ MESSAGE
 * (make-instance 'message)
 ;; Error (SIMPLE-ERROR): MESSAGE isn't a variant, but a type whose variants are LETTER, TELEGRAM.
 
-* (define-kind message
+* (defkind message
     "Something that arrives at Jubal's house."
     (letter (sender string))
     (telegram (sender string) (cost (integer 0)))

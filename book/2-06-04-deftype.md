@@ -99,7 +99,7 @@ FUEL-PERCENTAGE
 
 `fuel-percentage` uses the new name in `check-type`, which expands it like any other type.  `make-instance` fails, because `percentage` is a type, not a class; there's nothing to make an instance of.
 
-`deftype` is the right tool for naming a combination of existing types, which is what the style guide in Exercise 1.1.7 allows it for.  To define a new kind of object, with slots and an identity, you need `defstruct` or `defclass`, and to define a type that's a fixed set of variants, you'll build `define-data` later in this chapter, on top of `defclass`.
+`deftype` is the right tool for naming a combination of existing types, which is what the style guide in Exercise 1.1.7 allows it for.  To define a new kind of object, with slots and an identity, you need `defstruct` or `defclass`, and to define a type that's a fixed set of variants, you'll build `defdata` later in this chapter, on top of `defclass`.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-06-03-satisfies/">&laquo; Previous</a></li>

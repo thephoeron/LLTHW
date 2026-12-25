@@ -11,18 +11,18 @@
 # Variorum: A Language for Data Types
 
 
-Variorum, the language for this chapter's frame, has two forms.  `define-data` names a data type and its variants, and `match` takes a value of the type apart.  As in every chapter of Part Two so far, design it on paper first, from what it has to describe, as Exercise 1.29.16 describes:
+Variorum, the language for this chapter's frame, has two forms.  `defdata` names a data type and its variants, and `match` takes a value of the type apart.  As in every chapter of Part Two so far, design it on paper first, from what it has to describe, as Exercise 1.29.16 describes:
 
-* `(define-data name [documentation] (variant field ...) ...)` defines `name` as a type with the given variants.  Each variant is a subtype of `name`, with a constructor named after it that takes its fields by position, `(circle 3)`, a predicate with `-p` on the end, and a reader for each field, named for the variant and the field, `circle-radius`.  A variant prints as the call that would make it, `(CIRCLE 3)`;
+* `(defdata name [documentation] (variant field ...) ...)` defines `name` as a type with the given variants.  Each variant is a subtype of `name`, with a constructor named after it that takes its fields by position, `(circle 3)`, a predicate with `-p` on the end, and a reader for each field, named for the variant and the field, `circle-radius`.  A variant prints as the call that would make it, `(CIRCLE 3)`;
 * `(match value ((variant name ...) body ...) ... [(otherwise body ...)])` runs the clause whose variant matches, with each name bound to a field, in order.  A `match` must handle every variant of the type, or end with `otherwise`.
 
-This is a definer, a macro whose name starts with `define-`, which the style guide in Exercise 1.1.7 only allows in two cases, and this is one: a definer for a new algebraic data type whose instances have to be first-class.  First-class here means that `find-class`, `typep`, `subtypep`, `print-object`, `describe` and `documentation` all work on the types and their variants as on any class, which is why the next exercise builds them from CLOS classes, with a metaclass of their own, through closer-mop.
+This is a definer, which the style guide in Exercise 1.1.7 only allows for a new kind of first-class object, and an algebraic data type is exactly that.  First-class here means that `find-class`, `typep`, `subtypep`, `print-object`, `describe` and `documentation` all work on the types and their variants as on any class, which is why the next exercise builds them from CLOS classes, with a metaclass of their own, through closer-mop.
 
 ### In the REPL
 
 ```lisp
 (defparameter *shape-design*
-  '(define-data shape
+  '(defdata shape
      "A flat shape."
      (circle radius)
      (rect width height)
@@ -48,7 +48,7 @@ This is a definer, a macro whose name starts with `define-`, which the style gui
 
 ```lisp
 * (defparameter *shape-design*
-    '(define-data shape
+    '(defdata shape
        "A flat shape."
        (circle radius)
        (rect width height)
