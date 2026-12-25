@@ -18,6 +18,8 @@
 
 <!-- Tested on 2026-12-25: a prototype of Stages 1, 3 and 6, in Common Lisp, draws three overlapping windows on a screen of 1024 by 768 pixels. The types, contexts, translators and commands of the 3.27 prototype are loaded without changes; only the drawing and one function, from a place on the screen to a record, are new. After each of 400 random moves, the screen is the same, pixel for pixel, as painting everything again, in SBCL 2.6.11 and Clozure CL 1.13; with the repair of uncovered areas left out, all 400 differ. Moving one window copies 72,600 pixels and paints 58,140, against 786,432 for the whole screen. Not tested: any of it on the 64-bit machine; Stages 2, 4, 5, and 7 to 9; and Extra Credit Project 3.28.4. The style, Teal, was chosen by the Phoeron from four sketches the same day: its window drawing is 19 lines, it also works with one bit to a pixel, and windows with tabs, which are two rectangles each, match a full repaint after 300 random moves. It's named after Quintus Teal, and its colours are ink 1E1C28, paper FCFCFF, desk 8A86A0, accent 5E4882 and face CECADA. What it borrows from BeOS, OS/2 and Genera is from general knowledge, to be checked against their manuals when drafting. The font was the public domain Fixed font from X11, from Ubuntu's console-setup package, whose licence is checked before anything is printed from it.
 
+Screenshots (asked for by the Phoeron on 2026-12-25): every stage ends with a picture of the screen, so that the reader watches the system grow, from a few rectangles in Stage 1 to a whole desktop in Stage 9.  Each one is written by the code of its own stage, never drawn or touched up by hand, and comes after the code that makes it, since nothing is shown before the reader has built it (STYLE.md, Section 4).  They're PNG files in static/img, named after the file they appear in, inside of a picture tag and with alternative text, as graphs are (Section 5).  Drawn in five colours, a screen of 1024 by 768 pixels takes a few kilobytes.
+
 The Lisp Machine's window system is described from its manual (tumbleweed.nu/r/lm-3/uv/wind1.1.html), and counted in the System 303 sources: 43,350 lines and 249 flavors in sys/window. The dates for X11 come from news coverage, and are checked against GNOME's and KDE's own announcements when drafting. -->
 
 People live in their computers all day now, and the window system is the house.  You stop noticing it as soon as it works: windows open, overlap, and close again, the keyboard goes to the right program, and whatever was underneath is still there when you move something out of the way.  In principle, there's nothing to it but rectangles.  In practice, every one of those rectangles belongs to a different program, and all of them want the same screen, the same keyboard and the same mouse at the same time, so that somebody has to decide who gets what.
@@ -72,6 +74,7 @@ This chapter contains:
 * Sends the keyboard to one window at a time, and the mouse to the window underneath it, and lets no program draw outside of its own
 * Makes new kinds of windows by mixing existing ones
 * Can be used completely from the keyboard, as in Chapter 3.27
+* Can write its own screen to a picture file, at any time
 
 ### Tools
 
@@ -87,6 +90,7 @@ This chapter contains:
 * Filling a rectangle, and drawing a character, without ever leaving the area that you were given
 * Moving a block of pixels, in the right order when the old place and the new one overlap, first in Lisp and then with the operation that you added to the machine in Chapter 3.26
 * Taking one rectangle away from another, which leaves four at most, and is most of the mathematics in this chapter
+* Writing the whole screen to a picture file, so that you can keep a record of your window system as it grows, and compare it with the ones in the chapter
 
 #### Stage 2: Fonts
 
