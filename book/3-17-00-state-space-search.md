@@ -12,7 +12,7 @@
 > "Everything in excess! To enjoy the flavor of life, take big bites. Moderation is for monks."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: state-space search only. Information retrieval is Chapter 3.13. Chapters 3.18 (Pathfinding), 3.19 (Logic Programming), 3.20 (Planning) and 3.21 (Scheduling) build on this chapter. -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: state-space search only. Information retrieval is Chapter 3.13. Chapters 3.18 (Pathfinding), 3.19 (Logic Programming), 3.21 (Planning) and 3.22 (Scheduling) build on this chapter. -->
 
 <!-- Epigraph to verify: wording and source (Time Enough for Love, the Notebooks of Lazarus Long) are from memory and have not been checked against the book. Code examples take their names from Time Enough for Love (STYLE.md, Section 4); the names are confirmed against the book when the chapter is drafted. -->
 
@@ -33,12 +33,12 @@ This chapter contains:
 **Finding the Bug Testing Missed**
 
 * The problem: concurrent and distributed software fails under rare interleavings of events that testing almost never reaches.  Explicit-state model checking searches every reachable state of a model of the system, so it finds those interleavings systematically instead of by luck.
-* The Remote Agent: in 1997, NASA Ames modelled part of the Remote Agent's executive, a Lisp program, and checked it with SPIN.  That effort found five concurrency errors that, by the developers' account, testing would not have found.  In May 1999 a deadlock in a sibling subsystem halted the Remote Agent Experiment on Deep Space 1.  It turned out to be isomorphic to one of the 1997 errors, and it hadn't shown up in more than 300 hours of system-level testing (Havelund et al., *Formal Analysis of the Remote Agent Before and After Flight*).  Chapter 3.21 returns to the Remote Agent and its planner/scheduler.
+* The Remote Agent: in 1997, NASA Ames modelled part of the Remote Agent's executive, a Lisp program, and checked it with SPIN.  That effort found five concurrency errors that, by the developers' account, testing would not have found.  In May 1999 a deadlock in a sibling subsystem halted the Remote Agent Experiment on Deep Space 1.  It turned out to be isomorphic to one of the 1997 errors, and it hadn't shown up in more than 300 hours of system-level testing (Havelund et al., *Formal Analysis of the Remote Agent Before and After Flight*).  Chapter 3.22 returns to the Remote Agent and its planner/scheduler.
 * Industry practice: Amazon Web Services engineers have used TLA+ and its explicit-state model checker, TLC, on critical systems since 2011 (Newcombe et al., *How Amazon Web Services Uses Formal Methods*, CACM, 2015).
 * Heuristic search in verification: directed model checking replaces blind depth-first search with A\* and other heuristic algorithms, to find errors faster and produce shorter, more readable counterexamples (Edelkamp, Lluch-Lafuente and Leue, HSF-SPIN, 2001).
 * Open source: **SPIN** (BSD 3-Clause since version 6.4.5); **TLA+ tools**, including TLC (MIT).  Java PathFinder, NASA's model checker for Java, is mentioned with the Remote Agent story (licence to be checked when drafting).
 * Commercial: hardware formal verification suites that explore the reachable states of chip designs: **Cadence Jasper**, **Synopsys VC Formal** and **Siemens Questa Formal** (each licensed by its vendor).
-* The same algorithms elsewhere, briefly: puzzles such as the 15-puzzle, route finding (Chapter 3.18), theorem proving and logic programming (Chapter 3.19), and planning (Chapter 3.20).
+* The same algorithms elsewhere, briefly: puzzles such as the 15-puzzle, route finding (Chapter 3.18), theorem proving and logic programming (Chapter 3.19), and planning (Chapter 3.21).
 
 ## Project 3.17.1
 
@@ -108,7 +108,7 @@ This chapter contains:
 #### Stage 7: Where to Go from Here
 
 * State-space reductions used by real model checkers, as reading: partial-order reduction, symmetry reduction, and bitstate hashing (the last is the Extra Credit Project)
-* Where the next chapters take this: A\* on real maps in Chapter 3.18, depth-first search with backtracking in Chapter 3.19, and states and operators as plans in Chapter 3.20
+* Where the next chapters take this: A\* on real maps in Chapter 3.18, depth-first search with backtracking in Chapter 3.19, and states and operators as plans in Chapter 3.21
 
 ### Example Implementation
 

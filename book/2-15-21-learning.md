@@ -101,7 +101,7 @@ TRY-PLAN
 
 Minerva tried calling first, since it's first in her library, and an untried plan counts as certain; it failed, which dropped its record to nothing, so she tried the message, which worked sixteen times out of nineteen, and she kept to it.  The records show how many times each plan worked and how many times it was tried.  The random state is SBCL's `seed-random-state`, an extension; on another implementation, the numbers, and so the choices, would differ, though the pattern would be the same.
 
-This is the simplest kind of learning, and it has a known flaw: once a plan's record is good, the agent never tries the others again, here a single failure was enough to rule calling out for good, and if calling Lazarus started working, Minerva would never find out.  Learning agents balance *exploiting* what they know with *exploring*, sometimes trying a plan with a worse record, which is the subject of the field of reinforcement learning.  It's also the bridge to Chapter 3.22's agents, which learn their behaviour rather than having it written down.
+This is the simplest kind of learning, and it has a known flaw: once a plan's record is good, the agent never tries the others again, here a single failure was enough to rule calling out for good, and if calling Lazarus started working, Minerva would never find out.  Learning agents balance *exploiting* what they know with *exploring*, sometimes trying a plan with a worse record, which is the subject of the field of reinforcement learning.  It's also the bridge to Chapter 3.23's agents, which learn their behaviour rather than having it written down.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-20-auctions/">&laquo; Previous</a></li>

@@ -12,7 +12,7 @@
 > "...most things are right or wrong only in their backgrounds; few things are good or evil in themselves."
 > <footer>Robert A. Heinlein, <em>Citizen of the Galaxy</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9), following the Logic Programming decisions in the Writing Plan. Scope: logic programming itself, not implementing its algorithms. The open-source (Screamer) and commercial (KnowledgeWorks) variants of the Project stay at about the same level. Chapter 3.17 comes before it; Chapters 3.20 (Planning) and 3.21 (Scheduling) build on it. -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9), following the Logic Programming decisions in the Writing Plan. Scope: logic programming itself, not implementing its algorithms. The open-source (Screamer) and commercial (KnowledgeWorks) variants of the Project stay at about the same level. Chapter 3.17 comes before it; Chapters 3.21 (Planning) and 3.22 (Scheduling) build on it. -->
 
 <!-- Epigraph to verify against the book: the wording is taken from the Goodreads quotations page for Citizen of the Galaxy, not from the book, and the chapter and speaker have not been checked. Code examples take their names from Citizen of the Galaxy (STYLE.md, Section 4), for example Thorby, Baslim and the Sisu; the names are confirmed against the book when the chapter is drafted. -->
 
@@ -35,7 +35,7 @@ This chapter contains:
 **Explaining What Went Wrong**
 
 * The problem: when a complex engineered system misbehaves (a spacecraft, a vehicle, a power plant), operators need to know which components have failed, quickly and reliably.  Hand-written fault tables cover only the failures someone thought of; model-based diagnosis reasons from a model of how each component works, so it can diagnose combinations of faults nobody listed.
-* Livingstone: NASA Ames's model-based diagnosis and recovery engine (Williams and Nayak, 1996), a discrete, propositional, consistency-based reasoner.  The original was written in Lisp and flew as the Mode Identification and Recovery component of the Remote Agent Experiment on Deep Space 1 in 1999.  Its successor, Livingstone 2, monitored the Earth Observing One satellite from 2004.  Chapter 3.21 returns to the Remote Agent's planner and scheduler.
+* Livingstone: NASA Ames's model-based diagnosis and recovery engine (Williams and Nayak, 1996), a discrete, propositional, consistency-based reasoner.  The original was written in Lisp and flew as the Mode Identification and Recovery component of the Remote Agent Experiment on Deep Space 1 in 1999.  Its successor, Livingstone 2, monitored the Earth Observing One satellite from 2004.  Chapter 3.22 returns to the Remote Agent's planner and scheduler.
 * Two theories of diagnosis: consistency-based diagnosis, which looks for faults consistent with what was observed (Reiter, 1987; de Kleer and Williams, 1987), and abductive diagnosis, which looks for faults that explain it.  How the two relate (Console and Torasso, 1991) is checked against the papers when drafting.
 * Logic programming outside diagnosis, briefly: IBM Watson's question analysis, written as Prolog rules over the parse of each clue (Lally and Fodor, *Natural Language Processing With Prolog in the IBM Watson System*, 2011).
 * The logics, and where each stops: propositional logic through its Horn clauses, with SAT solving as the contrast; first-order logic, with unification, resolution, cut and negation as failure; and higher-order logic as the limit of first-order systems, which leads to the Extra Credit Project.
@@ -115,7 +115,7 @@ This chapter contains:
 
 #### Stage 9: Where to Go from Here
 
-* Where the next chapters take this: planning operators as logical rules in Chapter 3.20, and the Remote Agent's planner and scheduler in Chapter 3.21
+* Where the next chapters take this: planning operators as logical rules in Chapter 3.21, and the Remote Agent's planner and scheduler in Chapter 3.22
 
 ### Example Implementation
 
@@ -132,5 +132,5 @@ This chapter contains:
 <ul class="pager">
   <li class="previous"><a href="/book/3-18-00-pathfinding/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-20-00-planning/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-20-00-theorem-proving/">Next &raquo;</a><li>
 </ul>

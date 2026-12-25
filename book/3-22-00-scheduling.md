@@ -5,14 +5,14 @@
   <li class="active">Scheduling: Lisp in Space</li>
 </ol>
 
-## Chapter 3.21
+## Chapter 3.22
 
 # Scheduling: Lisp in Space
 
 > "Everything ought to be turned upside down occasionally; it lets in air and light."
 > <footer>Robert A. Heinlein, <em>The Star Beast</em></footer>
 
-<!-- Outline revised on 2026-12-05 (STYLE.md, Section 9). Scope: scheduling, as distinct from planning, which is Chapter 3.20; the Case Study stays on NASA projects (decided by the Phoeron). It builds on Chapters 3.17 (State-Space Search), 3.18 (Pathfinding), 3.19 (Logic Programming) and 3.20 (Planning). The Project may schedule the rover activities from Chapter 3.20, but doesn't have to. -->
+<!-- Outline revised on 2026-12-05 (STYLE.md, Section 9). Scope: scheduling, as distinct from planning, which is Chapter 3.21; the Case Study stays on NASA projects (decided by the Phoeron). It builds on Chapters 3.17 (State-Space Search), 3.18 (Pathfinding), 3.19 (Logic Programming) and 3.21 (Planning). The Project may schedule the rover activities from Chapter 3.21, but doesn't have to. -->
 
 <!-- Epigraph to verify against the book: the wording is taken from the Goodreads quotations page for The Star Beast, not from the book, and the chapter and speaker have not been checked. It replaces the earlier Double Star epigraph, chosen before the rescoping. Code examples take their names from The Star Beast (STYLE.md, Section 4), for example Lummox, John Thomas Stuart and Mr. Kiku; the names are confirmed against the book when the chapter is drafted. -->
 
@@ -24,13 +24,13 @@ In this chapter you'll write a constraint-based scheduler.  It will fit activiti
 
 This chapter contains:
 
-* Case Study 3.21.1: Lisp in Space
-* Project 3.21.1: A Constraint-Based Scheduler
-* Extra Credit Project 3.21.2: Long-Range Observatory Scheduling
+* Case Study 3.22.1: Lisp in Space
+* Project 3.22.1: A Constraint-Based Scheduler
+* Extra Credit Project 3.22.2: Long-Range Observatory Scheduling
 
 <!-- Implementation alert box to add when drafting (STYLE.md, Section 9): the commercial variant uses LispWorks Enterprise 8.1 with KnowledgeWorks, with transcripts from LispWorks; the open-source variant uses SBCL. -->
 
-## Case Study 3.21.1
+## Case Study 3.22.1
 
 **Lisp in Space**
 
@@ -41,7 +41,7 @@ This chapter contains:
 * Open source, in Lisp: **Screamer** (MIT), from Chapter 3.19.  Third-party, used only to validate the Project's results: **Google OR-Tools** with its CP-SAT solver (Apache 2.0).
 * Commercial, in Lisp: **KnowledgeWorks** (part of LispWorks Enterprise; licensed per user).  Third-party, mentioned as the commercial standard for industrial scheduling: **IBM ILOG CP Optimizer** (part of IBM ILOG CPLEX Optimization Studio).
 
-## Project 3.21.1
+## Project 3.22.1
 
 **A Constraint-Based Scheduler**
 
@@ -56,7 +56,7 @@ This chapter contains:
 * Can be inspected and changed while it runs, from a REPL connected to the running image
 * Agrees with OR-Tools CP-SAT on a set of sample problems
 * Comes in two variants at the same level: one built on Screamer, and one built on KnowledgeWorks
-* Optionally reads its activities from the planner in Chapter 3.20
+* Optionally reads its activities from the planner in Chapter 3.21
 
 ### Tools
 
@@ -70,7 +70,7 @@ This chapter contains:
 #### Stage 1: Activities, Resources and Constraints
 
 * Activities, unary and cumulative resources, time windows, precedence and priorities, as CLOS objects or KnowledgeWorks objects (pointing back to Chapter 2.5 and Chapter 3.19)
-* Example problems: an observatory's night, a spacecraft's day, and, optionally, the rover activities from Chapter 3.20
+* Example problems: an observatory's night, a spacecraft's day, and, optionally, the rover activities from Chapter 3.21
 
 #### Stage 2: Time as a Graph
 
@@ -116,7 +116,7 @@ This chapter contains:
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.21.2
+## Extra Credit Project 3.22.2
 
 **Long-Range Observatory Scheduling**
 
@@ -125,7 +125,7 @@ This chapter contains:
 * Rule-based meta-scheduling, after SPIKE's CASL, in KnowledgeWorks or as plain Lisp rules
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-20-00-planning/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-21-00-planning/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-22-00-ai/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-23-00-ai/">Next &raquo;</a><li>
 </ul>

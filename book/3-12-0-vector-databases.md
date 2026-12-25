@@ -18,7 +18,7 @@
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  Library support checked: the 2026-11-29 Quicklisp dist has no vector-database or approximate-nearest-neighbour library and no pgvector binding, so the chapter computes in plain Common Lisp and talks to pgvector through Postmodern's SQL, as Chapter 2.13 does.  Its transcripts use pgvector 0.6.0, from Ubuntu's postgresql-16-pgvector package, on PostgreSQL 16.  Exercises 3.12.1 to 3.12.18 are regular; 3.12.19 and 3.12.20 are Extra Credit, and build only on this chapter. -->
 
-Every database in Chapter 2.13 answered questions of exact match: the record whose name is this, the rows whose date is after that.  A *vector database* answers a different question: which records are most *like* this one.  Each record carries a vector, a list of numbers that places it in a space of many dimensions, where things that are alike lie close together, and a query is a vector too; the answer is the records whose vectors are nearest to it.  The vectors can come from anywhere: hand-chosen features, measurements, or, as in Chapter 3.22, the *embeddings* that machine-learning models compute from text and images.
+Every database in Chapter 2.13 answered questions of exact match: the record whose name is this, the rows whose date is after that.  A *vector database* answers a different question: which records are most *like* this one.  Each record carries a vector, a list of numbers that places it in a space of many dimensions, where things that are alike lie close together, and a query is a vector too; the answer is the records whose vectors are nearest to it.  The vectors can come from anywhere: hand-chosen features, measurements, or, as in Chapter 3.23, the *embeddings* that machine-learning models compute from text and images.
 
 Lazarus Long's notebooks are the chapter's data.  Each entry gets a small vector, made by hand, of how much it's about each of a few topics, and the chapter searches them: first by measuring the distance to every entry, which is exact and slow, then in PostgreSQL with the pgvector extension, through Postmodern, then with indexes that find nearly the nearest entries much faster, by giving up a little accuracy.
 
@@ -32,7 +32,7 @@ This chapter will cover:
 * Storing vectors and running nearest-neighbour queries with pgvector through Postmodern, building on Chapter 2.13
 * Approximate nearest-neighbour indexes: random projections, navigable small-world graphs, and pgvector's HNSW and IVFFlat
 * Measuring recall
-* Small hand-made vectors, since embeddings come in Chapter 3.22; Chapters 3.13 and 3.22 point back here
+* Small hand-made vectors, since embeddings come in Chapter 3.23; Chapters 3.13 and 3.23 point back here
 * A small DSL for vector queries, with checks at macroexpansion time
 
 ## Exercise 3.12.1

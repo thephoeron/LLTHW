@@ -423,27 +423,47 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-20-00-planning/">Planning: A Day on Mars</a>
+        <a href="3-20-00-theorem-proving/">Theorem Proving</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-21-00-scheduling/">Scheduling: Lisp in Space</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-22-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-23-00-production-systems/">Production Systems</a>
+        <a href="3-21-00-planning/">Planning: A Day on Mars</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-24-00-lispos/">A Simple LispOS</a>
+        <a href="3-22-00-scheduling/">Scheduling: Lisp in Space</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-25-00-lisp-machine/">Build Your Own Lisp Machine</a>
+        <a href="3-23-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-24-00-production-systems/">Production Systems</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-25-00-compilers/">Compilers</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-26-00-lispos/">A Simple LispOS</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-27-00-text-interface/">A Text Interface for Your LispOS</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-28-00-window-system/">A Window System for Your LispOS</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-29-00-editor/">An Editor for Your LispOS</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-30-00-lisp-machine/">Build Your Own Lisp Machine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>

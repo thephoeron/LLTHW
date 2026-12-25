@@ -65,7 +65,7 @@ DISTANCE
 
 The query is a saying mostly about money, and the two money sayings are nearest to it, the entry about debts closest of all; the entries about specialists and courage, mostly about war, and love and war, are far away.  Sorting by distance and taking the first is a nearest-neighbour query, done by brute force.
 
-Everything else in this chapter is about doing that well: choosing the right measure of distance, storing the vectors in a database that can search them, and searching millions of vectors without measuring the distance to every one.  The vectors here are made by hand, three numbers each, from a reader's judgement of what each entry is about.  Real vector databases hold vectors of hundreds or thousands of dimensions, computed by models, which Chapter 3.22 makes; the methods are the same.
+Everything else in this chapter is about doing that well: choosing the right measure of distance, storing the vectors in a database that can search them, and searching millions of vectors without measuring the distance to every one.  The vectors here are made by hand, three numbers each, from a reader's judgement of what each entry is about.  Real vector databases hold vectors of hundreds or thousands of dimensions, computed by models, which Chapter 3.23 makes; the methods are the same.
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-12-00-vector-databases/">&laquo; Previous</a></li>

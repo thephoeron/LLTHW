@@ -36,12 +36,17 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 17. [State-Space Search: Finding the Bug Testing Missed](/book/3-17-00-state-space-search/)
 18. [Pathfinding: Routing on Real Roads](/book/3-18-00-pathfinding/)
 19. [Logic Programming: Explaining What Went Wrong](/book/3-19-00-logic-programming/)
-20. [Planning: A Day on Mars](/book/3-20-00-planning/)
-21. [Scheduling: Lisp in Space](/book/3-21-00-scheduling/)
-22. [Artificial Intelligence and Language: Language Models That Keep the Facts Straight](/book/3-22-00-ai/)
-23. [Production Systems](/book/3-23-00-production-systems/)
-24. [A Simple LispOS](/book/3-24-00-lispos/)
-25. [Build Your Own Lisp Machine](/book/3-25-00-lisp-machine/)
+20. [Theorem Proving](/book/3-20-00-theorem-proving/)
+21. [Planning: A Day on Mars](/book/3-21-00-planning/)
+22. [Scheduling: Lisp in Space](/book/3-22-00-scheduling/)
+23. [Artificial Intelligence and Language: Language Models That Keep the Facts Straight](/book/3-23-00-ai/)
+24. [Production Systems](/book/3-24-00-production-systems/)
+25. [Compilers](/book/3-25-00-compilers/)
+26. [A Simple LispOS](/book/3-26-00-lispos/)
+27. [A Text Interface for Your LispOS](/book/3-27-00-text-interface/)
+28. [A Window System for Your LispOS](/book/3-28-00-window-system/)
+29. [An Editor for Your LispOS](/book/3-29-00-editor/)
+30. [Build Your Own Lisp Machine](/book/3-30-00-lisp-machine/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-30-24-searching/">&laquo; Previous</a></li>

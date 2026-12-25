@@ -5,14 +5,14 @@
   <li class="active">Planning: A Day on Mars</li>
 </ol>
 
-## Chapter 3.20
+## Chapter 3.21
 
 # Planning: A Day on Mars
 
 > "The thin air of Montana was chill but not really cold."
 > <footer>Robert A. Heinlein, <em>Red Planet</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: automated planning, STRIPS/PDDL-style and hierarchical task network (HTN) planning, with HTN as the main focus; every major approach in the history of planners gets at least an honourable mention, as do the tracks of the International Planning Competition. It builds on Chapters 3.17 (State-Space Search) and 3.19 (Logic Programming). Chapter 3.21 may reuse the rover domain but doesn't have to. No commercial general-purpose planner was found, so the commercial variant runs SHOP3 on LispWorks Enterprise with its domain knowledge in KnowledgeWorks (decided by the Phoeron). -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: automated planning, STRIPS/PDDL-style and hierarchical task network (HTN) planning, with HTN as the main focus; every major approach in the history of planners gets at least an honourable mention, as do the tracks of the International Planning Competition. It builds on Chapters 3.17 (State-Space Search) and 3.19 (Logic Programming). Chapter 3.22 may reuse the rover domain but doesn't have to. No commercial general-purpose planner was found, so the commercial variant runs SHOP3 on LispWorks Enterprise with its domain knowledge in KnowledgeWorks (decided by the Phoeron). -->
 
 <!-- Epigraph to verify against the book: the line is the opening of Chapter 1 ("Willis") of Red Planet as quoted in a Heinlein Society reading-group post (heinleinsociety.org), not checked against the book. The "Montana" of the line is a place on Heinlein's Mars. Code examples take their names from Red Planet (STYLE.md, Section 4), for example Jim Marlowe, Willis, Syrtis Major and Cynia; the names are confirmed against the book when the chapter is drafted. -->
 
@@ -22,13 +22,13 @@ Every Martian day, the teams running NASA's Mars rovers had to turn a pile of sc
 
 This chapter contains:
 
-* Case Study 3.20.1: A Day on Mars
-* Project 3.20.1: A Planner for a Rover's Science Day
-* Extra Credit Project 3.20.2: Partial-Order Planning
+* Case Study 3.21.1: A Day on Mars
+* Project 3.21.1: A Planner for a Rover's Science Day
+* Extra Credit Project 3.21.2: Partial-Order Planning
 
 <!-- Implementation alert box to add when drafting (STYLE.md, Section 9): the commercial variant uses LispWorks Enterprise 8.1 with KnowledgeWorks, with transcripts from LispWorks; the open-source variant uses SBCL. -->
 
-## Case Study 3.20.1
+## Case Study 3.21.1
 
 **A Day on Mars**
 
@@ -40,7 +40,7 @@ This chapter contains:
 * Open source: **SHOP3** (Mozilla Public License), the HTN planner written in Common Lisp, in Quicklisp, and tested on SBCL, CCL, Allegro CL and LispWorks; planners in other languages, such as Fast Downward and PANDA, mentioned for comparison (licences checked when drafting).
 * Commercial: no commercial general-purpose planner was found to compare with SHOP3.  Industry tends to adapt research planners, and game studios build HTN planners in-house.  The commercial variant of the Project therefore pairs SHOP3 with **KnowledgeWorks** (part of LispWorks Enterprise; licensed per user).
 
-## Project 3.20.1
+## Project 3.21.1
 
 **A Planner for a Rover's Science Day**
 
@@ -112,13 +112,13 @@ This chapter contains:
 #### Stage 9: Comparing Planners, and What Comes Next
 
 * The classical planner and SHOP3 side by side on the same days
-* Activities with durations and resources: what a scheduler needs from a planner, which is where Chapter 3.21 begins
+* Activities with durations and resources: what a scheduler needs from a planner, which is where Chapter 3.22 begins
 
 ### Example Implementation
 
 *To be written with the chapter.*
 
-## Extra Credit Project 3.20.2
+## Extra Credit Project 3.21.2
 
 **Partial-Order Planning**
 
@@ -127,7 +127,7 @@ This chapter contains:
 * A small partial-order planner for the rover domain, and how its plans differ from the forward-search planner's
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-19-00-logic-programming/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-20-00-theorem-proving/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-21-00-scheduling/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-22-00-scheduling/">Next &raquo;</a><li>
 </ul>

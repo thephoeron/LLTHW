@@ -183,7 +183,7 @@ A generator makes each plan only when it's asked for one, so `plan-week` never b
 
 `plan-week` takes its rules as keyword arguments, and each rule has its own test function: `within-budget-p` and `enough-tagged-p`.  A missing rule always passes, so `plan-week` with no keywords at all returns the first plan it generates.  With a budget of 40 points and at least two breakfasts and four vegetable dishes, the fourth plan passes.  Its second value says so; `(mapcar #'recipe-name *)` uses `*`, the REPL's variable for the last value it printed, to show the plan by name.
 
-With a budget of 35, every one of the eight plans fails, and `plan-week` returns `NIL` after trying them all.  Generate and test can only tell you that nothing passes by trying everything.  As the cookbook grows, the number of plans grows much faster, and generate and test stops being practical long before the cookbook gets big.  Part Three takes over from here: Chapter 3.17, State-Space Search, is about searching for plans without trying them all, and Chapter 3.20, Planning, is about building a plan step by step from what each step needs.
+With a budget of 35, every one of the eight plans fails, and `plan-week` returns `NIL` after trying them all.  Generate and test can only tell you that nothing passes by trying everything.  As the cookbook grows, the number of plans grows much faster, and generate and test stops being practical long before the cookbook gets big.  Part Three takes over from here: Chapter 3.17, State-Space Search, is about searching for plans without trying them all, and Chapter 3.21, Planning, is about building a plan step by step from what each step needs.
 
 ### Your Own Planner
 

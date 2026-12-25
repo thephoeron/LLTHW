@@ -5,7 +5,7 @@
   <li class="active">Build Your Own Lisp Machine</li>
 </ol>
 
-## Chapter 3.25
+## Chapter 3.30
 
 # Build Your Own Lisp Machine
 
@@ -30,10 +30,10 @@ As we have already covered in previous chapters, it's common knowledge that Lisp
 
 This chapter contains:
 
-* Case Study 3.25.1: Hardware Built for Lisp
-* Project 3.25.1: An FPGA CADR That Boots Your LispOS
+* Case Study 3.30.1: Hardware Built for Lisp
+* Project 3.30.1: An FPGA CADR That Boots Your LispOS
 
-## Case Study 3.25.1
+## Case Study 3.30.1
 
 **Hardware Built for Lisp**
 
@@ -41,14 +41,14 @@ This chapter contains:
 * The CADR, and the emulators usim (CADR) and LambdaDelta (LMI Lambda)
 * Existing FPGA work: a Verilog CADR and a VHDL model in progress
 
-## Project 3.25.1
+## Project 3.30.1
 
 **An FPGA CADR That Boots Your LispOS**
 
 ### Requirements
 
 * Implements the CADR on an FPGA
-* Boots the LispOS from Chapter 3.24
+* Boots the LispOS from Chapter 3.26
 
 ### Tools
 
@@ -83,7 +83,7 @@ This chapter contains:
 *Optional.* RISC-V as an alternate path: run the reader's operating system ideas on QEMU and an open RISC-V soft core instead of the CADR.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-24-00-lispos/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-29-00-editor/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/">Next &raquo;</a><li>
 </ul>
