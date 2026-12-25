@@ -12,8 +12,6 @@
 > "A 'critic' is a man who creates nothing and thereby feels qualified to judge the work of creative men. There is logic in this; he is unbiased---he hates all creative people equally."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
-Now that you've got a solid grounding in writing, optimizing, debugging and testing your Lisp software, it's time to learn all about packaging your code for the wild---namely with ASDF, to be distributed in the Quicklisp package manager.  You've been using ASDF system files and Quicklisp to manage your projects since Part One, but now it's time to take a closer look at the structure of these ASDF files, and all the awesome power they can hold.
-
 <!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the old exercise stubs, and revising the old introduction; the author's review of the revised introduction is requested.  Corrected: Quicklisp calls itself a library manager, not a package manager, and a Lisp "package" is something else, which the chapter has to keep apart.  Replaced: Prove, as a test framework of its own exercise, since its author has deprecated it in favour of Rove; Parachute, which is actively maintained, takes its place, and Prove and Rove are mentioned there.  Added: package-inferred systems, Ultralisp and ocicl, in Extra Credit, and a release-checks language.  Exercises 2.29.1 to 2.29.16 are regular; 2.29.17 and 2.29.18 are Extra Credit, and build only on this chapter. -->
