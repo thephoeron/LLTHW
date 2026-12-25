@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-25): Chapter 2.10 has been written as one file per exercise, starting at <code>2-10-00-coroutines.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -192,7 +194,7 @@ The channels of Exercise 2.9.13 rebuilt on the scheduler of Exercise 2.10.12: se
 `cl-cont`, from Quicklisp, transforms code into continuation-passing style as this chapter's macro does, but gives you `call/cc` instead of `yield`, and covers more of the language.  `yield` in a few lines of `call/cc`.  A continuation that's called twice, so that the code after it runs twice, which this chapter's coroutines can't do: each of their continuations is *one-shot*, used once and then replaced.  What `cl-cont` does with the forms that Exercise 2.10.9 refuses, and Chapter 2.23, where the interpreter you write has `call/cc` of its own.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-09-21-stm/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-09-0-concurrency/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-11-00-interactive/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-11-0-interactive/">Next &raquo;</a><li>
 </ul>

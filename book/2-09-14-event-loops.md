@@ -120,7 +120,7 @@ The events run in time order, not in the order they were scheduled, and the appe
 
 The second run shows the event loop's weakness.  The slow handler sleeps for a second, and nothing else can happen while it does: the quick handler, due one tick later, waits for the slow one to finish.  In an event loop, every handler has to be quick, and anything slow, like reading a file or waiting for a network, has to be split into a request and a later event that delivers the answer.  That's what callbacks, and JavaScript's promises, are for.
 
-So the two models trade differently.  Threads let slow work block without stopping anything else, and pay for it in shared state; an event loop has no shared-state problems, and pays for it by making you split slow work into pieces.  Many servers combine them: an event loop for the network, and a thread pool, like lparallel's kernel, for the slow work.
+So the two models trade differently.  Threads let slow work block without stopping anything else, and pay for it in shared state; an event loop has no shared-state problems, and pays for it by making you split slow work into pieces.  Many servers combine them: an event loop for the network, and a thread pool, like lparallel's kernel, for the slow work.  Chapter 2.10 adds a third way, functions that can stop and carry on, which split the work into pieces for you.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-09-13-channels/">&laquo; Previous</a></li>

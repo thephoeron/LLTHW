@@ -253,8 +253,8 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-10-0-coroutines/">Coroutines</a>
-        <i class="glyphicon glyphicon-remove text-danger"></i>
+        <a href="2-10-00-coroutines/">Coroutines</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         <a href="2-11-00-interactive/">Interactive Programming</a>

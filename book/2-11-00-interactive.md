@@ -47,7 +47,7 @@ This chapter contains:
 * Extra Credit: [Rolling Back a Patch](/book/2-11-21-rolling-back/)
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-10-0-coroutines/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-10-23-cl-cont/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-11-01-interactive/">Next &raquo;</a><li>
 </ul>

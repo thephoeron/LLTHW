@@ -28,7 +28,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 7. [Metaprogramming](/book/2-07-00-metaprogramming/)
 8. [Series, Generators, and Gatherers](/book/2-08-00-series/)
 9. [Concurrency](/book/2-09-00-concurrency/)
-10. [Coroutines](/book/2-10-0-coroutines/)
+10. [Coroutines](/book/2-10-00-coroutines/)
 11. [Interactive Programming](/book/2-11-00-interactive/)
 12. [Reactive Programming](/book/2-12-00-reactive/)
 13. [Persistence and Databases](/book/2-13-00-data-persistence/)

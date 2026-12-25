@@ -13,7 +13,7 @@
 
 Exercises 2.11.13 to 2.11.15 showed three changes that a running image doesn't take the way you'd expect: redefining an inlined function, redefining a macro whose callers are already compiled, and redefining a structure.  All three can be seen in a patch's definitions before any of them runs, so `live-patch` can refuse them at macroexpansion time, with a message that says what to do instead.
 
-Two of the checks need to ask the image about a name: whether it's a macro, which `macro-function` answers, and whether it's declared `inline`, which the Standard has no function for.  The *CLtL2* environment interface, a set of functions described in the second edition of *Common Lisp the Language* and left out of the Standard, can answer it, and most implementations provide it; the `trivial-cltl2` library gives it one portable name, `function-information`, which returns the kind of definition a name has, and a list of what's declared about it.
+Two of the checks need to ask the image about a name: whether it's a macro, which `macro-function` answers, and whether it's declared `inline`, which the Standard has no function for.  The *CLtL2* environment interface, a set of functions described in the second edition of *Common Lisp the Language* and left out of the Standard, can answer it, through the same `trivial-cltl2` library that told you about variables in Exercise 2.10.9.  Its function for functions is `function-information`, which returns the kind of definition a name has, and a list of what's declared about it.
 
 Add to the end of `patch.lisp`:
 
