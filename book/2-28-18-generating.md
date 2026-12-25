@@ -183,5 +183,5 @@ A regular expression only sees text, though, and only the declarations it was wr
 <ul class="pager">
   <li class="previous"><a href="/book/2-28-17-by-value/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-29-0-packaging-libs/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-29-00-packaging-libs/">Next &raquo;</a><li>
 </ul>

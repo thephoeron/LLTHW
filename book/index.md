@@ -333,7 +333,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-29-0-packaging-libs/">Packaging Lisp Libraries</a>
+        <a href="2-29-00-packaging-libs/">Packaging Lisp Libraries</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

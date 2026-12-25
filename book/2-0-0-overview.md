@@ -47,7 +47,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 26. [Write a Tree-Shaker](/book/2-26-00-tree-shaker/)
 27. [Foreign Libraries in Lisp](/book/2-27-00-foreign-libs/)
 28. [Write a Foreign Function Interface](/book/2-28-00-ffi/)
-29. [Packaging Lisp Libraries](/book/2-29-0-packaging-libs/)
+29. [Packaging Lisp Libraries](/book/2-29-00-packaging-libs/)
 30. [Detailed Review of Common Lisp](/book/2-30-0-review/)
 
 <ul class="pager">
