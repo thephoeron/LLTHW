@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 2.30 has been written as one file per exercise, starting at <code>2-30-00-review.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -64,15 +66,15 @@ Ranks and qualifications as types.
 
 ## Exercise 2.30.4
 
-**The Crew as Objects**
-
-A CLOS class, and the crew mustered.
-
-## Exercise 2.30.5
-
 **Slots That Keep a Log**
 
 A metaclass that records every change.
+
+## Exercise 2.30.5
+
+**The Crew as Objects**
+
+A CLOS class, and the crew mustered.
 
 ## Exercise 2.30.6
 

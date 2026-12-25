@@ -64,5 +64,5 @@ To make Quicklisp's dist win again, give it the higher preference, `(setf (ql-di
 <ul class="pager">
   <li class="previous"><a href="/book/2-29-17-inferred/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-30-0-review/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-30-00-review/">Next &raquo;</a><li>
 </ul>

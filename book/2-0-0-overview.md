@@ -48,7 +48,7 @@ But enough with the metaphors for now.  From a practical standpoint, in Part Two
 27. [Foreign Libraries in Lisp](/book/2-27-00-foreign-libs/)
 28. [Write a Foreign Function Interface](/book/2-28-00-ffi/)
 29. [Packaging Lisp Libraries](/book/2-29-00-packaging-libs/)
-30. [Term Project: Part Two in Review](/book/2-30-0-review/)
+30. [Part Two in Review](/book/2-30-00-review/)
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-30-29-cookbook-as-code/">&laquo; Previous</a></li>
