@@ -9,13 +9,18 @@
 
 # Production Systems: The Rules Decide
 
-<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decision 37. Scope: forward-chaining production systems, built from nothing and then on LISA and KnowledgeWorks, in a Project where rules decide and a language model only translates and explains. It's the other way around from Chapter 3.23, where a model answers and a knowledge base checks it. Requires Chapters 1.29, 2.14, 3.19 and 3.23.
+> "Everybody is equal. Everybody! That's the law."
+>
+> "They are? Only from on top."
+> <footer>Robert A. Heinlein, <em>Starman Jones</em></footer>
 
-Epigraph to choose from the Phoeron's own copy: proposed from Starman Jones, which the book has only quoted once, for the scenes in the control room where people turn the astrogator's figures into the only form that the computer can take, by looking them up in books of tables. That's this Project's division of labor, with the parts reversed. No text was found to check a quotation against, so none is given here. Code examples take their names from the same novel (STYLE.md, Section 4): the Asgard, Eldreth, and her spider puppy, Chipsie, all to be confirmed against the book.
+<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decision 37, and approved by the Phoeron the same day. Scope: forward-chaining production systems, built from nothing and then on LISA and KnowledgeWorks, in a Project where rules decide and a language model only translates and explains. It's the other way around from Chapter 3.23, where a model answers and a knowledge base checks it. Requires Chapters 1.29, 2.14, 3.19 and 3.23.
+
+Epigraph: a whole exchange, not shortened, as Goodreads gives it for Starman Jones; it's checked against the book with all the others. It's about the difference between a rule and who gets to apply it. Code examples take their names from the same novel (STYLE.md, Section 4): the Asgard, Eldreth, and her spider puppy, Chipsie, all to be confirmed against the book.
 
 Tested on 2026-12-25 with a prototype in Common Lisp, in SBCL 2.6.11 and, except for the parts that use LISA, Clozure CL 1.13: a production system of 236 lines with two matchers, one that starts again after every change and one that remembers, and twelve rules for fitting out a ship. Both matchers fire the same rules in the same order, and end with the same facts, through 1,800 random changes to 150 orders. With 80 passengers and 80 animals, adding one more crate takes 633,631 attempts to match a condition starting again, and 1,132 remembering.
 
-LISA is maintained: version 4.1.0 (MIT) is in the Quicklisp dist of 2026-11-29, and loads and runs in SBCL 2.6.11. The same rules on LISA work out the same needs as the prototype after each of 600 random changes, once two things were allowed for, both of which readers will run into. In LISA, a conclusion with two reasons is withdrawn as soon as either one goes, so "there's a keeper while there are animals" can't be a LOGICAL rule. And outside of a rule, ASSERT takes a variable in a slot to be a symbol, unless it's inside of a form. Report the first one to LISA's developer before drafting, and test both again then.
+LISA is maintained: version 4.1.0 (MIT) is in the Quicklisp dist of 2026-11-29, and loads and runs in SBCL 2.6.11. The same rules on LISA work out the same needs as the prototype after each of 600 random changes, once two things were allowed for, both of which readers will run into. In LISA, a conclusion with two reasons is withdrawn as soon as either one goes, so "there's a keeper while there are animals" can't be a LOGICAL rule. And outside of a rule, ASSERT takes a variable in a slot to be a symbol, unless it's inside of a form. Test both again when drafting, and show the workaround. The first one isn't being reported to LISA's developer, by the Phoeron's decision.
 
 LISA comes with a diagnostic agent of its own, where a language model turns a clinician's words into facts for an expanded MYCIN rule base, so the design of this Project has been arrived at independently, by the engine's own author. Credit it, and build something else.
 
