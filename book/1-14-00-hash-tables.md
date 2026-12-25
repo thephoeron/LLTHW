@@ -12,6 +12,10 @@
 > "...you expect moral problems to have nice, neat, black-and-white answers."
 > <footer>Robert A. Heinlein, <em>Space Cadet</em></footer>
 
+<div class="alert alert-danger">
+  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut the beginning off this quotation.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
+</div>
+
 <!-- To be verified by the author (2026-12-23): this epigraph is shortened from a quotation on Goodreads, which credits Space Cadet without a chapter or page; its wording and its speaker have not been checked against the book. Nor have the example names taken from it: Matt (from Iowa), Tex (from Texas), Oscar (from Venus), Pete (from Ganymede), Lieutenant Wong, the Randolph, the Aes Triplex and the Astarte, and the South Pole colony on Venus. -->
 
 In Chapter 1.5 you kept your data in alists and plists, and learned their weakness: to find a key, Lisp has to start at the front and check one entry after another.  In Chapter 1.13 you learned the four ways Common Lisp can decide whether two things are the same.  This chapter puts the two together.  A *hash table* looks up a value by its key, just like an alist, but instead of searching for the entry, it goes almost straight to it, however many entries there are.

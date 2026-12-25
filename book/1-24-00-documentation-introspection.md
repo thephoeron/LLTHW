@@ -12,6 +12,10 @@
 > "[I'm a] good listener because you never can tell when you will pick up something useful."
 > <footer>Robert A. Heinlein, <em>Podkayne of Mars</em></footer>
 
+<div class="alert alert-danger">
+  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut the beginning off this quotation, and put words of its own in brackets to cover the gap.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
+</div>
+
 <!-- Temporary epigraph (2026-12-23): the author expects to choose a new epigraph for this chapter from his own copy of Podkayne of Mars.  This one is shortened from a quotation on QuotePark, which cites Chapter 6, p. 60, without naming the edition, and has not been checked against the book.  The names taken from the book (Poddy, Clark, Tom) and Clark's notes in invisible ink are to be checked at the same time. -->
 
 When you explore a new library, its documentation is the first thing you look for, and often the last thing its author thought about.  Whether a project succeeds or fails can rest squarely on how well it has been documented.  And if you write a library that has no competition, people will use it even without documentation, and then they'll ask you.  How much time and effort can you save by providing clear documentation, examples and tutorials up-front?

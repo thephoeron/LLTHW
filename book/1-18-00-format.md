@@ -12,6 +12,10 @@
 > "Serendipity means that you dig for worms and strike gold."
 > <footer>Robert A. Heinlein, <em>Time for the Stars</em></footer>
 
+<div class="alert alert-danger">
+  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude stopped this quotation after its first sentence.  The passage goes on for two more.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
+</div>
+
 <!-- To be verified by the author (2026-12-12): this epigraph's wording was taken from a quote collection, not checked against the novel; in the novel the passage continues for two more sentences, which you may want to add from your copy. Also unverified are the example names taken from the novel: the twins Tom and Pat (and their surname, Bartlett), the ship Lewis and Clark, and the Long Range Foundation. -->
 
 You got a small taste of `format` in Exercises 1.2.12 and 1.2.13, but that barely scratched the surface of what it can do.  Like the `loop` macro you met in Chapter 1.16, `format` has its detractors among Lispers---but it's so powerful and so concise that it's worth getting to know, however scary a control string might look at first.

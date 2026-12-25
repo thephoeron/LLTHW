@@ -9,7 +9,7 @@
 
 # Aspect-Oriented Programming
 
-> "Come on, you apes! You wanna live forever?"
+> "Come on, you apes! You wanta live forever?"
 > <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory, and the names taken from the book (Juan Rico, Sergeant Zim, Lieutenant Rasczak, Ace, Dizzy Flores, Carl, Carmen, the Roughnecks), have not been checked against it. -->

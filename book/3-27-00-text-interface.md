@@ -12,6 +12,10 @@
 > "If a man walks in dressed like a hick ... he's a spaceman."
 > <footer>Robert A. Heinlein, <em>Double Star</em></footer>
 
+<div class="alert alert-danger">
+  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut the middle out of this sentence, which is the opening line of the novel.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
+</div>
+
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decisions 45, 47 and 49, and approved by the Phoeron the same day. Scope: what makes a text interface more than a screen of characters, with presentations as the central idea; the Project extends the terminal and shell of Chapter 3.26, on the 64-bit machine of Chapter 3.25, and leaves Chapter 3.28 an interface that it can put pixels underneath. Requires Chapter 3.26. -->
 
 <!-- Epigraph to complete and verify against the book: it's the opening sentence of Double Star, shortened here, and only stands in until the Phoeron supplies the full text from his own copy. Code examples take their names from Double Star (STYLE.md, Section 4), confirmed against the book when the chapter is drafted. -->

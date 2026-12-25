@@ -12,6 +12,10 @@
 > "I think of it as a machine for living, a vital process..."
 > <footer>Robert A. Heinlein, <em>&mdash;And He Built a Crooked House&mdash;</em></footer>
 
+<div class="alert alert-danger">
+  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut this sentence off partway through.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
+</div>
+
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decisions 45 and 49, and approved by the Phoeron the same day. Scope: how several programs share one screen, one keyboard and one mouse; the Project puts overlapping windows of pixels underneath the programs of Chapter 3.27, which don't change. Requires Chapters 3.26 and 3.27. -->
 
 <!-- Epigraph to complete and verify against the story: Quintus Teal, on what a house is; the sentence goes on, and this shortened version only stands in for it until the Phoeron supplies the full text from his own copy. It's the first epigraph from this story. Code examples take their names from it (STYLE.md, Section 4), confirmed when the chapter is drafted. -->

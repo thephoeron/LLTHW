@@ -12,6 +12,10 @@
 > "Logic is a feeble reed, friend."
 > <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
 
+<div class="alert alert-danger">
+  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude quoted this from memory, and stopped after the first sentence of a longer passage.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
+</div>
+
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory and cut at the end of its first sentence, and the names taken from the book (Zeb Carter, Deety, Jake Burroughs, Hilda Corners, and the car Gay Deceiver), have not been checked against it. -->
 
 <!-- To be verified by the author (2026-12-25): that Deety plays a game of sorites with Lewis Carroll in the novel, which comes from a reader's post on alt.fan.heinlein that gives page numbers (351-352 of the Fawcett paperback), and hasn't been checked against the book. -->

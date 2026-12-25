@@ -12,6 +12,10 @@
 > "When Mike was installed in Luna, he was pure thinkum, a flexible logic."
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
+<div class="alert alert-danger">
+  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude quoted this from memory, and cut it off in the middle of a sentence without marking the cut.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
+</div>
+
 <!-- To be verified by the author (2026-12-24): the epigraph's wording, quoted from memory and cut at the end of a clause, and the names taken from the book (Mannie, Mike, Wyoh, Prof, and Luna's catapult), have not been checked against it. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  Exercises 2.11.1 to 2.11.19 are regular; 2.11.20 and 2.11.21 are Extra Credit, and build only on this chapter. -->
