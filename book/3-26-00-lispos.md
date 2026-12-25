@@ -25,14 +25,13 @@ If you already run a Linux-based Operating System, you can start by just replaci
 In this chapter, we will review the basic organization of operating systems, and what software they typically need to contain; take a brief tour of the available open-source Common Lisp software for building an Operating System; and assemble a basic Lisp-based operating system which can be run on a virtual machine or installed on a spare computer for testing.
 
 <div class="alert alert-info">
-  <p><strong>Implementation:</strong> This chapter's Project is written in Lisp Machine Lisp and runs on the usim CADR emulator, because it reconstructs the MIT Lisp Machine system. The Extra Credit Project returns to Common Lisp.</p>
+  <p><strong>Implementation:</strong> This chapter's Project is written in Lisp Machine Lisp and runs on the usim CADR emulator from Chapter 3.25, because it reconstructs the MIT Lisp Machine system.</p>
 </div>
 
 This chapter contains:
 
 * Case Study 3.26.1: The MIT Lisp Machine System
 * Project 3.26.1: A Simplified Lisp Machine System for the CADR
-* Extra Credit Project 3.26.2: A Common Lisp to Lisp Machine Compiler
 
 ## Case Study 3.26.1
 
@@ -55,14 +54,14 @@ This chapter contains:
 
 ### Tools
 
-* Open source: usim and the LM-3 system sources
+* Open source: usim and the LM-3 system sources, set up in Chapter 3.25
 * A host computer that runs usim
 
 ### Building It
 
 #### The Scope of Operating Systems
 
-#### The CADR Architecture
+#### The CADR's Memory, Interrupts and Devices
 
 #### Lisp Machine Lisp
 
@@ -83,13 +82,6 @@ This chapter contains:
 ### Example Implementation
 
 *To be written with the chapter.*
-
-## Extra Credit Project 3.26.2
-
-**A Common Lisp to Lisp Machine Compiler**
-
-* Compiles a subset of Common Lisp to CADR macrocode
-* Builds on Chapter 2.24, The Compiler
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-25-00-compilers/">&laquo; Previous</a></li>
