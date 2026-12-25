@@ -12,7 +12,7 @@
 > "For modern man one of the most troubling aspects of eternity lies in getting used to the slippery quality of time."
 > <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Screenshots follow STYLE.md, Section 5 (decided on 2026-12-25): each stage of a game as it grows, 2D and 3D alike. The 2D game was added on 2026-12-25, as asked for by the Phoeron, so the chapter has two Projects, which share one Case Study.
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Screenshots follow STYLE.md, Section 5 (decided on 2026-12-25): each stage of a game as it grows, 2D and 3D alike. The 2D game was added on 2026-12-25, as asked for by the Phoeron, so the chapter has two Projects, which share one Case Study. Approved by the Phoeron the same day.
 
 Checked on 2026-12-25. Trial isn't abandoned: its repository on GitHub was archived in May of 2026 because the project moved to Codeberg, and Ultralisp's copy of it is from December 8. Version 1.2.1 of it loads in SBCL 2.6.11, and draws the spinning cube from its own guide, with OpenGL 3.3 in software. Its guide asks for SBCL, and for the Shirakumo dist in place of Quicklisp's own; that dist couldn't be reached from here, so the pieces came from Ultralisp, Quicklisp and GitHub, and the versions only fit together with Quicklisp's preferred for everything except Trial. Install it from the Shirakumo dist when drafting, on all three platforms.
 

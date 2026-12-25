@@ -439,7 +439,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-24-00-production-systems/">Production Systems</a>
+        <a href="3-24-00-production-systems/">Production Systems: The Rules Decide</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
