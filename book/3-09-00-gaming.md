@@ -12,7 +12,7 @@
 > "For modern man one of the most troubling aspects of eternity lies in getting used to the slippery quality of time."
 > <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Screenshots follow STYLE.md, Section 5 (decided on 2026-12-25): each stage of a game as it grows, 2D and 3D alike. The 2D game was added on 2026-12-25, as asked for by the Phoeron, so the chapter has two Projects, which share one Case Study. Approved by the Phoeron the same day.
+<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Screenshots follow STYLE.md, Section 5 (decided on 2026-12-25): each stage of a game as it grows, 2D and 3D alike. The 2D game was added on 2026-12-25, as asked for by the Phoeron, so the chapter has two Projects, which share one Case Study. Approved by the Phoeron the same day. That approval was given before Claude pointed out that Chapter 2.25, Write a 2D Game, already teaches a window, drawing, a fixed time step, input and sound, with cl-sdl2. It's an Extra Credit chapter, so nothing here may depend on it, and some overlap is needed; Stages 1 to 3 are to be kept short when drafting. Still to be decided by the Phoeron: whether Dishes should use cl-sdl2 as well, for one 2D library in the book instead of two.
 
 Checked on 2026-12-25. Trial isn't abandoned: its repository on GitHub was archived in May of 2026 because the project moved to Codeberg, and Ultralisp's copy of it is from December 8. Version 1.2.1 of it loads in SBCL 2.6.11, and draws the spinning cube from its own guide, with OpenGL 3.3 in software. Its guide asks for SBCL, and for the Shirakumo dist in place of Quicklisp's own; that dist couldn't be reached from here, so the pieces came from Ultralisp, Quicklisp and GitHub, and the versions only fit together with Quicklisp's preferred for everything except Trial. Install it from the Shirakumo dist when drafting, on all three platforms.
 
@@ -51,6 +51,8 @@ This chapter contains:
 **A 2D Game, Dishes**
 
 You're Alex, washing dishes to pay your way home, and every fifteen seconds, without any warning that helps, you're in a different world, where things fall differently.
+
+If you worked through the Extra Credit Chapter 2.25, you've already put a 2D front end on your text adventure, and you've met the fixed time step.  This Project doesn't depend on it.  That was a world to explore at your own pace; this one doesn't wait for you.
 
 ### Requirements
 
