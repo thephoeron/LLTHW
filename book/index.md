@@ -451,7 +451,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-27-00-text-interface/">A Text Interface for Your LispOS</a>
+        <a href="3-27-00-text-interface/">A Text Interface for Your LispOS: Text That Knows What It Is</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
