@@ -315,7 +315,7 @@
       </li>
       <li>
         Extra Credit:
-        <a href="2-25-0-2d-game/">Write a 2D Game</a>
+        <a href="2-25-00-2d-game/">Write a 2D Game</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>

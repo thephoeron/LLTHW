@@ -69,5 +69,5 @@ The read-only space `room` reports is where those objects are, in the image you'
 <ul class="pager">
   <li class="previous"><a href="/book/2-24-19-image/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-25-0-2d-game/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-25-00-2d-game/">Next &raquo;</a><li>
 </ul>

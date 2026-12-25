@@ -139,7 +139,7 @@ aka, Optimize, Collect, Shake, Save, Purify, Compress and Die
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-25-0-2d-game/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-25-20-screenshots/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-27-0-foreign-libs/">Next &raquo;</a><li>
 </ul>
