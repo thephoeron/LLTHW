@@ -107,5 +107,5 @@ The `if` and `begin` that the loop handles itself are no longer looked up in `*s
 <ul class="pager">
   <li class="previous"><a href="/book/2-18-19-macros/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-19-0-data-parallel-lisps/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-19-00-data-parallel-lisps/">Next &raquo;</a><li>
 </ul>

@@ -290,7 +290,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-19-0-data-parallel-lisps/">Data-Parallel Lisps</a>
+        <a href="2-19-00-data-parallel-lisps/">Data-Parallel Lisps</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
