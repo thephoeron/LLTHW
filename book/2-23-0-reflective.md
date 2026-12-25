@@ -1,3 +1,5 @@
+<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 2.23 has been written as one file per exercise, starting at <code>2-23-00-reflective.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
@@ -12,7 +14,7 @@
 > "I know where I came from—but where did all you zombies come from?"
 > <footer>Robert A. Heinlein, "All You Zombies—"</footer>
 
-<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory, and the names taken from the story (the Temporal Bureau, Pop's Place, the Ouroboros ring, the Unmarried Mother), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory, and the names taken from the story (the Temporal Bureau, Pop's Place, the Ouroboros ring, the Unmarried Mother), have not been checked against it.  Also from memory, and to be checked: the dates and authors of 3-Lisp, Brown, Blond, Black and Pink in Exercises 2.23.16 and 2.23.20, and the description of how Black ran unchanged levels directly. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  No library is used: the chapter's interpreters are written from scratch, as 3-Lisp's and its successors' were.  Exercises 2.23.1 to 2.23.18 are regular; 2.23.19 and 2.23.20 are Extra Credit, and build only on this chapter. -->
 

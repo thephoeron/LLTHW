@@ -147,7 +147,7 @@ We will also be covering relevant techniques for profiling the performance of yo
 ```
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-23-0-reflective/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-23-20-elsewhere/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-25-0-2d-game/">Next &raquo;</a><li>
 </ul>

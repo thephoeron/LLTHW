@@ -146,5 +146,5 @@ A weaver built for the `layered` combination would give each aspect a layer, and
 <ul class="pager">
   <li class="previous"><a href="/book/2-22-19-slots/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-23-0-reflective/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-23-00-reflective/">Next &raquo;</a><li>
 </ul>
