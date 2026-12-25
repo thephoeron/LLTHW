@@ -154,7 +154,7 @@ This chapter contains:
 * Stage 3, connections: packets that are numbered, acknowledged, and sent again when they get lost, and a test network that loses some of them on purpose.
 * Stage 4, files: the `FILE` service, and opening, editing and saving a file on another machine, with the same keys as one of your own.
 * Stage 5, your own SLIME: `EVAL`, a service that the Lisp Machine really had, which reads a form, evaluates it, and prints a list of the values.  The definition under your cursor goes to the other machine, and its answer, or its error, comes back into your editor.
-  * On the Lisp Machine, it was switched on for everybody.  Yours starts switched off, and then only answers the machines that you've listed, because anybody who can reach it can do anything at all to your system.
+  * On the Lisp Machine, it was on until somebody switched it off.  Yours starts switched off, and then only answers the machines that you've listed, because anybody who can reach it can do anything at all to your system.
 * Stage 6, the real thing: Chaosnet is still running, between old computers and simulated ones, looked after by people who do it for the love of it.  To join, you ask them for an address, and set up a bridge from your own network to theirs.  Read their pages first, introduce yourself, and leave `EVAL` switched off.
 
 <ul class="pager">
