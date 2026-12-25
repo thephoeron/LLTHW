@@ -423,7 +423,7 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-20-00-theorem-proving/">Theorem Proving</a>
+        <a href="3-20-00-theorem-proving/">Theorem Proving: Every Case at Once</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
