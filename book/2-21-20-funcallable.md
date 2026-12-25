@@ -93,5 +93,5 @@ The installed function closes over the oracle itself, so it can read and change 
 <ul class="pager">
   <li class="previous"><a href="/book/2-21-19-changing-classes/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-22-0-aspect-oriented/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-22-00-aspect-oriented/">Next &raquo;</a><li>
 </ul>

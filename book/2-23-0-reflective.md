@@ -21,7 +21,7 @@ This chapter will cover:
 * The limits: questions no level of the tower can decide about programs in general, such as whether they halt or whether two are equivalent
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-22-0-aspect-oriented/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-22-20-ordering/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-24-0-compiler/">Next &raquo;</a><li>
 </ul>
