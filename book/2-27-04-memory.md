@@ -83,7 +83,7 @@ NIL
 
 The five integers were written into foreign memory and read back, and the memory was freed when `with-foreign-object` finished.  `memset` filled seven octets with `x`, the zero added by hand ended the string, and CFFI copied it back into a Lisp string, which is a new Lisp object, not the foreign memory.
 
-`*name*` held a C string in memory that would last until freed, so C functions could be given the pointer, as `strlen` and `strncpy` were; then it was freed, and the variable set to `nil`, so that nothing could use the pointer again.  Using a pointer after freeing its memory, or freeing it twice, has no defined consequences in C, which in practice means anything from no visible effect to a crash of the whole Lisp image, as Exercise 2.25.4 found; setting the variable to `nil` is a habit worth keeping.
+`*name*` held a C string in memory that would last until freed, so C functions could be given the pointer, as `strlen` and `strncpy` were; then it was freed, and the variable set to `nil`, so that nothing could use the pointer again.  Using a pointer after freeing its memory, or freeing it twice, has no defined consequences in C, which in practice means anything from no visible effect to a crash of the whole Lisp image; setting the variable to `nil` is a habit worth keeping.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-27-03-types/">&laquo; Previous</a></li>

@@ -11,7 +11,7 @@
 # SQLite: Foreign Resources
 
 
-A database connection and a prepared statement are foreign objects, allocated by SQLite, and freed only when the program says so: a connection left open keeps its file open, and may keep a write half-finished, and a statement left unfinalized keeps memory and locks inside SQLite.  The garbage collector can't help, since the Lisp handle is all it sees, and Exercise 2.25.4 showed what happens when a binding frees foreign objects behind your back.  So foreign resources are handled the way Lisp handles open files: with a macro that opens the resource, runs its body, and closes it with `unwind-protect`, however the body exits.
+A database connection and a prepared statement are foreign objects, allocated by SQLite, and freed only when the program says so: a connection left open keeps its file open, and may keep a write half-finished, and a statement left unfinalized keeps memory and locks inside SQLite.  The garbage collector can't help, since the Lisp handle is all it sees, and a binding that frees foreign objects by finalizer, when the collector notices their Lisp handles are garbage, frees them at a time the program doesn't choose.  So foreign resources are handled the way Lisp handles open files: with a macro that opens the resource, runs its body, and closes it with `unwind-protect`, however the body exits.
 
 `sqlite:with-open-database` does that for a connection, and `sqlite:with-transaction` runs its body in a transaction, committing it if the body finishes and rolling it back if it exits with an error, so that a group of changes happens entirely or not at all.  `with-statement` here does the same for a prepared statement, which the binding doesn't provide.
 
