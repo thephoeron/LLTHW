@@ -18,7 +18,7 @@
 
 <!-- Tested on 2026-12-25: a prototype of Stages 1, 2 and 4 to 7, in portable Common Lisp. A buffer of linked lines agrees with a plain string after each of 20,000 random edits, marks included, and undoing all of them leaves it empty. Moving over a form ends at the same character as the reader does, on all 137 top-level forms of the prototypes' own source files. A command typed into the editor is compiled, and used, without restarting it. The same buffer is shown in the 3.27 interface and in the 3.28 one, in Teal, with its definitions as presentations. The tests catch mistakes that were put in on purpose, and SBCL 2.6.11 and Clozure CL 1.13 give the same results. Not tested: any of it on the 64-bit machine; Stages 3, 8 and 9; a real keyboard; large files, which this design makes slow in places; and Extra Credit Project 3.29.4.
 
-Extra Credit Projects 3.29.4 and 3.29.5 were asked for by the Phoeron on 2026-12-25: a Chaosnet of the book's own, instead of a connection to the one that's running today. They're designed from AI Memo 628, in the text at github.com/Chaosnet/amber, and the System 303 sources in sys/network/chaos, where the EVAL service is in chsaux.lisp. Prototypes of both, 223 and 144 lines of Common Lisp, were tested in SBCL 2.6.11 the same day. For 3.29.4, Stages 1 to 3 and 6: a message of 200,000 characters arrives whole on a cable that loses a quarter of the packets, repeats a quarter, and delays them by up to two thirds of a second; and two Lisps on one computer, connected over UDP on 127.0.0.1, define and call a function in each other. For 3.29.5, all five Stages, inside of one Lisp: Mallory can't read, change, replay or forge anything, or pass for another machine. The keys and ciphers were ironclad's, on the host; on the reader's machine, they're a device, which is still to be designed. The list for EVAL held addresses, and not keys as it should. Not tested: STATUS, TIME, broadcasts and FILE; the editor at one end; the 64-bit machine; more than five peers; and nobody has reviewed the cryptography.
+Extra Credit Projects 3.29.4 and 3.29.5 were asked for by the Phoeron on 2026-12-25: a Chaosnet of the book's own, instead of a connection to the one that's running today. He named the second one the Hypersphere Network the same day, after an old repository of his, thephoeron/hypersphere, which was for a different protocol: nothing here comes from it. They're designed from AI Memo 628, in the text at github.com/Chaosnet/amber, and the System 303 sources in sys/network/chaos, where the EVAL service is in chsaux.lisp. Prototypes of both, 223 and 144 lines of Common Lisp, were tested in SBCL 2.6.11 the same day. For 3.29.4, Stages 1 to 3 and 6: a message of 200,000 characters arrives whole on a cable that loses a quarter of the packets, repeats a quarter, and delays them by up to two thirds of a second; and two Lisps on one computer, connected over UDP on 127.0.0.1, define and call a function in each other. For 3.29.5, all five Stages, inside of one Lisp: Mallory can't read, change, replay or forge anything, or pass for another machine. The keys and ciphers were ironclad's, on the host; on the reader's machine, they're a device, which is still to be designed. The list for EVAL held addresses, and not keys as it should. Not tested: STATUS, TIME, broadcasts and FILE; the editor at one end; the 64-bit machine; more than five peers; and nobody has reviewed the cryptography.
 
 Screenshots follow STYLE.md, Section 5, from Stage 3 on: the editor in the text interface first, and then in Teal.
 
@@ -40,7 +40,7 @@ This chapter contains:
 * Project 3.29.2: An Editor That Knows Lisp
 * Example Implementation 3.29.3
 * Extra Credit Project 3.29.4: A Chaosnet for 64-Bit Lisp Machines
-* Extra Credit Project 3.29.5: A Chaosnet That Trusts Nobody
+* Extra Credit Project 3.29.5: The Hypersphere Network
 
 ## Case Study 3.29.1
 
@@ -160,11 +160,11 @@ This chapter contains:
 
 ## Extra Credit Project 3.29.5
 
-**A Chaosnet That Trusts Nobody**
+**The Hypersphere Network**
 
 *Requires Extra Credit Project 3.29.4 and Chapter 3.16.*
 
-* The goal: the same network, between people who have never met, with nobody in charge of it.  The memo says in one line that it doesn't provide secure communication, "other than by end-to-end encryption", which leaves the ends free to do it themselves.
+* The goal: the same network, between people who have never met, with nobody in charge of it.  It's named for a shape whose surface has no center and no edge, so that no point on it is more important than any other.  The memo says in one line that it doesn't provide secure communication, "other than by end-to-end encryption", which leaves the ends free to do it themselves.
 * Stage 1, addresses that nobody hands out: every machine makes a pair of keys, and its address is sixty-two bits of a hash of the public one.  Anybody can check that an address belongs to a key, and there's no list to be on.
 * Stage 2, meeting: a request and its answer each carry a key made for that one connection, and are signed, so that both ends can work out a secret that nobody on the way can.
 * Stage 3, sealing: every packet after that is encrypted, and carries a seal that breaks if anything in it changes.  Numbering the packets already takes care of the ones that are played back.
