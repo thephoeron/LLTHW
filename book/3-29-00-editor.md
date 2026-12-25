@@ -18,7 +18,7 @@
 
 <!-- Tested on 2026-12-25: a prototype of Stages 1, 2 and 4 to 7, in portable Common Lisp. A buffer of linked lines agrees with a plain string after each of 20,000 random edits, marks included, and undoing all of them leaves it empty. Moving over a form ends at the same character as the reader does, on all 137 top-level forms of the prototypes' own source files. A command typed into the editor is compiled, and used, without restarting it. The same buffer is shown in the 3.27 interface and in the 3.28 one, in Teal, with its definitions as presentations. The tests catch mistakes that were put in on purpose, and SBCL 2.6.11 and Clozure CL 1.13 give the same results. Not tested: any of it on the 64-bit machine; Stages 3, 8 and 9; a real keyboard; large files, which this design makes slow in places; and Extra Credit Project 3.29.4.
 
-Extra Credit Project 3.29.4 was asked for by the Phoeron on 2026-12-25, in place of a connection to a Lisp outside of the LispOS. It's designed from the System 303 sources in sys/network/chaos: chsaux.lisp has the EVAL service, which is on unless it's switched off, and qfile.lisp the FILE service. Only the form of a packet inside of UDP has been tested, against the example in ozd's documentation; ozd itself was built, but not run. Everything else in it is untested. Stage 6 needs a person: the usual bridge to the global Chaosnet doesn't allow language models to read its source or its documentation, so nothing here comes from them, and the Phoeron checks that Stage himself, and asks the people who run the network whether they'd like to have the book's readers on it.
+Extra Credit Projects 3.29.4 and 3.29.5 were asked for by the Phoeron on 2026-12-25: a Chaosnet of the book's own, instead of a connection to the one that's running today. They're designed from AI Memo 628, in the text at github.com/Chaosnet/amber, and the System 303 sources in sys/network/chaos, where the EVAL service is in chsaux.lisp. Prototypes of both, 223 and 144 lines of Common Lisp, were tested in SBCL 2.6.11 the same day. For 3.29.4, Stages 1 to 3 and 6: a message of 200,000 characters arrives whole on a cable that loses a quarter of the packets, repeats a quarter, and delays them by up to two thirds of a second; and two Lisps on one computer, connected over UDP on 127.0.0.1, define and call a function in each other. For 3.29.5, all five Stages, inside of one Lisp: Mallory can't read, change, replay or forge anything, or pass for another machine. The keys and ciphers were ironclad's, on the host; on the reader's machine, they're a device, which is still to be designed. The list for EVAL held addresses, and not keys as it should. Not tested: STATUS, TIME, broadcasts and FILE; the editor at one end; the 64-bit machine; more than five peers; and nobody has reviewed the cryptography.
 
 Screenshots follow STYLE.md, Section 5, from Stage 3 on: the editor in the text interface first, and then in Teal.
 
@@ -39,7 +39,8 @@ This chapter contains:
 * Case Study 3.29.1: Why Lisp Programmers Live in Emacs
 * Project 3.29.2: An Editor That Knows Lisp
 * Example Implementation 3.29.3
-* Extra Credit Project 3.29.4: A Lisp on the Chaosnet
+* Extra Credit Project 3.29.4: A Chaosnet for 64-Bit Lisp Machines
+* Extra Credit Project 3.29.5: A Chaosnet That Trusts Nobody
 
 ## Case Study 3.29.1
 
@@ -144,18 +145,33 @@ This chapter contains:
 
 ## Extra Credit Project 3.29.4
 
-**A Lisp on the Chaosnet**
+**A Chaosnet for 64-Bit Lisp Machines**
 
-* The goal: your LispOS on the network that was made for Lisp Machines, with your editor as the way in.  You'll open files that are on another machine, and compile definitions into a Lisp that's running on another machine, as you do with SLIME today, and as people did at MIT over forty years ago.
-* Your editor already compiles into the Lisp that it runs in, since Stage 6.  What's new here is that the Lisp at the other end can be a second LispOS, running next to the first one, on the next desk, or a long way away.
-* **Tools:** **ozd** (AGPL 3), which stands in for the machine that kept the files for MIT's Lisp Machines, and passes packets between yours; and MIT's own description of the network, *Chaosnet* (AI Memo 628, 1981).
-* Stage 1, packets: a network device for your machine, whose packets travel inside of UDP on the host.  If you've done Exercise 1.25.20, you've already made one, but everything you need is here.
-* Stage 2, asking: `STATUS` and `TIME`, which fit a question in one packet and its answer in another, and setting your machine's clock from the network, as a Lisp Machine did whenever it was switched on.
-* Stage 3, connections: packets that are numbered, acknowledged, and sent again when they get lost, and a test network that loses some of them on purpose.
-* Stage 4, files: the `FILE` service, and opening, editing and saving a file on another machine, with the same keys as one of your own.
-* Stage 5, your own SLIME: `EVAL`, a service that the Lisp Machine really had, which reads a form, evaluates it, and prints a list of the values.  The definition under your cursor goes to the other machine, and its answer, or its error, comes back into your editor.
-  * On the Lisp Machine, it was on until somebody switched it off.  Yours starts switched off, and then only answers the machines that you've listed, because anybody who can reach it can do anything at all to your system.
-* Stage 6, the real thing: Chaosnet is still running, between old computers and simulated ones, looked after by people who do it for the love of it.  To join, you ask them for an address, and set up a bridge from your own network to theirs.  Read their pages first, introduce yourself, and leave `EVAL` switched off.
+* The goal: the network that MIT made for its Lisp Machines, built again for yours, from the original description.  You'll start two of your machines on the same computer, open the files of one from the editor of the other, and compile a definition on the machine next door.
+* Your editor already compiles into the Lisp that it runs in, since Stage 6.  What's new here is that the Lisp at the other end belongs to another machine.
+* **Tools:** the specification, David Moon's *Chaosnet* (MIT AI Memo 628, 1981), and the Lisp Machine's own sources.  Nothing else is needed, and nothing leaves your computer.
+* Stage 1, what to keep, and what to change: the memo is honest about what it left out, because everybody on the network was in the same few buildings.  Keep its eight fields, its kinds of packets, and its two numbers that say what has arrived and what has been read.  Change the size: every field becomes one word of your machine, holding a small integer, so that sixteen bits of address become sixty-two, and a packet can carry 1,400 octets instead of 488.
+* Stage 2, a cable: a program that passes packets between two machines, first inside of one Lisp, where it can lose, repeat and delay them, in the same way every time, and then as a device for your LispOS, over UDP, between two Lisps on the same computer.
+* Stage 3, connections: a request, an answer, and then packets that are numbered, sent again until they're receipted, and put back in order when they arrive.  The test is a long message, on a cable that loses a quarter of everything.
+* Stage 4, asking: `STATUS` and `TIME`, and finding out which machines are on the cable by asking all of them at once.
+* Stage 5, files: a `FILE` service, and opening, editing and saving a file on another machine, with the same keys as one of your own.
+* Stage 6, your own SLIME: `EVAL`, a service that the Lisp Machine really had, which reads a form, evaluates it, and prints a list of the values.  The definition under your cursor goes to the other machine, and its answer, or its error, comes back into your editor.
+  * On the Lisp Machine, it was on until somebody switched it off.  Yours starts switched off, and then only answers the machines that you've listed, because anybody who can reach it can do anything at all to your system.  That list is worth very little on this network, where a machine can say that it has any address it likes, and that's the reason for the next Project.
+
+## Extra Credit Project 3.29.5
+
+**A Chaosnet That Trusts Nobody**
+
+*Requires Extra Credit Project 3.29.4 and Chapter 3.16.*
+
+* The goal: the same network, between people who have never met, with nobody in charge of it.  The memo says in one line that it doesn't provide secure communication, "other than by end-to-end encryption", which leaves the ends free to do it themselves.
+* Stage 1, addresses that nobody hands out: every machine makes a pair of keys, and its address is sixty-two bits of a hash of the public one.  Anybody can check that an address belongs to a key, and there's no list to be on.
+* Stage 2, meeting: a request and its answer each carry a key made for that one connection, and are signed, so that both ends can work out a secret that nobody on the way can.
+* Stage 3, sealing: every packet after that is encrypted, and carries a seal that breaks if anything in it changes.  Numbering the packets already takes care of the ones that are played back.
+  * Where it's easy to go wrong: sending anything before both ends have agreed on a key, and using a key twice for two different messages.
+* Stage 4, peers: every machine passes on what isn't for it, and learns the way to the others as it goes, but only from packets with good signatures.
+* Stage 5, Mallory: a machine in the middle that you write yourself, to read, change, replay and invent packets, and pretend to be somebody else.  None of it should work, except for one thing, because a machine that everything passes through can always refuse to pass it on.
+* What it doesn't do: trusting nobody on the way isn't the same as trusting whoever is at the other end.  Somebody still has to decide who may use `EVAL`, and that list should hold whole keys, and not addresses, since sixty-two bits are too few to stake a computer on.  Your own cryptography is for learning from, too: before you use this for anything that matters, have it read by somebody who breaks these things for a living.
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-28-00-window-system/">&laquo; Previous</a></li>
