@@ -12,7 +12,7 @@
 > "There is no way that writers can be tamed and rendered civilized."
 > <footer>Robert A. Heinlein, <em>The Cat Who Walks Through Walls</em></footer>
 
-<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decisions 45 and 49. Scope: why an editor written in Lisp, and changed in Lisp while it runs, became the centre of a Lisp programmer's day, with Zmacs as the milestone; the Project is an editor that knows about Lisp, and runs on both interfaces, the one of Chapter 3.27 and the one of Chapter 3.28. Requires Chapters 3.26, 3.27 and 3.28. -->
+<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decisions 45 and 49, and approved by the Phoeron the same day. Scope: why an editor written in Lisp, and changed in Lisp while it runs, became the centre of a Lisp programmer's day, with Zmacs as the milestone; the Project is an editor that knows about Lisp, and runs on both interfaces, the one of Chapter 3.27 and the one of Chapter 3.28. Requires Chapters 3.26, 3.27 and 3.28. -->
 
 <!-- Epigraph to complete and verify against the book: a second, shorter sentence comes straight after this one, and belongs with it; the Phoeron supplies it from his own copy. Code examples take their names from The Cat Who Walks Through Walls (STYLE.md, Section 4), confirmed when the chapter is drafted. -->
 
