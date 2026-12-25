@@ -18,7 +18,7 @@
 
 <!-- To be verified by the author (2026-12-23): this epigraph's wording, and the names the examples will take from the book (Oscar, Star, Rufo, and the Egg of the Phoenix), have not been checked against it. -->
 
-<!-- Outline revised on 2026-12-23. Rules for this chapter: the debugger's basics stay in 1.3, and conditions and restarts in 1.19. Describing and inspecting objects belong to 1.24, and working on a live program to 2.10. Exercises about the debugger itself show full SBCL sessions, as STYLE.md allows for 1.3.3, 1.3.4, 1.19.4 and 1.19.12. -->
+<!-- Outline revised on 2026-12-23. Rules for this chapter: the debugger's basics stay in 1.3, and conditions and restarts in 1.19. Describing and inspecting objects belong to 1.24, and working on a live program to 2.11. Exercises about the debugger itself show full SBCL sessions, as STYLE.md allows for 1.3.3, 1.3.4, 1.19.4 and 1.19.12. -->
 
 No matter what you do, how hard you try, your code will eventually break.  You, or someone else maintaining your code, will make a mistake, or overlook that one use-case that brings your whole program down.  It happens.  Software is fragile by nature, and programmers *are* only human.  So remember this: the debugger is your friend.  It's only there to help you.
 
@@ -81,7 +81,7 @@ The `optimize` qualities, and `debug` in particular: why the debugger sometimes 
 
 **Fix It and Carry On**
 
-Finding a mistake in the debugger, redefining the function without leaving, and choosing a restart to run it again, as in Exercises 1.3.4 and 1.19.11.  Restarting a single frame in SBCL.  A look ahead to Interactive Programming in Chapter 2.10.
+Finding a mistake in the debugger, redefining the function without leaving, and choosing a restart to run it again, as in Exercises 1.3.4 and 1.19.11.  Restarting a single frame in SBCL.  A look ahead to Interactive Programming in Chapter 2.11.
 
 ## Exercise 1.20.6
 

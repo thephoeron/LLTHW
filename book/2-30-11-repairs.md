@@ -11,7 +11,7 @@
 # The Odds of a Repair
 
 
-Not everything aboard is certain.  When the engines need a repair, the officer of the watch wants to know whether the trooper at the engines will finish it before the watch ends, and that's a question about a distribution, the subject of Chapter 2.17.  Your library from that chapter, adopted as `chance`, draws from a normal distribution with `gaussian`, estimates an expectation by averaging many runs with `estimate`, and starts its random source again from a fixed seed with `reset-source`, so that a program's random choices can be repeated.
+Not everything aboard is certain.  When the engines need a repair, the officer of the watch wants to know whether the trooper at the engines will finish it before the watch ends, and that's a question about a distribution, the subject of Chapter 2.18.  Your library from that chapter, adopted as `chance`, draws from a normal distribution with `gaussian`, estimates an expectation by averaging many runs with `estimate`, and starts its random source again from a fixed seed with `reset-source`, so that a program's random choices can be repeated.
 
 The model here is simple and stated plainly: a repair takes a private four hours on average, half an hour less for each rank above, with a standard deviation of an hour.  `repair-hours` draws one repair's length for a trooper, and `finish-probability` estimates the probability that a trooper finishes within a number of hours, by counting the fraction of ten thousand simulated repairs that do.
 
@@ -96,7 +96,7 @@ T
 0.9383d0
 ```
 
-The engineers, by rank, from Sergeant Jelal down to Private Flores, have falling odds of finishing a repair within one watch: a private's repair takes four hours on average, so Flores finishes inside four about half the time, as the model says, and Jelal, an hour and a half quicker on average, nearly always.  Two hours is very unlikely for Flores, two standard deviations under his average.  The same seed gave the same estimate for Jelal twice, to the last digit, which is what makes a random program testable, as Chapter 2.17 showed.
+The engineers, by rank, from Sergeant Jelal down to Private Flores, have falling odds of finishing a repair within one watch: a private's repair takes four hours on average, so Flores finishes inside four about half the time, as the model says, and Jelal, an hour and a half quicker on average, nearly always.  Two hours is very unlikely for Flores, two standard deviations under his average.  The same seed gave the same estimate for Jelal twice, to the last digit, which is what makes a random program testable, as Chapter 2.18 showed.
 
 Each estimate is from ten thousand runs, so it's within about a percentage point of the model's true probability, and no closer; the model itself is a guess about repairs, and the estimate can't be better than its model.
 

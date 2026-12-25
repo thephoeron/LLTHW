@@ -153,43 +153,43 @@ More than one thing happening at once, with threads from `bordeaux-threads` and 
 
 **Interactive Programming**
 
-The paradigm you've used since Chapter 1.1 without naming it: a program grown in a running image, redefined while it runs.  Redefining a function that a running loop calls, and watching the loop pick up the change.  Chapter 2.10.
+The paradigm you've used since Chapter 1.1 without naming it: a program grown in a running image, redefined while it runs.  Redefining a function that a running loop calls, and watching the loop pick up the change.  Chapter 2.11.
 
 ## Exercise 2.1.17
 
 **Reactive Programming**
 
-Values defined by how they depend on other values, and kept up to date when those change.  A small cell that recomputes when the cells it reads change, written with closures.  Chapter 2.11.
+Values defined by how they depend on other values, and kept up to date when those change.  A small cell that recomputes when the cells it reads change, written with closures.  Chapter 2.12.
 
 ## Exercise 2.1.18
 
 **Logic Programming**
 
-Facts, rules and questions, with the answers found by search.  Your Datalog from Chapter 1.29 as a paradigm, and the one thing it can't do that Chapter 2.13's Horn clauses can.
+Facts, rules and questions, with the answers found by search.  Your Datalog from Chapter 1.29 as a paradigm, and the one thing it can't do that Chapter 2.14's Horn clauses can.
 
 ## Exercise 2.1.19
 
 **Agent-Oriented Programming**
 
-Programs made of agents that perceive, decide and act, each with its own state and goals.  A thermostat agent in a few lines, perceiving a temperature and acting on a heater.  Chapter 2.14.
+Programs made of agents that perceive, decide and act, each with its own state and goals.  A thermostat agent in a few lines, perceiving a temperature and acting on a heater.  Chapter 2.15.
 
 ## Exercise 2.1.20
 
 **Constraint Programming**
 
-Saying what a solution must satisfy and letting a solver find it.  A small puzzle stated as variables, domains and constraints, solved by a search written in a few lines.  Chapter 2.16.
+Saying what a solution must satisfy and letting a solver find it.  A small puzzle stated as variables, domains and constraints, solved by a search written in a few lines.  Chapter 2.17.
 
 ## Exercise 2.1.21
 
 **Probabilistic Programming**
 
-Programs whose values are distributions rather than numbers.  Two dice as a distribution, and the chance of each total, computed exactly with ratios.  Chapter 2.17.
+Programs whose values are distributions rather than numbers.  Two dice as a distribution, and the chance of each total, computed exactly with ratios.  Chapter 2.18.
 
 ## Exercise 2.1.22
 
 **Array Programming**
 
-Whole arrays as values, and operations that apply to every element at once, in the style of APL.  A few operations on vectors written with `map`, and what a vector Lisp does instead.  Chapters 2.18 and 2.19.
+Whole arrays as values, and operations that apply to every element at once, in the style of APL.  A few operations on vectors written with `map`, and what a vector Lisp does instead.  Chapters 2.19 and 2.20.
 
 ## Exercise 2.1.23
 

@@ -74,7 +74,7 @@ OUTER
 
 Multiplying the quantities by the prices is one call to `map`, and the total is one call to `reduce`: the dot product of two vectors, which is how an array programmer would write a bill.  `outer` builds the *outer product*, a table of every element of one vector combined with every element of the other, which is a single symbol in APL and the starting point of a great deal of array code.  The last form maps a test over a whole vector of costs at once and gets back a vector of answers.
 
-The difference between this and real array programming is what happens underneath.  Here, `map` still loops over the elements one at a time, and each intermediate vector is built in full.  An array language, or a library like Petalisp, sees the whole expression, fuses the operations, and runs them on many elements at once, on a vector unit or a GPU.  Chapter 2.18 covers vector Lisps, including April, an APL that compiles to Common Lisp, and Chapter 2.19 covers data-parallel Lisps, which spread array operations across many processors.
+The difference between this and real array programming is what happens underneath.  Here, `map` still loops over the elements one at a time, and each intermediate vector is built in full.  An array language, or a library like Petalisp, sees the whole expression, fuses the operations, and runs them on many elements at once, on a vector unit or a GPU.  Chapter 2.19 covers vector Lisps, including April, an APL that compiles to Common Lisp, and Chapter 2.20 covers data-parallel Lisps, which spread array operations across many processors.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-01-21-probabilistic/">&laquo; Previous</a></li>

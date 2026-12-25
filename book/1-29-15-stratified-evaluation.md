@@ -136,7 +136,7 @@ Each dependency is a list of three things: the predicate that depends, the predi
 
 Not every program can be layered.  The last form defines two predicates, each true of a person when the other isn't, so each has to be in a higher stratum than the other.  Each time round the loop, both strata go up, and they'd go up for ever.  The `limit` stops it: with *n* predicates, a stratum higher than *n* needs a chain of more than *n* negative dependencies, which has to come back to some predicate with at least one `not` on the way---a cycle that passes through a `not`.  A program with such a cycle is *not stratifiable*, and the honest thing for a language to do is refuse it, with an error that names the predicate.
 
-Stratification is one answer to the question of what `not` should mean, and it's the standard one for Datalog, but there are others that give some unstratifiable programs a meaning too.  Prolog takes a different approach again, because it searches backwards from the question instead of working forwards; you'll see how it handles negation in Chapter 3.18.
+Stratification is one answer to the question of what `not` should mean, and it's the standard one for Datalog, but there are others that give some unstratifiable programs a meaning too.  Prolog takes a different approach again, because it searches backwards from the question instead of working forwards; you'll see how it handles negation in Chapter 3.19.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-29-14-negation/">&laquo; Previous</a></li>

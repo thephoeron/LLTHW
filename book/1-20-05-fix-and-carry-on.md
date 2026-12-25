@@ -75,7 +75,7 @@ Defining the function again wasn't enough to get things moving, because the call
 
 `restart-frame` is one of SBCL's own commands, and it only works on a function that was compiled with enough debugging information.  The idea is much older, and you'll find it in most Lisps under one name or another.  When your code offers restarts, as you learned to do in Chapter 1.19, you can also fix the problem and then choose one of those.  And if all else fails, there's always `ABORT`: your new definition stays, so you can make the call again from the start.
 
-Think about what this means for a program that takes an hour to get to the point where it fails.  Chapter 2.10 is all about working this way, on programs that never stop running.
+Think about what this means for a program that takes an hour to get to the point where it fails.  Chapter 2.11 is all about working this way, on programs that never stop running.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-20-04-debug-quality/">&laquo; Previous</a></li>

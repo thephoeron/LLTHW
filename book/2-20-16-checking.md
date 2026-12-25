@@ -2,175 +2,171 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-20-00-vector-databases/">Vector Databases</a></li>
-  <li class="active">Checking Vector Queries</li>
+  <li><a href="/book/2-20-00-data-parallel-lisps/">Data-Parallel Lisps</a></li>
+  <li class="active">Checking Parallel Expressions</li>
 </ol>
 
 ## Exercise 2.20.16
 
-# Checking Vector Queries
+# Checking Parallel Expressions
 
 
-The macro sees the whole query when it expands, so it can refuse, before anything is sent to the database:
+`parallel` compiles an expression into code that runs in every processor at once, so the expression has to be something every processor can do on its own: built from elementwise operators, on its own values, constants and its address.  The macro can check that at expansion time, and refuse:
 
-* a clause it doesn't know, or one given twice, other than `:where`, which can be repeated;
-* a query without `:from`, `:column` or `:near`;
-* a table, column or selected column that isn't a symbol, so that only names, never strings of SQL, become identifiers;
-* a measure that isn't `:euclidean`, `:cosine` or `:inner`;
-* a `:where` whose operator isn't one of SQL's comparisons, `:=`, `:<>`, `:<`, `:>`, `:<=` and `:>=`, which keeps anything else out of the SQL;
-* a limit that isn't a positive integer, written in the query;
-* and, with an optional `:dimensions` clause, a query vector written literally, as `#(...)`, with the wrong number of dimensions.
+* a list of pvars that isn't a list of distinct symbols;
+* an operator that isn't one of the machine's elementwise operators, such as `print`, which has side effects, or `reduce`, which isn't elementwise, or a user's function, whose definition the macro can't see;
+* a `lambda`, `function` or `quote` form, which isn't an elementwise value;
+* a symbol that's neither one of the named pvars, nor `address`, nor a constant, which is usually a pvar the list forgot to name, and would otherwise be read as the same global value in every processor, silently.
 
-The last check only applies when the vector is literal, since a vector computed at run time has no length to check until then; PostgreSQL checks it then, against the column's declared dimensions, as Exercise 2.20.8 showed.  The errors are of their own condition type, `query-error`.
+The operators allowed are a table of their own: the arithmetic and comparisons of Exercise 2.20.4, written as Common Lisp's own operators, with `if`, `and`, `or`, `not`, `floor` and `sqrt`.  A pvar named in the list but not used gets a warning, as in the earlier chapters' languages.  The errors are of a condition type of their own, `parallel-error`.
 
-Add to the end of `query.lisp`:
+Add to the end of `parallel.lisp`:
 
 ```lisp
-(define-condition query-error (error)
-  ((part :initarg :part :reader query-error-part :documentation "The part of the query at fault.")
-   (reason :initarg :reason :reader query-error-reason :documentation "What is wrong with it."))
+(defparameter *parallel-operators*
+  '(+ - * / mod rem floor ceiling round truncate max min abs sqrt expt
+    = /= < > <= >= evenp oddp zerop plusp minusp eql not and or if)
+  "The operators a PARALLEL expression may use: the ones every processor can apply to its own values.")
+
+(define-condition parallel-error (error)
+  ((part :initarg :part :reader parallel-error-part :documentation "The part of the expression at fault.")
+   (reason :initarg :reason :reader parallel-error-reason :documentation "What is wrong with it."))
   (:report (lambda (condition stream)
-             (format stream "~A: ~S" (query-error-reason condition) (query-error-part condition))))
-  (:documentation "Signalled at macroexpansion time when a VECTOR-QUERY form states its query wrongly."))
+             (format stream "~A: ~S" (parallel-error-reason condition) (parallel-error-part condition))))
+  (:documentation "Signalled at macroexpansion time when a PARALLEL form isn't a parallel expression."))
 
-(defun query-error (part reason)
-  "Signal a QUERY-ERROR about PART, for REASON."
-  (error 'query-error :part part :reason reason))
+(defun parallel-error (part reason)
+  "Signal a PARALLEL-ERROR about PART, for REASON."
+  (error 'parallel-error :part part :reason reason))
 
-(defparameter *comparisons* '(:= :<> :< :> :<= :>=)
-  "The operators a :WHERE clause may use.")
-
-(defun identifier-p (object)
-  "Return true if OBJECT can name a table or column: a symbol that isn't a keyword, NIL or T."
-  (and (symbolp object) object (not (keywordp object)) (not (eq object t))))
-
-(defun check-query (clauses)
-  "Signal a QUERY-ERROR if CLAUSES don't state a nearest-neighbour query properly."
-  (dolist (clause clauses)
-    (unless (and (consp clause) (member (first clause) '(:from :column :near :measure :select :where :limit :dimensions)))
-      (query-error clause "The clause isn't one of :from, :column, :near, :measure, :select, :where, :limit or :dimensions"))
-    (unless (or (eq (first clause) :where) (= 1 (count (first clause) clauses :key #'first)))
-      (query-error clause "The clause is given more than once")))
-  (dolist (key '(:from :column :near))
-    (unless (assoc key clauses)
-      (query-error key "A query needs this clause")))
-  (dolist (name (append (clause :from clauses) (clause :column clauses) (clause :select clauses)))
-    (unless (identifier-p name)
-      (query-error name "A table or column must be named by a symbol")))
-  (let ((measure (clause :measure clauses)))
-    (when (and measure (not (assoc (first measure) *measures*)))
-      (query-error (first measure) "The measure isn't :euclidean, :cosine or :inner")))
-  (dolist (where (remove :where clauses :key #'first :test-not #'eq))
-    (unless (and (= (length where) 4) (identifier-p (second where)) (member (third where) *comparisons*))
-      (query-error where "A :where clause is a column, one of := :<> :< :> :<= :>=, and a value")))
-  (let ((limit (clause :limit clauses)))
-    (when (and limit (not (typep (first limit) '(integer 1))))
-      (query-error (first limit) "The limit must be a positive integer")))
-  (let ((dimensions (first (clause :dimensions clauses)))
-        (near (first (clause :near clauses))))
-    (when (and dimensions (vectorp near) (/= (length near) dimensions))
-      (query-error near (format nil "The query vector must have ~D dimensions" dimensions)))))
+(defun check-parallel (expression pvars)
+  "Signal a PARALLEL-ERROR unless EXPRESSION is a parallel expression over PVARS."
+  (cond ((member expression pvars))
+        ((eq expression 'address))
+        ((symbolp expression)
+         (unless (constantp expression)
+           (parallel-error expression "The symbol is neither a named pvar, nor ADDRESS, nor a constant")))
+        ((atom expression))
+        ((member (first expression) '(lambda function quote))
+         (parallel-error expression "The form isn't an elementwise value"))
+        ((not (member (first expression) *parallel-operators*))
+         (parallel-error expression "The operator isn't one every processor can apply on its own"))
+        (t (dolist (argument (rest expression))
+             (check-parallel argument pvars)))))
 ```
 
-Replace `vector-query` in `query.lisp` with:
+Replace `parallel` in `parallel.lisp` with:
 
 ```lisp
-(defmacro vector-query (&body clauses)
-  "Return the rows nearest the vector of the :NEAR clause, in the table and vector column of the :FROM
-and :COLUMN clauses, by the :MEASURE clause's distance, each with the :SELECT clause's columns and the
-distance, filtered by every :WHERE clause, up to the :LIMIT clause's number of rows; signal a
-QUERY-ERROR if the clauses don't state such a query."
-  (check-query clauses)
-  (multiple-value-bind (sql parameters) (query-sql clauses)
-    `(postmodern:query ,sql (pg-vector ,(first (clause :near clauses))) ,@parameters)))
+(defmacro parallel (pvars expression)
+  "Return a pvar of EXPRESSION, evaluated in every active processor in one step, with each of PVARS,
+the names of variables holding pvars, standing for the processor's own value, and ADDRESS for its
+address; signal a PARALLEL-ERROR if EXPRESSION isn't a parallel expression over PVARS."
+  (unless (and (listp pvars) (every #'symbolp pvars) (= (length pvars) (length (remove-duplicates pvars))))
+    (parallel-error pvars "The pvars must be a list of distinct symbols"))
+  (check-parallel expression pvars)
+  (dolist (pvar pvars)
+    (unless (occurs-in-p pvar expression)
+      (warn "The pvar ~S isn't used in the expression." pvar)))
+  (let* ((variables (mapcar (lambda (pvar) (cons pvar (gensym (symbol-name pvar)))) pvars))
+         (index (gensym "PROCESSOR"))
+         (result (gensym "RESULT")))
+    `(let (,@(mapcar (lambda (pair) `(,(cdr pair) (pvar-values ,(car pair)))) variables)
+           (,result (make-pvar)))
+       (incf *steps*)
+       (dotimes (,index *processors* ,result)
+         (when (active-p ,index)
+           (setf (svref (pvar-values ,result) ,index)
+                 ,(compile-parallel expression variables index)))))))
+```
+
+Add to the end of `parallel.lisp`:
+
+```lisp
+(defun occurs-in-p (symbol form)
+  "Return true if SYMBOL occurs anywhere in FORM."
+  (or (eq symbol form)
+      (and (consp form) (or (occurs-in-p symbol (car form)) (occurs-in-p symbol (cdr form))))))
 ```
 
 ### In the REPL
 
 ```lisp
-(ql:quickload "postmodern" :silent t)
+(load "para.lisp")
 
-(load "vectors.lisp")
+(load "parallel.lisp")
 
-(load "query.lisp")
+(boot 8)
 
-(macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:measure :hamming)))
+(defparameter *x* (self-address!!))
 
-(macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:where name :like "d%")))
+(defparameter *y* (!! 10))
 
-(macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:limit 0)))
+(macroexpand-1 '(parallel (*x*) (+ *x* *y*)))
 
-(macroexpand-1 '(vector-query (:from "entries; drop table entries") (:column topics) (:near q)))
+(macroexpand-1 '(parallel (*x*) (print *x*)))
 
-(macroexpand-1 '(vector-query (:from entries) (:near q)))
+(macroexpand-1 '(parallel (*x*) (reduce #'+ *x*)))
 
-(macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:limit 3) (:limit 4)))
+(macroexpand-1 '(parallel (*x* *x*) (+ *x* 1)))
 
-(macroexpand-1 '(vector-query (:from entries) (:column topics) (:near #(0.1 0.2 0.3)) (:dimensions 5)))
+(handler-case (macroexpand-1 '(parallel (*x* *y*) (* *x* 2)))
+  (warning (condition) (princ-to-string condition)))
 
-(handler-case (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:order :desc)))
-  (query-error (condition) (list (type-of condition) (query-error-part condition))))
+(handler-case (macroexpand-1 '(parallel (*x*) (+ *x* *y*)))
+  (parallel-error (condition) (list (type-of condition) (parallel-error-part condition))))
 
-(postmodern:connect-toplevel "notebooks" "you" "secret" "localhost")
-
-(vector-query (:from entries) (:column topics) (:near #(0.1 0.2 0.7 0.5 0)) (:dimensions 5) (:select name) (:limit 2))
-
-(postmodern:disconnect-toplevel)
+(ppp (parallel (*x* *y*) (+ *x* *y* pi)))
 ```
 
 ### What You Should See
 
 ```lisp
-* (ql:quickload "postmodern" :silent t)
-("postmodern")
-
-* (load "vectors.lisp")
+* (load "para.lisp")
 T
 
-* (load "query.lisp")
+* (load "parallel.lisp")
 T
 
-* (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:measure :hamming)))
-;; Error (ERROR): The measure isn't :euclidean, :cosine or :inner: :HAMMING
+* (boot 8)
+8
 
-* (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:where name :like "d%")))
-;; Error (ERROR): A :where clause is a column, one of := :<> :< :> :<= :>=, and a value: (:WHERE NAME :LIKE "d%")
+* (defparameter *x* (self-address!!))
+*X*
 
-* (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:limit 0)))
-;; Error (ERROR): The limit must be a positive integer: 0
+* (defparameter *y* (!! 10))
+*Y*
 
-* (macroexpand-1 '(vector-query (:from "entries; drop table entries") (:column topics) (:near q)))
-;; Error (ERROR): A table or column must be named by a symbol: "entries; drop table entries"
+* (macroexpand-1 '(parallel (*x*) (+ *x* *y*)))
+;; Error (ERROR): The symbol is neither a named pvar, nor ADDRESS, nor a constant: *Y*
 
-* (macroexpand-1 '(vector-query (:from entries) (:near q)))
-;; Error (ERROR): A query needs this clause: :COLUMN
+* (macroexpand-1 '(parallel (*x*) (print *x*)))
+;; Error (ERROR): The operator isn't one every processor can apply on its own: (PRINT *X*)
 
-* (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:limit 3) (:limit 4)))
-;; Error (ERROR): The clause is given more than once: (:LIMIT 3)
+* (macroexpand-1 '(parallel (*x*) (reduce #'+ *x*)))
+;; Error (ERROR): The operator isn't one every processor can apply on its own: (REDUCE #'+ *X*)
 
-* (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near #(0.1 0.2 0.3)) (:dimensions 5)))
-;; Error (ERROR): The query vector must have 5 dimensions: #(0.1 0.2 0.3)
+* (macroexpand-1 '(parallel (*x* *x*) (+ *x* 1)))
+;; Error (ERROR): The pvars must be a list of distinct symbols: (*X* *X*)
 
-* (handler-case (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near q) (:order :desc)))
-    (query-error (condition) (list (type-of condition) (query-error-part condition))))
-(QUERY-ERROR (:ORDER :DESC))
+* (handler-case (macroexpand-1 '(parallel (*x* *y*) (* *x* 2)))
+    (warning (condition) (princ-to-string condition)))
+"The pvar *Y* isn't used in the expression."
 
-* (postmodern:connect-toplevel "notebooks" "you" "secret" "localhost")
+* (handler-case (macroexpand-1 '(parallel (*x*) (+ *x* *y*)))
+    (parallel-error (condition) (list (type-of condition) (parallel-error-part condition))))
+(PARALLEL-ERROR *Y*)
 
-* (vector-query (:from entries) (:column topics) (:near #(0.1 0.2 0.7 0.5 0)) (:dimensions 5) (:select name) (:limit 2))
-(("wars" 0.26457514574994345d0) ("courage" 0.36055514159804963d0))
-2
-
-* (postmodern:disconnect-toplevel)
-NIL
+* (ppp (parallel (*x* *y*) (+ *x* *y* pi)))
+13.141592653589793d0 14.141592653589793d0 15.141592653589793d0 16.141592653589793d0 17.141592653589793d0 18.141592653589793d0 19.141592653589793d0 20.141592653589793d0
 ```
 
-Each malformed query was refused as it expanded: the unknown measure, the `:like` operator, which isn't in the list, the zero limit, the table named by a string, which is exactly how SQL injection would get in, the missing `:column`, the repeated `:limit`, and the three-dimensional literal vector in a query declared to use five.  The error object says which part was at fault.  The last query, well formed, ran.
+Each expression that isn't a parallel one was refused as the form expanded: `*y*` because the list didn't name it, though it holds a pvar, `print` because it isn't an elementwise operator, `reduce` likewise, and the list with `*x*` twice.  The unused `*y*` drew a warning, and the error object says which part was at fault.  The last expression names both pvars and uses `pi`, a constant, which every processor can use as it is.
 
-The checks are all about form, and the database still has the last word on everything else: whether the table and columns exist, whether the column is a vector, whether a value suits its column's type.  That division is the right one.  The macro catches mistakes it can see in the source, where they're cheapest to fix, and the database checks the facts only it knows, when the query runs.
+The `#'+` in the `reduce` example was never looked at: the check stopped at `reduce`, the operator, which is enough.  `occurs-in-p` is added after the macro that uses it, which is fine for a function, since the macro calls it only when it expands a form, by which time the whole file is loaded; a variable used that way would have had to come first.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-20-15-language/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-20-17-searching/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-20-17-sorting/">Next &raquo;</a><li>
 </ul>

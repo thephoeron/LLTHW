@@ -180,5 +180,5 @@ Shared state without locks, by transactions: the STMX library's transactional va
 <ul class="pager">
   <li class="previous"><a href="/book/2-08-23-own-transducers/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-10-0-interactive/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-10-0-coroutines/">Next &raquo;</a><li>
 </ul>

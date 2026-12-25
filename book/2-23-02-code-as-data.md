@@ -11,7 +11,7 @@
 # Code as Data
 
 
-In Lisp, a program is a list, and a list can be built, examined and changed by a program, which is where reflection usually starts.  `eval` takes a form, built any way at all, and evaluates it; `compile` takes a lambda expression and returns a compiled function.  Between them, a program can write code and run it, which is how Chapter 1.11's macros, Chapter 2.10's patches and Chapter 2.18's compiler worked.
+In Lisp, a program is a list, and a list can be built, examined and changed by a program, which is where reflection usually starts.  `eval` takes a form, built any way at all, and evaluates it; `compile` takes a lambda expression and returns a compiled function.  Between them, a program can write code and run it, which is how Chapter 1.11's macros, Chapter 2.11's patches and Chapter 2.19's compiler worked.
 
 But `eval` has a limit, and it's the limit this chapter is about.  It evaluates its form in the *null lexical environment*: with the global definitions, but without the local variables around the call to `eval`.  The form it's given can't see the variables of the code that called it, because by the time `eval` runs, those variables are the compiler's business, and may not exist any more as names at all.
 

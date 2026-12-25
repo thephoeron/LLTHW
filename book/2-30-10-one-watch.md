@@ -11,7 +11,7 @@
 # One Watch by Constraints
 
 
-Rules say who *can* stand each station; a watch needs a choice of who *does*, one trooper for each station, all different.  That's a constraint problem, Chapter 2.16's subject, and Screamer, which that chapter used, solves it: each station gets a variable whose domain is its candidates, made with `a-member-ofv`; a constraint says that no two variables are equal, with `notv` and `equalv`, which compare any Lisp values; and `solution`, with `linear-force` trying each variable's values in order, finds values that satisfy them all.
+Rules say who *can* stand each station; a watch needs a choice of who *does*, one trooper for each station, all different.  That's a constraint problem, Chapter 2.17's subject, and Screamer, which that chapter used, solves it: each station gets a variable whose domain is its candidates, made with `a-member-ofv`; a constraint says that no two variables are equal, with `notv` and `equalv`, which compare any Lisp values; and `solution`, with `linear-force` trying each variable's values in order, finds values that satisfy them all.
 
 Screamer's constraints can fail as soon as they're stated, when two variables each have only one value left and it's the same one, and a failure outside a nondeterministic context is an error.  So `schedule-watch` states its variables and constraints inside `one-value`, which runs its first form nondeterministically, and returns its second, `nil`, if that fails.  `:exclude` leaves troopers out, the ones who stood the watch before, say, which is how the next exercises will use it.
 

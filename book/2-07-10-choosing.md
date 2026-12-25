@@ -113,7 +113,7 @@ C-TO-F-INLINE
 
 All four convert 100 to 212.  The function and the inline function can be mapped over a list; the macro can't, because it has no function definition, and `#'c-to-f-macro` is an error.
 
-The last form shows the price of inlining.  `body-heat` was compiled with the first version of `c-to-f-inline` copied into it, so after the redefinition it still returns the exact fraction 493/5, while a fresh call to `c-to-f-inline` uses the new, rounding version and returns 99.  Redefining an inline function means recompiling its callers, which is easy to forget in a live image, as Chapter 2.10 discusses.
+The last form shows the price of inlining.  `body-heat` was compiled with the first version of `c-to-f-inline` copied into it, so after the redefinition it still returns the exact fraction 493/5, while a fresh call to `c-to-f-inline` uses the new, rounding version and returns 99.  Redefining an inline function means recompiling its callers, which is easy to forget in a live image, as Chapter 2.11 discusses.
 
 So the order to try them in is: a function first, always; then an inline declaration, if a profile shows that the call itself is the cost, and the function is small and stable; then a compiler macro, if some calls can be compiled much better than the general case; and a macro only when you need to control evaluation, or to write new syntax, which no function can do.
 

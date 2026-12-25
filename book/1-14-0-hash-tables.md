@@ -18,7 +18,7 @@
 
 <!-- To be verified by the author (2026-12-23): this epigraph is shortened from a quotation on Goodreads, which credits Space Cadet without a chapter or page. Its wording, its speaker and the names taken from the book (Matt, Tex, Oscar) have not been checked against the book. -->
 
-<!-- Outline written on 2026-12-23 (Decision 36). Rules for this chapter: it comes before Mapping and Looping (1.16), so the examples walk a table only with maphash and with-hash-table-iterator; loop's hash-table clauses go in 1.16 and Iterate's driver in 1.17. Memoization with hash tables stays in 2.12, as Exercise 1.11.12 promises. -->
+<!-- Outline written on 2026-12-23 (Decision 36). Rules for this chapter: it comes before Mapping and Looping (1.16), so the examples walk a table only with maphash and with-hash-table-iterator; loop's hash-table clauses go in 1.16 and Iterate's driver in 1.17. Memoization with hash tables stays in 2.13, as Exercise 1.11.12 promises. -->
 
 In Chapter 1.5 you kept your data in alists and plists, and learned their weakness: to find a key, Lisp has to start at the front and check one entry after another.  In Chapter 1.13 you learned the four ways Common Lisp can decide whether two keys are the same.  This chapter puts the two together.  A *hash table* looks a value up by its key, like an alist, but goes almost straight to the entry instead of searching for it, however many entries there are.
 

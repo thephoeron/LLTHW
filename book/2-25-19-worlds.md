@@ -11,9 +11,9 @@
 # Rooms and Worlds
 
 
-The front end was written for the warrens of Luna, and never mentions them.  Everything it knows about a game, it asks the engine, and everything about how a game looks, it invents from names or reads from a skin, so any game script Chapter 2.15's engine can play, this front end can play on the screen, yours included.  That's the abstraction the old outline of this chapter asked for, rooms and worlds the engine defines and the front end only shows, and it was decided in Chapter 2.15, by making the engine's concepts objects and its games data.
+The front end was written for the warrens of Luna, and never mentions them.  Everything it knows about a game, it asks the engine, and everything about how a game looks, it invents from names or reads from a skin, so any game script Chapter 2.16's engine can play, this front end can play on the screen, yours included.  That's the abstraction the old outline of this chapter asked for, rooms and worlds the engine defines and the front end only shows, and it was decided in Chapter 2.16, by making the engine's concepts objects and its games data.
 
-To see it, here's a different game, as small as a game can be, in the engine's script language: two places, an item, a gadget that needs the item, and a goal.  It plays at the keyboard with Chapter 2.15's `play`, and on the screen with no changes to anything in this chapter.  Try it with your own game from Chapter 2.15, too, and give it a skin.
+To see it, here's a different game, as small as a game can be, in the engine's script language: two places, an item, a gadget that needs the item, and a goal.  It plays at the keyboard with Chapter 2.16's `play`, and on the screen with no changes to anything in this chapter.  Try it with your own game from Chapter 2.16, too, and give it a skin.
 
 Create `garden.game`:
 

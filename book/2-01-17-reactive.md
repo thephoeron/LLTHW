@@ -105,7 +105,7 @@ MAKE-FORMULA
 
 The cost of twelve eggs at 1/2 is 6, and with 13 percent tax, it's 339/50, which is 6.78.  When you set the quantity to 24, you change one cell, and both formulas follow: the cost first, because it depends on the quantity, and then the cost with tax, because it depends on the cost.  Nothing in the code that changed the quantity knows that either formula exists.
 
-That's the inversion that makes reactive programming a frame of its own.  In an imperative program, the code that changes a value is responsible for everything that depends on it.  Here the dependencies are data, and the change propagates through them.  This version is the simplest that works, and it has problems that real reactive systems solve: a formula with two paths back to the same input is recomputed twice, and nothing stops you from making a cycle.  Chapter 2.11 covers reactive programming in full, with propagation in the right order, cycles, and the Cells library, which builds this frame into CLOS.
+That's the inversion that makes reactive programming a frame of its own.  In an imperative program, the code that changes a value is responsible for everything that depends on it.  Here the dependencies are data, and the change propagates through them.  This version is the simplest that works, and it has problems that real reactive systems solve: a formula with two paths back to the same input is recomputed twice, and nothing stops you from making a cycle.  Chapter 2.12 covers reactive programming in full, with propagation in the right order, cycles, and the Cells library, which builds this frame into CLOS.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-01-16-interactive/">&laquo; Previous</a></li>

@@ -101,7 +101,7 @@ You can also start the game straight from your shell.  With SBCL, `sbcl --eval '
 
 Sharing the game is now a matter of sharing the folder.  Anyone with Lisp and Quicklisp can put it in their own `local-projects` folder, load it by name, and play.
 
-As the note at the start of this chapter said, everything in this game is hard-coded: the world, the items and the people are all written into the program.  Chapter 2.15 builds a game engine that reads its world from a file instead, so you can write a new game without changing the code.
+As the note at the start of this chapter said, everything in this game is hard-coded: the world, the items and the people are all written into the program.  Chapter 2.16 builds a game engine that reads its world from a file instead, so you can write a new game without changing the code.
 
 ### Your Own Game
 

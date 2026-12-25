@@ -11,7 +11,7 @@
 # Saving the Ship
 
 
-A watch bill planned on one day is wanted on the next, and so is the crew, with their ranks and hours.  Chapter 2.12 stored Lisp objects with cl-store, which writes almost any Lisp object to a file, including CLOS instances, by their class and slots, and lists and other structures, and reads them back as new objects with the same contents.  It stores FSet's maps too, since they're made of structures cl-store knows.  `save-ship` stores the crew and a bill together, in one list, and `restore-ship` reads them back, puts the crew aboard, and returns the bill.
+A watch bill planned on one day is wanted on the next, and so is the crew, with their ranks and hours.  Chapter 2.13 stored Lisp objects with cl-store, which writes almost any Lisp object to a file, including CLOS instances, by their class and slots, and lists and other structures, and reads them back as new objects with the same contents.  It stores FSet's maps too, since they're made of structures cl-store knows.  `save-ship` stores the crew and a bill together, in one list, and `restore-ship` reads them back, puts the crew aboard, and returns the bill.
 
 Restoring a trooper sets their slots, so it goes through the logged metaclass, and the log records the restoration, which is what a ship's log should do.
 

@@ -11,7 +11,7 @@
 # The Engine Underneath
 
 
-The graphical game doesn't replace Chapter 2.15's engine: it drives it.  Every change to the world still happens through the engine's own commands, `perform` with a line of text, exactly as if the player had typed it, so the rules of the game, its doors and keys, its events, its characters' turns and its winning condition, all stay where they were, and a game script plays the same in both front ends.  The front end only adds what the engine has no idea of: where the player's body is in the room, and what the room looks like.
+The graphical game doesn't replace Chapter 2.16's engine: it drives it.  Every change to the world still happens through the engine's own commands, `perform` with a line of text, exactly as if the player had typed it, so the rules of the game, its doors and keys, its events, its characters' turns and its winning condition, all stay where they were, and a game script plays the same in both front ends.  The front end only adds what the engine has no idea of: where the player's body is in the room, and what the room looks like.
 
 The engine talks by printing, with `say`, to `*standard-output*`.  `command` binds `*standard-output*` to a string stream around `perform`, catches everything the engine says, and keeps it, line by line, as the game's messages, which the screen will show; then it places the things in the room again, since the command may have moved some.  `enter-room` lays out the player's current place, and puts the player's body just inside the opening they came in by, or in the middle of the room at the start.
 

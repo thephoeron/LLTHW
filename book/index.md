@@ -253,48 +253,48 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-10-00-interactive/">Interactive Programming</a>
+        <a href="2-10-0-coroutines/">Coroutines</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-11-00-reactive/">Reactive Programming</a>
+        <a href="2-11-00-interactive/">Interactive Programming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-12-00-data-persistence/">Persistence and Databases</a>
+        <a href="2-12-00-reactive/">Reactive Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-13-00-data-persistence/">Persistence and Databases</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-13-00-logic-programming/">Logic Programming</a>
+        <a href="2-14-00-logic-programming/">Logic Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-14-00-agent-oriented/">Agent-Oriented Programming</a>
+        <a href="2-15-00-agent-oriented/">Agent-Oriented Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Midterm Project:
-        <a href="2-15-00-improved-text-adventure-engine/">An Improved Text Adventure Engine</a>
+        <a href="2-16-00-improved-text-adventure-engine/">An Improved Text Adventure Engine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-16-00-constraint/">Constraint Programming</a>
+        <a href="2-17-00-constraint/">Constraint Programming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-17-00-probabilistic/">Probabilistic Programming</a>
+        <a href="2-18-00-probabilistic/">Probabilistic Programming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-18-00-vector-lisps/">Vector Lisps</a>
+        <a href="2-19-00-vector-lisps/">Vector Lisps</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-19-00-data-parallel-lisps/">Data-Parallel Lisps</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-20-00-vector-databases/">Vector Databases</a>
+        <a href="2-20-00-data-parallel-lisps/">Data-Parallel Lisps</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
@@ -391,55 +391,59 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-12-00-information-retrieval/">Information Retrieval: Building a Search Engine</a>
-        <i class="glyphicon glyphicon-remove text-danger"></i>
-      </li>
-      <li>
-        <a href="3-13-00-scientific-computing/">Scientific and Numerical Computing</a>
+        <a href="3-12-00-vector-databases/">Vector Databases</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-14-00-quantum-computing/">Quantum Computing</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-15-00-cryptosec/">Cryptography and Security</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-16-00-state-space-search/">State-Space Search: Finding the Bug Testing Missed</a>
+        <a href="3-13-00-information-retrieval/">Information Retrieval: Building a Search Engine</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-17-00-pathfinding/">Pathfinding: Routing on Real Roads</a>
-        <i class="glyphicon glyphicon-remove text-danger"></i>
-      </li>
-      <li>
-        <a href="3-18-00-logic-programming/">Logic Programming: Explaining What Went Wrong</a>
-        <i class="glyphicon glyphicon-remove text-danger"></i>
-      </li>
-      <li>
-        <a href="3-19-00-planning/">Planning: A Day on Mars</a>
-        <i class="glyphicon glyphicon-remove text-danger"></i>
-      </li>
-      <li>
-        <a href="3-20-00-scheduling/">Scheduling: Lisp in Space</a>
+        <a href="3-14-00-scientific-computing/">Scientific and Numerical Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-21-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
+        <a href="3-15-00-quantum-computing/">Quantum Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-22-00-production-systems/">Production Systems</a>
+        <a href="3-16-00-cryptosec/">Cryptography and Security</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-17-00-state-space-search/">State-Space Search: Finding the Bug Testing Missed</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-23-00-lispos/">A Simple LispOS</a>
+        <a href="3-18-00-pathfinding/">Pathfinding: Routing on Real Roads</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-19-00-logic-programming/">Logic Programming: Explaining What Went Wrong</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-20-00-planning/">Planning: A Day on Mars</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-21-00-scheduling/">Scheduling: Lisp in Space</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-24-00-lisp-machine/">Build Your Own Lisp Machine</a>
+        <a href="3-22-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-23-00-production-systems/">Production Systems</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-24-00-lispos/">A Simple LispOS</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-25-00-lisp-machine/">Build Your Own Lisp Machine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>

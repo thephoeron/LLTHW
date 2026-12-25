@@ -22,7 +22,7 @@ You've probably noticed in Chapter 1.23, when you built executables of your Lisp
 
 As it turns out, whenever you save a Common Lisp environment to an executable, you're saving *everything*.  The entire Lisp language, the compiler, the REPL, the debugger, all the packages you've loaded in as dependencies, and your application itself.  The commercial Lisps do this too---only they don't stop there, like the open-source implementations of Common Lisp---they then "shake the tree" of your Lisp application, to prune the functions, symbols, classes and packages it never uses from the final executable.  Your final executable then only contains the subset of Lisp needed to run your program, and leaves out everything else.
 
-There are pros and cons to both approaches.  Many Lispers consider shipping the full Common Lisp environment with each instance of the application to be a feature---after all, you can embed a Swank or Slynk server into every app, and work with the live instance on the target platform, debugging and testing as it continues working, as Chapter 2.10 did.  You can also provide a Lisp REPL to your users and let them customize everything in your program to their liking.
+There are pros and cons to both approaches.  Many Lispers consider shipping the full Common Lisp environment with each instance of the application to be a feature---after all, you can embed a Swank or Slynk server into every app, and work with the live instance on the target platform, debugging and testing as it continues working, as Chapter 2.11 did.  You can also provide a Lisp REPL to your users and let them customize everything in your program to their liking.
 
 Commercial Lisps take a more traditional approach, and provide a clear separation between developers and users.  So their binaries are stripped of everything that a user, in their view, should not have access to.
 
@@ -120,7 +120,7 @@ An ASDF system, and an executable built with it.
 
 **Shaking a Bigger Program**
 
-The text adventure engine of Chapter 2.15, shaken, and what breaks.
+The text adventure engine of Chapter 2.16, shaken, and what breaks.
 
 ## Extra Credit Exercise 2.26.14
 

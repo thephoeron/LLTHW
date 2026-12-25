@@ -11,7 +11,7 @@
 # The Crew as Agents
 
 
-This is the first exercise of Challenge Three, The Ship Underway.  A watch bill is a plan; standing the watches is the crew's work, and each trooper does it on their own, which makes each of them an *agent*, in Chapter 2.14's sense: something that perceives its situation, decides, and acts, on its own thread of control.  A trooper's agent here is simple, a reactive agent with one rule, but it's a real one: it stands its watch, adding the watch's hours to its own, perceives how tired it is now, and decides what to report, all quiet, or a request for relief.
+This is the first exercise of Challenge Three, The Ship Underway.  A watch bill is a plan; standing the watches is the crew's work, and each trooper does it on their own, which makes each of them an *agent*, in Chapter 2.15's sense: something that perceives its situation, decides, and acts, on its own thread of control.  A trooper's agent here is simple, a reactive agent with one rule, but it's a real one: it stands its watch, adding the watch's hours to its own, perceives how tired it is now, and decides what to report, all quiet, or a request for relief.
 
 Each trooper on a watch stands it in a thread of their own, with Bordeaux Threads, from Chapter 2.9, and `stand-watches` joins each watch's threads before starting the next, since the next watch begins when this one ends.  `join-thread` returns each thread's value, its report, in the order the threads were made, which is the order of the stations, so the reports come back in a fixed order however the threads were scheduled.  Each trooper's hours are touched only by their own thread, and the log they all write to has its lock, from Exercise 2.30.4.
 

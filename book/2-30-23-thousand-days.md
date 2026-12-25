@@ -11,9 +11,9 @@
 # A Thousand Days
 
 
-Exercise 2.30.11 estimated one trooper's odds on one repair.  A question the ship's engineer might ask instead is how often a whole day goes by with every repair finished inside its watch, if each engines watch brings one repair, for the troopers a day's watch bill puts there.  That's a question about thousands of simulated days, each independent of the others, which makes it a job for Chapter 2.19's data parallelism: lparallel's `pmap` maps a function over the days, on every core.
+Exercise 2.30.11 estimated one trooper's odds on one repair.  A question the ship's engineer might ask instead is how often a whole day goes by with every repair finished inside its watch, if each engines watch brings one repair, for the troopers a day's watch bill puts there.  That's a question about thousands of simulated days, each independent of the others, which makes it a job for Chapter 2.20's data parallelism: lparallel's `pmap` maps a function over the days, on every core.
 
-Random numbers and threads need care.  Your library's random source is one ISAAC context, shared, so threads drawing from it at once would interleave their draws, and no run could be repeated.  Each simulated day here draws from a random state of its own instead, seeded with the day's number with SBCL's `seed-random-state`, and Box-Muller's transform turns its uniform draws into a normal distribution, as Chapter 2.17's `gaussian` did; the same day always draws the same numbers, on any thread, so the parallel answer and the serial one are the same, and repeatable.  The day's repair times use the model of Exercise 2.30.11.
+Random numbers and threads need care.  Your library's random source is one ISAAC context, shared, so threads drawing from it at once would interleave their draws, and no run could be repeated.  Each simulated day here draws from a random state of its own instead, seeded with the day's number with SBCL's `seed-random-state`, and Box-Muller's transform turns its uniform draws into a normal distribution, as Chapter 2.18's `gaussian` did; the same day always draws the same numbers, on any thread, so the parallel answer and the serial one are the same, and repeatable.  The day's repair times use the model of Exercise 2.30.11.
 
 ### In the REPL
 

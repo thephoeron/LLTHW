@@ -120,7 +120,7 @@ The guard walks in.
 
 The workshop has well over a hundred free tiles, and its two things, the pass card and the terminal, each got one.  The tube station has the thermos and the guard.  After walking south, as the engine's own command, the player is there too, and is left out of the spots, since the player is drawn by the front end where their body is, not on a spot; and the guard walked out north, on his patrol, so only the thermos had a spot.  Taking the thermos, through the engine, took it off the floor, into the player's contents, and the guard walked back in, to the same tile as before.
 
-Nothing in the engine changed for any of this.  The front end asks the engine what's where, with the functions Chapter 2.15 wrote for its own descriptions, and draws its own conclusions.
+Nothing in the engine changed for any of this.  The front end asks the engine what's where, with the functions Chapter 2.16 wrote for its own descriptions, and draws its own conclusions.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-25-08-rooms/">&laquo; Previous</a></li>

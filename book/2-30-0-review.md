@@ -16,7 +16,7 @@
 
 <!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged, and the names the project takes from Starship Troopers: the Rodger Young, Lieutenant Rasczak, Sergeant Jelal, Ace, Carmen, Shujumi, Johnnie Rico and Dizzy Flores, with the ranks and skills the project gives them, which are the project's own. -->
 
-<!-- Outlined by Claude (2026-12-24), replacing the old HyperSpec review with a Term Project in Chapter 1.30's style, as the Writing Plan's note on this chapter (Decision 33) asks, and revising the old introduction; the author's review of the revised introduction is requested.  The old introduction's account of the HyperSpec becomes the project's last regular exercise, Making Peace with the HyperSpec, which keeps its challenge to read the HyperSpec through.  Left out of the revision: the HyperSpec's original design (a silver background, an aqua banner and its slogan), which couldn't be checked.  The old title, Detailed Review of Common Lisp, and the contents page's Detailed Syntax Review, become Part Two in Review.  The project uses only Part Two's regular chapters and its Midterm Project, as STYLE.md's rules for a Term Project say; it adopts the Datalog engine of Chapter 2.13, the probabilistic programming library of Chapter 2.17 and the cells of Chapter 2.11, from the files you wrote there.  Exercises 2.30.1 to 2.30.22 are regular; 2.30.23 and 2.30.24 are Extra Credit, and build only on this chapter. -->
+<!-- Outlined by Claude (2026-12-24), replacing the old HyperSpec review with a Term Project in Chapter 1.30's style, as the Writing Plan's note on this chapter (Decision 33) asks, and revising the old introduction; the author's review of the revised introduction is requested.  The old introduction's account of the HyperSpec becomes the project's last regular exercise, Making Peace with the HyperSpec, which keeps its challenge to read the HyperSpec through.  Left out of the revision: the HyperSpec's original design (a silver background, an aqua banner and its slogan), which couldn't be checked.  The old title, Detailed Review of Common Lisp, and the contents page's Detailed Syntax Review, become Part Two in Review.  The project uses only Part Two's regular chapters and its Midterm Project, as STYLE.md's rules for a Term Project say; it adopts the Datalog engine of Chapter 2.14, the probabilistic programming library of Chapter 2.18 and the cells of Chapter 2.12, from the files you wrote there.  Exercises 2.30.1 to 2.30.22 are regular; 2.30.23 and 2.30.24 are Extra Credit, and build only on this chapter. -->
 
 Brutal though it may have been, you have reached the end of Part Two.  There is just one final challenge before you move on to the industry-themed practical challenges of Part Three, and it's the same challenge that ended Part One: a Term Project, which brings the whole Part together in one program.  Part Two has been a tour of paradigms---imperative, structured, pure functional, object-oriented, logic, constraint, probabilistic, reactive, agent-oriented, aspect-oriented and reflective programming, with concurrency, persistence and the metaobject protocol along the way---and Common Lisp's great strength is that you don't have to choose between them.  A real program uses whichever one suits each of its parts, and this one will use a dozen.
 
@@ -34,9 +34,9 @@ This chapter will cover:
 * Setting up a project from the start as Chapter 2.29 taught
 * Pure functional data with FSet, CLOS classes, extended types, and a metaclass of your own
 * Persistence with cl-store
-* Logic programming with your Datalog engine from Chapter 2.13
+* Logic programming with your Datalog engine from Chapter 2.14
 * Constraint programming with Screamer
-* Probabilistic estimates with your library from Chapter 2.17
+* Probabilistic estimates with your library from Chapter 2.18
 * Series, unbounded
 * Agents in threads, reactive cells, and aspects
 * Interactive changes to a running program, and making it fast

@@ -11,7 +11,7 @@
 # Interacting
 
 
-At the keyboard, the player of Chapter 2.15's game typed what to do and what to do it to.  In a graphical game, the player walks up to something and presses one key, and the game works out the obvious command: take an item, use a gadget, unlock a door with its key if the player carries it, talk to a person.  It's the same idea as the "use" button of most graphical adventures, and it's a choice of interface, not of rules: every one of these turns into a line for the engine, which decides, by its own rules, whether it works.
+At the keyboard, the player of Chapter 2.16's game typed what to do and what to do it to.  In a graphical game, the player walks up to something and presses one key, and the game works out the obvious command: take an item, use a gadget, unlock a door with its key if the player carries it, talk to a person.  It's the same idea as the "use" button of most graphical adventures, and it's a choice of interface, not of rules: every one of these turns into a line for the engine, which decides, by its own rules, whether it works.
 
 `nearest-thing` finds what the player is standing next to: a thing whose spot is within one tile of the tile under the middle of the player's body.  `interact` chooses the command by the thing's class, with `typecase`, most specific first, as `art-for` chose a sprite.  Giving is the one action that needs two things, so it gets a key of its own, and gives the first thing the player carries to the person next to them.
 

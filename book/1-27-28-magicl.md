@@ -81,7 +81,7 @@ The functions you have written in this chapter are easy to understand, but they 
 
 Unlike an ordinary array, a matrix in `magicl` holds elements of a single type, and is printed with its type and dimensions.  You can read one of its elements with `tref`, which works like `aref`.
 
-The last example shows the limit of `magicl/core`.  It has no function of its own for calculating an inverse, or for solving a system of equations, and signals an error unless you have installed LAPACK, and loaded the system `magicl/ext-lapack` along with it.  We will be doing that in Chapter 3.13, where the matrices are large enough to need it.
+The last example shows the limit of `magicl/core`.  It has no function of its own for calculating an inverse, or for solving a system of equations, and signals an error unless you have installed LAPACK, and loaded the system `magicl/ext-lapack` along with it.  We will be doing that in Chapter 3.14, where the matrices are large enough to need it.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-27-27-dual-numbers/">&laquo; Previous</a></li>

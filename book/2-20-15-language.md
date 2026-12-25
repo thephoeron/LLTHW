@@ -2,149 +2,133 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
-  <li><a href="/book/2-20-00-vector-databases/">Vector Databases</a></li>
-  <li class="active">A Language of Vector Queries</li>
+  <li><a href="/book/2-20-00-data-parallel-lisps/">Data-Parallel Lisps</a></li>
+  <li class="active">A Language of Parallel Expressions</li>
 </ol>
 
 ## Exercise 2.20.15
 
-# A Language of Vector Queries
+# A Language of Parallel Expressions
 
 
-Every pgvector query so far has been SQL in a string, written by hand, with the vector converted, the distance operator chosen and repeated, and the parameters numbered, all correctly, every time.  The chapter's language states a nearest-neighbour query by its parts, and the macro writes the SQL:
+An expression like `(+!! (*!! 2 x) (mod!! x 4))` takes three steps, and makes two pvars that exist only to be used once and thrown away.  A data-parallel machine is faster if each processor works the whole expression out at once, from its own values, in one step: double its `x`, take its `x` modulo 4, add the two, and store the result.  Combining several elementwise operations into one pass like this is called *fusion*, and it's what compilers for graphics processors spend much of their effort on.
 
-```lisp
-(vector-query (:from entries)
-              (:column topics)
-              (:near query)
-              (:measure :cosine)
-              (:select name description)
-              (:where name :<> "taxes")
-              (:limit 3))
-```
+The chapter's language is a `parallel` form that does it.  `(parallel (x) (+ (* 2 x) (mod x 4)))` names the pvars the expression uses, and writes the expression with Common Lisp's ordinary operators, as if `x` were a number; the macro compiles it into one loop over the processors, in which each active processor evaluates the expression with its own values.  The symbol `address` stands for each processor's own address, as `self-address!!` would.  And `if` really is `if`: each processor evaluates only the branch it takes, which `if!!` couldn't do.
 
-`:from` names the table and `:column` its vector column, `:near` gives a Lisp form for the query vector, `:measure` chooses `:euclidean`, `:cosine` or `:inner`, `:select` the other columns to return, each `:where` a column, an operator and a Lisp form for the value, and `:limit` the number of neighbours.  Table and column names are symbols, written in Lisp's style, which the macro turns into SQL's, with hyphens as underscores; values are always sent as parameters, never pasted into the SQL.  The SQL string is built when the macro expands, so at run time the query only converts the vector and sends it.
-
-Create `query.lisp`:
+Create `parallel.lisp`:
 
 ```lisp
-;;;; query.lisp --- nearest-neighbour queries for pgvector, compiled to SQL at macroexpansion time
+;;;; parallel.lisp --- parallel expressions, compiled into one pass over the processors
 
-(defparameter *measures* '((:euclidean . "<->") (:cosine . "<=>") (:inner . "<#>"))
-  "Each distance measure a query may use, and pgvector's operator for it.")
+(defun compile-parallel (expression variables index)
+  "Return a Lisp form for EXPRESSION, evaluated in the processor numbered by the variable INDEX, where
+VARIABLES is an alist from each pvar's name to the variable holding its vector of values."
+  (cond ((eq expression 'address) index)
+        ((and (symbolp expression) (assoc expression variables))
+         `(svref ,(cdr (assoc expression variables)) ,index))
+        ((atom expression) expression)
+        (t `(,(first expression)
+             ,@(mapcar (lambda (argument) (compile-parallel argument variables index))
+                       (rest expression))))))
 
-(defun sql-name (symbol)
-  "Return SYMBOL's name as an SQL identifier: lower case, with hyphens as underscores."
-  (substitute #\_ #\- (string-downcase (symbol-name symbol))))
-
-(defun clause (key clauses)
-  "Return the arguments of the clause of CLAUSES whose key is KEY."
-  (rest (assoc key clauses)))
-
-(defun query-sql (clauses)
-  "Return the SQL for the nearest-neighbour query CLAUSES state, and the forms for its parameters after the vector."
-  (let* ((operator (cdr (assoc (or (first (clause :measure clauses)) :euclidean) *measures*)))
-         (wheres (remove :where clauses :key #'first :test-not #'eq))
-         (columns (mapcar #'sql-name (clause :select clauses))))
-    (values (format nil "select ~{~A, ~}~A ~A $1::vector as distance from ~A~:[~; where ~:*~{~A~^ and ~}~] order by distance limit ~D"
-                    columns
-                    (sql-name (first (clause :column clauses)))
-                    operator
-                    (sql-name (first (clause :from clauses)))
-                    (loop for (nil column test nil) in wheres
-                          for n from 2
-                          collect (format nil "~A ~A $~D" (sql-name column) (symbol-name test) n))
-                    (or (first (clause :limit clauses)) 10))
-            (mapcar #'fourth wheres))))
-
-(defmacro vector-query (&body clauses)
-  "Return the rows nearest the vector of the :NEAR clause, in the table and vector column of the :FROM
-and :COLUMN clauses, by the :MEASURE clause's distance, each with the :SELECT clause's columns and the
-distance, filtered by every :WHERE clause, up to the :LIMIT clause's number of rows."
-  (multiple-value-bind (sql parameters) (query-sql clauses)
-    `(postmodern:query ,sql (pg-vector ,(first (clause :near clauses))) ,@parameters)))
+(defmacro parallel (pvars expression)
+  "Return a pvar of EXPRESSION, evaluated in every active processor in one step, with each of PVARS,
+the names of variables holding pvars, standing for the processor's own value, and ADDRESS for its address."
+  (let* ((variables (mapcar (lambda (pvar) (cons pvar (gensym (symbol-name pvar)))) pvars))
+         (index (gensym "PROCESSOR"))
+         (result (gensym "RESULT")))
+    `(let (,@(mapcar (lambda (pair) `(,(cdr pair) (pvar-values ,(car pair)))) variables)
+           (,result (make-pvar)))
+       (incf *steps*)
+       (dotimes (,index *processors* ,result)
+         (when (active-p ,index)
+           (setf (svref (pvar-values ,result) ,index)
+                 ,(compile-parallel expression variables index)))))))
 ```
 
 ### In the REPL
 
 ```lisp
-(ql:quickload "postmodern" :silent t)
+(load "para.lisp")
 
-(load "vectors.lisp")
+(load "parallel.lisp")
 
-(load "query.lisp")
+(boot 16)
 
-(postmodern:connect-toplevel "notebooks" "you" "secret" "localhost")
+(defparameter *x* (self-address!!))
 
-(defparameter *query* (make-topic-vector 0.1 0.2 0.7 0.5 0))
+(let ((before *steps*))
+  (ppp (+!! (*!! 2 *x*) (mod!! *x* 4)))
+  (- *steps* before))
 
-(macroexpand-1 '(vector-query (:from entries) (:column topics) (:near *query*)
-                              (:measure :cosine) (:select name) (:where name :<> "taxes") (:limit 3)))
+(let ((before *steps*))
+  (ppp (parallel (*x*) (+ (* 2 *x*) (mod *x* 4))))
+  (- *steps* before))
 
-(vector-query (:from entries) (:column topics) (:near *query*) (:select name) (:limit 3))
+(macroexpand-1 '(parallel (*x*) (+ (* 2 *x*) (mod *x* 4))))
 
-(vector-query (:from entries) (:column topics) (:near *query*)
-              (:measure :cosine) (:select name description) (:where name :<> "wars") (:limit 2))
+(ppp (parallel (*x*) (if (zerop *x*) 'none (floor 100 *x*))))
 
-(vector-query (:from entries) (:column topics) (:near (make-topic-vector 0.9 0 0 0 0.5))
-              (:select name) (:where name :<> "lovers") (:where name :<> "feasts") (:limit 3))
+(ppp (parallel () (* address address)))
 
-(postmodern:disconnect-toplevel)
+(*when (evenp!! *x*)
+  (ppp (parallel (*x*) (- *x*))))
 ```
 
 ### What You Should See
 
 ```lisp
-* (ql:quickload "postmodern" :silent t)
-("postmodern")
-
-* (load "vectors.lisp")
+* (load "para.lisp")
 T
 
-* (load "query.lisp")
+* (load "parallel.lisp")
 T
 
-* (postmodern:connect-toplevel "notebooks" "you" "secret" "localhost")
+* (boot 16)
+16
 
-* (defparameter *query* (make-topic-vector 0.1 0.2 0.7 0.5 0))
-*QUERY*
+* (defparameter *x* (self-address!!))
+*X*
 
-* (macroexpand-1 '(vector-query (:from entries) (:column topics) (:near *query*)
-                                (:measure :cosine) (:select name) (:where name :<> "taxes") (:limit 3)))
-(POSTMODERN:QUERY
- "select name, topics <=> $1::vector as distance from entries where name <> $2 order by distance limit 3"
- (PG-VECTOR *QUERY*) "taxes")
-T
-
-* (vector-query (:from entries) (:column topics) (:near *query*) (:select name) (:limit 3))
-(("wars" 0.26457514574994345d0) ("courage" 0.36055514159804963d0)
- ("specialists" 0.42426407714129816d0))
+* (let ((before *steps*))
+    (ppp (+!! (*!! 2 *x*) (mod!! *x* 4)))
+    (- *steps* before))
+0 3 6 9 8 11 14 17 16 19 22 25 24 27 30 33
 3
 
-* (vector-query (:from entries) (:column topics) (:near *query*)
-                (:measure :cosine) (:select name description) (:where name :<> "wars") (:limit 2))
-(("courage" "Courage, and dying well when it can't be helped."
-  0.08058570873835558d0)
- ("specialists" "A person should be able to do many things, not just one."
-  0.0871620772367494d0))
-2
+* (let ((before *steps*))
+    (ppp (parallel (*x*) (+ (* 2 *x*) (mod *x* 4))))
+    (- *steps* before))
+0 3 6 9 8 11 14 17 16 19 22 25 24 27 30 33
+1
 
-* (vector-query (:from entries) (:column topics) (:near (make-topic-vector 0.9 0 0 0 0.5))
-                (:select name) (:where name :<> "lovers") (:where name :<> "feasts") (:limit 3))
-(("children" 0.4582575786003438d0) ("cooking" 0.7280109283418249d0)
- ("specialists" 1.0148891424139734d0))
-3
+* (macroexpand-1 '(parallel (*x*) (+ (* 2 *x*) (mod *x* 4))))
+(LET ((#:*X*660 (PVAR-VALUES *X*)) (#:RESULT662 (MAKE-PVAR)))
+  (INCF *STEPS*)
+  (DOTIMES (#:PROCESSOR661 *PROCESSORS* #:RESULT662)
+    (WHEN (ACTIVE-P #:PROCESSOR661)
+      (SETF (SVREF (PVAR-VALUES #:RESULT662) #:PROCESSOR661)
+              (+ (* 2 (SVREF #:*X*660 #:PROCESSOR661))
+                 (MOD (SVREF #:*X*660 #:PROCESSOR661) 4))))))
+T
 
-* (postmodern:disconnect-toplevel)
-NIL
+* (ppp (parallel (*x*) (if (zerop *x*) 'none (floor 100 *x*))))
+NONE 100 50 33 25 20 16 14 12 11 10 9 8 7 7 6
+
+* (ppp (parallel () (* address address)))
+0 1 4 9 16 25 36 49 64 81 100 121 144 169 196 225
+
+* (*when (evenp!! *x*)
+    (ppp (parallel (*x*) (- *x*))))
+0 - -2 - -4 - -6 - -8 - -10 - -12 - -14 -
 ```
 
-The expansion is a call to `postmodern:query` with the whole SQL string already written: the selected column, the cosine operator, the parameter for the vector as `$1` and the filter's value as `$2`, and the limit.  The first query finds the same three entries as the hand-written one in Exercise 2.20.9; the second excludes wars, and returns descriptions as well; the third has two filters, joined with `and`, and so excludes the two nearest entries to a query about love and food.
+The same expression took three steps with the `!!` functions, and one with `parallel`, and made one pvar instead of three.  The expansion shows how: it fetches each pvar's vector once, then loops over the processors, evaluating the whole expression in each active one, with the pvar replaced by an `svref` of its vector at the processor's index.
 
-The operators in `:where` are keywords, written as SQL writes them, `:<>` for "not equal", and their names go into the SQL as they are.  That's convenient, and dangerous: any keyword at all would be pasted into the SQL, so a mistyped operator, or a malicious one, would be sent to the database as written.  The next exercise checks them, along with everything else that can be checked before the query runs.
+The `if` example divides 100 by every address except zero, and processor 0 takes the other branch, so it never divides by zero; with `if!!`, both branches would be computed in every processor, and the division by zero would signal an error before the choice was made.  The expression runs in the current context, as every parallel operation does, so inside `*when` only the even processors computed.  The macro passes any operator it doesn't know straight through as a function call, which is too trusting: the next exercise checks.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/2-20-14-recall/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/2-20-14-alpha-beta/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/2-20-16-checking/">Next &raquo;</a><li>
 </ul>

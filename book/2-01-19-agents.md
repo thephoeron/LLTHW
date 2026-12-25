@@ -83,7 +83,7 @@ SIMULATE
 
 The thermostat heats from 16 until it's more than a degree above its target, rests until the room has cooled to more than a degree below, and heats again, so the room swings around 20 without the agent ever being told when to switch.  The middle case of `decide` is what keeps it from flicking the heater on and off at every step: inside the band around its target, it keeps doing what it was doing, which is why it needs to remember its state.
 
-Every agent, from a thermostat to a team of robots, has the same loop at its heart, perceive, decide, act, and the interesting part is always the decision.  Chapter 2.14 covers agent-oriented programming in full: agents with beliefs, desires and intentions, agents that plan, and many agents that cooperate by sending each other messages, up to, but not including, the agents built on large language models, which Part Three takes up.
+Every agent, from a thermostat to a team of robots, has the same loop at its heart, perceive, decide, act, and the interesting part is always the decision.  Chapter 2.15 covers agent-oriented programming in full: agents with beliefs, desires and intentions, agents that plan, and many agents that cooperate by sending each other messages, up to, but not including, the agents built on large language models, which Part Three takes up.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-01-18-logic/">&laquo; Previous</a></li>

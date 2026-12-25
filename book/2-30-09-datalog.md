@@ -11,7 +11,7 @@
 # Rules in Datalog
 
 
-This is the first exercise of Challenge Two, Reasoning About Duty.  Who can stand a station is a question of rules: a trooper can stand a station if the station needs a skill they're qualified in, if they're senior enough for it, and if they aren't too tired.  Rules like that are logic programming's home ground, and Chapter 2.13's Datalog engine, adopted into the project as `datalog`, answers them.
+This is the first exercise of Challenge Two, Reasoning About Duty.  Who can stand a station is a question of rules: a trooper can stand a station if the station needs a skill they're qualified in, if they're senior enough for it, and if they aren't too tired.  Rules like that are logic programming's home ground, and Chapter 2.14's Datalog engine, adopted into the project as `datalog`, answers them.
 
 `crew-facts` writes what's true of the crew now as Datalog facts, lists like `(qualified jelal :engineer)`, `(senior-enough rico bridge)` and `(tired ace)`: Lisp code that writes logic, from the objects of Challenge One.  `*duty-rules*` holds the one rule, with a negated literal, `(not (tired ?person))`, which your engine evaluates after the facts about who's tired are settled, as stratification requires.  `standing-candidates` builds a database from the facts, evaluates the rule, and asks it who can stand a station.  Two parameters shape the facts: `*fatigue-limit*`, the hours on watch after which a trooper is too tired to stand another, and `*minimum-ranks*`, which no station has yet; Challenge Three's standing orders will set both.
 

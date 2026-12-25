@@ -11,7 +11,7 @@
 # SQLite: Statements
 
 
-Every SQL statement SQLite runs is first *prepared*, compiled into a program for SQLite's own virtual machine, and then *stepped*, one row at a time.  The convenient functions of the last exercise did both at once, and threw the prepared statement away; for a statement run many times, preparing it once and running it with different *parameters* is faster, and it's also the safe way to put values into SQL.  A parameter is a `?` in the statement, and its value is bound separately, so it's never read as SQL; building statements by putting strings together is how *SQL injection* happens, as Chapter 2.12 explained for PostgreSQL.
+Every SQL statement SQLite runs is first *prepared*, compiled into a program for SQLite's own virtual machine, and then *stepped*, one row at a time.  The convenient functions of the last exercise did both at once, and threw the prepared statement away; for a statement run many times, preparing it once and running it with different *parameters* is faster, and it's also the safe way to put values into SQL.  A parameter is a `?` in the statement, and its value is bound separately, so it's never read as SQL; building statements by putting strings together is how *SQL injection* happens, as Chapter 2.13 explained for PostgreSQL.
 
 `sqlite:prepare-statement` prepares a statement; `sqlite:bind-parameter` binds a parameter by its position, from 1; `sqlite:step-statement` runs it to the next row, returning true while there is one; `sqlite:statement-column-value` reads a column of the current row, from 0; `sqlite:reset-statement` makes it ready to run again; and `sqlite:finalize-statement` frees it.  The convenient functions also take parameters, after the SQL, and bind them the same way.
 

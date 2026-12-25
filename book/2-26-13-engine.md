@@ -11,14 +11,14 @@
 # Shaking a Bigger Program
 
 
-Tally is a small program with one library it needs.  The text adventure engine of Chapter 2.15 is a bigger one, and a harder test: its commands are objects of a class defined with `closer-mop`'s metaclass, kept in a hash table and found by name at run time, its characters act through generic functions, and its world is data built from a script.  None of that is visible to a walk over compiled code, so this is the kind of program a tree-shaker breaks, if it's going to break anything.
+Tally is a small program with one library it needs.  The text adventure engine of Chapter 2.16 is a bigger one, and a harder test: its commands are objects of a class defined with `closer-mop`'s metaclass, kept in a hash table and found by name at run time, its characters act through generic functions, and its world is data built from a script.  None of that is visible to a walk over compiled code, so this is the kind of program a tree-shaker breaks, if it's going to break anything.
 
 The engine is defined in `common-lisp-user`, which the shaker always keeps, so all of its own functions survive; what gets shaken is the libraries it loaded, `closer-mop` and Quicklisp's and ASDF's, and the question is whether the engine needs anything from them at run time that the walk from `play` doesn't find.  The build builds the world from the game script before shaking, so the saved image starts with the game ready to play, and the top level plays it from standard input.
 
 Create `warrens.lisp`:
 
 ```lisp
-;;;; warrens.lisp --- the text adventure of Chapter 2.15, shaken into an image of its own
+;;;; warrens.lisp --- the text adventure of Chapter 2.16, shaken into an image of its own
 
 (load (merge-pathnames "quicklisp/setup.lisp" (user-homedir-pathname)))
 

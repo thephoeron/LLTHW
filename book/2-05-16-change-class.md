@@ -97,7 +97,7 @@ DISHWASHER
 (DISHWASHER "Alec" 0 "Texas" 1 T)
 ```
 
-Redefining `traveller` with a `world` slot updated Alec on his next access: he kept his name and cash, and his new slot got its initform.  Nothing had to be done to the instance itself, which is why CLOS classes can be developed at the REPL while their instances are in use, as Chapter 2.10 shows.
+Redefining `traveller` with a `world` slot updated Alec on his next access: he kept his name and cash, and his new slot got its initform.  Nothing had to be done to the instance itself, which is why CLOS classes can be developed at the REPL while their instances are in use, as Chapter 2.11 shows.
 
 `change-class` moved Alec, the very object, into `dishwasher`.  `*same-alec*` holds the same object, and sees the change: its class is `dishwasher`, it has a wage, and the `:after` method on `update-instance-for-different-class` emptied his pockets and put him in Texas, as the novel tends to.  He's still `eq` to himself, which is the point: everything that referred to Alec before refers to him still.
 

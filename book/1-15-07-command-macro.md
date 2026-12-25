@@ -124,7 +124,7 @@ A hash table holds one entry for each key, so redefining a command at the REPL r
 
 The new `do-command` has no idea what any command does.  It finds the function and calls it with `apply`, and the `help` command lists every command there is, straight from `*commands*`, sorted by `command-names`.  From now on, adding a command means writing a `define-command` form, and nothing else has to change.
 
-You won't often need a defining macro of your own, because `defun` and `defparameter` already do most of what you'll want.  `define-command` is worth having because a command is a new kind of thing, which Lisp doesn't know about: it has a name that players type, words that it needs, and help for when they're missing, and you can look it up, replace it, and list it with all the others.  In Part Two, you'll learn to make a new kind of thing like this a full part of the language, and in Chapter 2.15, your second Midterm, you'll do that for a whole game.
+You won't often need a defining macro of your own, because `defun` and `defparameter` already do most of what you'll want.  `define-command` is worth having because a command is a new kind of thing, which Lisp doesn't know about: it has a name that players type, words that it needs, and help for when they're missing, and you can look it up, replace it, and list it with all the others.  In Part Two, you'll learn to make a new kind of thing like this a full part of the language, and in Chapter 2.16, your second Midterm, you'll do that for a whole game.
 
 ### Your Own Game
 

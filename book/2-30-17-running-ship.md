@@ -11,7 +11,7 @@
 # Changing a Running Ship
 
 
-A ship at sea can't stop to be rebuilt, and neither can a long-running Lisp program: Chapter 2.10 changed programs while they ran, by redefining their functions in the live image.  A function called by name, through its symbol, is looked up each time it's called, so a thread that calls `watch-report` in a loop calls whichever definition `watch-report` has at that moment.  Redefining it at the REPL changes what a running thread does, from its next call, without stopping it.
+A ship at sea can't stop to be rebuilt, and neither can a long-running Lisp program: Chapter 2.11 changed programs while they ran, by redefining their functions in the live image.  A function called by name, through its symbol, is looked up each time it's called, so a thread that calls `watch-report` in a loop calls whichever definition `watch-report` has at that moment.  Redefining it at the REPL changes what a running thread does, from its next call, without stopping it.
 
 Here the officer of the watch is a thread that writes a report every twentieth of a second, until told to stop by a variable it checks.  The report is redefined while it runs, and the thread picks up the change without being told.
 

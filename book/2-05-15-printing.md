@@ -88,7 +88,7 @@ With the method in place, `*alec*` prints as `#<TRAVELLER Alec in Kansas>`, insi
 
 `describe` uses the new `describe-object` method, so it prints the one line written for it instead of SBCL's slot-by-slot listing.  You'd usually want both, which `call-next-method` inside the method would give you.
 
-The last form asks for printing that the reader can read back, and an unreadable object can't satisfy that, so `print-unreadable-object` signals a `print-not-readable` error instead of printing something that would fail later, when someone tried to read it.  For objects you want to save and read back, Chapter 2.12 looks at serialization.
+The last form asks for printing that the reader can read back, and an unreadable object can't satisfy that, so `print-unreadable-object` signals a `print-not-readable` error instead of printing something that would fail later, when someone tried to read it.  For objects you want to save and read back, Chapter 2.13 looks at serialization.
 
 `print-object` and `describe-object` are generic functions that Common Lisp itself calls.  Adding methods to them is how your classes join in with the rest of the system, and the Standard has a few more like them, `make-load-form` and `initialize-instance` among them, each a place where your code can take part in what Lisp does with objects.
 

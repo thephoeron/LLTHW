@@ -82,7 +82,7 @@ NIL
 
 With three colours, the search finds a painting where no two neighbouring rooms match.  With two, it finds none, and it can tell you so for certain, because it has tried every possibility that the constraints didn't rule out: the kitchen, the hall and the pantry all share walls with each other, so they need three different colours.  Nothing in the code knows that; the search finds it out.
 
-The code that describes the problem, `*walls*` and `consistent-p`, says nothing about how to search, and `solve` says nothing about rooms or walls.  That separation is the constraint frame, and it's what lets real solvers be clever.  They can prune the choices for every room as soon as one is made, choose the most constrained room first, and handle thousands of variables.  Chapter 2.16 covers constraint programming in full: propagation, search strategies, constraints over numbers, and a small constraint language of your own.
+The code that describes the problem, `*walls*` and `consistent-p`, says nothing about how to search, and `solve` says nothing about rooms or walls.  That separation is the constraint frame, and it's what lets real solvers be clever.  They can prune the choices for every room as soon as one is made, choose the most constrained room first, and handle thousands of variables.  Chapter 2.17 covers constraint programming in full: propagation, search strategies, constraints over numbers, and a small constraint language of your own.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-01-19-agents/">&laquo; Previous</a></li>
