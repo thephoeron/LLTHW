@@ -135,7 +135,7 @@ Adding, subtracting and scaling vectors of any length with `map`, their length, 
 
 **Angles between Vectors**
 
-The dot product, the angle between two vectors, and perpendicular vectors.  Cosine similarity, as a measure of how alike two lists of numbers are, which Chapter 3.12 uses for vector databases.
+The dot product, the angle between two vectors, and perpendicular vectors.  Cosine similarity, as a measure of how alike two lists of numbers are, which Chapter 3.11 uses for vector databases.
 
 ## Exercise 1.27.14
 
@@ -225,7 +225,7 @@ Exact derivatives of ordinary functions with *dual numbers*, which carry the dif
 
 **Linear Algebra with `magicl`**
 
-Matrices from the library that Chapter 3.14 uses for scientific computing.  What `magicl/core` can do in Lisp alone, compared with your own functions, and what needs the C and Fortran libraries BLAS and LAPACK.
+Matrices from the library that Chapter 3.13 uses for scientific computing.  What `magicl/core` can do in Lisp alone, compared with your own functions, and what needs the C and Fortran libraries BLAS and LAPACK.
 
 ## Extra Credit Exercise 1.27.29
 

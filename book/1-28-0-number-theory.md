@@ -144,7 +144,7 @@ Carmichael numbers, such as 561, which pass Fermat's test in every base that the
 
 **Sending a Secret**
 
-RSA with small numbers, built from the exercises so far: two primes, Carmichael's function, an inverse, and `power-mod`.  Anyone who can factorize the public number can read the message, which is the reason to care about the rest of this chapter.  This version is only for learning, and Chapter 3.16 covers cryptography that you can trust.
+RSA with small numbers, built from the exercises so far: two primes, Carmichael's function, an inverse, and `power-mod`.  Anyone who can factorize the public number can read the message, which is the reason to care about the rest of this chapter.  This version is only for learning, and Chapter 3.15 covers cryptography that you can trust.
 
 ## Exercise 1.28.15
 
@@ -204,7 +204,7 @@ A single `factorize` that begins with the look-up table, tests for primes, and t
 
 **Counting to a Period**
 
-Peter Shor's reduction of factorization to the order of a number from Exercise 1.28.12, which is the only step that needs a quantum computer.  Finding the order by counting, on small numbers, and then by running the circuit for 15 on OPEN-BLACKFIRE, a quantum computer simulator, recovering the order from its measurements with the continued fractions of Exercise 1.28.9.  The hard limits of simulation, and Rigetti's QVM as another option.  Chapter 3.15 goes through the quantum half qubit by qubit.
+Peter Shor's reduction of factorization to the order of a number from Exercise 1.28.12, which is the only step that needs a quantum computer.  Finding the order by counting, on small numbers, and then by running the circuit for 15 on OPEN-BLACKFIRE, a quantum computer simulator, recovering the order from its measurements with the continued fractions of Exercise 1.28.9.  The hard limits of simulation, and Rigetti's QVM as another option.  Chapter 3.14 goes through the quantum half qubit by qubit.
 
 ## Exercise 1.28.25
 

@@ -379,68 +379,68 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-09-00-gaming/">Game Development: Worlds From a Script</a>
+        <a href="3-09-00-audio/">Audio and Music</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-10-00-audio/">Audio and Music</a>
+        <a href="3-10-00-data/">Data Analysis and Statistics</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-11-00-data/">Data Analysis and Statistics</a>
+        <a href="3-11-00-vector-databases/">Vector Databases: More Like This One</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-12-00-vector-databases/">Vector Databases: More Like This One</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="3-13-00-information-retrieval/">Information Retrieval: Building a Search Engine</a>
+        <a href="3-12-00-information-retrieval/">Information Retrieval: Building a Search Engine</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-14-00-scientific-computing/">Scientific and Numerical Computing</a>
+        <a href="3-13-00-scientific-computing/">Scientific and Numerical Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-15-00-quantum-computing/">Quantum Computing</a>
+        <a href="3-14-00-quantum-computing/">Quantum Computing</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-16-00-cryptosec/">Cryptography and Security</a>
+        <a href="3-15-00-cryptosec/">Cryptography and Security</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-17-00-state-space-search/">State-Space Search: Finding the Bug Testing Missed</a>
+        <a href="3-16-00-state-space-search/">State-Space Search: Finding the Bug Testing Missed</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-18-00-pathfinding/">Pathfinding: Routing on Real Roads</a>
+        <a href="3-17-00-pathfinding/">Pathfinding: Routing on Real Roads</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-19-00-logic-programming/">Logic Programming: Explaining What Went Wrong</a>
+        <a href="3-18-00-logic-programming/">Logic Programming: Explaining What Went Wrong</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-20-00-theorem-proving/">Theorem Proving: Every Case at Once</a>
+        <a href="3-19-00-theorem-proving/">Theorem Proving: Every Case at Once</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-21-00-planning/">Planning: A Day on Mars</a>
+        <a href="3-20-00-planning/">Planning: A Day on Mars</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-22-00-scheduling/">Scheduling: Lisp in Space</a>
+        <a href="3-21-00-scheduling/">Scheduling: Lisp in Space</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-23-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
+        <a href="3-22-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-24-00-production-systems/">Production Systems: The Rules Decide</a>
+        <a href="3-23-00-production-systems/">Production Systems: The Rules Decide</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-24-00-gaming/">Game Development: Worlds From a Script</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         <a href="3-25-00-compilers/">Compilers: Having All the Data</a>

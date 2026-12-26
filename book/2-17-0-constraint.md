@@ -20,7 +20,7 @@
 
 Some problems are easier to describe than to solve.  Seating Lazarus Long's family at a banquet, so that the twins sit together, nobody sits next to someone they've quarrelled with, and Lazarus has the head of the table, is easy to state, and tedious to work out by hand.  *Constraint programming* is the paradigm that takes the statement as the program: you declare the unknowns, called *variables*, the values each may take, its *domain*, and the *constraints*, the conditions a solution must satisfy, and a general solver finds the values.  Like the logic programming of Chapter 2.14, it says what, and leaves how to the system; unlike it, its unknowns range over numbers and finite sets, and its solvers are built for search.
 
-This chapter builds a solver from the ground up: generating and testing every possibility, then *backtracking*, which abandons a partial assignment as soon as a constraint fails, then *propagation*, which removes values from domains that can't be part of any solution, and *heuristics* that choose which variable to try next.  Then it turns to Screamer, the Common Lisp library that adds nondeterminism and constraints to Lisp itself, and which Chapter 3.19 uses.
+This chapter builds a solver from the ground up: generating and testing every possibility, then *backtracking*, which abandons a partial assignment as soon as a constraint fails, then *propagation*, which removes values from domains that can't be part of any solution, and *heuristics* that choose which variable to try next.  Then it turns to Screamer, the Common Lisp library that adds nondeterminism and constraints to Lisp itself, and which Chapter 3.18 uses.
 
 The chapter's language is a `solve` form that names variables with their domains, states constraints as ordinary Lisp expressions over them, and compiles the problem for the solver, checking at macroexpansion time that no variable is declared twice, that no domain is plainly empty, and that every constraint mentions at least one of the variables.
 
@@ -31,7 +31,7 @@ This chapter will cover:
 * Generate and test, backtracking, and constraint propagation
 * Heuristics for the order of search, and optimization
 * Puzzles, scheduling and seating plans
-* Screamer: nondeterminism and constraint variables, pointing forward to its use in Chapter 3.19
+* Screamer: nondeterminism and constraint variables, pointing forward to its use in Chapter 3.18
 * A small DSL for constraint problems, with checks at macroexpansion time
 
 ## Exercise 2.17.1

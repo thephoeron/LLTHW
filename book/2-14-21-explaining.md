@@ -11,7 +11,7 @@
 # Explaining Answers
 
 
-A logic program that can answer "is Pellucidar a trap?" ought to be able to answer "why?", and a Datalog engine has what it needs: every derived fact came from a rule, applied to some facts.  If the engine records, for each new fact, the rule's head and the facts its body matched, then the *proof* of any fact can be printed as a tree, down to the facts that were simply given.  Chapter 3.19 builds on this idea, to explain what went wrong in a program.
+A logic program that can answer "is Pellucidar a trap?" ought to be able to answer "why?", and a Datalog engine has what it needs: every derived fact came from a rule, applied to some facts.  If the engine records, for each new fact, the rule's head and the facts its body matched, then the *proof* of any fact can be printed as a tree, down to the facts that were simply given.  Chapter 3.18 builds on this idea, to explain what went wrong in a program.
 
 The recording is a hash table from each derived fact to the facts that proved it, kept by a version of `semi-naive-evaluate` that also remembers why: in place of matching each rule's body again to find the facts, it instantiates the body's positive literals with the same bindings that made the head.
 

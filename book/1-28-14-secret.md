@@ -14,7 +14,7 @@ In 1977, Ron Rivest, Adi Shamir and Leonard Adleman found a way for two people t
 
 Everything this needs is already in your library: `next-prime` to find the primes, `carmichael-lambda` and `inverse-mod` for the private exponent, and `power-mod` to encrypt and decrypt.  It works because `e` times `d` is 1 more than a multiple of the Carmichael function, so raising a message to the power of `e`, and then `d`, goes all the way around the cycle from the last three exercises, and back to where it started.
 
-This is only for learning how the mathematics works.  Real RSA needs primes chosen with a random number generator meant for cryptography, which `random` isn't, along with careful padding of the message, and it's far too easy to get those details wrong.  Chapter 3.16 covers cryptography that you can trust.
+This is only for learning how the mathematics works.  Real RSA needs primes chosen with a random number generator meant for cryptography, which `random` isn't, along with careful padding of the message, and it's far too easy to get those details wrong.  Chapter 3.15 covers cryptography that you can trust.
 
 ### In the REPL
 

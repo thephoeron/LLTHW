@@ -15,7 +15,7 @@ Screamer, by Jeffrey Mark Siskind and David McAllester, from 1993, adds *nondete
 
 `all-values` runs its body and collects every value it returns, over all the choices; `one-value` returns the first, or a default if every path fails.  `an-integer-between` and `a-member-of` are choice points over a range and a list.  A function that makes choices and returns to its caller still inside them, such as a function that returns a guess, must be defined with Screamer's own `defun`, which rewrites the function so that its choices survive the return; Screamer exports it, so a package that uses Screamer shadows `cl:defun` with it.
 
-Screamer is in Quicklisp, and Chapter 3.19 uses it for program synthesis.
+Screamer is in Quicklisp, and Chapter 3.18 uses it for program synthesis.
 
 ### In the REPL
 

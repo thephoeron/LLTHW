@@ -166,7 +166,7 @@ This chapter contains:
 
 **The Hypersphere Network**
 
-*Requires Extra Credit Project 3.29.4 and Chapter 3.16.*
+*Requires Extra Credit Project 3.29.4 and Chapter 3.15.*
 
 * The goal: the same network, between people who have never met, with nobody in charge of it.  It's named for a shape whose surface has no center and no edge, so that no point on it is more important than any other.  The memo says in one line that it doesn't provide secure communication, "other than by end-to-end encryption", which leaves the ends free to do it themselves.
 * Stage 1, addresses that nobody hands out: every machine makes a pair of keys, and its address is sixty-two bits of a hash of the public one.  Anybody can check that an address belongs to a key, and there's no list to be on.

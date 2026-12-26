@@ -124,7 +124,7 @@ By dividing the dot product by both of the magnitudes, you get the cosine of the
 
 The last few examples have nothing to do with geometry.  Each vector lists how many tons of furs, jewels, and machinery a planet buys in a year.  Woolamurra buys about half as much as Jubbul, so the distance between their vectors is large, but they buy goods in almost the same proportions, and the cosine is close to 1.  Hekate has very different needs, and the cosine is much smaller.
 
-This use of the dot product is called *cosine similarity*, and it's one of the standard ways to measure how alike two lists of numbers are.  Many search engines and recommendation systems work by turning documents or products into vectors, and looking for the ones that point in the same direction, as we will see with vector databases in Chapter 3.12.
+This use of the dot product is called *cosine similarity*, and it's one of the standard ways to measure how alike two lists of numbers are.  Many search engines and recommendation systems work by turning documents or products into vectors, and looking for the ones that point in the same direction, as we will see with vector databases in Chapter 3.11.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-27-12-vectors/">&laquo; Previous</a></li>

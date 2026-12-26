@@ -232,7 +232,7 @@ None of the functions knows what a cube is, except for the list of corners at th
 
 The tests don't look at the picture at all, since it's difficult to say in advance what every dot in it is supposed to be.  They check what you can be certain of: a cube has twelve edges, turning it doesn't change its size, and it stays within the picture at every angle.
 
-There are plenty of ways to take this further.  By drawing the cube at a series of angles, you can save the frames of an animation.  You could use the cross product from Exercise 1.27.15 to find out which sides are facing away from you, and leave them out.  In Chapter 3.9, we will be starting from the same place, to build a complete 3D game.
+There are plenty of ways to take this further.  By drawing the cube at a series of angles, you can save the frames of an animation.  You could use the cross product from Exercise 1.27.15 to find out which sides are facing away from you, and leave them out.  In Chapter 3.24, we will be starting from the same place, to build a complete 3D game.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-27-25-simplifying/">&laquo; Previous</a></li>

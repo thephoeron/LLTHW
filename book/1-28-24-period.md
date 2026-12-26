@@ -225,7 +225,7 @@ The powers of 7 modulo 15 go round in a cycle of length 4, and 7 squared leaves 
 
 A general state of `q` qubits takes 2 to the power of `q` complex amplitudes, and a simulator that stores every one, at 16 bytes each, needs 512 KiB for 15 qubits and 16 GiB for 30, so each qubit you add doubles both the memory and the time.  For 3233, you would need 25 counting qubits and 12 work qubits, 37 in all, or 2 TiB.  A simulator that stores the structure of a state instead, as OPEN-BLACKFIRE does with hyperlattices, goes much further for many circuits, but here the two registers end up entangled in as many terms as the order has, and an order modulo an RSA key can be nearly as large as the key.  That is the hard limit of simulation, and why breaking RSA with Shor's algorithm needs a real quantum computer.
 
-Rigetti's Quantum Virtual Machine, [`qvm`](https://github.com/quil-lang/qvm), and its compiler, [`quilc`](https://github.com/quil-lang/quilc), are another option, also written in Common Lisp.  They run programs in the Quil language, and need LAPACK and a C compiler on your system.  Chapter 3.15 goes through the quantum half of the algorithm qubit by qubit.
+Rigetti's Quantum Virtual Machine, [`qvm`](https://github.com/quil-lang/qvm), and its compiler, [`quilc`](https://github.com/quil-lang/quilc), are another option, also written in Common Lisp.  They run programs in the Quil language, and need LAPACK and a C compiler on your system.  Chapter 3.14 goes through the quantum half of the algorithm qubit by qubit.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-28-23-choosing/">&laquo; Previous</a></li>

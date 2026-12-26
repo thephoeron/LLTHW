@@ -140,7 +140,7 @@ This chapter contains:
 * Rewriting the compiler of Stage 3 until it only uses what it can compile.  With no `loop` and no macros yet, the functions of Chapter 2.4 are all you need.
 * The seed: the first compiler has nobody to compile it, so a small evaluator runs it once, which is enough.  Compare that with SBCL, which borrows another Common Lisp for the job, and with CMUCL, which needs a copy of itself.
 * The fixed point: have the compiler that the seed produced compile its own source, on the machine, and then have the result do it again.  When the output stops changing, the compiler can reproduce itself, and you don't need the seed again.
-* What the fixed point doesn't tell you: a compiler can reproduce its own mistakes perfectly, and even hide something that isn't in its source any longer (Ken Thompson, *Reflections on Trusting Trust*, 1984).  Proving it correct is another matter, and Chapter 3.20 is the place to start.
+* What the fixed point doesn't tell you: a compiler can reproduce its own mistakes perfectly, and even hide something that isn't in its source any longer (Ken Thompson, *Reflections on Trusting Trust*, 1984).  Proving it correct is another matter, and Chapter 3.19 is the place to start.
 * EigenLisp is built up from a seed in the same way, on a much larger scale, and its design specification is worth reading next to this Project.
 
 #### Stage 8: The Rest of the Language
@@ -180,7 +180,7 @@ This chapter contains:
 * Stage 6, against the CADR's own compiler: number of instructions, size, and time on the emulator; and where Common Lisp and Lisp Machine Lisp disagree about what the answer should be.
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-24-00-production-systems/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-24-00-gaming/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/3-26-00-lispos/">Next &raquo;</a><li>
 </ul>
