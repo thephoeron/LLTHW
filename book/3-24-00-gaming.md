@@ -12,7 +12,7 @@
 > "For modern man one of the most troubling aspects of eternity lies in getting used to the slippery quality of time."
 > <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
-<!-- Outline rewritten on 2026-12-25 (STYLE.md, Section 9), at the Phoeron's direction: Chapter 2.25 stays the 2D game chapter, and this one becomes a 3D game engine that takes a plain-text script, in the style of a screenplay, and makes a game from it, the way that holodecks are programmed in Star Trek, with a mix of prefabs, procedural generation and AI. The same day, he moved it from 3.9 to 3.24, right after Production Systems, so that it can make full use of pathfinding, planning, scheduling and AI; Chapters 3.10 to 3.24 each moved down by one. He approved this version the same day. Screenshots follow STYLE.md, Section 5: each stage that changes the picture ends with one.
+<!-- Outline rewritten on 2026-12-25 (STYLE.md, Section 9), at the Phoeron's direction: Chapter 2.25 stays the 2D game chapter, and this one becomes a 3D game engine that takes a plain-text script, in the style of a screenplay, and makes a game from it, the way that holodecks are programmed in Star Trek, with a mix of prefabs, procedural generation and AI. The same day, he moved it from 3.9 to 3.24, right after Production Systems, so that it can make full use of pathfinding, planning, scheduling and AI; Chapters 3.10 to 3.24 each moved down by one. He approved this version the same day. Stage 11, The Score, was added after that, at his request; whether a language model can choose a fitting style is to be prototyped before drafting. Screenshots follow STYLE.md, Section 5: each stage that changes the picture ends with one.
 
 Requires Chapters 1.27, 2.15 and 2.16, and 3.9, 3.11, 3.16, 3.17, 3.20, 3.21, 3.22 and 3.23. None of them is Extra Credit. It must not depend on Chapter 2.25, which is. Pathfinding for game characters was an Extra Credit Project of Chapter 3.17, and is Stage 8 here now.
 
@@ -73,6 +73,7 @@ This chapter contains:
 * Fills the scenes with people who have somewhere to be and something to do, who get there without walking through the table, and who change their plans when you get in the way
 * Keeps the story going when the player wanders off the page
 * Lets them talk, about what they know, and nothing else
+* Works out from the script what kind of music each scene wants, and scores it, with nobody writing a note
 * Changes while you're standing in it, when you ask, in plain English
 * Has two games written for it, one of mine and one of yours, and a binary that you can give to somebody
 
@@ -154,22 +155,32 @@ This chapter contains:
 * Three ways to bring somebody back to the story, and leaving them alone, which is the fourth
 * Asking the rules why that just happened
 
-#### Stage 11: Something to Say
+#### Stage 11: The Score
+
+* What kind of music does this scene want?  Finding out the cheapest way that works, like the furniture: what the script asks for, such as a slow waltz on the radio; then rules that read the heading, the time of day and the words; then a language model; and then something plain, so that there's always a score
+* What comes out is a piece in Oscar, from Chapter 3.9: a scale, a tempo, a few instruments, and how busy it is.  The model never writes a note.  Its answer is checked, and saved beside the script, so that you can read it, and fix it by hand.
+* A tune for each person, made from a seed, that comes back when they do, and comes back slower, or in a minor key, when things are going badly for them
+* One score instead of a playlist: scenes that share a key and some instruments, so that you can cut from one to the next and still be in the same film
+* The script chooses the style, and the director turns the tension
+* Knowing when to shut up.  Some scenes only want the wind.
+* Playing somebody three scores and showing them one scene, to see whether they pick the right one
+
+#### Stage 12: Something to Say
 
 * The lines in the script, word for word, when they're called for
 * The questions that the script never thought of, answered by the assistant of Chapter 3.22, with a different knowledge base for each person: what they've seen, and what they've been told
 * Checking every answer against the world before it's spoken.  Nobody mentions a door that isn't there.
 * A few lines written in advance, for when there's no model, or it takes too long
 
-#### Stage 12: Computer, Add a Door
+#### Stage 13: Computer, Add a Door
 
 * Talking to the engine while you're standing in what it made: plain English in, a change to the script out
 * The model edits the script, not the world, so that every change can be read, checked and undone, and goes through every stage before this one, including whether it can still be won
 * The safeties: what no request may do, however politely it's put.  Nobody gets to take away the exit.
 
-#### Stage 13: Opening Night
+#### Stage 14: Opening Night
 
-* Sound, from Chapter 3.9, and a title
+* The noises, from Chapter 3.9: footsteps, a door, the sea.  And a title.
 * A second game, that you write without touching the engine.  Whatever you have to change is what was wrong with it.
 * A binary, with no model in it, for somebody who's never heard of Lisp
 
