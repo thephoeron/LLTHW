@@ -12,7 +12,7 @@
 > "So you want to be an astrogator?"
 > <footer>Robert A. Heinlein, <em>Starman Jones</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: pathfinding on road networks, built on Chapter 3.16, State-Space Search. Path queries in graph databases are left out by the Phoeron's decision; NPC pathfinding in the Chapter 3.9 game is the Extra Credit Project. -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: pathfinding on road networks, built on Chapter 3.16, State-Space Search. Path queries in graph databases are left out by the Phoeron's decision; NPC pathfinding was the Extra Credit Project until 2026-12-25, when the game chapter moved to 3.24 and took it over, as its Stage 8. -->
 
 <!-- Epigraph to verify against the book: the line is attested for Starman Jones, chapter 2, by the citation for "astrogator" in the Historical Dictionary of Science Fiction (sfdictionary.com), but the speaker and the surrounding text have not been checked. Starman Jones is chosen because Max Jones's talent is finding the ship's way between the stars. Code examples take their names from Starman Jones (STYLE.md, Section 4), for example the Asgard, Halcyon and Garson's Planet; the names are confirmed against the book when the chapter is drafted. -->
 
@@ -23,8 +23,8 @@ In this chapter you'll build a router for real roads.  You'll download map data 
 This chapter contains:
 
 * Case Study 3.17.1: Routing the World's Roads
-* Project 3.17.1: A Road Router for OpenStreetMap Data
-* Extra Credit Project 3.17.2: Pathfinding for Game Characters
+* Project 3.17.2: A Road Router for OpenStreetMap Data
+* Example Implementation 3.17.3
 
 ## Case Study 3.17.1
 
@@ -36,7 +36,7 @@ This chapter contains:
 * Open source routers for OpenStreetMap data: **OSRM** (Simplified BSD; contraction hierarchies and multi-level Dijkstra); **GraphHopper** (Apache 2.0; Dijkstra, A\*, their bidirectional variants, and contraction hierarchies); **Valhalla** (MIT; tiled routing data and dynamic costing).
 * Commercial routing services: **Google Maps Platform Routes API**, **HERE Routing**, and the **TomTom Routing API** (each pay-per-use under its vendor's terms), which add live traffic and their own map data.
 
-## Project 3.17.1
+## Project 3.17.2
 
 **A Road Router for OpenStreetMap Data**
 
@@ -54,7 +54,7 @@ This chapter contains:
 ### Tools
 
 * SBCL with Quicklisp, ocicl or Ultralisp.  The project is portable Common Lisp and runs unchanged on LispWorks.
-* Open source: the HTTP client, XML parser and JSON library chosen in Chapter 3.11; **damn-fast-priority-queue** (MIT), as in Chapter 3.16
+* Open source: the HTTP client, XML parser and JSON library chosen in Chapter 3.10; **damn-fast-priority-queue** (MIT), as in Chapter 3.16
 * Data: OpenStreetMap data (ODbL) from the Overpass API, for a city-sized bounding box (the public instance's usage policy is checked when drafting)
 * For comparison: a public OSRM or GraphHopper demo server, or a local install of either
 
@@ -63,14 +63,14 @@ This chapter contains:
 #### Stage 1: Getting the Map
 
 * The OpenStreetMap data model: nodes, ways, relations and tags
-* Writing an Overpass query for the roads in a bounding box, and fetching it with the HTTP client from Chapter 3.11
+* Writing an Overpass query for the roads in a bounding box, and fetching it with the HTTP client from Chapter 3.10
 * Caching the download, and what the ODbL asks of you when you use the data
 
 #### Stage 2: From OSM XML to a Road Graph
 
-* Parsing OSM XML with the XML parser from Chapter 3.11
+* Parsing OSM XML with the XML parser from Chapter 3.10
 * Which `highway` tags are routable, and how `oneway`, `access` and `maxspeed` change the graph
-* Splitting ways into edges at junctions, and storing the graph in vectors and hash tables (pointing back to Chapter 1.7, Chapter 2.5, and graphs in Exercise 1.5.14)
+* Splitting ways into edges at junctions, and storing the graph in vectors and hash tables (pointing back to Chapter 1.7, Chapter 1.14, and graphs in Exercise 1.5.14)
 
 #### Stage 3: Costs and Profiles
 
@@ -107,22 +107,12 @@ This chapter contains:
 
 #### Stage 9: Results You Can See
 
-* Writing routes as GeoJSON with the JSON library from Chapter 3.11, and viewing them in any map viewer that reads GeoJSON
+* Writing routes as GeoJSON with the JSON library from Chapter 3.10, and viewing them in any map viewer that reads GeoJSON
 * Comparing routes, distances and times with OSRM or GraphHopper, and explaining the differences
 
-### Example Implementation
+## Example Implementation 3.17.3
 
 *To be written with the chapter.*
-
-## Extra Credit Project 3.17.2
-
-**Pathfinding for Game Characters**
-
-* Returning to the game from Chapter 3.9 to give its characters somewhere to go
-* Grids and navigation meshes as search graphs, with the heuristics that suit each (for example, octile distance on an eight-way grid)
-* Smoothing paths so that characters don't walk in zigzags
-* Budgeting search time per frame, sharing work between many characters, and replanning when the world changes
-* Jump point search on uniform-cost grids (Harabor and Grastien, 2011) as reading, or as a further challenge
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-16-00-state-space-search/">&laquo; Previous</a></li>

@@ -10,7 +10,7 @@
 
 # Closures Capture Bindings, Not Values
 
-A closure doesn't capture the *values* of the variables it uses; it captures their *bindings*.  If the value in a binding changes later, the closure sees the new value.  Usually that's what you want---the counters in the last two exercises depend on it---but it can catch you out when you make closures in a loop.  This exercise uses `mapcar`, which calls a function on each element of a list and returns a list of the results; you'll learn it properly in Chapter 1.17.
+A closure doesn't capture the *values* of the variables it uses; it captures their *bindings*.  If the value in a binding changes later, the closure sees the new value.  Usually that's what you want---the counters in the last two exercises depend on it---but it can catch you out when you make closures in a loop.  This exercise uses `mapcar`, which calls a function on each element of a list and returns a list of the results; you'll learn it properly in Chapter 1.16.
 
 ### In the REPL
 

@@ -48,7 +48,7 @@ T
 
 `(function car)` and `#'car` return the same function object, the built-in function `car`.  `(function (lambda ...))` makes an anonymous function, exactly as a bare lambda expression did in Exercise 1.9.1, and its address will be different for you, as it was there.  That's because `lambda` is also a macro: where a lambda expression appears as a value, it expands into a `function` form, as `macroexpand-1` shows---SBCL even prints the expansion with the `#'` shorthand.  So the `(lambda ...)` you typed in Exercise 1.9.1 was really `#'(lambda ...)` all along.  You'll learn how macros work in Chapter 1.11.
 
-`if` isn't a function at all but a special operator, so there's no function for `function` to return.  The Standard says it is an error to use `function` on the name of a special operator or a macro, and SBCL signals an `undefined-function` error.  Exercise 1.13.4 comes back to `function` and `#'`, alongside the separate namespaces they rely on.
+`if` isn't a function at all but a special operator, so there's no function for `function` to return.  The Standard says it is an error to use `function` on the name of a special operator or a macro, and SBCL signals an `undefined-function` error.  Exercise 1.12.4 comes back to `function` and `#'`, alongside the separate namespaces they rely on.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-09-02-lambda-forms/">&laquo; Previous</a></li>

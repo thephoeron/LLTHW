@@ -29,7 +29,8 @@ Additional material for specialization in Quantum Computer Science will be liste
 This chapter contains:
 
 * Case Study 3.14.1: Lisp in the Quantum Computing Industry
-* Project 3.14.1: A Quantum Computer Simulator
+* Project 3.14.2: A Quantum Computer Simulator
+* Example Implementation 3.14.3
 
 ## Case Study 3.14.1
 
@@ -38,7 +39,7 @@ This chapter contains:
 * The problem: compiling quantum programs for real, noisy hardware
 * Open source: quilc, the optimizing Quil compiler, and the QVM, both written in Common Lisp; MAGICL; Coalton
 
-## Project 3.14.1
+## Project 3.14.2
 
 **A Quantum Computer Simulator**
 
@@ -71,7 +72,7 @@ This chapter contains:
 
 #### Outputting Circuit Diagrams with LaTeX
 
-### Example Implementation
+## Example Implementation 3.14.3
 
 *To be written with the chapter.*
 

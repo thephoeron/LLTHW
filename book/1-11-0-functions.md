@@ -24,7 +24,7 @@ You've already seen some functions and macros in action; other than the low-leve
 
 You can think of Functions as lexically closed blocks of code.  You write functions to extend the vocabulary of Lisp.
 
-Macros are, at least on the surface, very similar to functions; however, they also allow the programmer to use *backquote syntax*, a highly expressive notation for marking-up code transformation.  Due to the expressive power of macros in Common Lisp, you can say that Lisp macros not only allow you to extend the vocabulary, but also modify the syntax of Lisp to your heart's desire.  Macros are often used to reduce repetitive, predictable code to a single line; combine related functionality into a simple call that expands into Lisp procedurally based on input; and for writing Domain-Specific Languages, a topic we will cover exclusively in Chapter 1.20.
+Macros are, at least on the surface, very similar to functions; however, they also allow the programmer to use *backquote syntax*, a highly expressive notation for marking-up code transformation.  Due to the expressive power of macros in Common Lisp, you can say that Lisp macros not only allow you to extend the vocabulary, but also modify the syntax of Lisp to your heart's desire.  Macros are often used to reduce repetitive, predictable code to a single line; combine related functionality into a simple call that expands into Lisp procedurally based on input; and for writing Domain-Specific Languages, a topic we will cover exclusively in Chapter 1.29.
 
 For now, we will focus on defining global and local functions, writing recursive functions and tail calls, building functions out of other functions with combinators---including the famous Y combinator---and writing your first macros to keep your code tidy and expressive.
 
@@ -214,5 +214,5 @@ This chapter will contain exercises on:
 <ul class="pager">
   <li class="previous"><a href="/book/1-10-14-y-combinator/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/1-12-0-text-adventure/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/1-15-0-text-adventure/">Next &raquo;</a><li>
 </ul>

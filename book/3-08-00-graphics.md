@@ -23,7 +23,8 @@ In this chapter we will explore various methods for generating both vector and b
 This chapter contains:
 
 * Case Study 3.8.1: Charts, Images and Generative Art
-* Project 3.8.1: A Web-Based Data Plotting Service
+* Project 3.8.2: A Web-Based Data Plotting Service
+* Example Implementation 3.8.3
 
 ## Case Study 3.8.1
 
@@ -32,7 +33,7 @@ This chapter contains:
 * The problem: generating graphics from code and data
 * Open source: Vecto; cl-cairo2; Sketch
 
-## Project 3.8.1
+## Project 3.8.2
 
 **A Web-Based Data Plotting Service**
 
@@ -62,12 +63,12 @@ This chapter contains:
 
 #### Creative Coding with Sketch
 
-### Example Implementation
+## Example Implementation 3.8.3
 
 *To be written with the chapter.*
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-07-00-binary-analysis/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/3-09-00-gaming/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/3-09-00-audio/">Next &raquo;</a><li>
 </ul>

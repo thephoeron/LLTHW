@@ -34,7 +34,7 @@ This chapter contains:
 * [DEFUN and Closures](/book/1-10-10-defun-closures/)
 * [Closures and Objects](/book/1-10-11-closures-objects/)
 * [Partial Application](/book/1-10-12-partial-application/)
-* Extra Credit: [Continuation-Passing Style](/book/1-10-13-continuation-passing-style/)
+* [Continuation-Passing Style](/book/1-10-13-continuation-passing-style/)
 * Extra Credit: [The Y Combinator](/book/1-10-14-y-combinator/)
 
 <ul class="pager">

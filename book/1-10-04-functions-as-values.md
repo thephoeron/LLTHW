@@ -58,7 +58,7 @@ PICK-VOICE
 
 `*twins*` is a list of two functions, the standard `string-upcase` and `string-capitalize`, and `funcall` calls whichever one `first` or `second` picks out.  `pick-voice` returns a function, chosen by its argument, and `funcall` calls the result straight away.
 
-None of these functions is a closure: `string-upcase`, `string-capitalize` and `string-downcase` are global functions, and they don't depend on anything from the place where they were picked.  That's the step the next two exercises take.  Exercise 1.13.4 comes back to first-class functions once more, alongside the separate namespaces for functions and variables.
+None of these functions is a closure: `string-upcase`, `string-capitalize` and `string-downcase` are global functions, and they don't depend on anything from the place where they were picked.  That's the step the next two exercises take.  Exercise 1.12.4 comes back to first-class functions once more, alongside the separate namespaces for functions and variables.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-10-03-pure-functions/">&laquo; Previous</a></li>

@@ -66,7 +66,7 @@ In `sum-to`, the recursive call isn't a tail call: after it returns, `+` still h
 
 `sum-to/acc` carries the running total in an extra parameter, called an *accumulator*, so it can add as it goes.  Its recursive call is the last thing it does, a tail call, and SBCL, with its default settings, reuses the frame each time, so a million calls need no more stack than one.  The `/acc` in the name is only a convention, like the `/k` on the functions in Exercise 1.10.13.
 
-An implementation is free not to optimize tail calls, though, and even SBCL may keep the frames when you ask for more debugging information.  When a recursion could run deep and you need your code to be portable, write it as a loop instead; Chapter 1.17 will show you how.
+An implementation is free not to optimize tail calls, though, and even SBCL may keep the frames when you ask for more debugging information.  When a recursion could run deep and you need your code to be portable, write it as a loop instead; Chapter 1.16 will show you how.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-11-07-mutual-recursion/">&laquo; Previous</a></li>

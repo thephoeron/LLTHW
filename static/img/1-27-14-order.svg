@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350" role="img" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+<title>The same two transformations, in both orders</title>
+<rect x="0.5" y="0.5" width="639" height="349" rx="6" fill="#262b33" stroke="#565e6b"/>
+<polyline points="40,185 290,185" fill="none" stroke="#3a414c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165,310 165,60" fill="none" stroke="#3a414c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="165,185 265,185 265,160" fill="#d7dce3" fill-opacity="0.3" stroke="#d7dce3" stroke-width="1.5"/>
+<polygon points="165,185 265,185 265,210" fill="#4d9be8" fill-opacity="0.3" stroke="#4d9be8" stroke-width="1.5"/>
+<polygon points="165,185 165,85 190,85" fill="#e0823d" fill-opacity="0.3" stroke="#e0823d" stroke-width="1.5"/>
+<text x="40" y="34" text-anchor="start" fill="#d7dce3" font-size="14">reflect, then turn</text>
+<text x="273" y="165" text-anchor="start" fill="#d7dce3" font-size="14">1</text>
+<text x="273" y="215" text-anchor="start" fill="#d7dce3" font-size="14">2</text>
+<text x="199" y="90" text-anchor="start" fill="#d7dce3" font-size="14">3</text>
+<polyline points="350,185 600,185" fill="none" stroke="#3a414c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="475,310 475,60" fill="none" stroke="#3a414c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="475,185 575,185 575,160" fill="#d7dce3" fill-opacity="0.3" stroke="#d7dce3" stroke-width="1.5"/>
+<polygon points="475,185 475,85 450,85" fill="#4d9be8" fill-opacity="0.3" stroke="#4d9be8" stroke-width="1.5"/>
+<polygon points="475,185 475,285 450,285" fill="#e0823d" fill-opacity="0.3" stroke="#e0823d" stroke-width="1.5"/>
+<text x="350" y="34" text-anchor="start" fill="#d7dce3" font-size="14">turn, then reflect</text>
+<text x="583" y="165" text-anchor="start" fill="#d7dce3" font-size="14">1</text>
+<text x="441" y="90" text-anchor="end" fill="#d7dce3" font-size="14">2</text>
+<text x="441" y="290" text-anchor="end" fill="#d7dce3" font-size="14">3</text>
+</svg>

@@ -1,0 +1,72 @@
+<ol class="breadcrumb">
+  <li><a href="/">Home</a></li>
+  <li><a href="/book/">Book</a></li>
+  <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
+  <li class="active">Term Project: Part Two in Review</li>
+</ol>
+
+## Chapter 2.30 --- Term Project
+
+# Part Two in Review
+
+> "The best things in life are beyond money; their price is agony and sweat and devotion... and the price demanded for the most precious of all things in life is life itself---ultimate cost for perfect value."
+> <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
+
+<!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged, and the names the project takes from Starship Troopers: the Rodger Young, Lieutenant Rasczak, Sergeant Jelal, Ace, Carmen, Shujumi, Johnnie Rico and Dizzy Flores, with the ranks and skills the project gives them, which are the project's own. -->
+
+<!-- Outlined by Claude (2026-12-24), replacing the old HyperSpec review with a Term Project in Chapter 1.30's style, as the Writing Plan's note on this chapter (Decision 33) asks, and revising the old introduction; the author's review of the revised introduction is requested.  The old introduction's account of the HyperSpec becomes the project's last regular exercise, Making Peace with the HyperSpec, which keeps its challenge to read the HyperSpec through.  Left out of the revision: the HyperSpec's original design (a silver background, an aqua banner and its slogan), which couldn't be checked.  The old title, Detailed Review of Common Lisp, and the contents page's Detailed Syntax Review, become Part Two in Review.  The project uses only Part Two's regular chapters and its Midterm Project, as STYLE.md's rules for a Term Project say; it adopts the Datalog engine of Chapter 2.14, the probabilistic programming library of Chapter 2.18 and the cells of Chapter 2.12, from the files you wrote there.  Exercises 2.30.1 to 2.30.22 are regular; 2.30.23 and 2.30.24 are Extra Credit, and build only on this chapter. -->
+
+Brutal though it may have been, you have reached the end of Part Two.  There is just one final challenge before you move on to the industry-themed practical challenges of Part Three, and it's the same challenge that ended Part One: a Term Project, which brings the whole Part together in one program.  Part Two has been a tour of paradigms---imperative, structured, pure functional, object-oriented, logic, constraint, probabilistic, reactive, agent-oriented, aspect-oriented and reflective programming, with concurrency, persistence and the metaobject protocol along the way---and Common Lisp's great strength is that you don't have to choose between them.  A real program uses whichever one suits each of its parts, and this one will use a dozen.
+
+The project is a *watch bill* for a starship: the table that says who stands which watch, at which station, all day.  Mine is for the *Rodger Young*, and the troopers of Rasczak's Roughnecks, from this chapter's epigraph; yours can be any schedule of people, duties, rules and limits you like.  Like Chapter 1.30, it's built in three *Challenges*, each a stage of the project whose guidance tapers to a *capstone* that leaves the design and the code to you:
+
+* **Challenge One: Modelling the Ship.**  A pure functional core, classes and types for the crew, a metaclass that keeps a log of every change, and persistence.
+* **Challenge Two: Reasoning About Duty.**  Rules in Datalog, schedules by constraint programming, the odds of a repair, and series of watches without end.
+* **Challenge Three: The Ship Underway.**  Crew members as agents in threads, a reactive status board, aspects, changes to a running program, and a language of standing orders, checked at macroexpansion time.
+
+And then the last challenge of all, from the original version of this chapter: to make your peace with the Common Lisp HyperSpec, and even learn to love it.  *This* book has been your tutorial; the HyperSpec is the reference you'll use for the rest of your career as a Lisp Hacker, and the project's last regular exercise turns it on your own program.
+
+This chapter contains:
+
+* [Term Projects in Part Two](/book/2-30-01-term-projects/)
+* [Setting Up the Project](/book/2-30-02-setup/)
+
+### Challenge One: Modelling the Ship
+
+* [Types for the Crew](/book/2-30-03-types/)
+* [Slots That Keep a Log](/book/2-30-04-logged/)
+* [The Crew as Objects](/book/2-30-05-crew/)
+* [A Pure Watch Bill](/book/2-30-06-pure-bill/)
+* [Saving the Ship](/book/2-30-07-saving/)
+* [Capstone: The Roster](/book/2-30-08-roster/)
+
+### Challenge Two: Reasoning About Duty
+
+* [Rules in Datalog](/book/2-30-09-datalog/)
+* [One Watch by Constraints](/book/2-30-10-one-watch/)
+* [The Odds of a Repair](/book/2-30-11-repairs/)
+* [Watches Without End](/book/2-30-12-series/)
+* [Capstone: A Day's Watch Bill](/book/2-30-13-day/)
+
+### Challenge Three: The Ship Underway
+
+* [The Crew as Agents](/book/2-30-14-agents/)
+* [A Live Status Board](/book/2-30-15-board/)
+* [Orders as Aspects](/book/2-30-16-aspects/)
+* [Changing a Running Ship](/book/2-30-17-running-ship/)
+* [Making It Fast](/book/2-30-18-fast/)
+* [Capstone: Standing Orders](/book/2-30-19-standing-orders/)
+
+### Finishing the Project
+
+* [Packaging the Watch Bill](/book/2-30-20-packaging/)
+* [Making Peace with the HyperSpec](/book/2-30-21-hyperspec/)
+* [Running from a Fresh Image](/book/2-30-22-fresh-image/)
+* Extra Credit: [A Thousand Days](/book/2-30-23-thousand-days/)
+* Extra Credit: [Searching the Log](/book/2-30-24-searching/)
+
+<ul class="pager">
+  <li class="previous"><a href="/book/2-29-18-distributions/">&laquo; Previous</a></li>
+  <li><a href="/book/">Table of Contents</a></li>
+  <li class="next"><a href="/book/2-30-01-term-projects/">Next &raquo;</a><li>
+</ul>

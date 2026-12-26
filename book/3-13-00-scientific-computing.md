@@ -23,7 +23,8 @@ In this chapter we will review the Lisp syntax of the math necessary to model pr
 This chapter contains:
 
 * Case Study 3.13.1: Numerical Work in Lisp
-* Project 3.13.1: A Physics Simulation
+* Project 3.13.2: A Physics Simulation
+* Example Implementation 3.13.3
 
 ## Case Study 3.13.1
 
@@ -32,7 +33,7 @@ This chapter contains:
 * The problem: fast, correct numerical computation for science and engineering
 * Open source: MAGICL; Petalisp; numcl; GSLL (check status)
 
-## Project 3.13.1
+## Project 3.13.2
 
 **A Physics Simulation**
 
@@ -65,7 +66,7 @@ This chapter contains:
 
 #### Plotting Your Results
 
-### Example Implementation
+## Example Implementation 3.13.3
 
 *To be written with the chapter.*
 

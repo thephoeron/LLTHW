@@ -21,7 +21,8 @@ In this chapter we will explore single-source documents with multiple output for
 This chapter contains:
 
 * Case Study 3.2.1: Publishing Without TeX
-* Project 3.2.1: Finishing cl-typesetting
+* Project 3.2.2: Finishing cl-typesetting
+* Example Implementation 3.2.3
 
 ## Case Study 3.2.1
 
@@ -32,7 +33,7 @@ This chapter contains:
 * Open source: TeX and LaTeX; cl-pdf and cl-typesetting in Lisp
 * Commercial typesetting engines, identified when drafting
 
-## Project 3.2.1
+## Project 3.2.2
 
 **Finishing cl-typesetting**
 
@@ -70,7 +71,7 @@ This chapter contains:
 
 #### Stage 10: Book Design and Self-Publishing
 
-### Example Implementation
+## Example Implementation 3.2.3
 
 *To be written with the chapter.*
 

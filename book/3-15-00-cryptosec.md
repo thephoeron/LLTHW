@@ -25,7 +25,8 @@ For a list of further readings on cryptography, please consult the Resources sec
 This chapter contains:
 
 * Case Study 3.15.1: Getting Cryptography Right
-* Project 3.15.1: An Encrypted File Vault
+* Project 3.15.2: An Encrypted File Vault
+* Example Implementation 3.15.3
 
 ## Case Study 3.15.1
 
@@ -34,7 +35,7 @@ This chapter contains:
 * The problem: protecting data in transit and at rest without rolling your own primitives
 * Open source: Ironclad; cl+ssl
 
-## Project 3.15.1
+## Project 3.15.2
 
 **An Encrypted File Vault**
 
@@ -67,7 +68,7 @@ This chapter contains:
 
 #### Post-Quantum Cryptography
 
-### Example Implementation
+## Example Implementation 3.15.3
 
 *To be written with the chapter.*
 

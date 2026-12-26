@@ -23,7 +23,8 @@ In this chapter we will explore the structure of binary applications as output b
 This chapter contains:
 
 * Case Study 3.7.1: Understanding Software Without Its Source
-* Project 3.7.1: An Emulator and Disassembler
+* Project 3.7.2: An Emulator and Disassembler
+* Example Implementation 3.7.3
 
 ## Case Study 3.7.1
 
@@ -32,7 +33,7 @@ This chapter contains:
 * The problem: analysing compiled programs and preserving old software
 * Open source: Capstone and its Common Lisp bindings; emulators written in Lisp
 
-## Project 3.7.1
+## Project 3.7.2
 
 **An Emulator and Disassembler**
 
@@ -61,7 +62,7 @@ This chapter contains:
 
 #### A Debugger View
 
-### Example Implementation
+## Example Implementation 3.7.3
 
 *To be written with the chapter.*
 
