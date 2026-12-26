@@ -379,7 +379,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-09-00-audio/">Audio and Music</a>
+        <a href="3-09-00-audio/">Generative Audio: Music That Writes Itself</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
