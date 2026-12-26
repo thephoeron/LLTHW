@@ -25,7 +25,7 @@ Each chapter pairs a Case Study with a guided Project.  The Case Study introduce
 6. [Command-Line Utilities and Deployment](/book/3-06-00-cli-deployment/)
 7. [Binary Analysis and Emulation](/book/3-07-00-binary-analysis/)
 8. [Graphics Rendering](/book/3-08-00-graphics/)
-9. [Game Development](/book/3-09-00-gaming/)
+9. [Game Development: Worlds From a Script](/book/3-09-00-gaming/)
 10. [Audio and Music](/book/3-10-00-audio/)
 11. [Data Analysis and Statistics](/book/3-11-00-data/)
 12. [Vector Databases: More Like This One](/book/3-12-00-vector-databases/)

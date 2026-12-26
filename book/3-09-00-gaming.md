@@ -2,21 +2,25 @@
   <li><a href="/">Home</a></li>
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/3-00-00-overview/">Part Three: Lisp So(u)rcery</a></li>
-  <li class="active">Game Development</li>
+  <li class="active">Game Development: Worlds From a Script</li>
 </ol>
 
 ## Chapter 3.9
 
-# Game Development
+# Game Development: Worlds From a Script
 
 > "For modern man one of the most troubling aspects of eternity lies in getting used to the slippery quality of time."
 > <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). Screenshots follow STYLE.md, Section 5 (decided on 2026-12-25): each stage of a game as it grows, 2D and 3D alike. The 2D game was added on 2026-12-25, as asked for by the Phoeron, so the chapter has two Projects, which share one Case Study. Approved by the Phoeron the same day. That approval was given before Claude pointed out that Chapter 2.25, Write a 2D Game, already teaches a window, drawing, a fixed time step, input and sound, with cl-sdl2. It's an Extra Credit chapter, so nothing here may depend on it, and some overlap is needed; Stages 1 to 3 are to be kept short when drafting. Still to be decided by the Phoeron: whether Dishes should use cl-sdl2 as well, for one 2D library in the book instead of two.
+<!-- Outline rewritten on 2026-12-25 (STYLE.md, Section 9), at the Phoeron's direction: Chapter 2.25 stays the 2D game chapter, and this one becomes a 3D game engine that takes a plain-text script, in the style of a screenplay, and makes a game from it, the way that holodecks are programmed in Star Trek, with a mix of prefabs, procedural generation and AI. Awaiting his review. It replaces the outline with two Projects, a 2D game called Dishes and a 3D game, which is in commit 79092f2. Screenshots follow STYLE.md, Section 5: each stage that changes the picture ends with one.
 
-Checked on 2026-12-25. Trial isn't abandoned: its repository on GitHub was archived in May of 2026 because the project moved to Codeberg, and Ultralisp's copy of it is from December 8. Version 1.2.1 of it loads in SBCL 2.6.11, and draws the spinning cube from its own guide, with OpenGL 3.3 in software. Its guide asks for SBCL, and for the Shirakumo dist in place of Quicklisp's own; that dist couldn't be reached from here, so the pieces came from Ultralisp, Quicklisp and GitHub, and the versions only fit together with Quicklisp's preferred for everything except Trial. Install it from the Shirakumo dist when drafting, on all three platforms.
+Requires Chapters 1.27, 2.15 and 2.16, none of which are Extra Credit. It must not depend on Chapter 2.25, which is. Language models are taught in Chapter 3.23, so Stage 7 makes the one kind of call that it needs from scratch, and points forward; everything else in the Project works without a model.
 
-A prototype of the 2D game, dishes.lisp, plays the same game twice from the same seed, in SBCL and Clozure CL, and the same game at four different frame rates. It's drawn with cl-liballegro 5.2, from Quicklisp. In two minutes, a simple bot washes 92 dishes and breaks 3; standing still washes 8 and breaks 84. Not tested: sound, a real keyboard, changing the game while it runs, Windows and macOS, a finished binary, and anything of the 3D game past the cube. Names and places come from Job: A Comedy of Justice, to be confirmed against the book. The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+Checked on 2026-12-25. Trial isn't abandoned: its repository on GitHub was archived in May of 2026 because the project moved to Codeberg, and Ultralisp's copy of it is from December 8. Its guide asks for SBCL, and for the Shirakumo dist in place of Quicklisp's own; that dist couldn't be reached from here, so the pieces came from Ultralisp, Quicklisp and GitHub. It needs at least 2 GB of heap, so SBCL has to be started with a larger one. Install it from the Shirakumo dist when drafting, on all three platforms.
+
+Tested the same day with a prototype in SBCL 2.6.11: a screenplay of three scenes, in a subset of Fountain, becomes three furnished 3D scenes, drawn by Trial 1.2.1 with OpenGL 3.3 in software. It uses eleven kinds of prefab, and two kinds of thing that grow from a seed, palm trees and buildings. Building it from 500 different seeds places about 19,500 things; every one can be reached by the player, one scene out of 1,500 had something that it couldn't fit, and the same seed gives the same scenes every time. The same screenplay, turned into Promptbook, passes the checks of Chapter 2.16's engine and plays there, unchanged. A gate for models that are proposed for unknown words refused five bad ones and accepted a good one, a cuckoo clock.
+
+Not tested: a real language model (the cuckoo clock was written by hand); walking around in the scene, physics, sound, characters that move, changing the world while it runs, and shipping a binary; Windows and macOS. In the prototype, somebody who's in two scenes only exists in the first one, and a thing with two words in its name can only be taken by typing the hyphen. Names come from Job: A Comedy of Justice, to be confirmed against the book. The first three paragraphs of the introduction are the Phoeron's, from before the Part Three rescoping. -->
 
 Game development is a highly competitive industry; there are a lot of development platforms and technology-stacks available for the would-be game developer, and all of them have their own particular strengths and advantages.  If you want an out of the box solution, and are working with 3D artists to create your assets, you will get everything you need with popular frameworks such as the Unreal Engine, or Unity3D; but creating a commercial platformer is not the only reason developers get into game development.  Sometimes, you just want to create something for yourself and your friends---and you want the satisfaction of knowing you did it your own way.
 
@@ -24,130 +28,139 @@ Game development in Lisp has many options, and offers the unique strength that y
 
 To create the immersive worlds of today's platformer games, you will have to start thinking in terms of spatial geometry and perspective.  The goal is not to programmatically recreate the material world from the atomic level up---the goal is to create the *effect* of the material world with adequate simulations, using physics and animation to create your scenes.  Game development is very math-heavy, but if you paid close attention in the preceding material from Part Two of this book, you'll have all the tools you need.
 
-In this chapter, you'll make two games.  The first is small, flat and finished in an afternoon or two, and it teaches you what every game has in common: a loop, a picture, a player, and above all, a clock.  The second is in three dimensions, on an engine that has already carried commercial games, where you'll model a basic 3+1n Spacetime, to get you thinking in terms of the environments you will be building for your games, and transforming the objects within them over time---first with environments and assets that your own code generates, and then with assets created in the open-source 3D artwork platform, Blender.
+In this chapter, you won't make a game.  You'll make the thing that makes them.  You type a script, in plain text, set out like a screenplay: a beach, by day; a table, with a brass key on it; five palm trees along the shore, and somebody waiting for you.  Your engine reads it, builds it in three dimensions, and lets you walk in.  If you've ever watched somebody on *Star Trek* step up to the holodeck and tell the computer what they want, that's what we're after---with better odds that the door still opens afterwards.
 
 This chapter contains:
 
-* Case Study 3.9.1: Commercial Games in Lisp
-* Project 3.9.2: A 2D Game, Dishes
+* Case Study 3.9.1: Tell Me a Place
+* Project 3.9.2: An Engine That Reads Screenplays
 * Example Implementation 3.9.3
-* Project 3.9.4: A 3D Game
-* Example Implementation 3.9.5
+* Extra Credit Project 3.9.4: Computer, Add a Door
+* Extra Credit Project 3.9.5: Somebody Else's Furniture
 
 ## Case Study 3.9.1
 
-**Commercial Games in Lisp**
+**Tell Me a Place**
 
-* The problem: building and shipping a commercial game
-* **Kandria** and **Eternia: Pet Whisperer**, commercial games built on the Trial engine, and what their author has written about making them in Common Lisp
-* An engine, or a library: an engine calls your code, and a library is called by it.  What each one saves you, and what it costs.
-* Open source, for two dimensions: **cl-liballegro** (zlib), **cl-raylib** (MIT) and **cl-sdl2** (MIT), all of them bindings to libraries in C
-* Open source, for three: **Trial** (zlib), written in Common Lisp and in active development, on Codeberg.  The copy on GitHub is an archive, which makes it look abandoned.
-* The Lisp Game Jam, where people finish a small game in ten days, and the best place to see what works
-* In the first person, for the second half: where expertise matters, which is in finishing.  A small game that's done has taught you more than a large one that isn't.
+<!-- To check against the primary sources when drafting: Coyne and Sproat, "WordsEye: An Automatic Text-to-Scene Conversion System" (SIGGRAPH, 2001), whose first footnote says that all of it but the tagging and parsing is written in Common Lisp; Winograd's SHRDLU (1972); Yang et al., "Holodeck: Language Guided Generation of 3D Embodied AI Environments" (CVPR, 2024; arXiv:2312.09067, whose second version, of April 2024, is to be compared with the published one); and the Fountain syntax at fountain.io. -->
+
+* The problem: worlds are the expensive part of a game, and most of the work is furniture
+* Three ways to fill a room, and what each is bad at: **prefabs**, made once by hand and used everywhere; **procedural generation**, which never runs out and never has anything to say; and **AI**, which knows what belongs in a kitchen, but not whether you can get to the sink
+* Lisp was here first: **SHRDLU**, which understood orders about a table of blocks, and **WordsEye**, from AT&T Labs, which turned sentences into 3D scenes, and was written in Common Lisp
+* Where it's got to: a research system named **Holodeck** has a language model choose the floor plan and the furniture, and a solver work out where it all goes.  Notice which one of them is trusted with the arithmetic.
+* Scripts that people already write: the screenplay, which has had a hundred years to work out how to say where we are, who's there, and what happens, and **Fountain**, a plain-text format for them that any editor can open
+* Open source, in Lisp: **Trial** (zlib), written in Common Lisp and in active development, on Codeberg.  The copy on GitHub is an archive, which makes it look abandoned.  Commercial games have been built on it: **Kandria** and **Eternia: Pet Whisperer**.
+* Third-party engines: **Godot** (MIT), **Unity** and **Unreal Engine** (commercial; terms checked when drafting)
+* In the first person, for the second half: where expertise matters, which is in what you do with a word that nobody knows.  An engine that stops at the first surprise is no fun to write for.  I'd rather have a bright pink box in the middle of the room, with a note saying what it was supposed to be, than an error message.
 
 ## Project 3.9.2
 
-**A 2D Game, Dishes**
-
-You're Alex, washing dishes to pay your way home, and every fifteen seconds, without any warning that helps, you're in a different world, where things fall differently.
-
-If you worked through the Extra Credit Chapter 2.25, you've already put a 2D front end on your text adventure, and you've met the fixed time step.  This Project doesn't depend on it.  That was a world to explore at your own pace; this one doesn't wait for you.
+**An Engine That Reads Screenplays**
 
 ### Requirements
 
-* A small game, with one screen, one player, and a score
-* Moves in steps of the same length, whatever the computer it's running on
-* Worlds that differ only in their data: how hard things fall, which way the wind blows, what bounces, and what colour it all is
-* Rules that know nothing about graphics, so that they can be tested without a screen
-* Can be played again exactly, from its seed and the keys that were pressed
-* Can be changed while it's running
+* Reads a plain-text screenplay: where we are, day or night, who's there, what's there, what they say, and when to cut to the next scene
+* Builds each scene in three dimensions, and lets the player walk around in it
+* Finds each thing in the script the cheapest way that works: a prefab, then a generator, then a language model, and then a box with its name on it.  It never refuses to start because of a word.
+* Puts things where the script says, without putting two of them in the same place, and makes sure that the player can get to everything that matters
+* Makes the same world from the same script and the same seed, every time
+* Writes down everything that a model came up with, in plain text, beside the script, so that the game can be read, changed and played without the model
+* Runs on the rules of Chapter 2.16's engine: taking things, using them, talking to people, and winning
+* Has two games written for it, one of mine and one of yours, and a binary that you can give to somebody
 
 ### Tools
 
-* SBCL with Quicklisp, ocicl or Ultralisp
-* Open source: **cl-liballegro**, which is in Quicklisp, and the Allegro 5 library
+* SBCL, which Trial's own guide asks for, with a larger heap than it starts with
+* Open source: **Trial**, from the Shirakumo dist for Quicklisp, which its developers keep up to date, with **Harmony** for sound
+* Your engine from Chapter 2.16, and its script language, Promptbook
 * FiveAM, for the tests
+* For Stage 7, a language model, on your own computer or somebody else's.  Everything else works without one.
 
 ### Building It
 
-#### Stage 1: A Window and a Loop
+#### Stage 1: The Page
 
-* Opening a window, drawing something, and doing it again sixty times a second
-* What happens on a slow computer, and on a fast one
+* A screenplay in Fountain: headings, action, names, speeches, and cuts
+* Reading it into a list, a line at a time, and keeping track of which line everything came from
+* What you're leaving out, and why a small part of a real format is better than a whole one of your own
 
-#### Stage 2: The Slippery Quality of Time
+#### Stage 2: What It Says
 
-* A dish that falls, moved by however long the last frame took, and why it lands in a different place on every computer
-* Steps of a sixtieth of a second, always, however often the screen is drawn, and what to do with the time that's left over
+* From "a brass key is on the table" to a thing, a relation, and another thing
+* A small vocabulary: numbers, colors, materials, *on*, *beside*, *behind*, *against*, *along*
+* The sentences that you don't understand: keeping them, saying so, and going on
 
-#### Stage 3: Alex
+#### Stage 3: An Empty Stage
 
-* Reading the keyboard, and moving left and right
-* Catching a dish, breaking a dish, and keeping score
+* A window, a floor, a light, and a camera, with Trial
+* What an engine does for you, and where your own code goes
+* Walking around in it, at the same speed on every computer, and not through the walls
 
-#### Stage 4: Testing a Game
+#### Stage 4: Prefabs
 
-* The rules in a file of their own, with no graphics in it at all
-* Playing thousands of games without a screen, and playing the same one twice
-* A player made of three lines of code, to tell you whether the game is too easy
+* A table as a function that returns boxes, and why that's enough to start with
+* A library of them, with sizes, so that the next stage knows what fits
+* The pink box
 
-#### Stage 5: The World Changes
+#### Stage 5: Things That Grow
 
-* A world as data, and four of them
-* Changing the laws in the middle of a fall, and a small language for writing worlds of your own (pointing back to Chapter 1.29)
+* Palm trees and buildings, from a seed, and no two alike
+* Wind, dunes, and the things that make it look as if somebody's been here
+* The same seed, the same world, and how one stray random number ruins that
 
-#### Stage 6: Playing With It
+#### Stage 6: Putting It Together
 
-* Changing the wind, the colours, and the rules themselves while the game is running (pointing back to Chapter 2.11)
-* Finding what makes it fun, which takes longer than writing it
+* Finding a place for everything: try, check, and try again
+* Things on top of other things, and things that have to wait for something else to be there first
+* Can the player get to it?  Flooding the floor from the door, and checking every key.
+* Building the same script five hundred times, without a window, to find the seed that breaks it
 
-#### Stage 7: Finishing It
+#### Stage 7: Asking for Help
 
-* A title, a last screen, a sound for a plate that's caught and one for a plate that isn't
-* A binary that you can give to somebody who has never heard of Lisp
+* A cuckoo clock, which nobody made a prefab for
+* Asking a language model for one, in your own language of boxes, and calling it for the first time (Chapter 3.23 has the rest)
+* The gate: it's only numbers, it's only boxes, and it fits in its own size.  Nothing that a model writes is ever run.
+* Saving what came back beside the script, so that you only ever ask once, and so that you can fix it by hand
+* What it's good at, which is what belongs in a kitchen, and what it isn't, which is where the kitchen's walls are
+
+#### Stage 8: The Rules
+
+* The same script, turned into Promptbook, and played as a text adventure on the engine that you've already written
+* Two views of one world: when you pick up the key in one of them, it's gone from the other
+* People who have somewhere to be, with the agents of Chapter 2.15
+* Speeches, choices, and what it takes to get to the next scene
+
+#### Stage 9: Changing Worlds
+
+* Cutting from one scene to the next, and taking what you're carrying with you
+* Editing the script while the game is running, and watching the furniture move
+* Sound, and a title
+
+#### Stage 10: Opening Night
+
+* A second game, that you write without touching the engine.  Whatever you have to change is what was wrong with it.
+* A binary, with no model in it, for somebody who's never heard of Lisp
 
 ## Example Implementation 3.9.3
 
 *To be written with the chapter.*
 
-## Project 3.9.4
+## Extra Credit Project 3.9.4
 
-**A 3D Game**
+**Computer, Add a Door**
 
-### Requirements
+* Talking to it while you're standing in it: plain English in, a change to the script out
+* The model edits the script, not the world, so that every change can be read, checked and undone
+* The safeties: what no request may do, however politely it's put.  Nobody gets to take away the exit.
+* People in the scene who can improvise, but only about what's in the script, and only as themselves
 
-* A playable 3D game with input, physics and audio
-* Assets imported from standard formats
-* Shipped as a standalone binary
+## Extra Credit Project 3.9.5
 
-### Tools
+**Somebody Else's Furniture**
 
-* SBCL, which Trial's own guide asks for
-* Open source: **Trial**, from the Shirakumo dist for Quicklisp, which its developers keep up to date, with **Harmony** for sound
-* Blender, for the assets
-
-### Building It
-
-#### What an Engine Does for You
-
-* The loop, the clock and the input of Project 3.9.2, done for you, and where your own code goes
-
-#### Getting Started with Trial
-
-* A window, a cube, a camera, and a light
-
-#### Physics Modelling in Lisp
-
-#### Importing 3D Assets
-
-#### Procedurally Generated 3D Environments
-
-#### Shipping the Game
-
-## Example Implementation 3.9.5
-
-*To be written with the chapter.*
+* Models from Blender, in glTF, beside the ones made of boxes
+* Working out how big they are and which way is up, since the file doesn't always say
+* Choosing one by what it looks like the script means, and saying where it came from and what its licence is
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-08-00-graphics/">&laquo; Previous</a></li>

@@ -379,7 +379,7 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-09-00-gaming/">Game Development</a>
+        <a href="3-09-00-gaming/">Game Development: Worlds From a Script</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
