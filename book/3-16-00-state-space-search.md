@@ -14,7 +14,7 @@
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: state-space search only. Information retrieval is Chapter 3.12. Chapters 3.17 (Pathfinding), 3.18 (Logic Programming), 3.19 (Theorem Proving), 3.20 (Planning) and 3.21 (Scheduling) build on this chapter. -->
 
-<!-- Epigraph to verify: wording and source (Time Enough for Love, the Notebooks of Lazarus Long) are from memory and have not been checked against the book. Code examples take their names from Time Enough for Love (STYLE.md, Section 4); the names are confirmed against the book when the chapter is drafted. -->
+<!-- Code examples take their names from The Puppet Masters (STYLE.md, Section 4), for example Sam, Mary and the Old Man; these are from memory, and the names are confirmed against the book when the chapter is drafted. -->
 
 A lot of problems turn out to be the same problem in disguise.  Solving a puzzle, finding a route, proving a goal, choosing a plan, and hunting for the one sequence of events that makes a program fall over: each one starts somewhere, has a set of moves it can make from wherever it is, and is looking for somewhere in particular.  Write down the starting point, the moves, and what you're looking for, and you have a *state space*.  Searching it is one of the oldest ideas in symbolic AI, and the next four chapters are built on top of it.
 

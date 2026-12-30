@@ -14,7 +14,7 @@
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9), following the Logic Programming decisions in the Writing Plan. Scope: logic programming itself, not implementing its algorithms. The open-source (Screamer) and commercial (KnowledgeWorks) variants of the Project stay at about the same level. Chapter 3.16 comes before it; Chapters 3.19 (Theorem Proving), 3.20 (Planning) and 3.21 (Scheduling) build on it. -->
 
-<!-- Epigraph to verify against the book: the wording is taken from the Goodreads quotations page for Citizen of the Galaxy, not from the book, and the chapter and speaker have not been checked. Code examples take their names from Citizen of the Galaxy (STYLE.md, Section 4), for example Thorby, Baslim and the Sisu; the names are confirmed against the book when the chapter is drafted. -->
+<!-- Code examples take their names from Citizen of the Galaxy (STYLE.md, Section 4), for example Thorby, Baslim and the Sisu; the names are confirmed against the book when the chapter is drafted. -->
 
 Most of the programs you've written so far tell the computer *how* to do something.  A logic program tells it *what is true*, and asks a question; the language works out how to answer it.  You state facts and rules, and the system searches for proofs.  That search is the depth-first search with backtracking from Chapter 3.16, wearing different clothes.
 

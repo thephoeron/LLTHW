@@ -14,7 +14,7 @@
 
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decisions 45 and 49, and approved by the Phoeron the same day. Scope: why an editor written in Lisp, and changed in Lisp while it runs, became the centre of a Lisp programmer's day, with Zmacs as the milestone; the Project is an editor that knows about Lisp, and runs on both interfaces, the one of Chapter 3.27 and the one of Chapter 3.28. Requires Chapters 3.26, 3.27 and 3.28. -->
 
-<!-- Epigraph to complete and verify against the book: a second, shorter sentence comes straight after this one, and belongs with it; the Phoeron supplies it from his own copy. Code examples take their names from The Cat Who Walks Through Walls (STYLE.md, Section 4), confirmed when the chapter is drafted. -->
+<!-- Code examples take their names from The Cat Who Walks Through Walls (STYLE.md, Section 4), confirmed when the chapter is drafted. -->
 
 <!-- Tested on 2026-12-25: a prototype of Stages 1, 2 and 4 to 7, in portable Common Lisp. A buffer of linked lines agrees with a plain string after each of 20,000 random edits, marks included, and undoing all of them leaves it empty. Moving over a form ends at the same character as the reader does, on all 137 top-level forms of the prototypes' own source files. A command typed into the editor is compiled, and used, without restarting it. The same buffer is shown in the 3.27 interface and in the 3.28 one, in Teal, with its definitions as presentations. The tests catch mistakes that were put in on purpose, and SBCL 2.6.11 and Clozure CL 1.13 give the same results. Not tested: any of it on the 64-bit machine; Stages 3, 8 and 9; a real keyboard; large files, which this design makes slow in places; and Extra Credit Project 3.29.4.
 

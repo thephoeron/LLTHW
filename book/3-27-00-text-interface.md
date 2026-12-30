@@ -14,7 +14,7 @@
 
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decisions 45, 47 and 49, and approved by the Phoeron the same day. Scope: what makes a text interface more than a screen of characters, with presentations as the central idea; the Project extends the terminal and shell of Chapter 3.26, on the 64-bit machine of Chapter 3.25, and leaves Chapter 3.28 an interface that it can put pixels underneath. Requires Chapter 3.26. -->
 
-<!-- Epigraph to complete and verify against the book: it's the opening sentence of Double Star, shortened here, and only stands in until the Phoeron supplies the full text from his own copy. Code examples take their names from Double Star (STYLE.md, Section 4), confirmed against the book when the chapter is drafted. -->
+<!-- Code examples take their names from Double Star (STYLE.md, Section 4), confirmed against the book when the chapter is drafted. -->
 
 <!-- Tested on 2026-12-25: a prototype of Stages 1, 2 and 4 to 7, in portable Common Lisp without CLOS or FORMAT in its own machinery, gives the same output in SBCL 2.6.11 and Clozure CL 1.13. It has two windows on one grid, scrolling, presentations with subtypes, input contexts, one translator, and menus; the first drawing sends 139 characters, and marking what can be chosen sends 46. Not tested: any of it on the 64-bit machine, whose compiler doesn't have structures yet; Stages 3, 8 and 9; and Extra Credit Project 3.27.4. To check when drafting: the history of presentations, against Ciccarelli's papers, the 1989 paper and Genera's manuals; and which SLIME setups turn presentations on. -->
 

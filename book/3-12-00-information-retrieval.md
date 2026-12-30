@@ -14,7 +14,7 @@
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: information retrieval, as a search engine does it. It is kept separate from Chapter 3.16, State-Space Search, which shares the word "search" but none of its techniques. It builds on databases and S-SQL from Chapter 2.13, and HTTP clients, scraping and parsing from Chapter 3.10. The commercial variant stores its index with LispWorks Common SQL (decided by the Phoeron). -->
 
-<!-- Epigraph to verify against the book: the wording is taken from Goodreads's quotations for Orphans of the Sky, not from the book, and the chapter and speaker have not been checked. Code examples take their names from Orphans of the Sky (STYLE.md, Section 4), for example Hugh Hoyland and Joe-Jim; the names are confirmed against the book when the chapter is drafted. -->
+<!-- Code examples take their names from Orphans of the Sky (STYLE.md, Section 4), for example Hugh Hoyland and Joe-Jim; the names are confirmed against the book when the chapter is drafted. -->
 
 You use a search engine dozens of times a day, and it answers in a fraction of a second from billions of documents.  It can do that because it did nearly all the work before you asked: it collected the documents, broke them into words, and built an index that maps every word to the documents that contain it.  Answering your query is then mostly a matter of looking words up and deciding which matches deserve to be first.  That's *information retrieval*.
 

@@ -14,7 +14,7 @@
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: pathfinding on road networks, built on Chapter 3.16, State-Space Search. Path queries in graph databases are left out by the Phoeron's decision, and pathfinding for game characters is Stage 8 of Chapter 3.24. -->
 
-<!-- Epigraph to verify against the book: the line is attested for Starman Jones, chapter 2, by the citation for "astrogator" in the Historical Dictionary of Science Fiction (sfdictionary.com), but the speaker and the surrounding text have not been checked. Starman Jones is chosen because Max Jones's talent is finding the ship's way between the stars. Code examples take their names from Starman Jones (STYLE.md, Section 4), for example the Asgard, Halcyon and Garson's Planet; the names are confirmed against the book when the chapter is drafted. -->
+<!-- Starman Jones is chosen because Max Jones's talent is finding the ship's way between the stars. Code examples take their names from Starman Jones (STYLE.md, Section 4), for example the Asgard, Halcyon and Garson's Planet; the names are confirmed against the book when the chapter is drafted. -->
 
 Every time you ask your phone for directions, a computer searches a graph with millions of nodes and hands you an answer in well under a second.  The search itself is the same A\* you wrote in Chapter 3.16.  What makes it work on a whole continent is everything around the search: where the map comes from, how roads become a graph, what "shortest" actually means when there are speed limits and one-way streets, and how to do most of the work once, ahead of time, so that each question is cheap to answer.
 
