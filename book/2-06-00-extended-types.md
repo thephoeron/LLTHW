@@ -9,8 +9,8 @@
 
 # Extended Types
 
-> "Always listen to experts. They'll tell you what can't be done, and why. Then do it."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>The Star Beast</em>, Ch. 3, "The law is whatever you can convince a court".
+> <footer>Robert A. Heinlein, <em>The Star Beast</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the names taken from the epigraph's book (Lazarus Long, and Minerva, the computer) have not been checked against it. -->
 
