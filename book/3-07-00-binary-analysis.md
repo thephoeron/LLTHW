@@ -9,7 +9,7 @@
 
 # Binary Analysis and Emulation
 
-> "Aside from a cold appreciation of my own genius I felt that I was a modest man."
+> TODO(epigraph): <em>Double Star</em>, "Aside from a cold appreciation of my own genius".
 > <footer>Robert A. Heinlein, <em>Double Star</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
