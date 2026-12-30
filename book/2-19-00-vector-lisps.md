@@ -9,8 +9,8 @@
 
 # Vector Lisps
 
-> "Specialization is for insects."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>The Rolling Stones</em>, Ch. 4, "Every technology goes through three stages".
+> <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Minerva, Lapis Lazuli and Lorelei Lee), have not been checked against it. -->
 
