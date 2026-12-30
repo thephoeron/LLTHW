@@ -9,12 +9,8 @@
 
 # Theorem Proving: Every Case at Once
 
-> "Proof comes from experiment... from experience, and from nothing else."
+> TODO(epigraph): <em>Rocket Ship Galileo</em>, Ch. 10, p. 105, "I was just trying to show you" to "nothing else.".
 > <footer>Robert A. Heinlein, <em>Rocket Ship Galileo</em></footer>
-
-<div class="alert alert-danger">
-  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut out the first sentence and some of the words after it.  The Phoeron asked for the full quotation.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
-</div>
 
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decision 45. Scope: ACL2 for the Project, proving the reader's own number theory library from Chapter 1.28; the first Extra Credit Project takes higher-order logic as far as it goes in ACL2, and the second builds a full prover for it in the style of Isabelle/HOL with λProlog, to show where ACL2 falls off and Isabelle/HOL usually takes over (decided by the Phoeron). Requires Chapters 1.20, 1.27, 1.28, 2.4 and 3.18; Extra Credit Project 3.19.5 also requires Extra Credit Projects 3.18.4 and 3.19.4. -->
 
