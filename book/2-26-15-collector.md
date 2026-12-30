@@ -13,43 +13,43 @@
 
 If you're ever unsure what a program can reach, there's something in every Lisp that already has to know.  This exercise shakes a tree the way that LispWorks does: break the links that hold everything in place by default, collect the garbage, and put back the links to whatever is left.
 
-You need a program that the chapter's shaker gets wrong, first of all, and it doesn't take much.  In `crew.lisp`, a list of crew goes through a list of functions, one after the other, and the first of them is `alexandria:flatten`.  Its name is in a quoted list, though, and nothing calls it by name in any code, so `reachable-functions` will never find it.
+You need a program that the chapter's shaker gets wrong, first of all, and it doesn't take much.  In `guests.lisp`, a list of guests goes through a list of functions, one after the other, and the first of them is `alexandria:flatten`.  Its name is in a quoted list, though, and nothing calls it by name in any code, so `reachable-functions` will never find it.
 
-Create `crew.lisp`:
+Create `guests.lisp`:
 
 ```lisp
-;;;; crew.lisp --- a small application that calls its library by name
+;;;; guests.lisp --- a small application that calls its library by name
 
 (load "tally.lisp")
 
 (in-package :tally)
 
 (defparameter *steps* '(alexandria:flatten length)
-  "The functions that a crew list goes through, one after the other.")
+  "The functions that a guest list goes through, one after the other.")
 
-(defun berths (crew)
-  "Return how many berths are needed for CREW, a list of people and of families, which are lists."
-  (dolist (step *steps* crew)
-    (setf crew (funcall step crew))))
+(defun places (guests)
+  "Return how many places are needed for GUESTS, a list of people and of families, which are lists."
+  (dolist (step *steps* guests)
+    (setf guests (funcall step guests))))
 
 (defun launch ()
-  "Print how many berths are needed for the crew of the New Frontiers."
-  (format t "~D~%" (berths '(captain-king (lazarus mary) (zaccur (eleanor))))))
+  "Print how many places are needed at Johann Smith's table."
+  (format t "~D~%" (places '(johann (joe eunice) (jake (winnie))))))
 ```
 
-Create `crew-walked.lisp`:
+Create `guests-walked.lisp`:
 
 ```lisp
-;;;; crew-walked.lisp --- the crew list, shaken by walking its code
+;;;; guests-walked.lisp --- the guest list, shaken by walking its code
 
-(load "crew.lisp")
+(load "guests.lisp")
 
 (require :sb-introspect)
 
 (load "shaker.lisp")
 
 (shaker:nuke-lisp-and-die :roots (list #'tally::launch) :keep '("TALLY")
-                          :toplevel #'tally::launch :output "crew-walked.core")
+                          :toplevel #'tally::launch :output "guests-walked.core")
 ```
 
 The collector follows data as well as code.  It would find the list, then the symbol in the list, and then the function that the symbol names.  What's in the way is that it finds everything else, too, because of three kinds of link that have nothing to do with your program: a package holds all of its symbols, a class holds all of its subclasses, and a class holds every method that's specialized on it, while a generic function holds every one of its methods.
@@ -149,12 +149,12 @@ Return how many links were broken, and how many were restored."
       (list :broken (length links) :restored (restore-links links)))))
 ```
 
-Create `crew-collected.lisp`:
+Create `guests-collected.lisp`:
 
 ```lisp
-;;;; crew-collected.lisp --- the crew list, shaken by breaking links
+;;;; guests-collected.lisp --- the guest list, shaken by breaking links
 
-(load "crew.lisp")
+(load "guests.lisp")
 
 (require :sb-introspect)
 
@@ -170,7 +170,7 @@ Create `crew-collected.lisp`:
 
 (sb-ext:gc :full t)
 
-(sb-ext:save-lisp-and-die "crew-collected.core" :toplevel (shaker:shaken-toplevel #'tally::launch))
+(sb-ext:save-lisp-and-die "guests-collected.core" :toplevel (shaker:shaken-toplevel #'tally::launch))
 ```
 
 ### In the REPL
@@ -178,17 +178,17 @@ Create `crew-collected.lisp`:
 ```lisp
 (load "builder.lisp")
 
-(nth-value 2 (sbcl "" "--load" "crew-walked.lisp"))
+(nth-value 2 (sbcl "" "--load" "guests-walked.lisp"))
 
-(run-core "crew-walked.core" "")
+(run-core "guests-walked.core" "")
 
-(defparameter *build* (multiple-value-list (sbcl "" "--load" "crew-collected.lisp")))
+(defparameter *build* (multiple-value-list (sbcl "" "--load" "guests-collected.lisp")))
 
 (list (third *build*) (read-from-string (first *build*)))
 
-(run-core "crew-collected.core" "")
+(run-core "guests-collected.core" "")
 
-(list (megabytes "crew-walked.core") (megabytes "crew-collected.core"))
+(list (megabytes "guests-walked.core") (megabytes "guests-collected.core"))
 ```
 
 ### What You Should See
@@ -197,32 +197,32 @@ Create `crew-collected.lisp`:
 * (load "builder.lisp")
 T
 
-* (nth-value 2 (sbcl "" "--load" "crew-walked.lisp"))
+* (nth-value 2 (sbcl "" "--load" "guests-walked.lisp"))
 0
 
-* (run-core "crew-walked.core" "")
+* (run-core "guests-walked.core" "")
 ""
 "Error: The function #:FLATTEN is undefined.
 "
 1
 
-* (defparameter *build* (multiple-value-list (sbcl "" "--load" "crew-collected.lisp")))
+* (defparameter *build* (multiple-value-list (sbcl "" "--load" "guests-collected.lisp")))
 *BUILD*
 
 * (list (third *build*) (read-from-string (first *build*)))
 (0 (:BROKEN 8874 :RESTORED 6292))
 
-* (run-core "crew-collected.core" "")
+* (run-core "guests-collected.core" "")
 "5
 "
 ""
 0
 
-* (list (megabytes "crew-walked.core") (megabytes "crew-collected.core"))
+* (list (megabytes "guests-walked.core") (megabytes "guests-collected.core"))
 (44.3 49.3)
 ```
 
-The image that was shaken by walking its code was built without a word of complaint, and then failed on the only thing that it had to do.  The other one gave the right answer: there are five berths to find, for Captain King, Lazarus, Mary, Zaccur and Eleanor.  Nobody had to tell the shaker about `flatten`, or to keep the whole of `alexandria` just in case.
+The image that was shaken by walking its code was built without a word of complaint, and then failed on the only thing that it had to do.  The other one gave the right answer: there are five places to set, for Johann, Joe and Eunice, Jake, and Winnie.  Nobody had to tell the shaker about `flatten`, or to keep the whole of `alexandria` just in case.
 
 It paid for that in size, though.  More than two thirds of the links that it broke were put back, because what they led to was still there, and the image is about five megabytes larger than the one that doesn't work.  The libraries are full of references to each other, so if anything at all holds on to one part of them, that part holds on to the next, and so on, until you have nearly all of them back.  And something does.  You have broken every link that the Metaobject Protocol can tell you about, so what's left has to be somewhere inside SBCL, which is where the next exercise goes looking.
 

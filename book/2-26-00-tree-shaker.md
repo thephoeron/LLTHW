@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>I Will Fear No Evil</em>, Ch. 24, p. 406, "We may eliminate death someday".
 > <footer>Robert A. Heinlein, <em>I Will Fear No Evil</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged.  Also to be checked (2026-12-25): the names of the New Frontiers, Captain King, Lazarus, Mary, Zaccur and Eleanor in Exercise 2.26.15, taken from memory. -->
+<!-- To be verified by the author (2026-12-30): the names taken from I Will Fear No Evil for Exercise 2.26.15, written from memory: Johann Smith, Joe and Eunice Branca, Jake Salomon, and Winnie; I am least sure of Winnie. The dinner and its guest list are invented for the example. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the old exercise stubs, and revising the old introduction; the author's review of the revised introduction is requested.  Corrected: the old introduction gave sizes (over 80 MB for an SBCL executable, under 1 MB for a commercial one) that couldn't be checked here; SBCL 2.6.11's own core is about 35 MB, and the commercial figure is left out.  The tree-shaker works on the libraries an application loads, not on SBCL itself, whose internals aren't safe to prune from outside.  This chapter is Extra Credit, and builds on Chapter 1.23, which is also Extra Credit.  Exercises 2.26.1 to 2.26.12 are regular within it; 2.26.13 to 2.26.16 are Extra Credit, and build only on this chapter; the last two were added on 2026-12-25, and 2.26.16 uses internals of SBCL 2.6.11. -->
 
