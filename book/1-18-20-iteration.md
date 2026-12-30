@@ -20,17 +20,17 @@
 ### In the REPL
 
 ```lisp
-(format nil "~{<~A>~}" '(tom pat lewis-and-clark))
+(format nil "~{<~A>~}" '(dak rog penny-and-capek))
 
-(format nil "~{~A is ~D. ~}" '(tom 16 pat 16))
+(format nil "~{~A is ~D. ~}" '(dak 16 rog 16))
 
-(format nil "~:{~A is ~D. ~}" '((tom 16) (pat 16)))
+(format nil "~:{~A is ~D. ~}" '((dak 16) (rog 16)))
 
-(format nil "~@{~A~}" "Tom" " and " "Pat")
+(format nil "~@{~A~}" "Dak" " and " "Rog")
 
-(format nil "~:@{~A is ~D. ~}" '(tom 16) '(pat 16))
+(format nil "~:@{~A is ~D. ~}" '(dak 16) '(rog 16))
 
-(format nil "~2{<~A>~}" '(tom pat lewis-and-clark))
+(format nil "~2{<~A>~}" '(dak rog penny-and-capek))
 
 (format nil "[~{<~A>~}]" '())
 
@@ -40,23 +40,23 @@
 ### What You Should See
 
 ```lisp
-* (format nil "~{<~A>~}" '(tom pat lewis-and-clark))
-"<TOM><PAT><LEWIS-AND-CLARK>"
+* (format nil "~{<~A>~}" '(dak rog penny-and-capek))
+"<DAK><ROG><PENNY-AND-CAPEK>"
 
-* (format nil "~{~A is ~D. ~}" '(tom 16 pat 16))
-"TOM is 16. PAT is 16. "
+* (format nil "~{~A is ~D. ~}" '(dak 16 rog 16))
+"DAK is 16. ROG is 16. "
 
-* (format nil "~:{~A is ~D. ~}" '((tom 16) (pat 16)))
-"TOM is 16. PAT is 16. "
+* (format nil "~:{~A is ~D. ~}" '((dak 16) (rog 16)))
+"DAK is 16. ROG is 16. "
 
-* (format nil "~@{~A~}" "Tom" " and " "Pat")
-"Tom and Pat"
+* (format nil "~@{~A~}" "Dak" " and " "Rog")
+"Dak and Rog"
 
-* (format nil "~:@{~A is ~D. ~}" '(tom 16) '(pat 16))
-"TOM is 16. PAT is 16. "
+* (format nil "~:@{~A is ~D. ~}" '(dak 16) '(rog 16))
+"DAK is 16. ROG is 16. "
 
-* (format nil "~2{<~A>~}" '(tom pat lewis-and-clark))
-"<TOM><PAT>"
+* (format nil "~2{<~A>~}" '(dak rog penny-and-capek))
+"<DAK><ROG>"
 
 * (format nil "[~{<~A>~}]" '())
 "[]"

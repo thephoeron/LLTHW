@@ -25,7 +25,7 @@
 
 (format nil "~8,'0B" 5)
 
-(format nil "~D | ~D | ~5D|" 3.5 "Tom" 'pat)
+(format nil "~D | ~D | ~5D|" 3.5 "Dak" 'rog)
 ```
 
 ### What You Should See
@@ -46,8 +46,8 @@
 * (format nil "~8,'0B" 5)
 "00000101"
 
-* (format nil "~D | ~D | ~5D|" 3.5 "Tom" 'pat)
-"3.5 | Tom | PAT|"
+* (format nil "~D | ~D | ~5D|" 3.5 "Dak" 'rog)
+"3.5 | Dak | ROG|"
 ```
 
 The first form pads to eight columns, with spaces and then with zeros, and prints the sign with the at-sign modifier; a negative number always gets its minus sign, with or without it.
@@ -56,7 +56,7 @@ The second form groups digits three ways: the usual commas every three digits; a
 
 `~B`, `~O` and `~X` print in their radixes with no prefix like `#x`, with letters for the hexadecimal digits from ten to fifteen; a negative number gets a minus sign, just as with `~D`.  `~8,'0B` is the usual way to print a byte as eight binary digits, leading zeros and all.
 
-The last form shows what happens when the argument isn't an integer.  `~D` then prints it as if with `~A`, in decimal, so `3.5`, the string `"Tom"` and the symbol `PAT` come out the same way `~A` would print them, padding included.  That's handy when a value might be either a number or something like `nil`, but don't use `~D` on purpose for something that isn't an integer; use `~A`, and say what you mean.
+The last form shows what happens when the argument isn't an integer.  `~D` then prints it as if with `~A`, in decimal, so `3.5`, the string `"Dak"` and the symbol `ROG` come out the same way `~A` would print them, padding included.  That's handy when a value might be either a number or something like `nil`, but don't use `~D` on purpose for something that isn't an integer; use `~A`, and say what you mean.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-18-09-unprintable-objects/">&laquo; Previous</a></li>

@@ -19,13 +19,13 @@ The function it returns takes a stream, then the arguments for the control strin
 ```lisp
 (defparameter *greeting* (formatter "Hello, ~A and ~A!"))
 
-(format nil *greeting* "Tom" "Pat")
+(format nil *greeting* "Dak" "Rog")
 
-(funcall *greeting* *standard-output* "Tom" "Pat" "Lewis and Clark")
+(funcall *greeting* *standard-output* "Dak" "Rog" "Go For Broke")
 
 (functionp *greeting*)
 
-(format t *greeting* "Tom" "Pat")
+(format t *greeting* "Dak" "Rog")
 ```
 
 ### What You Should See
@@ -34,18 +34,18 @@ The function it returns takes a stream, then the arguments for the control strin
 * (defparameter *greeting* (formatter "Hello, ~A and ~A!"))
 *GREETING*
 
-* (format nil *greeting* "Tom" "Pat")
-"Hello, Tom and Pat!"
+* (format nil *greeting* "Dak" "Rog")
+"Hello, Dak and Rog!"
 
-* (funcall *greeting* *standard-output* "Tom" "Pat" "Lewis and Clark")
-Hello, Tom and Pat!
-("Lewis and Clark")
+* (funcall *greeting* *standard-output* "Dak" "Rog" "Go For Broke")
+Hello, Dak and Rog!
+("Go For Broke")
 
 * (functionp *greeting*)
 T
 
-* (format t *greeting* "Tom" "Pat")
-Hello, Tom and Pat!
+* (format t *greeting* "Dak" "Rog")
+Hello, Dak and Rog!
 NIL
 ```
 

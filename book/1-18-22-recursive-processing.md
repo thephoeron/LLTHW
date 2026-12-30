@@ -15,39 +15,39 @@
 ### In the REPL
 
 ```lisp
-(format nil "~? ~D" "<~A ~D>" '("Tom" 16) 7)
+(format nil "~? ~D" "<~A ~D>" '("Dak" 16) 7)
 
-(format nil "~? ~D" "<~A ~D>" '("Tom" 16 17) 7)
+(format nil "~? ~D" "<~A ~D>" '("Dak" 16 17) 7)
 
-(format nil "~@? ~D" "<~A ~D>" "Tom" 16 7)
+(format nil "~@? ~D" "<~A ~D>" "Dak" 16 7)
 
 (defparameter *report* "~A reports from ~A: ~?.")
 
-(format nil *report* "Tom" "the Lewis and Clark" "all ~D crew are well" '(12))
+(format nil *report* "Dak" "the Go For Broke" "all ~D crew are well" '(12))
 
-(format nil *report* "Pat" "Earth" "~D message~:P sent" '(2))
+(format nil *report* "Rog" "Earth" "~D message~:P sent" '(2))
 ```
 
 ### What You Should See
 
 ```lisp
-* (format nil "~? ~D" "<~A ~D>" '("Tom" 16) 7)
-"<Tom 16> 7"
+* (format nil "~? ~D" "<~A ~D>" '("Dak" 16) 7)
+"<Dak 16> 7"
 
-* (format nil "~? ~D" "<~A ~D>" '("Tom" 16 17) 7)
-"<Tom 16> 7"
+* (format nil "~? ~D" "<~A ~D>" '("Dak" 16 17) 7)
+"<Dak 16> 7"
 
-* (format nil "~@? ~D" "<~A ~D>" "Tom" 16 7)
-"<Tom 16> 7"
+* (format nil "~@? ~D" "<~A ~D>" "Dak" 16 7)
+"<Dak 16> 7"
 
 * (defparameter *report* "~A reports from ~A: ~?.")
 *REPORT*
 
-* (format nil *report* "Tom" "the Lewis and Clark" "all ~D crew are well" '(12))
-"Tom reports from the Lewis and Clark: all 12 crew are well."
+* (format nil *report* "Dak" "the Go For Broke" "all ~D crew are well" '(12))
+"Dak reports from the Go For Broke: all 12 crew are well."
 
-* (format nil *report* "Pat" "Earth" "~D message~:P sent" '(2))
-"Pat reports from Earth: 2 messages sent."
+* (format nil *report* "Rog" "Earth" "~D message~:P sent" '(2))
+"Rog reports from Earth: 2 messages sent."
 ```
 
 The first form is the Standard's example: the inner string prints two of its arguments, and the outer `~D` prints 7.  The second shows that the inner string's argument list is separate: it consumes only two of its three arguments, the extra one is ignored, as you learned in Exercise 1.18.5, and the outer `~D` still gets 7.  The third does the same job with `~@?`, so the inner string's arguments are written straight into the call to `format`.
@@ -62,7 +62,7 @@ There's one more thing `~?` makes possible.  You can write a function that takes
 (defun log-message (who control &rest args)
   (format nil "[~A] ~?" who control args))
 
-(log-message "Pat" "~D message~:P received" 3)
+(log-message "Rog" "~D message~:P received" 3)
 ```
 
 ### What You Should See
@@ -72,8 +72,8 @@ There's one more thing `~?` makes possible.  You can write a function that takes
     (format nil "[~A] ~?" who control args))
 LOG-MESSAGE
 
-* (log-message "Pat" "~D message~:P received" 3)
-"[Pat] 3 messages received"
+* (log-message "Rog" "~D message~:P received" 3)
+"[Rog] 3 messages received"
 ```
 
 `~?` passes the caller's control string and arguments along together, without your function having to know anything about them.

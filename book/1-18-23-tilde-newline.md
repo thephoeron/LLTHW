@@ -17,49 +17,49 @@ The modifiers keep part of what's ignored.  With the colon, `~:` followed by a n
 ### In the REPL
 
 ```lisp
-(format t "Tom and Pat ~
-           were twins.")
+(format t "Dak and Rog ~
+           were partners.")
 
-(format t "Tom and Pat~:
-           were twins.")
+(format t "Dak and Rog~:
+           were partners.")
 
-(format t "Tom and Pat~@
-           were twins.")
+(format t "Dak and Rog~@
+           were partners.")
 
 (format t "~A was ~
            assigned to the ~A, ~
            and ~A stayed behind."
-        "Tom" "Lewis and Clark" "Pat")
+        "Dak" "Go For Broke" "Rog")
 ```
 
 ### What You Should See
 
 ```lisp
-* (format t "Tom and Pat ~
-             were twins.")
-Tom and Pat were twins.
+* (format t "Dak and Rog ~
+             were partners.")
+Dak and Rog were partners.
 NIL
 
-* (format t "Tom and Pat~:
-             were twins.")
-Tom and Pat           were twins.
+* (format t "Dak and Rog~:
+             were partners.")
+Dak and Rog           were partners.
 NIL
 
-* (format t "Tom and Pat~@
-             were twins.")
-Tom and Pat
-were twins.
+* (format t "Dak and Rog~@
+             were partners.")
+Dak and Rog
+were partners.
 NIL
 
 * (format t "~A was ~
              assigned to the ~A, ~
              and ~A stayed behind."
-          "Tom" "Lewis and Clark" "Pat")
-Tom was assigned to the Lewis and Clark, and Pat stayed behind.
+          "Dak" "Go For Broke" "Rog")
+Dak was assigned to the Go For Broke, and Rog stayed behind.
 NIL
 ```
 
-In the first form, the line break and the indentation of the next line disappear, leaving the single space that was typed before the tilde.  In the second, the newline disappears but the indentation stays, which is rarely what you want; and in the third, the newline stays but the indentation goes, so `were twins.` starts at the beginning of its own line.  The transcript shows the continuation lines of each form indented by two extra spaces, to line up under the prompt, so count the spaces in the second form's output against what you typed, not against what you see after the prompt.
+In the first form, the line break and the indentation of the next line disappear, leaving the single space that was typed before the tilde.  In the second, the newline disappears but the indentation stays, which is rarely what you want; and in the third, the newline stays but the indentation goes, so `were partners.` starts at the beginning of its own line.  The transcript shows the continuation lines of each form indented by two extra spaces, to line up under the prompt, so count the spaces in the second form's output against what you typed, not against what you see after the prompt.
 
 The last form is the everyday use.  A sentence with several directives is broken into short lines, each ending with a space and a tilde, and the arguments follow, lined up under each other.  Notice that the space goes before the tilde, so it's kept; any space after the newline would be ignored.
 

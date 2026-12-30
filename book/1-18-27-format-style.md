@@ -25,12 +25,12 @@ You've now seen every directive `format` has, and you can probably already tell 
 ### In the REPL
 
 ```lisp
-(defparameter *crew* '(("Tom" t) ("Pat" nil)))
+(defparameter *crew* '(("Dak" t) ("Rog" nil)))
 
-(format nil "~:{~A~:[ (on Earth)~; (aboard)~]~:^, ~}" *crew*)
+(format nil "~:{~A~:[ (on Mars)~; (aboard)~]~:^, ~}" *crew*)
 
 (defun crew-member-status (aboard)
-  (if aboard "aboard" "on Earth"))
+  (if aboard "aboard" "on Mars"))
 
 (format nil "~{~A (~A)~^, ~}"
         (loop for (name aboard) in *crew*
@@ -38,7 +38,7 @@ You've now seen every directive `format` has, and you can probably already tell 
               collect (crew-member-status aboard)))
 
 (defun print-crew (stream crew)
-  (format stream "Crew of the Lewis and Clark:~%~
+  (format stream "Crew of the Go For Broke:~%~
                   ~:{  ~10A~A~%~}"
           (mapcar (lambda (member)
                     (list (first member)
@@ -51,24 +51,24 @@ You've now seen every directive `format` has, and you can probably already tell 
 ### What You Should See
 
 ```lisp
-* (defparameter *crew* '(("Tom" t) ("Pat" nil)))
+* (defparameter *crew* '(("Dak" t) ("Rog" nil)))
 *CREW*
 
-* (format nil "~:{~A~:[ (on Earth)~; (aboard)~]~:^, ~}" *crew*)
-"Tom (aboard), Pat (on Earth)"
+* (format nil "~:{~A~:[ (on Mars)~; (aboard)~]~:^, ~}" *crew*)
+"Dak (aboard), Rog (on Mars)"
 
 * (defun crew-member-status (aboard)
-    (if aboard "aboard" "on Earth"))
+    (if aboard "aboard" "on Mars"))
 CREW-MEMBER-STATUS
 
 * (format nil "~{~A (~A)~^, ~}"
           (loop for (name aboard) in *crew*
                 collect name
                 collect (crew-member-status aboard)))
-"Tom (aboard), Pat (on Earth)"
+"Dak (aboard), Rog (on Mars)"
 
 * (defun print-crew (stream crew)
-    (format stream "Crew of the Lewis and Clark:~%~
+    (format stream "Crew of the Go For Broke:~%~
                     ~:{  ~10A~A~%~}"
             (mapcar (lambda (member)
                       (list (first member)
@@ -77,9 +77,9 @@ CREW-MEMBER-STATUS
 PRINT-CREW
 
 * (print-crew t *crew*)
-Crew of the Lewis and Clark:
-  Tom       aboard
-  Pat       on Earth
+Crew of the Go For Broke:
+  Dak       aboard
+  Rog       on Mars
 NIL
 ```
 

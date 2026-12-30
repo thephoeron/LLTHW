@@ -15,19 +15,19 @@ The first argument to `format` is its destination, and the Standard allows four 
 ### In the REPL
 
 ```lisp
-(format nil "~A and ~A" "Tom" "Pat")
+(format nil "~A and ~A" "Dak" "Rog")
 
-(format t "~A and ~A" "Tom" "Pat")
+(format t "~A and ~A" "Dak" "Rog")
 
 (with-output-to-string (stream)
-  (format stream "~A and ~A" "Tom" "Pat"))
+  (format stream "~A and ~A" "Dak" "Rog"))
 
 (defparameter *log*
   (make-array 0 :element-type 'character :adjustable t :fill-pointer 0))
 
-(format *log* "Tom: ready. ")
+(format *log* "Dak: ready. ")
 
-(format *log* "Pat: ready.")
+(format *log* "Rog: ready.")
 
 *log*
 
@@ -37,29 +37,29 @@ The first argument to `format` is its destination, and the Standard allows four 
 ### What You Should See
 
 ```lisp
-* (format nil "~A and ~A" "Tom" "Pat")
-"Tom and Pat"
+* (format nil "~A and ~A" "Dak" "Rog")
+"Dak and Rog"
 
-* (format t "~A and ~A" "Tom" "Pat")
-Tom and Pat
+* (format t "~A and ~A" "Dak" "Rog")
+Dak and Rog
 NIL
 
 * (with-output-to-string (stream)
-    (format stream "~A and ~A" "Tom" "Pat"))
-"Tom and Pat"
+    (format stream "~A and ~A" "Dak" "Rog"))
+"Dak and Rog"
 
 * (defparameter *log*
     (make-array 0 :element-type 'character :adjustable t :fill-pointer 0))
 *LOG*
 
-* (format *log* "Tom: ready. ")
+* (format *log* "Dak: ready. ")
 NIL
 
-* (format *log* "Pat: ready.")
+* (format *log* "Rog: ready.")
 NIL
 
 * *log*
-"Tom: ready. Pat: ready."
+"Dak: ready. Rog: ready."
 
 * (fill-pointer *log*)
 23

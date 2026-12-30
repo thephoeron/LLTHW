@@ -17,42 +17,42 @@ Columns are counted from zero, at the start of the line.  That means `~T` needs 
 ### In the REPL
 
 ```lisp
-(format nil "~A~12T~A~%~A~12T~A" "Name" "Ship" "Tom" "Lewis and Clark")
+(format nil "~A~12T~A~%~A~12T~A" "Name" "Ship" "Dak" "Go For Broke")
 
-(format nil "Tom~20TPat")
+(format nil "Dak~20TRog")
 
-(format nil "Lewis and Clark~10,8TTom")
+(format nil "Go For Broke~10,8TDak")
 
-(format nil "Tom~4@TPat")
+(format nil "Dak~4@TRog")
 
-(format nil "Tom~3,8@TPat")
+(format nil "Dak~3,8@TRog")
 ```
 
 ### What You Should See
 
 ```lisp
-* (format nil "~A~12T~A~%~A~12T~A" "Name" "Ship" "Tom" "Lewis and Clark")
+* (format nil "~A~12T~A~%~A~12T~A" "Name" "Ship" "Dak" "Go For Broke")
 "Name        Ship
-Tom         Lewis and Clark"
+Dak         Go For Broke"
 
-* (format nil "Tom~20TPat")
-"Tom                 Pat"
+* (format nil "Dak~20TRog")
+"Dak                 Rog"
 
-* (format nil "Lewis and Clark~10,8TTom")
-"Lewis and Clark   Tom"
+* (format nil "Go For Broke~10,8TDak")
+"Go For Broke      Dak"
 
-* (format nil "Tom~4@TPat")
-"Tom    Pat"
+* (format nil "Dak~4@TRog")
+"Dak    Rog"
 
-* (format nil "Tom~3,8@TPat")
-"Tom     Pat"
+* (format nil "Dak~3,8@TRog")
+"Dak     Rog"
 ```
 
 The first form is a small table: `~12T` moves to column 12 on each line, so the second column lines up however long the first one is.  The second form moves to column 20 directly.
 
-In the third form, `"Lewis and Clark"` is fifteen characters long, which is already past column 10, so `~10,8T` moves on to column 18, the first of 10, 18, 26 and so on that's still ahead.  If `colinc` were 0, it wouldn't move at all.
+In the third form, `"Go For Broke"` is twelve characters long, which is already past column 10, so `~10,8T` moves on to column 18, the first of 10, 18, 26 and so on that's still ahead.  If `colinc` were 0, it wouldn't move at all.
 
-The last two forms use relative tabulation.  `~4@T` prints four spaces after `Tom`, wherever `Tom` happened to end.  `~3,8@T` prints three spaces, which brings the output to column 6, and then two more, to reach column 8, the next multiple of 8: that's how a tab key works.
+The last two forms use relative tabulation.  `~4@T` prints four spaces after `Dak`, wherever `Dak` happened to end.  `~3,8@T` prints three spaces, which brings the output to column 6, and then two more, to reach column 8, the next multiple of 8: that's how a tab key works.
 
 The Standard admits that `format` can't always tell which column the output is in---a stream may not keep track, for instance.  When it can't, it may guess, by counting from the last newline it printed, or by assuming the output started at column zero; and at worst, `~T` may simply print two spaces.  When you need columns you can count on, format the text into a string with a destination of `nil`, and then print the string.
 

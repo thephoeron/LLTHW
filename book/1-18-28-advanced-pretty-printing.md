@@ -23,20 +23,20 @@ Exercise 1.18.25 showed you logical blocks, the linear conditional newline `~_`,
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
   (format nil "~:<~A ~:_~A ~:_~A ~:_~A ~:_~A~:>"
-          '(tom pat lewis-and-clark earth home)))
+          '(dak rog penny-and-capek earth home)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
-  (format nil "~:<~A ~_~A ~:@_~A~:>" '(tom pat earth)))
+  (format nil "~:<~A ~_~A ~:@_~A~:>" '(dak rog earth)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
-  (format nil "~:<~A ~:I~_~A ~_~A~:>" '(twins tom-bartlett pat-bartlett)))
+  (format nil "~:<~A ~:I~_~A ~_~A~:>" '(doubles lorenzo-smythe john-bonforte)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 24))
   (format nil "~<~A ~A ~A ~A ~A ~A ~A~:@>"
-          '(tom and pat could talk across space)))
+          '(dak and rog could fly across space)))
 ```
 
 ### What You Should See
@@ -45,29 +45,29 @@ Exercise 1.18.25 showed you logical blocks, the linear conditional newline `~_`,
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
     (format nil "~:<~A ~:_~A ~:_~A ~:_~A ~:_~A~:>"
-            '(tom pat lewis-and-clark earth home)))
-"(TOM PAT LEWIS-AND-CLARK
+            '(dak rog penny-and-capek earth home)))
+"(DAK ROG PENNY-AND-CAPEK
  EARTH HOME)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
-    (format nil "~:<~A ~_~A ~:@_~A~:>" '(tom pat earth)))
-"(TOM
- PAT
+    (format nil "~:<~A ~_~A ~:@_~A~:>" '(dak rog earth)))
+"(DAK
+ ROG
  EARTH)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
-    (format nil "~:<~A ~:I~_~A ~_~A~:>" '(twins tom-bartlett pat-bartlett)))
-"(TWINS
-       TOM-BARTLETT
-       PAT-BARTLETT)"
+    (format nil "~:<~A ~:I~_~A ~_~A~:>" '(doubles lorenzo-smythe john-bonforte)))
+"(DOUBLES
+         LORENZO-SMYTHE
+         JOHN-BONFORTE)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 24))
     (format nil "~<~A ~A ~A ~A ~A ~A ~A~:@>"
-            '(tom and pat could talk across space)))
-"TOM AND PAT COULD TALK
+            '(dak and rog could fly across space)))
+"DAK AND ROG COULD FLY
 ACROSS SPACE"
 ```
 
@@ -80,19 +80,19 @@ The last form ends its logical block with `~:@>` instead of `~:>`.  That inserts
 ```lisp
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
-  (format nil "~/pprint-fill/" '(tom pat lewis-and-clark earth home)))
+  (format nil "~/pprint-fill/" '(dak rog penny-and-capek earth home)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
-  (format nil "~:/pprint-linear/" '(tom pat lewis-and-clark earth home)))
+  (format nil "~:/pprint-linear/" '(dak rog penny-and-capek earth home)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 40))
-  (format nil "~8:/pprint-tabular/" '(tom pat lewis-and-clark earth home)))
+  (format nil "~8:/pprint-tabular/" '(dak rog penny-and-capek earth home)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 40))
-  (format nil "~:<~A~12:T~A~:@_~A~12:T~A~:>" '(name ship tom lewis-and-clark)))
+  (format nil "~:<~A~12:T~A~:@_~A~12:T~A~:>" '(name ship dak penny-and-capek)))
 ```
 
 ### What You Should See
@@ -100,30 +100,30 @@ The last form ends its logical block with `~:@>` instead of `~:>`.  That inserts
 ```lisp
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
-    (format nil "~/pprint-fill/" '(tom pat lewis-and-clark earth home)))
-"TOM PAT LEWIS-AND-CLARK EARTH
+    (format nil "~/pprint-fill/" '(dak rog penny-and-capek earth home)))
+"DAK ROG PENNY-AND-CAPEK EARTH
 HOME"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
-    (format nil "~:/pprint-linear/" '(tom pat lewis-and-clark earth home)))
-"(TOM
- PAT
- LEWIS-AND-CLARK
+    (format nil "~:/pprint-linear/" '(dak rog penny-and-capek earth home)))
+"(DAK
+ ROG
+ PENNY-AND-CAPEK
  EARTH
  HOME)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 40))
-    (format nil "~8:/pprint-tabular/" '(tom pat lewis-and-clark earth home)))
-"(TOM     PAT     LEWIS-AND-CLARK EARTH
+    (format nil "~8:/pprint-tabular/" '(dak rog penny-and-capek earth home)))
+"(DAK     ROG     PENNY-AND-CAPEK EARTH
  HOME)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 40))
-    (format nil "~:<~A~12:T~A~:@_~A~12:T~A~:>" '(name ship tom lewis-and-clark)))
+    (format nil "~:<~A~12:T~A~:@_~A~12:T~A~:>" '(name ship dak penny-and-capek)))
 "(NAME        SHIP
- TOM         LEWIS-AND-CLARK)"
+ DAK         PENNY-AND-CAPEK)"
 ```
 
 `pprint-fill`, `pprint-linear` and `pprint-tabular` print a list as a logical block, with fill or linear newlines between its elements, or in columns.  Because they're in the `COMMON-LISP` package, which `COMMON-LISP-USER` uses, `~/` finds them without a package prefix.  The colon modifier tells each of them to print parentheses around the list, and `pprint-tabular` takes a prefix parameter: the width of each column.

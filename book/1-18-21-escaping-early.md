@@ -15,9 +15,9 @@
 ### In the REPL
 
 ```lisp
-(format nil "~{~A~^, ~}" '(tom pat lewis-and-clark))
+(format nil "~{~A~^, ~}" '(dak rog penny-and-capek))
 
-(format nil "~{~A~^, ~}" '(tom))
+(format nil "~{~A~^, ~}" '(dak))
 
 (format nil "Done.~^ ~D warning~:P.~^ ~D error~:P.")
 
@@ -25,19 +25,19 @@
 
 (format nil "Done.~^ ~D warning~:P.~^ ~D error~:P." 1 5)
 
-(format nil "~:{~A~^, ~}" '((tom) (pat) (lewis-and-clark)))
+(format nil "~:{~A~^, ~}" '((dak) (rog) (penny-and-capek)))
 
-(format nil "~:{~A~:^, ~}" '((tom) (pat) (lewis-and-clark)))
+(format nil "~:{~A~:^, ~}" '((dak) (rog) (penny-and-capek)))
 ```
 
 ### What You Should See
 
 ```lisp
-* (format nil "~{~A~^, ~}" '(tom pat lewis-and-clark))
-"TOM, PAT, LEWIS-AND-CLARK"
+* (format nil "~{~A~^, ~}" '(dak rog penny-and-capek))
+"DAK, ROG, PENNY-AND-CAPEK"
 
-* (format nil "~{~A~^, ~}" '(tom))
-"TOM"
+* (format nil "~{~A~^, ~}" '(dak))
+"DAK"
 
 * (format nil "Done.~^ ~D warning~:P.~^ ~D error~:P.")
 "Done."
@@ -48,11 +48,11 @@
 * (format nil "Done.~^ ~D warning~:P.~^ ~D error~:P." 1 5)
 "Done. 1 warning. 5 errors."
 
-* (format nil "~:{~A~^, ~}" '((tom) (pat) (lewis-and-clark)))
-"TOMPATLEWIS-AND-CLARK"
+* (format nil "~:{~A~^, ~}" '((dak) (rog) (penny-and-capek)))
+"DAKROGPENNY-AND-CAPEK"
 
-* (format nil "~:{~A~:^, ~}" '((tom) (pat) (lewis-and-clark)))
-"TOM, PAT, LEWIS-AND-CLARK"
+* (format nil "~:{~A~:^, ~}" '((dak) (rog) (penny-and-capek)))
+"DAK, ROG, PENNY-AND-CAPEK"
 ```
 
 The first two forms are the comma-separated list you've been waiting for, with one item and with several.  The next three, from the Standard's own example, use `~^` at the top level: the control string stops as soon as there's nothing left to print, so you can pass as many of the counts as you have.
@@ -71,11 +71,11 @@ Now you can build the English list from the end of Exercise 1.18.19.  `~#[` hand
 
 (format nil *crew-list*)
 
-(format nil *crew-list* "Tom")
+(format nil *crew-list* "Dak")
 
-(format nil *crew-list* "Tom" "Pat")
+(format nil *crew-list* "Dak" "Rog")
 
-(format nil *crew-list* "Tom" "Pat" "the crew of the Lewis and Clark")
+(format nil *crew-list* "Dak" "Rog" "the crew of the Go For Broke")
 ```
 
 ### What You Should See
@@ -88,14 +88,14 @@ Now you can build the English list from the end of Exercise 1.18.19.  `~#[` hand
 * (format nil *crew-list*)
 "nobody"
 
-* (format nil *crew-list* "Tom")
-"Tom"
+* (format nil *crew-list* "Dak")
+"Dak"
 
-* (format nil *crew-list* "Tom" "Pat")
-"Tom and Pat"
+* (format nil *crew-list* "Dak" "Rog")
+"Dak and Rog"
 
-* (format nil *crew-list* "Tom" "Pat" "the crew of the Lewis and Clark")
-"Tom, Pat, and the crew of the Lewis and Clark"
+* (format nil *crew-list* "Dak" "Rog" "the crew of the Go For Broke")
+"Dak, Rog, and the crew of the Go For Broke"
 ```
 
 In the default clause, each pass checks how many arguments are left before it prints a name: with exactly one left, it prints `and ` first.  Read it through slowly, keeping track of the arguments, until you're sure why it works.

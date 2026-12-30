@@ -15,39 +15,39 @@ Normally, `format` uses its arguments in order, one after another.  `~*` lets yo
 ### In the REPL
 
 ```lisp
-(format nil "~A ~*~A" "Tom" "Pat" "Lewis")
+(format nil "~A ~*~A" "Dak" "Rog" "Penny")
 
-(format nil "~A ~2*~A" "Tom" "Pat" "Lewis" "Clark")
+(format nil "~A ~2*~A" "Dak" "Rog" "Penny" "Capek")
 
-(format nil "~A, or ~:*~(~A~)" "TOM")
+(format nil "~A, or ~:*~(~A~)" "DAK")
 
-(format nil "~A and ~A; ~@*~A again" "Tom" "Pat")
+(format nil "~A and ~A; ~@*~A again" "Dak" "Rog")
 
-(format nil "~A and ~A; ~1@*~A again" "Tom" "Pat")
+(format nil "~A and ~A; ~1@*~A again" "Dak" "Rog")
 
-(format nil "~D twin~:*~[s~;~:;s~]" 1)
+(format nil "~D double~:*~[s~;~:;s~]" 1)
 ```
 
 ### What You Should See
 
 ```lisp
-* (format nil "~A ~*~A" "Tom" "Pat" "Lewis")
-"Tom Lewis"
+* (format nil "~A ~*~A" "Dak" "Rog" "Penny")
+"Dak Penny"
 
-* (format nil "~A ~2*~A" "Tom" "Pat" "Lewis" "Clark")
-"Tom Clark"
+* (format nil "~A ~2*~A" "Dak" "Rog" "Penny" "Capek")
+"Dak Capek"
 
-* (format nil "~A, or ~:*~(~A~)" "TOM")
-"TOM, or tom"
+* (format nil "~A, or ~:*~(~A~)" "DAK")
+"DAK, or dak"
 
-* (format nil "~A and ~A; ~@*~A again" "Tom" "Pat")
-"Tom and Pat; Tom again"
+* (format nil "~A and ~A; ~@*~A again" "Dak" "Rog")
+"Dak and Rog; Dak again"
 
-* (format nil "~A and ~A; ~1@*~A again" "Tom" "Pat")
-"Tom and Pat; Pat again"
+* (format nil "~A and ~A; ~1@*~A again" "Dak" "Rog")
+"Dak and Rog; Rog again"
 
-* (format nil "~D twin~:*~[s~;~:;s~]" 1)
-"1 twin"
+* (format nil "~D double~:*~[s~;~:;s~]" 1)
+"1 double"
 ```
 
 The first two forms skip arguments, and the third backs up to print the same argument twice, once as it is and once in lower case.  `~:*` is how you use one argument in two directives without passing it twice.  The fourth and fifth forms jump: `~@*` goes back to the first argument, and `~1@*` to the second.

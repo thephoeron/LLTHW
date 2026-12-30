@@ -17,15 +17,15 @@ Before going any further, warm up with the three printer directives you already 
 ### In the REPL
 
 ```lisp
-(format nil "Tom and ~A" "Pat")
+(format nil "Dak and ~A" "Rog")
 
-(format nil "Tom and ~S" "Pat")
+(format nil "Dak and ~S" "Rog")
 
-(format nil "Tom and ~W" "Pat")
+(format nil "Dak and ~W" "Rog")
 
-(format nil "~A, ~S, ~a, ~s" 'lewis 'lewis "Clark" "Clark")
+(format nil "~A, ~S, ~a, ~s" 'penny 'penny "Capek" "Capek")
 
-(format t "Tom and ~A" "Pat")
+(format t "Dak and ~A" "Rog")
 
 (format nil "Hello, world.")
 ```
@@ -33,27 +33,27 @@ Before going any further, warm up with the three printer directives you already 
 ### What You Should See
 
 ```lisp
-* (format nil "Tom and ~A" "Pat")
-"Tom and Pat"
+* (format nil "Dak and ~A" "Rog")
+"Dak and Rog"
 
-* (format nil "Tom and ~S" "Pat")
-"Tom and \"Pat\""
+* (format nil "Dak and ~S" "Rog")
+"Dak and \"Rog\""
 
-* (format nil "Tom and ~W" "Pat")
-"Tom and \"Pat\""
+* (format nil "Dak and ~W" "Rog")
+"Dak and \"Rog\""
 
-* (format nil "~A, ~S, ~a, ~s" 'lewis 'lewis "Clark" "Clark")
-"LEWIS, LEWIS, Clark, \"Clark\""
+* (format nil "~A, ~S, ~a, ~s" 'penny 'penny "Capek" "Capek")
+"PENNY, PENNY, Capek, \"Capek\""
 
-* (format t "Tom and ~A" "Pat")
-Tom and Pat
+* (format t "Dak and ~A" "Rog")
+Dak and Rog
 NIL
 
 * (format nil "Hello, world.")
 "Hello, world."
 ```
 
-`~A` prints its argument the way `princ` would, without escape characters, so the string `"Pat"` comes out as plain text.  `~S` prints it the way `prin1` would, with the quotation marks that make it look like a string---and since the result is itself a string, the REPL shows those quotation marks escaped with backslashes.  `~W` prints it the way `write` would, obeying all the printer variables as they currently stand; with the printer variables at their usual values, it prints a string just like `~S` does.
+`~A` prints its argument the way `princ` would, without escape characters, so the string `"Rog"` comes out as plain text.  `~S` prints it the way `prin1` would, with the quotation marks that make it look like a string---and since the result is itself a string, the REPL shows those quotation marks escaped with backslashes.  `~W` prints it the way `write` would, obeying all the printer variables as they currently stand; with the printer variables at their usual values, it prints a string just like `~S` does.
 
 The lower-case `~a` and `~s` in the fourth form work exactly like their upper-case twins.  This book writes directive characters in upper case, so they stand out from the text around them; you'll see why picking one case and sticking to it matters in Exercise 1.18.27.
 

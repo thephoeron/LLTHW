@@ -15,19 +15,19 @@
 ### In the REPL
 
 ```lisp
-(format nil "~10A|" "Tom")
+(format nil "~10A|" "Dak")
 
-(format nil "~10@A|" "Tom")
+(format nil "~10@A|" "Dak")
 
-(format nil "~10,,,'.A|" "Pat")
+(format nil "~10,,,'.A|" "Rog")
 
-(format nil "~3A|" "Lewis and Clark")
+(format nil "~3A|" "Go For Broke")
 
-(format nil "~,,2A|" "Tom")
+(format nil "~,,2A|" "Dak")
 
-(format nil "~7,3A|" "Pat")
+(format nil "~7,3A|" "Rog")
 
-(format nil "~10S|" "Tom")
+(format nil "~10S|" "Dak")
 
 (format nil "~:A ~A ~:A" nil nil '(nil))
 ```
@@ -35,36 +35,36 @@
 ### What You Should See
 
 ```lisp
-* (format nil "~10A|" "Tom")
-"Tom       |"
+* (format nil "~10A|" "Dak")
+"Dak       |"
 
-* (format nil "~10@A|" "Tom")
-"       Tom|"
+* (format nil "~10@A|" "Dak")
+"       Dak|"
 
-* (format nil "~10,,,'.A|" "Pat")
-"Pat.......|"
+* (format nil "~10,,,'.A|" "Rog")
+"Rog.......|"
 
-* (format nil "~3A|" "Lewis and Clark")
-"Lewis and Clark|"
+* (format nil "~3A|" "Go For Broke")
+"Go For Broke|"
 
-* (format nil "~,,2A|" "Tom")
-"Tom  |"
+* (format nil "~,,2A|" "Dak")
+"Dak  |"
 
-* (format nil "~7,3A|" "Pat")
-"Pat      |"
+* (format nil "~7,3A|" "Rog")
+"Rog      |"
 
-* (format nil "~10S|" "Tom")
-"\"Tom\"     |"
+* (format nil "~10S|" "Dak")
+"\"Dak\"     |"
 
 * (format nil "~:A ~A ~:A" nil nil '(nil))
 "() NIL (NIL)"
 ```
 
-The first three forms are the common cases: pad to ten columns on the right, on the left, and with dots instead of spaces.  The fourth shows that `mincol` is a minimum, not a maximum; `"Lewis and Clark"` is wider than three columns, so it's printed whole, with no padding, and nothing is cut off.  The fifth uses `minpad` to insist on two padding characters, however short the text.
+The first three forms are the common cases: pad to ten columns on the right, on the left, and with dots instead of spaces.  The fourth shows that `mincol` is a minimum, not a maximum; `"Go For Broke"` is wider than three columns, so it's printed whole, with no padding, and nothing is cut off.  The fifth uses `minpad` to insist on two padding characters, however short the text.
 
-The sixth is the subtle one.  `"Pat"` takes three columns, and `colinc` is 3, so padding is added three columns at a time: one step brings it to six columns, which is still less than seven, and a second step brings it to nine.  `colinc` is handy when you want output to line up on regular stops, like tab stops.
+The sixth is the subtle one.  `"Rog"` takes three columns, and `colinc` is 3, so padding is added three columns at a time: one step brings it to six columns, which is still less than seven, and a second step brings it to nine.  `colinc` is handy when you want output to line up on regular stops, like tab stops.
 
-`~S` pads exactly the same way, but it counts the quotation marks it prints, so `"Tom"` with its quotation marks takes five of the ten columns.
+`~S` pads exactly the same way, but it counts the quotation marks it prints, so `"Dak"` with its quotation marks takes five of the ten columns.
 
 The colon modifier changes how `~A` and `~S` print `nil`: on its own, as the argument, it comes out as `()`, the empty list, instead of `NIL`.  Inside a list, like `(nil)`, it's still printed as `NIL`.
 

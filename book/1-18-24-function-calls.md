@@ -20,17 +20,17 @@ That's a lambda list you already know how to write, from Chapter 1.9: four requi
 (defun show-args (stream arg colon-p at-sign-p &rest params)
   (format stream "<~S ~S ~S ~S>" arg colon-p at-sign-p params))
 
-(format nil "~/show-args/" 'tom)
+(format nil "~/show-args/" 'dak)
 
-(format nil "~:@/show-args/" 'tom)
+(format nil "~:@/show-args/" 'dak)
 
-(format nil "~3,'x/show-args/" 'tom)
+(format nil "~3,'x/show-args/" 'dak)
 
-(defun twin (stream name colon-p at-sign-p &rest params)
+(defun stand-in (stream name colon-p at-sign-p &rest params)
   (declare (ignore params))
-  (format stream "~:[~;the twin ~]~A~:[~; Bartlett~]" colon-p name at-sign-p))
+  (format stream "~:[~;the double of ~]~A~:[~; Bonforte~]" colon-p name at-sign-p))
 
-(format nil "~/twin/, ~:/twin/, ~@/twin/, ~:@/twin/" "Tom" "Pat" "Tom" "Pat")
+(format nil "~/stand-in/, ~:/stand-in/, ~@/stand-in/, ~:@/stand-in/" "Lorenzo" "John" "John" "John")
 ```
 
 ### What You Should See
@@ -40,27 +40,27 @@ That's a lambda list you already know how to write, from Chapter 1.9: four requi
     (format stream "<~S ~S ~S ~S>" arg colon-p at-sign-p params))
 SHOW-ARGS
 
-* (format nil "~/show-args/" 'tom)
-"<TOM NIL NIL NIL>"
+* (format nil "~/show-args/" 'dak)
+"<DAK NIL NIL NIL>"
 
-* (format nil "~:@/show-args/" 'tom)
-"<TOM T T NIL>"
+* (format nil "~:@/show-args/" 'dak)
+"<DAK T T NIL>"
 
-* (format nil "~3,'x/show-args/" 'tom)
-"<TOM NIL NIL (3 #\\x)>"
+* (format nil "~3,'x/show-args/" 'dak)
+"<DAK NIL NIL (3 #\\x)>"
 
-* (defun twin (stream name colon-p at-sign-p &rest params)
+* (defun stand-in (stream name colon-p at-sign-p &rest params)
     (declare (ignore params))
-    (format stream "~:[~;the twin ~]~A~:[~; Bartlett~]" colon-p name at-sign-p))
-TWIN
+    (format stream "~:[~;the double of ~]~A~:[~; Bonforte~]" colon-p name at-sign-p))
+STAND-IN
 
-* (format nil "~/twin/, ~:/twin/, ~@/twin/, ~:@/twin/" "Tom" "Pat" "Tom" "Pat")
-"Tom, the twin Pat, Tom Bartlett, the twin Pat Bartlett"
+* (format nil "~/stand-in/, ~:/stand-in/, ~@/stand-in/, ~:@/stand-in/" "Lorenzo" "John" "John" "John")
+"Lorenzo, the double of John, John Bonforte, the double of John Bonforte"
 ```
 
 `show-args` just prints what it was given, so you can see exactly how the directive's parts arrive: the argument, then `T` or `NIL` for each modifier, then the list of prefix parameters, with the quoted character as a character object.  Note that the parameters come before the modifiers, as they always do.
 
-`twin` is a more realistic directive function.  It uses the colon to mean "describe" and the at-sign to mean "add the surname", and ignores any prefix parameters.  Inside, it calls `format` again on the stream it was given, which is the right way to print from a directive function: the text ends up wherever the outer `format` is sending its output.
+`stand-in` is a more realistic directive function.  It uses the colon to mean "describe" and the at-sign to mean "add the surname", and ignores any prefix parameters.  Inside, it calls `format` again on the stream it was given, which is the right way to print from a directive function: the text ends up wherever the outer `format` is sending its output.
 
 The name between the slashes is read as if it were in upper case, and it can name a package: `~/my-package:my-function/` calls `my-function` in `my-package`.  If there's no package in the name, the Standard says the symbol is looked up in the `COMMON-LISP-USER` package---not in whatever package is current when `format` runs.  That's why these examples work at the REPL in `cl-user`.  In your own programs, which will usually live in packages of their own, as you learned in Chapter 1.12, always write the package name in the directive.
 

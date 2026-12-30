@@ -15,35 +15,35 @@ In Exercise 1.2.12 you learned that some directives *consume* an argument and so
 ### In the REPL
 
 ```lisp
-(format nil "~A~%~A" "Tom" "Pat")
+(format nil "~A~%~A" "Dak" "Rog")
 
-(format nil "~A~~~A" "Tom" "Pat")
+(format nil "~A~~~A" "Dak" "Rog")
 
-(format nil "~VA|~A" 6 "Tom" "Pat")
+(format nil "~VA|~A" 6 "Dak" "Rog")
 
-(format nil "~A and ~A" "Tom" "Pat" "Lewis" "Clark")
+(format nil "~A and ~A" "Dak" "Rog" "Penny" "Capek")
 ```
 
 ### What You Should See
 
 ```lisp
-* (format nil "~A~%~A" "Tom" "Pat")
-"Tom
-Pat"
+* (format nil "~A~%~A" "Dak" "Rog")
+"Dak
+Rog"
 
-* (format nil "~A~~~A" "Tom" "Pat")
-"Tom~Pat"
+* (format nil "~A~~~A" "Dak" "Rog")
+"Dak~Rog"
 
-* (format nil "~VA|~A" 6 "Tom" "Pat")
-"Tom   |Pat"
+* (format nil "~VA|~A" 6 "Dak" "Rog")
+"Dak   |Rog"
 
-* (format nil "~A and ~A" "Tom" "Pat" "Lewis" "Clark")
-"Tom and Pat"
+* (format nil "~A and ~A" "Dak" "Rog" "Penny" "Capek")
+"Dak and Rog"
 ```
 
-The first two forms each consume two arguments, one for each `~A`; the newline and the tilde between them consume nothing.  In the third form, the `V` takes 6, then its `~A` takes `"Tom"` and pads it to six columns, and the second `~A` takes `"Pat"`.  If you count your directives and get the wrong number, look for a `V`.
+The first two forms each consume two arguments, one for each `~A`; the newline and the tilde between them consume nothing.  In the third form, the `V` takes 6, then its `~A` takes `"Dak"` and pads it to six columns, and the second `~A` takes `"Rog"`.  If you count your directives and get the wrong number, look for a `V`.
 
-The last form passes more arguments than the control string uses.  That's allowed: the Standard says that arguments left over when the control string ends are simply ignored, so `"Lewis"` and `"Clark"` never appear.
+The last form passes more arguments than the control string uses.  That's allowed: the Standard says that arguments left over when the control string ends are simply ignored, so `"Penny"` and `"Capek"` never appear.
 
 The opposite mistake isn't safe.  If a directive needs an argument and there are none left, the Standard says the consequences are undefined.  Many implementations, SBCL among them, signal an error that points at the directive that ran out; but since the Standard doesn't require that, don't write code that depends on it.  Instead, make sure every call to `format` passes at least as many arguments as its control string consumes.
 

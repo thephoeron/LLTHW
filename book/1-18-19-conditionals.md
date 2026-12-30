@@ -23,11 +23,11 @@
 
 (format nil "~:[no~;yes~] ~:[no~;yes~]" nil 0)
 
-(format nil "~@[~A ~]Bartlett" nil)
+(format nil "~@[~A ~]Broadbent" nil)
 
-(format nil "~@[~A ~]Bartlett" "Tom")
+(format nil "~@[~A ~]Broadbent" "Dak")
 
-(format nil "~#[no twins~;~A~;~A and ~A~:;~A, ~A, and more~]" "Tom" "Pat")
+(format nil "~#[no doubles~;~A~;~A and ~A~:;~A, ~A, and more~]" "Dak" "Rog")
 ```
 
 ### What You Should See
@@ -45,21 +45,21 @@
 * (format nil "~:[no~;yes~] ~:[no~;yes~]" nil 0)
 "no yes"
 
-* (format nil "~@[~A ~]Bartlett" nil)
-"Bartlett"
+* (format nil "~@[~A ~]Broadbent" nil)
+"Broadbent"
 
-* (format nil "~@[~A ~]Bartlett" "Tom")
-"Tom Bartlett"
+* (format nil "~@[~A ~]Broadbent" "Dak")
+"Dak Broadbent"
 
-* (format nil "~#[no twins~;~A~;~A and ~A~:;~A, ~A, and more~]" "Tom" "Pat")
-"Tom and Pat"
+* (format nil "~#[no doubles~;~A~;~A and ~A~:;~A, ~A, and more~]" "Dak" "Rog")
+"Dak and Rog"
 ```
 
 The first three forms choose clauses by number, including one that's out of range, and one that falls through to the default.
 
 `~:[` is the conditional you'll use most.  It consumes one argument and has exactly two clauses: the first if the argument is false, and the second if it's true.  Notice the order: false comes first, which is the opposite of `if` from Chapter 1.13.  Remember also that any object other than `nil` is true, so `0` chooses the second clause.
 
-`~@[` has a single clause, which is processed only if the argument is true.  If it is, the argument isn't consumed; it's left for the clause to use, as `~A` uses `"Tom"` here.  If the argument is false, it is consumed, and the clause is skipped.  This makes `~@[` the natural way to print optional parts of a message.
+`~@[` has a single clause, which is processed only if the argument is true.  If it is, the argument isn't consumed; it's left for the clause to use, as `~A` uses `"Dak"` here.  If the argument is false, it is consumed, and the clause is skipped.  This makes `~@[` the natural way to print optional parts of a message.
 
 The last form uses the `#` parameter from Exercise 1.18.3 to choose a clause by the number of arguments left.  Each clause knows exactly how many arguments it will get, so it can use them directly, and the `~:;` default handles three or more.  Try it with none, one and four arguments.
 

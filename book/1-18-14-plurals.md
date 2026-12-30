@@ -15,7 +15,7 @@ English adds an *s* to most nouns when there's more than one, and `~P` does the 
 ### In the REPL
 
 ```lisp
-(format nil "~D twin~:P, ~D twin~:P, ~D twin~:P" 0 1 2)
+(format nil "~D double~:P, ~D double~:P, ~D double~:P" 0 1 2)
 
 (format nil "~D ship~:P" 1.0)
 
@@ -23,14 +23,14 @@ English adds an *s* to most nouns when there's more than one, and `~P` does the 
 
 (format nil "~D tr~:@P, ~D win~:P" 7 1)
 
-(format nil "~@(~R~) twin~:P" 2)
+(format nil "~@(~R~) double~:P" 2)
 ```
 
 ### What You Should See
 
 ```lisp
-* (format nil "~D twin~:P, ~D twin~:P, ~D twin~:P" 0 1 2)
-"0 twins, 1 twin, 2 twins"
+* (format nil "~D double~:P, ~D double~:P, ~D double~:P" 0 1 2)
+"0 doubles, 1 double, 2 doubles"
 
 * (format nil "~D ship~:P" 1.0)
 "1.0 ships"
@@ -41,8 +41,8 @@ English adds an *s* to most nouns when there's more than one, and `~P` does the 
 * (format nil "~D tr~:@P, ~D win~:P" 7 1)
 "7 tries, 1 win"
 
-* (format nil "~@(~R~) twin~:P" 2)
-"Two twins"
+* (format nil "~@(~R~) double~:P" 2)
+"Two doubles"
 ```
 
 The first form prints the same word three times: with 0, with 1 and with 2.  Only 1 is singular; zero gets an *s*, as it does in English.

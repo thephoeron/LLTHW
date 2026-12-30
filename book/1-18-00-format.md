@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Double Star</em>, "His bow to me must have been calculated on a slide rule" (chapter unknown).
 > <footer>Robert A. Heinlein, <em>Double Star</em></footer>
 
-<!-- To be verified by the author (2026-12-12): this epigraph's wording was taken from a quote collection, not checked against the novel; in the novel the passage continues for two more sentences, which you may want to add from your copy. Also unverified are the example names taken from the novel: the twins Tom and Pat (and their surname, Bartlett), the ship Lewis and Clark, and the Long Range Foundation. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Double Star, written from memory: Dak Broadbent and his ship the Go For Broke, Rog, Penny, Dr. Capek, the Expansionist Party, John Joseph Bonforte, and Lorenzo Smythe, the actor who stands in for him (Exercises 1.18.24 and 1.18.28). -->
 
 You got a small taste of `format` in Exercises 1.2.12 and 1.2.13, but that barely scratched the surface of what it can do.  Like the `loop` macro you met in Chapter 1.16, `format` has its detractors among Lispers---but it's so powerful and so concise that it's worth getting to know, however scary a control string might look at first.
 

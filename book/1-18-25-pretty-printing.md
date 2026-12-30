@@ -23,23 +23,23 @@ The layout depends on two printer variables.  `*print-pretty*` must be true for 
 ```lisp
 (let ((*print-pretty* t)
       (*print-right-margin* 50))
-  (format nil "~:<~A ~_~A ~_~A~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
+  (format nil "~:<~A ~_~A ~_~A~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
-  (format nil "~:<~A ~_~A ~_~A~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
+  (format nil "~:<~A ~_~A ~_~A~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
-  (format nil "~:<~A ~2I~_~A ~_~A~:>" '(launch tom-bartlett lewis-and-clark)))
+  (format nil "~:<~A ~2I~_~A ~_~A~:>" '(launch dak-broadbent penny-and-capek)))
 
 (let ((*print-pretty* t)
       (*print-right-margin* 30))
-  (format nil "~<[~;~A ~_~A ~_~A~;]~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
+  (format nil "~<[~;~A ~_~A ~_~A~;]~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
 
 (let ((*print-pretty* nil)
       (*print-right-margin* 30))
-  (format nil "~:<~A ~_~A ~_~A~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
+  (format nil "~:<~A ~_~A ~_~A~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
 ```
 
 ### What You Should See
@@ -47,34 +47,34 @@ The layout depends on two printer variables.  `*print-pretty*` must be true for 
 ```lisp
 * (let ((*print-pretty* t)
         (*print-right-margin* 50))
-    (format nil "~:<~A ~_~A ~_~A~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
-"(TOM-BARTLETT PAT-BARTLETT LEWIS-AND-CLARK)"
+    (format nil "~:<~A ~_~A ~_~A~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
+"(DAK-BROADBENT ROG-BROADBENT PENNY-AND-CAPEK)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
-    (format nil "~:<~A ~_~A ~_~A~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
-"(TOM-BARTLETT
- PAT-BARTLETT
- LEWIS-AND-CLARK)"
+    (format nil "~:<~A ~_~A ~_~A~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
+"(DAK-BROADBENT
+ ROG-BROADBENT
+ PENNY-AND-CAPEK)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
-    (format nil "~:<~A ~2I~_~A ~_~A~:>" '(launch tom-bartlett lewis-and-clark)))
+    (format nil "~:<~A ~2I~_~A ~_~A~:>" '(launch dak-broadbent penny-and-capek)))
 "(LAUNCH
-   TOM-BARTLETT
-   LEWIS-AND-CLARK)"
+   DAK-BROADBENT
+   PENNY-AND-CAPEK)"
 
 * (let ((*print-pretty* t)
         (*print-right-margin* 30))
-    (format nil "~<[~;~A ~_~A ~_~A~;]~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
-"[TOM-BARTLETT
- PAT-BARTLETT
- LEWIS-AND-CLARK]"
+    (format nil "~<[~;~A ~_~A ~_~A~;]~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
+"[DAK-BROADBENT
+ ROG-BROADBENT
+ PENNY-AND-CAPEK]"
 
 * (let ((*print-pretty* nil)
         (*print-right-margin* 30))
-    (format nil "~:<~A ~_~A ~_~A~:>" '(tom-bartlett pat-bartlett lewis-and-clark)))
-"(TOM-BARTLETT PAT-BARTLETT LEWIS-AND-CLARK)"
+    (format nil "~:<~A ~_~A ~_~A~:>" '(dak-broadbent rog-broadbent penny-and-capek)))
+"(DAK-BROADBENT ROG-BROADBENT PENNY-AND-CAPEK)"
 ```
 
 In the first form, the whole block fits in fifty columns, so it's printed on one line.  In the second, the line is only thirty columns wide, the block doesn't fit, and every `~_` breaks; the lines after the first are indented to line up with the start of the block's body, just inside the parenthesis.

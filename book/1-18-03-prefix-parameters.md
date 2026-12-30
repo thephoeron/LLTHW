@@ -21,15 +21,15 @@ Two special parameters take their values from somewhere else.  `V`, written in e
 
 (format nil "~5,'0D|" 42)
 
-(format nil "~10,,,'.A|" "Tom")
+(format nil "~10,,,'.A|" "Dak")
 
 (format nil "~VD|" 8 42)
 
 (format nil "~VD|" nil 42)
 
-(format nil "~V,,,'*A|" 6 "Pat")
+(format nil "~V,,,'*A|" 6 "Rog")
 
-(format nil "~#[no twins~;one twin~;two twins~]" "Tom" "Pat")
+(format nil "~#[no doubles~;one double~;two doubles~]" "Dak" "Rog")
 ```
 
 ### What You Should See
@@ -41,8 +41,8 @@ Two special parameters take their values from somewhere else.  `V`, written in e
 * (format nil "~5,'0D|" 42)
 "00042|"
 
-* (format nil "~10,,,'.A|" "Tom")
-"Tom.......|"
+* (format nil "~10,,,'.A|" "Dak")
+"Dak.......|"
 
 * (format nil "~VD|" 8 42)
 "      42|"
@@ -50,11 +50,11 @@ Two special parameters take their values from somewhere else.  `V`, written in e
 * (format nil "~VD|" nil 42)
 "42|"
 
-* (format nil "~V,,,'*A|" 6 "Pat")
-"Pat***|"
+* (format nil "~V,,,'*A|" 6 "Rog")
+"Rog***|"
 
-* (format nil "~#[no twins~;one twin~;two twins~]" "Tom" "Pat")
-"two twins"
+* (format nil "~#[no doubles~;one double~;two doubles~]" "Dak" "Rog")
+"two doubles"
 ```
 
 The first two forms print an integer with `~D`, whose first parameter is the minimum number of columns to fill, and whose second is the character to pad with: a space by default, or `'0` for leading zeros.  The third pads a string with `~A` to ten columns with dots; `~A` has four parameters, and the dots go in the fourth, so the two parameters between them are left out, leaving just their commas.
