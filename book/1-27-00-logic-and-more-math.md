@@ -9,8 +9,8 @@
 
 # Logic and Advanced Math
 
-> "...Mathematics need not have use; it was a game, like chess but more fun."
-> <footer>Robert A. Heinlein, <em>Citizen of the Galaxy</em></footer>
+> TODO(epigraph): <em>The Rolling Stones</em>, Ch. 4, "Mr. Stone was satisfied".
+> <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
 
 So far, the arithmetic from Chapter 1.6 has been enough for almost everything in this book, and for a lot of everyday programming, you will never need anything more.  There are entire fields that are built on more advanced mathematics, however, such as game development, computational physics, cryptography, and machine learning, and you can only go so far in any of them by leaving the math to a library.
 
