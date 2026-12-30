@@ -22,7 +22,7 @@ For most of this book, you've been on the side of experiment: every test you've 
 
 A *theorem prover* takes the other side.  You write a function, state a property of it that holds for every possible argument, and the prover works out why it holds, or shows you the part of the argument that it couldn't get past.  In this chapter you'll use ACL2, which is short for *A Computational Logic for Applicative Common Lisp*.  It's a programming language, a logic for reasoning about programs in that language, and a theorem prover for that logic, all in one, and it's written mostly in itself.  Since its programming language is a subset of Common Lisp, you can use it to prove things about code that you've already written.
 
-The code will be your number theory library from Chapter 1.28.  You tested it with random numbers, and it passed.  By the end of this chapter, you'll have proved that Peewee can always read the message Kip sent her, whatever the message, and whichever two primes she picked, and you'll know exactly what that proof leaves out.
+The code will be your number theory library from Chapter 1.28.  You tested it with random numbers, and it passed.  By the end of this chapter, you'll have proved that Baslim can always read the message Thorby sent him, whatever the message, and whichever two primes he picked, and you'll know exactly what that proof leaves out.
 
 This chapter contains:
 
@@ -104,9 +104,9 @@ This chapter contains:
 #### Stage 6: Standing on Other People's Proofs
 
 * Including a certified book, and what a certificate means
-* Fermat's little theorem, from Russinoff's books, and what it has to say about each of Peewee's two primes
+* Fermat's little theorem, from Russinoff's books, and what it has to say about each of Baslim's two primes
 
-#### Stage 7: Peewee Can Always Read It
+#### Stage 7: Baslim Can Always Read It
 
 * The round trip for one prime, including the messages that the prime divides, which Fermat's theorem leaves out
 * Joining the two primes together, with the Chinese remainder theorem's idea from Chapter 1.28

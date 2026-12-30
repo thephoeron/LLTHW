@@ -10,7 +10,7 @@
 
 # Sending a Secret
 
-In 1977, Ron Rivest, Adi Shamir and Leonard Adleman found a way for two people to communicate in secret without having to agree on a key beforehand, which is now known as *RSA*, after their initials.  Kip wants to send a message to Peewee, which nobody else can read.  Peewee picks two primes, and publishes their product, along with an exponent `e`, which together form her *public key*.  Anybody can encrypt a message for her, by raising it to the power of `e` modulo the product.  To decrypt it, she raises it to the power of `d`, the inverse of `e` modulo the Carmichael function of the product, which only she can calculate, because only she knows the factors.
+In 1977, Ron Rivest, Adi Shamir and Leonard Adleman found a way for two people to communicate in secret without having to agree on a key beforehand, which is now known as *RSA*, after their initials.  Thorby wants to send a message to Baslim, which nobody else can read.  Baslim picks two primes, and publishes their product, along with an exponent `e`, which together form his *public key*.  Anybody can encrypt a message for him, by raising it to the power of `e` modulo the product.  To decrypt it, he raises it to the power of `d`, the inverse of `e` modulo the Carmichael function of the product, which only he can calculate, because only he knows the factors.
 
 Everything this needs is already in your library: `next-prime` to find the primes, `carmichael-lambda` and `inverse-mod` for the private exponent, and `power-mod` to encrypt and decrypt.  It works because `e` times `d` is 1 more than a multiple of the Carmichael function, so raising a message to the power of `e`, and then `d`, goes all the way around the cycle from the last three exercises, and back to where it started.
 
@@ -56,7 +56,7 @@ This is only for learning how the mathematics works.  Real RSA needs primes chos
 (defparameter *private* (inverse-mod 65537 (lcm (1- *p*) (1- *q*))))
 
 (defparameter *secret*
-  (power-mod (text-number "Meet at Tombaugh") 65537 *public*))
+  (power-mod (text-number "Meet at the Sisu") 65537 *public*))
 
 *secret*
 
@@ -117,23 +117,23 @@ NUMBER-TEXT
 *PRIVATE*
 
 * (defparameter *secret*
-    (power-mod (text-number "Meet at Tombaugh") 65537 *public*))
+    (power-mod (text-number "Meet at the Sisu") 65537 *public*))
 *SECRET*
 
 * *secret*
-1075239027951327992324874437952415424924
+13988492487564210336841046712623153474460
 
 * (number-text (power-mod *secret* *private* *public*))
-"Meet at Tombaugh"
+"Meet at the Sisu"
 ```
 
 With the primes 61 and 53, the public key is 3233 and 17, and the private exponent is 413.  The message 65 becomes 2790, which only the private exponent turns back into 65.  It also shows you the weakness straight away, since `factorize` breaks 3233 apart in no time at all, and with the factors, anyone can calculate the private exponent for themselves.
 
 To send text, `text-number` turns each character into an octet of a single large number, which has to be smaller than the public key, since the remainders can't hold anything larger.  `number-text` reverses it, one octet at a time, starting from the last character.  The exponent 65537 is the one that almost every real RSA key uses, since it's prime, and its binary representation, a 1 followed by fifteen 0s and another 1, makes `power-mod` quick.
 
-For the second key, Peewee calculates the Carmichael function herself, as the least common multiple of each prime minus 1, which is the rule from Exercise 1.28.11 for a product of two primes.  `carmichael-lambda` would get the same answer, but only after calling `factorize` on a number of 41 digits, which takes trial division far longer than you could ever wait, and Peewee has no reason to throw her primes away.
+For the second key, Baslim calculates the Carmichael function himself, as the least common multiple of each prime minus 1, which is the rule from Exercise 1.28.11 for a product of two primes.  `carmichael-lambda` would get the same answer, but only after calling `factorize` on a number of 41 digits, which takes trial division far longer than you could ever wait, and Baslim has no reason to throw his primes away.
 
-Wormface, who doesn't have the primes, is stuck with `factorize`.  By Exercise 1.28.22, you will be able to break this key in under a minute, because primes of 21 digits are far too small.  Real keys use primes of more than three hundred digits each, which no known method can factorize on any ordinary computer.
+The Sargon's police, who don't have the primes, are stuck with `factorize`.  By Exercise 1.28.22, you will be able to break this key in under a minute, because primes of 21 digits are far too small.  Real keys use primes of more than three hundred digits each, which no known method can factorize on any ordinary computer.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-28-13-carmichael-numbers/">&laquo; Previous</a></li>

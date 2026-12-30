@@ -18,7 +18,7 @@ We can still push classical computation a lot further than the trial division fr
 
 Throughout the exercises, we will be putting together a number theory library that you can include in your other projects, following the iterative, incremental style of development that Lisp encourages.  We will approach each problem from its theoretical ideal first, with a simple version that you can be certain of, and then work towards a computational ideal, which is as efficient as possible while remaining elegant.  Along the way, the simple versions become the tests for the faster ones.
 
-<!-- To be verified by the author (2026-12-24): the epigraph's wording, and the names taken from the book (Kip, Peewee, Wormface, the Mother Thing, Oscar, Professor Reisfeld, and Tombaugh Station), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Citizen of the Galaxy, written from memory: Thorby, Baslim, the Sargon's police, the Sisu, Captain Krausa, Fritz and Leda (Exercises 1.28.14, 1.28.22 and 1.28.27). Thorby's message to Baslim, "Meet at the Sisu", is invented for the example. -->
 
 This chapter contains:
 
