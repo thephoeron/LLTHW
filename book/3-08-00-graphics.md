@@ -9,8 +9,8 @@
 
 # Graphics Rendering
 
-> "If you happen to be one of the fretful minority who can do creative work, never force an idea... Be patient and you'll give birth to it when the time is ripe. Learn to wait."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>Job: A Comedy of Justice</em>, Ch. 28, p. 429, "There is an artistic principle".
+> <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
