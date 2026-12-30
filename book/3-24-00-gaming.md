@@ -158,7 +158,7 @@ This chapter contains:
 #### Stage 11: The Score
 
 * What kind of music does this scene want?  Finding out the cheapest way that works, like the furniture: what the script asks for, such as a slow waltz on the radio; then rules that read the heading, the time of day and the words; then a language model; and then something plain, so that there's always a score
-* What comes out is a piece in Oscar, from Chapter 3.9: a scale, a tempo, a few instruments, and how busy it is.  The model never writes a note.  Its answer is checked, and saved beside the script, so that you can read it, and fix it by hand.
+* What comes out is a piece in Sheffield, from Chapter 3.9: a scale, a tempo, a few instruments, and how busy it is.  The model never writes a note.  Its answer is checked, and saved beside the script, so that you can read it, and fix it by hand.
 * A tune for each person, made from a seed, that comes back when they do, and comes back slower, or in a minor key, when things are going badly for them
 * One score instead of a playlist: scenes that share a key and some instruments, so that you can cut from one to the next and still be in the same film
 * The script chooses the style, and the director turns the tension
