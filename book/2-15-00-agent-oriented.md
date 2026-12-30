@@ -9,8 +9,8 @@
 
 # Agent-Oriented Programming
 
-> "A committee is a life form with six or more legs and no brain."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>Methuselah's Children</em>, "A committee is the only known form of life" (chapter unknown).
+> <footer>Robert A. Heinlein, <em>Methuselah's Children</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Minerva, Athene, Ishtar, Galahad, and the planet Secundus), the family relations used in Exercise 2.15.15, and the ship names in Exercise 2.15.20 (the Andy J is a guess),, have not been checked against it. -->
 
