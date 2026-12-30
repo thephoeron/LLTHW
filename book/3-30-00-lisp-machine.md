@@ -9,8 +9,8 @@
 
 # Build Your Own Lisp Machine
 
-> "Revolution is an art that I pursue rather than a goal I expect to achieve. Nor is this a source of dismay; a lost cause can be as spiritually satisfying as a victory."
-> <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
+> TODO(epigraph): <em>Between Planets</em>, Ch. 2, p. 23, "Everything is theoretically impossible".
+> <footer>Robert A. Heinlein, <em>Between Planets</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). The hardware is the reader's own 64-bit machine from Chapter 3.25 (Decision 49). Surveyed on 2026-12-25 from their repositories, and not run: both Verilisps and muir-fpga. Size test on 2026-12-25, with Yosys 0.33 and nextpnr 0.6: a first version of the 3.25 machine in Verilog-2005 takes about 2,500 lookup tables, carry logic included, which is 3% of an ECP5-85F and 6% of an ECP5-45F. In simulation it gives the same results and instruction counts as the virtual machine, and runs the self-compiling compiler. With on-chip memories and a 1024 by 768 screen of one bit to a pixel, it places and routes on both chips and meets 50 MHz, at about seven cycles an instruction. If each memory access waits twelve more cycles, as slow external memory might, that becomes about forty, so the Project needs a cache for the top of the stack, and an operation that moves blocks of pixels. Not tested: a real board, a controller for external memory, and HDMI output. The boards were chosen by the Phoeron on 2026-12-25; the prices are from that day's listings, and need checking again before publication. -->
 
