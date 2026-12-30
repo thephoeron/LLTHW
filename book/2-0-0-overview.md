@@ -8,7 +8,7 @@
 
 # The Suffusion of Blue
 
-> "The door dilated."
+> TODO(epigraph): <em>Beyond This Horizon</em>, Ch. 1, p. 5, "The door dilated.".
 > <footer>Robert A. Heinlein, <em>Beyond This Horizon</em></footer>
 
 It's time to take your Lisp skills up a notch.  Hopefully, you took some time off after Part One as suggested, to let the material sink in deep into your unconscious.  By this point, you may be thinking and dreaming in Lisp---literally.  And when faced with any problem, you may find yourself automatically plotting in your mind how this problem could be represented in S-Expressions.  Ideally, you even may have begun to notice the drastic and startling phenomenon of "Grokking"---each new chapter in Part One adding a new degree of seeming mystic revelation to the already magickal experience that is Lisp.
