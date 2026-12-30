@@ -9,7 +9,7 @@
 
 # An Improved Text Adventure Engine
 
-> "Oratory is a null program."
+> TODO(epigraph): <em>The Moon Is a Harsh Mistress</em>, "Oratory is a null program.".
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
 <!-- To be verified by the author (2026-12-24): this epigraph's wording, and the names my game borrows from the book (Luna, Mike, the warrens), have not been checked against it. -->
