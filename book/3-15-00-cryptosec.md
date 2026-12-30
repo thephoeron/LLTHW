@@ -9,8 +9,8 @@
 
 # Cryptography and Security
 
-> "An armed society is a polite society."
-> <footer>Robert A. Heinlein, <em>Beyond This Horizon</em></footer>
+> TODO(epigraph): <em>Sixth Column</em>, Ch. 9, p. 113, "Any cipher can be broken".
+> <footer>Robert A. Heinlein, <em>Sixth Column</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
