@@ -9,7 +9,7 @@
 
 # Pure Functional Programming
 
-> "Waiting is."
+> TODO(epigraph): <em>Stranger in a Strange Land</em>, "Waiting is.".
 > <footer>Robert A. Heinlein, <em>Stranger in a Strange Land</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph's wording, and the names taken from the book (Jubal Harshaw, and Anne, his Fair Witness), have not been checked against it. -->
