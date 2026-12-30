@@ -9,7 +9,7 @@
 
 # Imperative Programming
 
-> "There ain't no such thing as a free lunch."
+> TODO(epigraph): <em>The Moon Is a Harsh Mistress</em>, TANSTAAFL.
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph's wording, and the names taken from the book (Mannie, Mike, Wyoh and Prof), have not been checked against it. -->
