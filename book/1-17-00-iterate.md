@@ -9,8 +9,8 @@
 
 # Revisiting Loops with Iterate
 
-> "People do what they want to, every time.  If it pains them to make a choice---if the choice looks like a 'sacrifice'---you can be sure that it is no nobler than the discomfort caused by greediness... the necessity of deciding between two things you want when you can't have both."
-> <footer>Robert A. Heinlein, <em>Stranger in a Strange Land</em></footer>
+> TODO(epigraph): <em>Glory Road</em>, Ch. 22, "I explained the improvement".
+> <footer>Robert A. Heinlein, <em>Glory Road</em></footer>
 
 <!-- To be verified by the author (2026-12-12): this epigraph's wording and punctuation (the em dashes and the unspaced ellipsis) have not been checked against the novel; nor have the example names taken from it: Mike, Jill, Ben, Jubal (and his surname, Harshaw), Anne, Duke, Miriam and Dorcas; the roles given them (Mike martian, Jill nurse, Ben reporter, Jubal lawyer, Anne witness, Duke engineer); the description of Anne, Miriam and Dorcas as Jubal's three secretaries (Exercise 1.17.22); Jill and Ben as Mike's water brothers and Duke as not yet one (Exercise 1.17.9); and the coined words grok and water brother. -->
 
