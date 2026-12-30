@@ -9,7 +9,7 @@
 
 # Essential Lisp Libraries
 
-> "He seeks order, not truth. Suppose truth defies order, will he accept it? Will you? I think not."
+> TODO(epigraph): <em>Life-Line</em>, "He seeks order, not truth.".
 > <footer>Robert A. Heinlein, <em>Life-Line</em></footer>
 
 <!-- To be verified by the author (2026-12-23): this epigraph's wording, and the names taken from the story (Dr. Pinero, Hugo Pinero, Bidwell, Baird, Rogers and Pratt, and the sealed predictions), have not been checked against it. -->
