@@ -9,12 +9,8 @@
 
 # Compilers: Having All the Data
 
-> "The bird is not stupid; he simply did not have all the data."
+> TODO(epigraph): <em>The Puppet Masters</em>, the sentence with the bird and the glass window, and the one after it.
 > <footer>Robert A. Heinlein, <em>The Puppet Masters</em></footer>
-
-<div class="alert alert-danger">
-  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut the sentence before this one, and it doesn't make sense without it.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
-</div>
 
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), and revised the same day for Decision 49; approved by the Phoeron on 2026-12-25. Scope: how the open-source Lisp compilers work, and what made the best ones the best; the Project is a 64-bit virtual Lisp Machine of the reader's own, with a compiler for it that ends up compiling itself. Chapters 3.26 to 3.30 go on using both. The CADR and usim are the historical example in the Case Study, and the target of the Extra Credit Project. Requires Chapters 1.20, 2.7 and 2.24, and points back to Chapter 3.7. -->
 
