@@ -9,7 +9,7 @@
 
 # Conditionals
 
-> "Man is not a rational animal, he is a rationalizing animal."
+> TODO(epigraph): <em>Assignment in Eternity</em>, "Man is not a rational animal".
 > <footer>Robert A. Heinlein, <em>Assignment in Eternity</em></footer>
 
 <!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Assignment in Eternity (the novella "Gulf") have not been checked against the book; nor have the example names taken from it: Joe Greene, code-named Gilead, Gail and Kettle Belly Baldwin from "Gulf", Speedtalk and the New Men, and Jerry from "Jerry Was a Man". -->
