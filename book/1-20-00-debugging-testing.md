@@ -9,8 +9,8 @@
 
 # Debugging and Unit Testing
 
-> "I know, as the prime lesson of my profession, that good intentions are the source of more folly than all other causes put together."
-> <footer>Robert A. Heinlein, <em>Glory Road</em></footer>
+> TODO(epigraph): <em>Starship Troopers</em>, Ch. 13, p. 248, "Bugs, Mr. Rico.".
+> <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
 
 <!-- To be verified by the author (2026-12-23): this epigraph's wording, and the few names and things taken from the book (Oscar, Star, and the search for the Egg), have not been checked against it. -->
 
