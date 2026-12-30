@@ -39,8 +39,8 @@ The places they work on are limited to the ones the hardware can update in one s
 
 (defparameter *slots* (vector :empty :empty))
 
-(list (atomics:cas (svref *slots* 0) :empty :johann)
-      (atomics:cas (svref *slots* 0) :empty :eunice)
+(list (atomics:cas (svref *slots* 0) :empty :perry)
+      (atomics:cas (svref *slots* 0) :empty :diana)
       *slots*)
 ```
 
@@ -81,15 +81,15 @@ Evaluation took:
 * (defparameter *slots* (vector :empty :empty))
 *SLOTS*
 
-* (list (atomics:cas (svref *slots* 0) :empty :johann)
-        (atomics:cas (svref *slots* 0) :empty :eunice)
+* (list (atomics:cas (svref *slots* 0) :empty :perry)
+        (atomics:cas (svref *slots* 0) :empty :diana)
         *slots*)
-(T NIL #(:JOHANN :EMPTY))
+(T NIL #(:PERRY :EMPTY))
 ```
 
 The atomic counter comes out at exactly four million, like the locked one in Exercise 2.9.4, and faster, because there's no lock to take or wait for: each increment is a single instruction that the processors agree to do one at a time.  It's still slower than four threads each counting a private variable would be, because the processors have to pass the counter's memory between them, which is a cost no algorithm can remove.
 
-`atomics:cas` on the vector's first slot succeeds once, putting Johann in it, because the slot held `:empty` as expected.  The second attempt, for Eunice, fails, because the slot no longer holds `:empty`, and the vector keeps Johann.  Compare-and-swap is the building block of every lock-free algorithm: read a value, compute a new one, and swap it in only if nobody changed it in the meantime, trying again if they did.  Extra Credit Exercise 2.9.20 builds a whole data structure that way.
+`atomics:cas` on the vector's first slot succeeds once, putting Perry in it, because the slot held `:empty` as expected.  The second attempt, for Diana, fails, because the slot no longer holds `:empty`, and the vector keeps Perry.  Compare-and-swap is the building block of every lock-free algorithm: read a value, compute a new one, and swap it in only if nobody changed it in the meantime, trying again if they did.  Extra Credit Exercise 2.9.20 builds a whole data structure that way.
 
 The `sb-ext:word` type in the struct is SBCL's unsigned machine word; Atomics needs the slot's type to be one that the processor can update atomically, and other implementations name that type differently, which the library's documentation lists.
 

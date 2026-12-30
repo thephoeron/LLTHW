@@ -38,12 +38,12 @@ waiting for the second.  Return T, or :WOULD-DEADLOCK if TO's lock was taken."
           (bt:release-lock (account-lock to)))
         :would-deadlock)))
 
-(defparameter *johann* (make-account :name "Johann" :balance 1000))
+(defparameter *perry* (make-account :name "Perry" :balance 1000))
 
-(defparameter *eunice* (make-account :name "Eunice" :balance 10))
+(defparameter *diana* (make-account :name "Diana" :balance 10))
 
-(let ((one (bt:make-thread (lambda () (try-transfer *johann* *eunice* 100))))
-      (two (bt:make-thread (lambda () (try-transfer *eunice* *johann* 5)))))
+(let ((one (bt:make-thread (lambda () (try-transfer *perry* *diana* 100))))
+      (two (bt:make-thread (lambda () (try-transfer *diana* *perry* 5)))))
   (list (bt:join-thread one) (bt:join-thread two)))
 
 (defun ordered-transfer (from to amount)
@@ -57,10 +57,10 @@ waiting for the second.  Return T, or :WOULD-DEADLOCK if TO's lock was taken."
         (incf (account-balance to) amount)
         t))))
 
-(let ((one (bt:make-thread (lambda () (ordered-transfer *johann* *eunice* 100))))
-      (two (bt:make-thread (lambda () (ordered-transfer *eunice* *johann* 5)))))
+(let ((one (bt:make-thread (lambda () (ordered-transfer *perry* *diana* 100))))
+      (two (bt:make-thread (lambda () (ordered-transfer *diana* *perry* 5)))))
   (list (bt:join-thread one) (bt:join-thread two)
-        (+ (account-balance *johann*) (account-balance *eunice*))))
+        (+ (account-balance *perry*) (account-balance *diana*))))
 ```
 
 ### What You Should See
@@ -89,14 +89,14 @@ waiting for the second.  Return T, or :WOULD-DEADLOCK if TO's lock was taken."
           :would-deadlock)))
 TRY-TRANSFER
 
-* (defparameter *johann* (make-account :name "Johann" :balance 1000))
-*JOHANN*
+* (defparameter *perry* (make-account :name "Perry" :balance 1000))
+*PERRY*
 
-* (defparameter *eunice* (make-account :name "Eunice" :balance 10))
-*EUNICE*
+* (defparameter *diana* (make-account :name "Diana" :balance 10))
+*DIANA*
 
-* (let ((one (bt:make-thread (lambda () (try-transfer *johann* *eunice* 100))))
-        (two (bt:make-thread (lambda () (try-transfer *eunice* *johann* 5)))))
+* (let ((one (bt:make-thread (lambda () (try-transfer *perry* *diana* 100))))
+        (two (bt:make-thread (lambda () (try-transfer *diana* *perry* 5)))))
     (list (bt:join-thread one) (bt:join-thread two)))
 (T :WOULD-DEADLOCK)
 
@@ -112,16 +112,16 @@ TRY-TRANSFER
           t))))
 ORDERED-TRANSFER
 
-* (let ((one (bt:make-thread (lambda () (ordered-transfer *johann* *eunice* 100))))
-        (two (bt:make-thread (lambda () (ordered-transfer *eunice* *johann* 5)))))
+* (let ((one (bt:make-thread (lambda () (ordered-transfer *perry* *diana* 100))))
+        (two (bt:make-thread (lambda () (ordered-transfer *diana* *perry* 5)))))
     (list (bt:join-thread one) (bt:join-thread two)
-          (+ (account-balance *johann*) (account-balance *eunice*))))
+          (+ (account-balance *perry*) (account-balance *diana*))))
 (T T 1010)
 ```
 
 The two `try-transfer` threads each took their first lock and slept long enough for the other to take its own.  Then one of them found its second lock taken, reported `:would-deadlock`, and gave up its first lock as it left `bt:with-lock-held`, which let the other one through.  Which thread loses varies from run to run, since both try at almost the same moment.  With the ordinary `bt:with-lock-held` for the second lock, neither would have given up: both would have waited for ever, and so would your REPL, at `bt:join-thread`.  Giving up and trying again later is one way out of a deadlock, but it wastes work, and two threads that keep giving way to each other can go on doing it for a long time.
 
-`ordered-transfer` takes the locks in the order of the account names, whichever way the money moves, so both threads go for Eunice's lock first.  One gets it, the other waits for it, and there's no cycle: both transfers succeed, one after the other.  The balances depend on which `try-transfer` got through earlier, but no money appeared or vanished: the two accounts still hold 1,010 between them.
+`ordered-transfer` takes the locks in the order of the account names, whichever way the money moves, so both threads go for Diana's lock first.  One gets it, the other waits for it, and there's no cycle: both transfers succeed, one after the other.  The balances depend on which `try-transfer` got through earlier, but no money appeared or vanished: the two accounts still hold 1,010 between them.
 
 Deadlocks are easier to prevent than to find, and lock ordering is the standard prevention.  But it relies on every piece of code that takes two locks following the same rule, which no compiler checks.  Counterpoint, the chapter's language, from Exercise 2.9.15, finds a different kind of deadlock, between tasks that wait for each other's results, and refuses it at macroexpansion time.
 

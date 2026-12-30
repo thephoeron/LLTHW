@@ -43,9 +43,9 @@ Here's a small event loop, written by hand, with timers.
   (setf *events* '() *now* 0)
   (schedule 30 (lambda () (say "The court opens.")))
   (schedule 10 (lambda ()
-                 (say "Jake files the appeal.")
+                 (say "Olga files the appeal.")
                  (schedule 50 (lambda () (say "The appeal is heard.")))))
-  (schedule 20 (lambda () (say "Eunice reads the papers.")))
+  (schedule 20 (lambda () (say "Diana reads the papers.")))
   (run-events))
 
 (progn
@@ -88,12 +88,12 @@ SAY
     (setf *events* '() *now* 0)
     (schedule 30 (lambda () (say "The court opens.")))
     (schedule 10 (lambda ()
-                   (say "Jake files the appeal.")
+                   (say "Olga files the appeal.")
                    (schedule 50 (lambda () (say "The appeal is heard.")))))
-    (schedule 20 (lambda () (say "Eunice reads the papers.")))
+    (schedule 20 (lambda () (say "Diana reads the papers.")))
     (run-events))
- 10: Jake files the appeal.
- 20: Eunice reads the papers.
+ 10: Olga files the appeal.
+ 20: Diana reads the papers.
  30: The court opens.
  60: The appeal is heard.
 NIL

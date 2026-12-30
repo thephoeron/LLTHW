@@ -21,7 +21,7 @@ The thread that wakes has to check again for what it was waiting for, in a loop,
 (ql:quickload "bordeaux-threads" :silent t)
 
 (defvar *inbox* '()
-  "Letters waiting for Jake to read.")
+  "Letters waiting for Olga to read.")
 
 (defvar *inbox-lock* (bt:make-lock "inbox"))
 
@@ -41,11 +41,11 @@ The thread that wakes has to check again for what it was waiting for, in a loop,
     (pop *inbox*)))
 
 (let ((reader (bt:make-thread (lambda () (loop repeat 3 collect (take-letter)))
-                              :name "Jake")))
+                              :name "Olga")))
   (sleep 0.2)
-  (post "from Johann")
+  (post "from Perry")
   (sleep 0.2)
-  (post "from Eunice")
+  (post "from Diana")
   (post "from the court")
   (bt:join-thread reader))
 ```
@@ -57,7 +57,7 @@ The thread that wakes has to check again for what it was waiting for, in a loop,
 ("bordeaux-threads")
 
 * (defvar *inbox* '()
-    "Letters waiting for Jake to read.")
+    "Letters waiting for Olga to read.")
 *INBOX*
 
 * (defvar *inbox-lock* (bt:make-lock "inbox"))
@@ -82,14 +82,14 @@ POST
 TAKE-LETTER
 
 * (let ((reader (bt:make-thread (lambda () (loop repeat 3 collect (take-letter)))
-                                :name "Jake")))
+                                :name "Olga")))
     (sleep 0.2)
-    (post "from Johann")
+    (post "from Perry")
     (sleep 0.2)
-    (post "from Eunice")
+    (post "from Diana")
     (post "from the court")
     (bt:join-thread reader))
-("from Johann" "from Eunice" "from the court")
+("from Perry" "from Diana" "from the court")
 ```
 
 The reader thread starts first, finds the inbox empty, and waits, without using any processor, until the main thread posts the first letter and wakes it.  It takes that letter, waits again, and the next two letters, posted together, are taken without waiting, because the loop only waits while the inbox is empty.  The letters come out in the order they were posted.

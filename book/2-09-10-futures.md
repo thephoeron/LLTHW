@@ -25,10 +25,10 @@ A *future* is a placeholder for the result of a computation that's running in th
   (sleep 1)
   (format nil "~A says the will is valid." witness))
 
-(time (list (read-testimony "Jake") (read-testimony "Eunice")))
+(time (list (read-testimony "Olga") (read-testimony "Diana")))
 
-(time (let ((first (lparallel:future (read-testimony "Jake")))
-            (second (lparallel:future (read-testimony "Eunice"))))
+(time (let ((first (lparallel:future (read-testimony "Olga")))
+            (second (lparallel:future (read-testimony "Diana"))))
         (list (lparallel:force first) (lparallel:force second))))
 
 (let ((answer (lparallel:future (* 6 7))))
@@ -52,7 +52,7 @@ A *future* is a placeholder for the result of a computation that's running in th
     (format nil "~A says the will is valid." witness))
 READ-TESTIMONY
 
-* (time (list (read-testimony "Jake") (read-testimony "Eunice")))
+* (time (list (read-testimony "Olga") (read-testimony "Diana")))
 Evaluation took:
   2.004 seconds of real time
   0.000102 seconds of total run time (0.000087 user, 0.000015 system)
@@ -60,10 +60,10 @@ Evaluation took:
   4,200,836,398 processor cycles
   0 bytes consed
 
-("Jake says the will is valid." "Eunice says the will is valid.")
+("Olga says the will is valid." "Diana says the will is valid.")
 
-* (time (let ((first (lparallel:future (read-testimony "Jake")))
-              (second (lparallel:future (read-testimony "Eunice"))))
+* (time (let ((first (lparallel:future (read-testimony "Olga")))
+              (second (lparallel:future (read-testimony "Diana"))))
           (list (lparallel:force first) (lparallel:force second))))
 Evaluation took:
   1.000 seconds of real time
@@ -72,7 +72,7 @@ Evaluation took:
   2,100,919,992 processor cycles
   0 bytes consed
 
-("Jake says the will is valid." "Eunice says the will is valid.")
+("Olga says the will is valid." "Diana says the will is valid.")
 
 * (let ((answer (lparallel:future (* 6 7))))
     (list (lparallel:force answer) (lparallel:force answer) (lparallel:fulfilledp answer)))

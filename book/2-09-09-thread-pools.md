@@ -20,7 +20,7 @@ Starting a thread takes time and memory, so a program that makes a new thread fo
 ```lisp
 (ql:quickload "lparallel" :silent t)
 
-(setf lparallel:*kernel* (lparallel:make-kernel 2 :name "Johann's staff"))
+(setf lparallel:*kernel* (lparallel:make-kernel 2 :name "Perry's staff"))
 
 (lparallel:kernel-worker-count)
 
@@ -43,8 +43,8 @@ Starting a thread takes time and memory, so a program that makes a new thread fo
 * (ql:quickload "lparallel" :silent t)
 ("lparallel")
 
-* (setf lparallel:*kernel* (lparallel:make-kernel 2 :name "Johann's staff"))
-#<LPARALLEL.KERNEL:KERNEL :NAME "Johann's staff" :WORKER-COUNT 2 :USE-CALLER NIL :ALIVE T :SPIN-COUNT 2000 {120291A5B3}>
+* (setf lparallel:*kernel* (lparallel:make-kernel 2 :name "Perry's staff"))
+#<LPARALLEL.KERNEL:KERNEL :NAME "Perry's staff" :WORKER-COUNT 2 :USE-CALLER NIL :ALIVE T :SPIN-COUNT 2000 {120291A5B3}>
 
 * (lparallel:kernel-worker-count)
 2
@@ -69,8 +69,8 @@ Evaluation took:
 (6 6 9 9)
 
 * (lparallel:end-kernel :wait t)
-(#<BT2:THREAD "Johann's staff" {120298F493}>
- #<BT2:THREAD "Johann's staff" {120298FB83}>)
+(#<BT2:THREAD "Perry's staff" {120298F493}>
+ #<BT2:THREAD "Perry's staff" {120298FB83}>)
 ```
 
 The kernel has two workers, the number this computer's processors suggested; on yours, `make-kernel` with a larger number would make more.  Four tasks, each taking 0.3 seconds, finish in about 0.6 seconds: two workers, two rounds.  The results come back in the order the tasks finish, which isn't the order they were submitted, which is why they're sorted before they're shown.

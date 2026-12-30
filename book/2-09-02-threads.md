@@ -24,7 +24,7 @@ A *thread* is an independent sequence of steps running inside one Lisp image, sh
   (* n n))
 
 (defparameter *worker*
-  (bt:make-thread (lambda () (slow-square 12)) :name "Eunice's sums"))
+  (bt:make-thread (lambda () (slow-square 12)) :name "Diana's sums"))
 
 (bt:thread-name *worker*)
 
@@ -54,11 +54,11 @@ A *thread* is an independent sequence of steps running inside one Lisp image, sh
 SLOW-SQUARE
 
 * (defparameter *worker*
-    (bt:make-thread (lambda () (slow-square 12)) :name "Eunice's sums"))
+    (bt:make-thread (lambda () (slow-square 12)) :name "Diana's sums"))
 *WORKER*
 
 * (bt:thread-name *worker*)
-"Eunice's sums"
+"Diana's sums"
 
 * (bt:join-thread *worker*)
 144

@@ -23,7 +23,7 @@ A new thread starts with only the global values, not the bindings of the thread 
 (defvar *case* "unknown"
   "The case a thread is working on.")
 
-(let ((*case* "Smith estate"))
+(let ((*case* "Nelson estate"))
   (list *case*
         (bt:join-thread (bt:make-thread (lambda () *case*)))))
 
@@ -36,7 +36,7 @@ A new thread starts with only the global values, not the bindings of the thread 
                                               bt:*default-special-bindings*)))
     (bt:join-thread (bt:make-thread (lambda () (format nil "~A" 255))))))
 
-(bt:join-thread (bt:make-thread (lambda () (let ((*case* "Branca appeal")) *case*))))
+(bt:join-thread (bt:make-thread (lambda () (let ((*case* "Olga's appeal")) *case*))))
 
 *case*
 ```
@@ -51,10 +51,10 @@ A new thread starts with only the global values, not the bindings of the thread 
     "The case a thread is working on.")
 *CASE*
 
-* (let ((*case* "Smith estate"))
+* (let ((*case* "Nelson estate"))
     (list *case*
           (bt:join-thread (bt:make-thread (lambda () *case*)))))
-("Smith estate" "unknown")
+("Nelson estate" "unknown")
 
 * (let ((*print-base* 16))
     (list (format nil "~A" 255)
@@ -67,14 +67,14 @@ A new thread starts with only the global values, not the bindings of the thread 
       (bt:join-thread (bt:make-thread (lambda () (format nil "~A" 255))))))
 "FF"
 
-* (bt:join-thread (bt:make-thread (lambda () (let ((*case* "Branca appeal")) *case*))))
-"Branca appeal"
+* (bt:join-thread (bt:make-thread (lambda () (let ((*case* "Olga's appeal")) *case*))))
+"Olga's appeal"
 
 * *case*
 "unknown"
 ```
 
-Inside the `let`, the REPL's thread sees "Smith estate", but the new thread sees the global value, "unknown": the binding didn't follow it.  The same happens with `*print-base*`, so the new thread prints 255 in decimal, which is the kind of surprise that turns up when a function that works at the REPL is moved into a thread.
+Inside the `let`, the REPL's thread sees "Nelson estate", but the new thread sees the global value, "unknown": the binding didn't follow it.  The same happens with `*print-base*`, so the new thread prints 255 in decimal, which is the kind of surprise that turns up when a function that works at the REPL is moved into a thread.
 
 `bt:*default-special-bindings*` fixes it.  Bound around the call to `bt:make-thread`, it carries `*print-base*`'s current value into the new thread, which prints `FF`.  The value is evaluated when the thread starts, so binding it to the current value, as here, passes along whatever the REPL's thread had.
 

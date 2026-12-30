@@ -23,8 +23,8 @@ A *promise*, in lparallel's terms, is a placeholder with no computation attached
 
 (lparallel:fulfilledp *verdict*)
 
-(let ((waiter (bt:make-thread (lambda () (format nil "Eunice hears: ~A" (lparallel:force *verdict*)))
-                              :name "Eunice")))
+(let ((waiter (bt:make-thread (lambda () (format nil "Diana hears: ~A" (lparallel:force *verdict*)))
+                              :name "Diana")))
   (sleep 0.5)
   (lparallel:fulfill *verdict* "the will stands")
   (bt:join-thread waiter))
@@ -49,12 +49,12 @@ A *promise*, in lparallel's terms, is a placeholder with no computation attached
 * (lparallel:fulfilledp *verdict*)
 NIL
 
-* (let ((waiter (bt:make-thread (lambda () (format nil "Eunice hears: ~A" (lparallel:force *verdict*)))
-                                :name "Eunice")))
+* (let ((waiter (bt:make-thread (lambda () (format nil "Diana hears: ~A" (lparallel:force *verdict*)))
+                                :name "Diana")))
     (sleep 0.5)
     (lparallel:fulfill *verdict* "the will stands")
     (bt:join-thread waiter))
-"Eunice hears: the will stands"
+"Diana hears: the will stands"
 
 * (lparallel:fulfilledp *verdict*)
 T
@@ -66,7 +66,7 @@ NIL
 "the will stands"
 ```
 
-The verdict starts empty.  The thread named Eunice forces it and waits, without spinning, until the main thread fulfills it half a second later; then she hears the verdict, and her thread returns.  The second `fulfill` returns `NIL`, because a promise can only be fulfilled once, and the verdict is still the first one.
+The verdict starts empty.  The thread named Diana forces it and waits, without spinning, until the main thread fulfills it half a second later; then she hears the verdict, and her thread returns.  The second `fulfill` returns `NIL`, because a promise can only be fulfilled once, and the verdict is still the first one.
 
 Promises are the simplest way for one thread to hand a single result to another: no lock, no condition variable and no queue to write, though all three are inside.  They're the same idea as JavaScript's promises and Java's `CompletableFuture`, although those add callbacks that run when the value arrives, which lparallel leaves to the code that forces.
 

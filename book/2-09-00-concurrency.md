@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>For Us, the Living</em>, "Every citizen is free to perform any act" (chapter unknown).
 > <footer>Robert A. Heinlein, <em>For Us, the Living</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the names taken from the epigraph's book (Johann Sebastian Bach Smith, Eunice Branca and Jake Salomon) have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from For Us, the Living, written from memory: Perry Nelson, Diana and Olga; I am least sure of Olga. The Nelson estate, the will, the testimony and Olga's appeal are invented for the examples. -->
 
 <!-- Revised by Claude (2026-12-24), keeping the old introduction's two paragraphs and their points.  The first is corrected: Qlisp was proposed by Richard Gabriel and John McCarthy in 1984 ("Queue-based Multi-processing Lisp", Proceedings of the 1984 ACM Symposium on LISP and Functional Programming), as parallel extensions to Lisp, and the claim that McCarthy intended a fully parallel successor to the Lisps of the time is not in the sources found.  The second now describes the chapter's web exercise as a concurrent web server, since Hunchentoot is threaded, and an asynchronous server would need libuv.  The exercise introduces the little of Hunchentoot and Dexador it uses, because Chapter 1.22 and Exercise 1.26.20 are Extra Credit. -->
 

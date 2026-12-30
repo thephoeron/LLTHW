@@ -46,9 +46,9 @@ Here's a handler that builds a report on a case from three slow lookups, run in 
 (defparameter *server*
   (hunchentoot:start (make-instance 'hunchentoot:easy-acceptor :port 4242 :access-log-destination nil)))
 
-(time (dex:get "http://localhost:4242/report?matter=Smith"))
+(time (dex:get "http://localhost:4242/report?matter=Nelson"))
 
-(time (let ((threads (loop for matter in '("Smith" "Branca" "Salomon")
+(time (let ((threads (loop for matter in '("Nelson" "Diana" "Olga")
                            collect (let ((matter matter))
                                      (bt:make-thread
                                       (lambda () (dex:get (format nil "http://localhost:4242/report?matter=~A" matter))))))))
@@ -100,7 +100,7 @@ CASE-REPORT
     (hunchentoot:start (make-instance 'hunchentoot:easy-acceptor :port 4242 :access-log-destination nil)))
 *SERVER*
 
-* (time (dex:get "http://localhost:4242/report?matter=Smith"))
+* (time (dex:get "http://localhost:4242/report?matter=Nelson"))
 Evaluation took:
   0.424 seconds of real time
   0.095688 seconds of total run time (0.095688 user, 0.000000 system)
@@ -109,13 +109,13 @@ Evaluation took:
   887,064,508 processor cycles
   34,744,432 bytes consed
 
-"Smith: the parties of Smith; the filings of Smith; the judge of Smith"
+"Nelson: the parties of Nelson; the filings of Nelson; the judge of Nelson"
 200
 #<HASH-TABLE :TEST EQUAL :COUNT 4 {120538D153}>
-#<QURI.URI.HTTP:URI-HTTP http://localhost:4242/report?matter=Smith>
+#<QURI.URI.HTTP:URI-HTTP http://localhost:4242/report?matter=Nelson>
 NIL
 
-* (time (let ((threads (loop for matter in '("Smith" "Branca" "Salomon")
+* (time (let ((threads (loop for matter in '("Nelson" "Diana" "Olga")
                              collect (let ((matter matter))
                                        (bt:make-thread
                                         (lambda () (dex:get (format nil "http://localhost:4242/report?matter=~A" matter))))))))
@@ -127,9 +127,9 @@ Evaluation took:
   2,105,376,944 processor cycles
   524,448 bytes consed
 
-("Smith: the parties of Smith; the filings of Smith; the judge of Smith"
- "Branca: the parties of Branca; the filings of Branca; the judge of Branca"
- "Salomon: the parties of Salomon; the filings of Salomon; the judge of Salomon")
+("Nelson: the parties of Nelson; the filings of Nelson; the judge of Nelson"
+ "Diana: the parties of Diana; the filings of Diana; the judge of Diana"
+ "Olga: the parties of Olga; the filings of Olga; the judge of Olga")
 
 * *requests*
 4
