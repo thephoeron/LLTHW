@@ -13,7 +13,7 @@
 
 A generic function is an object, with slots and a class, that can also be called as a function.  The MOP makes the same combination available to any class, through the metaclass `funcallable-standard-class`: an instance of a class of that metaclass is a *funcallable instance*, an object with slots that `funcall` and `apply` accept, calling whatever function has been installed in it with `set-funcallable-instance-function`.  Such classes inherit from `funcallable-standard-object`, as generic functions do.
 
-They're the right tool when a function needs a state that other code can inspect and change: a memoized function whose cache can be examined, a counter, a function with documentation and statistics attached.  Here, Mike's telepathic link to the Old Ones is a function that answers questions, and remembers how many it has answered.
+They're the right tool when a function needs a state that other code can inspect and change: a memoized function whose cache can be examined, a counter, a function with documentation and statistics attached.  Here, Mike, the computer the Time Corps rescues, is a function that answers questions, and remembers how many it has answered.
 
 ### In the REPL
 
@@ -33,17 +33,17 @@ They're the right tool when a function needs a state that other code can inspect
      (incf (asked oracle))
      (or (cdr (assoc question (answers oracle))) "Waiting is."))))
 
-(defparameter *old-ones* (make-instance 'oracle :answers '((:grok . "Thou art God.") (:water . "Share it."))))
+(defparameter *mike* (make-instance 'oracle :answers '((:tanstaafl . "There ain't no such thing as a free lunch.") (:oath . "Keep it."))))
 
-(funcall *old-ones* :grok)
+(funcall *mike* :tanstaafl)
 
-(mapcar *old-ones* '(:water :earth))
+(mapcar *mike* '(:oath :earth))
 
-(asked *old-ones*)
+(asked *mike*)
 
-(functionp *old-ones*)
+(functionp *mike*)
 
-(list (typep *old-ones* 'function) (typep #'print-object 'c2mop:funcallable-standard-object))
+(list (typep *mike* 'function) (typep #'print-object 'c2mop:funcallable-standard-object))
 ```
 
 ### What You Should See
@@ -67,22 +67,22 @@ They're the right tool when a function needs a state that other code can inspect
        (or (cdr (assoc question (answers oracle))) "Waiting is."))))
 #<STANDARD-METHOD COMMON-LISP:INITIALIZE-INSTANCE :AFTER (ORACLE) {120B0BFD73}>
 
-* (defparameter *old-ones* (make-instance 'oracle :answers '((:grok . "Thou art God.") (:water . "Share it."))))
-*OLD-ONES*
+* (defparameter *mike* (make-instance 'oracle :answers '((:tanstaafl . "There ain't no such thing as a free lunch.") (:oath . "Keep it."))))
+*MIKE*
 
-* (funcall *old-ones* :grok)
-"Thou art God."
+* (funcall *mike* :tanstaafl)
+"There ain't no such thing as a free lunch."
 
-* (mapcar *old-ones* '(:water :earth))
-("Share it." "Waiting is.")
+* (mapcar *mike* '(:oath :earth))
+("Keep it." "Waiting is.")
 
-* (asked *old-ones*)
+* (asked *mike*)
 3
 
-* (functionp *old-ones*)
+* (functionp *mike*)
 T
 
-* (list (typep *old-ones* 'function) (typep #'print-object 'c2mop:funcallable-standard-object))
+* (list (typep *mike* 'function) (typep #'print-object 'c2mop:funcallable-standard-object))
 (T T)
 ```
 

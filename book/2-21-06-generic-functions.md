@@ -22,7 +22,7 @@ A method can be found with `find-method`, standard Common Lisp, given its qualif
 
 (defclass person () ((name :initarg :name :reader name)) (:documentation "Anyone."))
 
-(defclass martian-raised (person) () (:documentation "Raised by the Old Ones."))
+(defclass writer (person) () (:documentation "Writes for a living."))
 
 (defgeneric greet (person)
   (:documentation "Return how PERSON is greeted."))
@@ -30,13 +30,13 @@ A method can be found with `find-method`, standard Common Lisp, given its qualif
 (defmethod greet ((person person))
   (format nil "Hello, ~A." (name person)))
 
-(defmethod greet ((person martian-raised))
-  (format nil "Share water, ~A." (name person)))
+(defmethod greet ((person writer))
+  (format nil "Swear the oath, ~A." (name person)))
 
-(defmethod greet :before ((person martian-raised))
-  (format t "~&(waiting to grok)~%"))
+(defmethod greet :before ((person writer))
+  (format t "~&(waiting to understand)~%"))
 
-(defmethod greet ((person (eql :jubal)))
+(defmethod greet ((person (eql :lazarus)))
   "Boss.")
 
 (c2mop:generic-function-name #'greet)
@@ -52,11 +52,11 @@ A method can be found with `find-method`, standard Common Lisp, given its qualif
                         (c2mop:method-specializers method))))
         (c2mop:generic-function-methods #'greet))
 
-(greet (make-instance 'martian-raised :name "Mike"))
+(greet (make-instance 'writer :name "Richard"))
 
-(remove-method #'greet (find-method #'greet '(:before) (list (find-class 'martian-raised))))
+(remove-method #'greet (find-method #'greet '(:before) (list (find-class 'writer))))
 
-(greet (make-instance 'martian-raised :name "Mike"))
+(greet (make-instance 'writer :name "Richard"))
 ```
 
 ### What You Should See
@@ -68,8 +68,8 @@ A method can be found with `find-method`, standard Common Lisp, given its qualif
 * (defclass person () ((name :initarg :name :reader name)) (:documentation "Anyone."))
 #<STANDARD-CLASS PERSON>
 
-* (defclass martian-raised (person) () (:documentation "Raised by the Old Ones."))
-#<STANDARD-CLASS MARTIAN-RAISED>
+* (defclass writer (person) () (:documentation "Writes for a living."))
+#<STANDARD-CLASS WRITER>
 
 * (defgeneric greet (person)
     (:documentation "Return how PERSON is greeted."))
@@ -79,17 +79,17 @@ A method can be found with `find-method`, standard Common Lisp, given its qualif
     (format nil "Hello, ~A." (name person)))
 #<STANDARD-METHOD GREET (PERSON) {120CDC3FA3}>
 
-* (defmethod greet ((person martian-raised))
-    (format nil "Share water, ~A." (name person)))
-#<STANDARD-METHOD GREET (MARTIAN-RAISED) {120CE12133}>
+* (defmethod greet ((person writer))
+    (format nil "Swear the oath, ~A." (name person)))
+#<STANDARD-METHOD GREET (WRITER) {120CE12133}>
 
-* (defmethod greet :before ((person martian-raised))
-    (format t "~&(waiting to grok)~%"))
-#<STANDARD-METHOD GREET :BEFORE (MARTIAN-RAISED) {120CE70CB3}>
+* (defmethod greet :before ((person writer))
+    (format t "~&(waiting to understand)~%"))
+#<STANDARD-METHOD GREET :BEFORE (WRITER) {120CE70CB3}>
 
-* (defmethod greet ((person (eql :jubal)))
+* (defmethod greet ((person (eql :lazarus)))
     "Boss.")
-#<STANDARD-METHOD GREET ((EQL :JUBAL)) {120CE760E3}>
+#<STANDARD-METHOD GREET ((EQL :LAZARUS)) {120CE760E3}>
 
 * (c2mop:generic-function-name #'greet)
 GREET
@@ -105,21 +105,21 @@ GREET
                                 (class-name specializer)))
                           (c2mop:method-specializers method))))
           (c2mop:generic-function-methods #'greet))
-((NIL ((EQL :JUBAL))) ((:BEFORE) (MARTIAN-RAISED)) (NIL (MARTIAN-RAISED))
+((NIL ((EQL :LAZARUS))) ((:BEFORE) (WRITER)) (NIL (WRITER))
  (NIL (PERSON)))
 
-* (greet (make-instance 'martian-raised :name "Mike"))
-(waiting to grok)
-"Share water, Mike."
+* (greet (make-instance 'writer :name "Richard"))
+(waiting to understand)
+"Swear the oath, Richard."
 
-* (remove-method #'greet (find-method #'greet '(:before) (list (find-class 'martian-raised))))
+* (remove-method #'greet (find-method #'greet '(:before) (list (find-class 'writer))))
 #<STANDARD-GENERIC-FUNCTION GREET (3)>
 
-* (greet (make-instance 'martian-raised :name "Mike"))
-"Share water, Mike."
+* (greet (make-instance 'writer :name "Richard"))
+"Swear the oath, Richard."
 ```
 
-The generic function knows its name and lambda list, and its four methods each report their qualifiers and specializers: two primary methods on classes, a `:before` method, and one on the object `:jubal`, through an `eql` specializer.  Greeting Mike ran the `:before` method, then the primary method for his class; after `remove-method` took the `:before` method away, greeting him ran only the primary method.
+The generic function knows its name and lambda list, and its four methods each report their qualifiers and specializers: two primary methods on classes, a `:before` method, and one on the object `:lazarus`, through an `eql` specializer.  Greeting Richard ran the `:before` method, then the primary method for his class; after `remove-method` took the `:before` method away, greeting him ran only the primary method.
 
 The methods are listed in whatever order the implementation keeps them, newest first in SBCL.  `find-method` takes specializers as classes, not names, which is why the call uses `find-class`, and signals an error if no such method exists, unless its fourth argument says not to.
 

@@ -22,40 +22,40 @@ The method combination is a metaobject too.  `c2mop:generic-function-method-comb
 
 (defclass person () () (:documentation "Anyone."))
 
-(defclass human (person) () (:documentation "Born human."))
+(defclass soldier (person) () (:documentation "Trained as a soldier."))
 
-(defclass martian-raised (person) () (:documentation "Raised on Mars."))
+(defclass writer (person) () (:documentation "Writes for a living."))
 
-(defclass man-from-mars (human martian-raised) () (:documentation "Both."))
+(defclass colonel-campbell (soldier writer) () (:documentation "Both."))
 
 (defgeneric describe-person (person)
   (:documentation "Return a description of PERSON."))
 
 (defmethod describe-person ((person person)) (list 'a-person))
 
-(defmethod describe-person ((person human)) (cons 'human (call-next-method)))
+(defmethod describe-person ((person soldier)) (cons 'soldier (call-next-method)))
 
-(defmethod describe-person ((person martian-raised)) (cons 'raised-on-mars (call-next-method)))
+(defmethod describe-person ((person writer)) (cons 'writes (call-next-method)))
 
-(defmethod describe-person :around ((person man-from-mars)) (cons 'the-man-from-mars (call-next-method)))
+(defmethod describe-person :around ((person colonel-campbell)) (cons 'the-colonel (call-next-method)))
 
 (mapcar (lambda (method)
           (list (method-qualifiers method) (class-name (first (c2mop:method-specializers method)))))
-        (compute-applicable-methods #'describe-person (list (make-instance 'man-from-mars))))
+        (compute-applicable-methods #'describe-person (list (make-instance 'colonel-campbell))))
 
-(describe-person (make-instance 'man-from-mars))
+(describe-person (make-instance 'colonel-campbell))
 
-(defgeneric water-shared (person)
+(defgeneric oath-sworn (person)
   (:method-combination +)
-  (:documentation "Return how many water brothers PERSON has, adding every applicable method's count."))
+  (:documentation "Return how many comrades PERSON has, adding every applicable method's count."))
 
-(defmethod water-shared + ((person human)) 2)
+(defmethod oath-sworn + ((person soldier)) 2)
 
-(defmethod water-shared + ((person martian-raised)) 5)
+(defmethod oath-sworn + ((person writer)) 5)
 
-(water-shared (make-instance 'man-from-mars))
+(oath-sworn (make-instance 'colonel-campbell))
 
-(class-name (class-of (c2mop:generic-function-method-combination #'water-shared)))
+(class-name (class-of (c2mop:generic-function-method-combination #'oath-sworn)))
 ```
 
 ### What You Should See
@@ -67,14 +67,14 @@ The method combination is a metaobject too.  `c2mop:generic-function-method-comb
 * (defclass person () () (:documentation "Anyone."))
 #<STANDARD-CLASS PERSON>
 
-* (defclass human (person) () (:documentation "Born human."))
-#<STANDARD-CLASS HUMAN>
+* (defclass soldier (person) () (:documentation "Trained as a soldier."))
+#<STANDARD-CLASS SOLDIER>
 
-* (defclass martian-raised (person) () (:documentation "Raised on Mars."))
-#<STANDARD-CLASS MARTIAN-RAISED>
+* (defclass writer (person) () (:documentation "Writes for a living."))
+#<STANDARD-CLASS WRITER>
 
-* (defclass man-from-mars (human martian-raised) () (:documentation "Both."))
-#<STANDARD-CLASS MAN-FROM-MARS>
+* (defclass colonel-campbell (soldier writer) () (:documentation "Both."))
+#<STANDARD-CLASS COLONEL-CAMPBELL>
 
 * (defgeneric describe-person (person)
     (:documentation "Return a description of PERSON."))
@@ -83,42 +83,42 @@ The method combination is a metaobject too.  `c2mop:generic-function-method-comb
 * (defmethod describe-person ((person person)) (list 'a-person))
 #<STANDARD-METHOD DESCRIBE-PERSON (PERSON) {120D116973}>
 
-* (defmethod describe-person ((person human)) (cons 'human (call-next-method)))
-#<STANDARD-METHOD DESCRIBE-PERSON (HUMAN) {120D1CFD93}>
+* (defmethod describe-person ((person soldier)) (cons 'soldier (call-next-method)))
+#<STANDARD-METHOD DESCRIBE-PERSON (SOLDIER) {120D1CFD93}>
 
-* (defmethod describe-person ((person martian-raised)) (cons 'raised-on-mars (call-next-method)))
-#<STANDARD-METHOD DESCRIBE-PERSON (MARTIAN-RAISED) {120D28A333}>
+* (defmethod describe-person ((person writer)) (cons 'writes (call-next-method)))
+#<STANDARD-METHOD DESCRIBE-PERSON (WRITER) {120D28A333}>
 
-* (defmethod describe-person :around ((person man-from-mars)) (cons 'the-man-from-mars (call-next-method)))
-#<STANDARD-METHOD DESCRIBE-PERSON :AROUND (MAN-FROM-MARS) {120D304713}>
+* (defmethod describe-person :around ((person colonel-campbell)) (cons 'the-colonel (call-next-method)))
+#<STANDARD-METHOD DESCRIBE-PERSON :AROUND (COLONEL-CAMPBELL) {120D304713}>
 
 * (mapcar (lambda (method)
             (list (method-qualifiers method) (class-name (first (c2mop:method-specializers method)))))
-          (compute-applicable-methods #'describe-person (list (make-instance 'man-from-mars))))
-(((:AROUND) MAN-FROM-MARS) (NIL HUMAN) (NIL MARTIAN-RAISED) (NIL PERSON))
+          (compute-applicable-methods #'describe-person (list (make-instance 'colonel-campbell))))
+(((:AROUND) COLONEL-CAMPBELL) (NIL SOLDIER) (NIL WRITER) (NIL PERSON))
 
-* (describe-person (make-instance 'man-from-mars))
-(THE-MAN-FROM-MARS HUMAN RAISED-ON-MARS A-PERSON)
+* (describe-person (make-instance 'colonel-campbell))
+(THE-COLONEL SOLDIER WRITES A-PERSON)
 
-* (defgeneric water-shared (person)
+* (defgeneric oath-sworn (person)
     (:method-combination +)
-    (:documentation "Return how many water brothers PERSON has, adding every applicable method's count."))
-#<STANDARD-GENERIC-FUNCTION WATER-SHARED (0)>
+    (:documentation "Return how many comrades PERSON has, adding every applicable method's count."))
+#<STANDARD-GENERIC-FUNCTION OATH-SWORN (0)>
 
-* (defmethod water-shared + ((person human)) 2)
-#<STANDARD-METHOD WATER-SHARED + (HUMAN) {120D3A9313}>
+* (defmethod oath-sworn + ((person soldier)) 2)
+#<STANDARD-METHOD OATH-SWORN + (SOLDIER) {120D3A9313}>
 
-* (defmethod water-shared + ((person martian-raised)) 5)
-#<STANDARD-METHOD WATER-SHARED + (MARTIAN-RAISED) {120D3AE6A3}>
+* (defmethod oath-sworn + ((person writer)) 5)
+#<STANDARD-METHOD OATH-SWORN + (WRITER) {120D3AE6A3}>
 
-* (water-shared (make-instance 'man-from-mars))
+* (oath-sworn (make-instance 'colonel-campbell))
 7
 
-* (class-name (class-of (c2mop:generic-function-method-combination #'water-shared)))
+* (class-name (class-of (c2mop:generic-function-method-combination #'oath-sworn)))
 SB-PCL::SHORT-METHOD-COMBINATION
 ```
 
-For Mike's class, four methods apply, in this order: the `:around` method, then the primary methods for `human`, `martian-raised` and `person`, the order of his class precedence list.  Calling the function ran them in that order, each `call-next-method` handing on to the next, so the description is built from the outside in.  The `+` combination added both primary methods' values, two and five, instead of choosing one.
+For Richard's class, four methods apply, in this order: the `:around` method, then the primary methods for `soldier`, `writer` and `person`, the order of his class precedence list.  Calling the function ran them in that order, each `call-next-method` handing on to the next, so the description is built from the outside in.  The `+` combination added both primary methods' values, two and five, instead of choosing one.
 
 The class of the method-combination object is an implementation's own, in SBCL a class from its internals, since the MOP specifies the protocol for method combinations less fully than for classes and methods; it's an area where implementations differ, and closer-mop can only do so much.  Chapter 2.22 builds method combinations of its own, with `define-method-combination`.
 

@@ -35,7 +35,7 @@ Add to the end of `quiddity.lisp`:
 
 ```
 
-The first few forms below use Variorum on its own, to show you what goes wrong.  Suppose that the Fosterites want their tracts to be delivered along with Jubal's mail.
+The first few forms below use Variorum on its own, to show you what goes wrong.  Suppose that the Golden Rule's managers want their notices to be delivered along with Lazarus's mail.
 
 ### In the REPL
 
@@ -57,47 +57,47 @@ The first few forms below use Variorum on its own, to show you what goes wrong. 
 (defmethod initialize-instance :after ((parcel parcel) &key)
   (check-type (parcel-weight parcel) (real 0)))
 
-(parcel "Ben" -3)
+(parcel "Jake" -3)
 
-(defparameter *parcel* (parcel "Ben" 3))
+(defparameter *parcel* (parcel "Jake" 3))
 
 (setf (slot-value *parcel* 'weight) "heavy")
 
-(defclass tract (mail) ()
+(defclass notice (mail) ()
   (:metaclass data-class)
   (:documentation "Something nobody asked for."))
 
-(typep (make-instance 'tract) 'mail)
+(typep (make-instance 'notice) 'mail)
 
-(postage (make-instance 'tract))
+(postage (make-instance 'notice))
 
 (load "quiddity.lisp")
 
 (defkind message
-  "Something that arrives at Jubal's house."
+  "Something that arrives at Lazarus's house."
   (letter (sender string))
   (telegram (sender string) (cost (integer 0))))
 
-(defclass sermon (message) ()
+(defclass eviction (message) ()
   (:metaclass kind-class))
 
-(defclass sermon (message) ()
+(defclass eviction (message) ()
   (:metaclass data-class))
 
 (defclass chain-letter (letter) ()
   (:metaclass kind-class))
 
-(list (find-class 'sermon nil) (find-class 'chain-letter nil))
+(list (find-class 'eviction nil) (find-class 'chain-letter nil))
 
 (make-instance 'message)
 
 (defkind message
-  "Something that arrives at Jubal's house."
+  "Something that arrives at Lazarus's house."
   (letter (sender string))
   (telegram (sender string) (cost (integer 0)))
-  (sermon (preacher string)))
+  (eviction (issuer string)))
 
-(sermon "Digby")
+(eviction "the Manager")
 
 (macroexpand-1 '(match message
                   ((letter from) from)
@@ -129,77 +129,77 @@ POSTAGE
     (check-type (parcel-weight parcel) (real 0)))
 #<STANDARD-METHOD INITIALIZE-INSTANCE :AFTER (PARCEL) {12033016C3}>
 
-* (parcel "Ben" -3)
+* (parcel "Jake" -3)
 ;; Error (SIMPLE-TYPE-ERROR): The value of (PARCEL-WEIGHT PARCEL) is -3, which is not of type (OR (FLOAT 0.0) (RATIONAL 0)).
 
-* (defparameter *parcel* (parcel "Ben" 3))
+* (defparameter *parcel* (parcel "Jake" 3))
 *PARCEL*
 
 * (setf (slot-value *parcel* 'weight) "heavy")
 "heavy"
 
-* (defclass tract (mail) ()
+* (defclass notice (mail) ()
     (:metaclass data-class)
     (:documentation "Something nobody asked for."))
-#<DATA-CLASS TRACT>
+#<DATA-CLASS NOTICE>
 
-* (typep (make-instance 'tract) 'mail)
+* (typep (make-instance 'notice) 'mail)
 T
 
-* (postage (make-instance 'tract))
-;; Error (TYPE-ERROR): #<TRACT {1203386783}> fell through ETYPECASE expression. Wanted one of (POSTCARD PARCEL).
+* (postage (make-instance 'notice))
+;; Error (TYPE-ERROR): #<NOTICE {1203386783}> fell through ETYPECASE expression. Wanted one of (POSTCARD PARCEL).
 
 * (load "quiddity.lisp")
 T
 
 * (defkind message
-    "Something that arrives at Jubal's house."
+    "Something that arrives at Lazarus's house."
     (letter (sender string))
     (telegram (sender string) (cost (integer 0))))
 MESSAGE
 
-* (defclass sermon (message) ()
+* (defclass eviction (message) ()
     (:metaclass kind-class))
-;; Error (SIMPLE-ERROR): SERMON can't be a kind of MESSAGE, which has only the variants LETTER, TELEGRAM.
+;; Error (SIMPLE-ERROR): EVICTION can't be a kind of MESSAGE, which has only the variants LETTER, TELEGRAM.
 
-* (defclass sermon (message) ()
+* (defclass eviction (message) ()
     (:metaclass data-class))
-;; Error (SIMPLE-ERROR): SERMON can't be a kind of MESSAGE, which has only the variants LETTER, TELEGRAM.
+;; Error (SIMPLE-ERROR): EVICTION can't be a kind of MESSAGE, which has only the variants LETTER, TELEGRAM.
 
 * (defclass chain-letter (letter) ()
     (:metaclass kind-class))
 ;; Error (SIMPLE-ERROR): CHAIN-LETTER can't be a kind of LETTER, which has no variants.
 
-* (list (find-class 'sermon nil) (find-class 'chain-letter nil))
+* (list (find-class 'eviction nil) (find-class 'chain-letter nil))
 (NIL NIL)
 
 * (make-instance 'message)
 ;; Error (SIMPLE-ERROR): MESSAGE isn't a variant, but a type whose variants are LETTER, TELEGRAM.
 
 * (defkind message
-    "Something that arrives at Jubal's house."
+    "Something that arrives at Lazarus's house."
     (letter (sender string))
     (telegram (sender string) (cost (integer 0)))
-    (sermon (preacher string)))
+    (eviction (issuer string)))
 MESSAGE
 
-* (sermon "Digby")
-(SERMON "Digby")
+* (eviction "the Manager")
+(EVICTION "the Manager")
 
 * (macroexpand-1 '(match message
                     ((letter from) from)
                     ((telegram from cost) (list from cost))))
-;; Error (SIMPLE-ERROR): This match on MESSAGE doesn't handle SERMON.
+;; Error (SIMPLE-ERROR): This match on MESSAGE doesn't handle EVICTION.
 ```
 
-`postage` handles every variant of `mail`, and Variorum agreed that it did, but a tract is `mail` too, by `typep`, and `postage` has nothing to say about it.  You find out when one arrives.  The `:after` method caught a parcel of negative weight, and then let one through that weighs "heavy".
+`postage` handles every variant of `mail`, and Variorum agreed that it did, but a notice is `mail` too, by `typep`, and `postage` has nothing to say about it.  You find out when one arrives.  The `:after` method caught a parcel of negative weight, and then let one through that weighs "heavy".
 
-Quiddity refuses the sermon before there is any such class, so no instance of it can ever reach a `match`.  It makes no difference which of the two metaclasses the Fosterites ask for, and a variant can't be subclassed either, since a variant has no variants of its own.  There's still a way in, by the front door: define the type again, with `sermon` in its list.  Then every `match` that hasn't heard of sermons is refused the next time it's compiled, as the last form shows.
+Quiddity refuses the eviction before there is any such class, so no instance of it can ever reach a `match`.  It makes no difference which of the two metaclasses the Golden Rule's managers ask for, and a variant can't be subclassed either, since a variant has no variants of its own.  There's still a way in, by the front door: define the type again, with `eviction` in its list.  Then every `match` that hasn't heard of evictions is refused the next time it's compiled, as the last form shows.
 
 Other languages have this too, and call it *sealing*: `sealed` classes in Kotlin, Scala and Java, or any data type in Haskell, are closed to strangers because the people who designed the language decided that they could be.  Common Lisp's designers decided no such thing, and left you a protocol in which you can decide it for yourself, for one family of classes, without changing the language for anyone else.  Nothing here protects a type from somebody who is determined to get around it, who can always write another metaclass with its own `validate-superclass`, but they would have to do it on purpose.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-21-15-data-types/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-21-17-nest/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-21-17-corps/">Next &raquo;</a><li>
 </ul>

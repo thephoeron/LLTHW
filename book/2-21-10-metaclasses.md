@@ -25,27 +25,27 @@ One rule guards the boundary.  A class can't have a superclass of an incompatibl
            :documentation "Who wrote the class's definition."))
   (:documentation "A metaclass whose classes record who wrote them."))
 
-(defclass witness-report ()
+(defclass agent-report ()
   ((text :initarg :text :reader text))
   (:metaclass documented-class)
-  (:author "Anne"))
+  (:author "Gwen"))
 
 (defmethod c2mop:validate-superclass ((class documented-class) (superclass standard-class))
   t)
 
-(defclass witness-report ()
+(defclass agent-report ()
   ((text :initarg :text :reader text :documentation "What the report says."))
   (:metaclass documented-class)
-  (:author "Anne")
-  (:documentation "A Fair Witness's report."))
+  (:author "Gwen")
+  (:documentation "A Time Corps agent's report."))
 
-(class-of (find-class 'witness-report))
+(class-of (find-class 'agent-report))
 
-(class-author (find-class 'witness-report))
+(class-author (find-class 'agent-report))
 
-(text (make-instance 'witness-report :text "It's white on this side."))
+(text (make-instance 'agent-report :text "It's white on this side."))
 
-(class-name (class-of (class-of (find-class 'witness-report))))
+(class-name (class-of (class-of (find-class 'agent-report))))
 ```
 
 ### What You Should See
@@ -60,39 +60,39 @@ One rule guards the boundary.  A class can't have a superclass of an incompatibl
     (:documentation "A metaclass whose classes record who wrote them."))
 #<STANDARD-CLASS DOCUMENTED-CLASS>
 
-* (defclass witness-report ()
+* (defclass agent-report ()
     ((text :initarg :text :reader text))
     (:metaclass documented-class)
-    (:author "Anne"))
-;; Error (ERROR): The class #<STANDARD-CLASS COMMON-LISP:STANDARD-OBJECT> was specified as a superclass of the class #<DOCUMENTED-CLASS COMMON-LISP-USER::WITNESS-REPORT {12010A7A53}>, but the metaclasses #<STANDARD-CLASS COMMON-LISP:STANDARD-CLASS> and #<STANDARD-CLASS COMMON-LISP-USER::DOCUMENTED-CLASS> are incompatible.  Define a method for SB-MOP:VALIDATE-SUPERCLASS to avoid this error. See also: AMOP, Generic Function SB-MOP:VALIDATE-SUPERCLASS
+    (:author "Gwen"))
+;; Error (ERROR): The class #<STANDARD-CLASS COMMON-LISP:STANDARD-OBJECT> was specified as a superclass of the class #<DOCUMENTED-CLASS COMMON-LISP-USER::AGENT-REPORT {12010A7A53}>, but the metaclasses #<STANDARD-CLASS COMMON-LISP:STANDARD-CLASS> and #<STANDARD-CLASS COMMON-LISP-USER::DOCUMENTED-CLASS> are incompatible.  Define a method for SB-MOP:VALIDATE-SUPERCLASS to avoid this error. See also: AMOP, Generic Function SB-MOP:VALIDATE-SUPERCLASS
 
 * (defmethod c2mop:validate-superclass ((class documented-class) (superclass standard-class))
     t)
 #<STANDARD-METHOD SB-MOP:VALIDATE-SUPERCLASS (DOCUMENTED-CLASS STANDARD-CLASS) {1201124853}>
 
-* (defclass witness-report ()
+* (defclass agent-report ()
     ((text :initarg :text :reader text :documentation "What the report says."))
     (:metaclass documented-class)
-    (:author "Anne")
-    (:documentation "A Fair Witness's report."))
-#<DOCUMENTED-CLASS WITNESS-REPORT>
+    (:author "Gwen")
+    (:documentation "A Time Corps agent's report."))
+#<DOCUMENTED-CLASS AGENT-REPORT>
 
-* (class-of (find-class 'witness-report))
+* (class-of (find-class 'agent-report))
 #<STANDARD-CLASS DOCUMENTED-CLASS>
 
-* (class-author (find-class 'witness-report))
-("Anne")
+* (class-author (find-class 'agent-report))
+("Gwen")
 
-* (text (make-instance 'witness-report :text "It's white on this side."))
+* (text (make-instance 'agent-report :text "It's white on this side."))
 "It's white on this side."
 
-* (class-name (class-of (class-of (find-class 'witness-report))))
+* (class-name (class-of (class-of (find-class 'agent-report))))
 STANDARD-CLASS
 ```
 
-The first attempt to define `witness-report` failed, because `documented-class` wasn't declared compatible with `standard-object`, its superclass by default.  After the `validate-superclass` method, the definition worked, and the class is an instance of `documented-class`, with its author in its own slot, while instances of `witness-report` are ordinary objects.  It isn't called `report`, because SBCL's profiler package exports that symbol, and `cl-user` uses it, so defining a class of that name would hit SBCL's package lock.  The metaclass is itself an instance of `standard-class`, so the tower stops one level up.
+The first attempt to define `agent-report` failed, because `documented-class` wasn't declared compatible with `standard-object`, its superclass by default.  After the `validate-superclass` method, the definition worked, and the class is an instance of `documented-class`, with its author in its own slot, while instances of `agent-report` are ordinary objects.  It isn't called `report`, because SBCL's profiler package exports that symbol, and `cl-user` uses it, so defining a class of that name would hit SBCL's package lock.  The metaclass is itself an instance of `standard-class`, so the tower stops one level up.
 
-A class option such as `(:author "Anne")` becomes an initarg to the metaclass, `:author`, with the list of the option's arguments as its value, which is why the author is a list of one string here: `defclass` passes class options through unevaluated, as a list, since an option may have any number of arguments, and the metaclass decides what they mean.
+A class option such as `(:author "Gwen")` becomes an initarg to the metaclass, `:author`, with the list of the option's arguments as its value, which is why the author is a list of one string here: `defclass` passes class options through unevaluated, as a list, since an option may have any number of arguments, and the metaclass decides what they mean.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-21-09-ensure-method/">&laquo; Previous</a></li>

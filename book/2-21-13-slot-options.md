@@ -69,24 +69,24 @@ Create `checked.lisp`:
   "Return true if OBJECT is an integer greater than zero."
   (and (integerp object) (plusp object)))
 
-(defclass fair-witness ()
-  ((name :initarg :name :reader name :check stringp :documentation "The witness's name.")
-   (cases :initarg :cases :accessor cases :check positive-integer-p :documentation "How many times the witness has testified."))
+(defclass time-agent ()
+  ((name :initarg :name :reader name :check stringp :documentation "The agent's name.")
+   (cases :initarg :cases :accessor cases :check positive-integer-p :documentation "How many missions the agent has reported on."))
   (:metaclass checked-class)
-  (:documentation "A Fair Witness, whose record must be accurate."))
+  (:documentation "A Time Corps agent, whose record must be accurate."))
 
-(defparameter *anne* (make-instance 'fair-witness :name "Anne" :cases 812))
+(defparameter *anne* (make-instance 'time-agent :name "Gwen" :cases 812))
 
 (incf (cases *anne*))
 
 (setf (cases *anne*) -1)
 
-(make-instance 'fair-witness :name 'anne :cases 1)
+(make-instance 'time-agent :name 'gwen :cases 1)
 
 (cases *anne*)
 
 (mapcar (lambda (slot) (list (c2mop:slot-definition-name slot) (slot-check slot)))
-        (c2mop:class-slots (find-class 'fair-witness)))
+        (c2mop:class-slots (find-class 'time-agent)))
 ```
 
 ### What You Should See
@@ -103,14 +103,14 @@ T
     (and (integerp object) (plusp object)))
 POSITIVE-INTEGER-P
 
-* (defclass fair-witness ()
-    ((name :initarg :name :reader name :check stringp :documentation "The witness's name.")
-     (cases :initarg :cases :accessor cases :check positive-integer-p :documentation "How many times the witness has testified."))
+* (defclass time-agent ()
+    ((name :initarg :name :reader name :check stringp :documentation "The agent's name.")
+     (cases :initarg :cases :accessor cases :check positive-integer-p :documentation "How many missions the agent has reported on."))
     (:metaclass checked-class)
-    (:documentation "A Fair Witness, whose record must be accurate."))
-#<CHECKED-CLASS FAIR-WITNESS>
+    (:documentation "A Time Corps agent, whose record must be accurate."))
+#<CHECKED-CLASS TIME-AGENT>
 
-* (defparameter *anne* (make-instance 'fair-witness :name "Anne" :cases 812))
+* (defparameter *anne* (make-instance 'time-agent :name "Gwen" :cases 812))
 *ANNE*
 
 * (incf (cases *anne*))
@@ -119,18 +119,18 @@ POSITIVE-INTEGER-P
 * (setf (cases *anne*) -1)
 ;; Error (SIMPLE-ERROR): -1 isn't a valid value for the slot CASES: it fails POSITIVE-INTEGER-P.
 
-* (make-instance 'fair-witness :name 'anne :cases 1)
-;; Error (SIMPLE-ERROR): ANNE isn't a valid value for the slot NAME: it fails STRINGP.
+* (make-instance 'time-agent :name 'gwen :cases 1)
+;; Error (SIMPLE-ERROR): GWEN isn't a valid value for the slot NAME: it fails STRINGP.
 
 * (cases *anne*)
 813
 
 * (mapcar (lambda (slot) (list (c2mop:slot-definition-name slot) (slot-check slot)))
-          (c2mop:class-slots (find-class 'fair-witness)))
+          (c2mop:class-slots (find-class 'time-agent)))
 ((NAME STRINGP) (CASES POSITIVE-INTEGER-P))
 ```
 
-Anne's record took 812 cases, and 813 after `incf`, but refused -1, and a witness named by a symbol instead of a string couldn't be made at all, since `initialize-instance` stores through the same protocol.  The failed store left the slot as it was, 813, because the check runs in a `:before` method, before anything is written.  Each effective slot records its check, the name of a function, found by `some` among the direct definitions, most specific first, as the MOP hands them over.
+Gwen's record took 812 cases, and 813 after `incf`, but refused -1, and an agent named by a symbol instead of a string couldn't be made at all, since `initialize-instance` stores through the same protocol.  The failed store left the slot as it was, 813, because the check runs in a `:before` method, before anything is written.  Each effective slot records its check, the name of a function, found by `some` among the direct definitions, most specific first, as the MOP hands them over.
 
 The effective slot class must be a subclass of `standard-effective-slot-definition` for CLOS to store and find the slot normally; the methods on `direct-slot-definition-class` and `effective-slot-definition-class` are how a metaclass says which classes to use, and receive the slot's initargs, so a metaclass could choose a different class for different slots.
 

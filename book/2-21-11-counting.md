@@ -40,23 +40,23 @@ Create `counted.lisp`:
 
 (load "counted.lisp")
 
-(defclass water-brother ()
+(defclass comrade ()
   ((name :initarg :name :reader name :documentation "The brother's name."))
   (:metaclass counted-class)
-  (:documentation "Someone who has shared water with Mike."))
+  (:documentation "Someone who has sworn the oath with Richard."))
 
-(instance-count (find-class 'water-brother))
+(instance-count (find-class 'comrade))
 
-(dolist (name '("Jill" "Ben" "Jubal" "Anne"))
-  (make-instance 'water-brother :name name))
+(dolist (name '("Bill" "Jake" "Lazarus" "Gwen"))
+  (make-instance 'comrade :name name))
 
-(instance-count (find-class 'water-brother))
+(instance-count (find-class 'comrade))
 
-(c2mop:class-prototype (find-class 'water-brother))
+(c2mop:class-prototype (find-class 'comrade))
 
-(instance-count (find-class 'water-brother))
+(instance-count (find-class 'comrade))
 
-(slot-boundp (c2mop:class-prototype (find-class 'water-brother)) 'name)
+(slot-boundp (c2mop:class-prototype (find-class 'comrade)) 'name)
 ```
 
 ### What You Should See
@@ -68,29 +68,29 @@ Create `counted.lisp`:
 * (load "counted.lisp")
 T
 
-* (defclass water-brother ()
+* (defclass comrade ()
     ((name :initarg :name :reader name :documentation "The brother's name."))
     (:metaclass counted-class)
-    (:documentation "Someone who has shared water with Mike."))
-#<COUNTED-CLASS WATER-BROTHER>
+    (:documentation "Someone who has sworn the oath with Richard."))
+#<COUNTED-CLASS COMRADE>
 
-* (instance-count (find-class 'water-brother))
+* (instance-count (find-class 'comrade))
 0
 
-* (dolist (name '("Jill" "Ben" "Jubal" "Anne"))
-    (make-instance 'water-brother :name name))
+* (dolist (name '("Bill" "Jake" "Lazarus" "Gwen"))
+    (make-instance 'comrade :name name))
 NIL
 
-* (instance-count (find-class 'water-brother))
+* (instance-count (find-class 'comrade))
 5
 
-* (c2mop:class-prototype (find-class 'water-brother))
-#<WATER-BROTHER {1201AD9B03}>
+* (c2mop:class-prototype (find-class 'comrade))
+#<COMRADE {1201AD9B03}>
 
-* (instance-count (find-class 'water-brother))
+* (instance-count (find-class 'comrade))
 5
 
-* (slot-boundp (c2mop:class-prototype (find-class 'water-brother)) 'name)
+* (slot-boundp (c2mop:class-prototype (find-class 'comrade)) 'name)
 NIL
 ```
 

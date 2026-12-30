@@ -11,7 +11,7 @@
 # Slots with a History
 
 
-Jubal's lawyers want to know not only what Mike's accounts hold, but what they held before.  A metaclass can keep that for every slot of every object of its classes: before each write, if the slot already has a value, push the old value onto a record of that slot's history, kept outside the object, so the classes need no extra slots for it.
+Lazarus's lawyers want to know not only what Richard's accounts hold, but what they held before.  A metaclass can keep that for every slot of every object of its classes: before each write, if the slot already has a value, push the old value onto a record of that slot's history, kept outside the object, so the classes need no extra slots for it.
 
 The record is a hash table from objects to their histories, and an ordinary hash table would keep every object it mentions alive for ever, since the table refers to it.  A *weak* hash table doesn't: an entry whose key is no longer referenced anywhere else can be removed by the garbage collector.  Weak tables aren't in the standard, and every implementation offers them differently, so the portable way is the trivial-garbage library, in Quicklisp, whose `make-weak-hash-table` takes a `:weakness` argument.
 
@@ -57,7 +57,7 @@ Create `history.lisp`:
   (:metaclass history-class)
   (:documentation "An account whose every past balance is remembered."))
 
-(defparameter *mike* (make-instance 'account :owner "Mike" :balance 100))
+(defparameter *mike* (make-instance 'account :owner "Richard" :balance 100))
 
 (setf (balance *mike*) 5000)
 
@@ -88,7 +88,7 @@ T
     (:documentation "An account whose every past balance is remembered."))
 #<HISTORY-CLASS ACCOUNT>
 
-* (defparameter *mike* (make-instance 'account :owner "Mike" :balance 100))
+* (defparameter *mike* (make-instance 'account :owner "Richard" :balance 100))
 *MIKE*
 
 * (setf (balance *mike*) 5000)
@@ -104,13 +104,13 @@ T
 (100 5000 3800 0)
 
 * (slot-history *mike* 'owner)
-("Mike")
+("Richard")
 
 * (hash-table-count *histories*)
 1
 ```
 
-The balance's history runs from its first value, 100, through each change, to its present value, 0; the owner's has only its present value, since it was set once.  The table of histories has one entry, for Mike's account, the only object that has ever changed a slot.
+The balance's history runs from its first value, 100, through each change, to its present value, 0; the owner's has only its present value, since it was set once.  The table of histories has one entry, for Richard's account, the only object that has ever changed a slot.
 
 The method reads the old value with `slot-value-using-class` and checks whether the slot is bound with `slot-boundp-using-class`, the MOP's own functions, rather than `slot-value`, which would go through the protocol again; here that would be harmless, but in a metaclass that also intercepted reads, it could recurse.  The first write of every slot, during `initialize-instance`, finds the slot unbound, and records nothing, which is why the history starts with the initial value instead of with nothing.
 

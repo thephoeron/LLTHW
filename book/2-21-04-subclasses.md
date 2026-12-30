@@ -22,15 +22,15 @@ The walk here prints the hierarchy as an indented tree, and visits a class reach
 
 (defclass person () () (:documentation "Anyone at all."))
 
-(defclass human (person) () (:documentation "A person born of human parents."))
+(defclass soldier (person) () (:documentation "A person trained as a soldier."))
 
-(defclass martian-raised (person) () (:documentation "A person raised by the Old Ones on Mars."))
+(defclass writer (person) () (:documentation "Someone who writes for a living."))
 
-(defclass man-from-mars (human martian-raised) () (:documentation "A human raised on Mars."))
+(defclass colonel-campbell (soldier writer) () (:documentation "A soldier who writes."))
 
-(defclass fair-witness (human) () (:documentation "A human trained to report only what is observed."))
+(defclass time-agent (soldier) () (:documentation "A soldier trained to report only what is observed."))
 
-(defclass journalist (human) () (:documentation "A human who reports the news."))
+(defclass journalist (soldier) () (:documentation "A professor of mathematics."))
 
 (c2mop:class-direct-subclasses (find-class 'person))
 
@@ -56,23 +56,23 @@ The walk here prints the hierarchy as an indented tree, and visits a class reach
 * (defclass person () () (:documentation "Anyone at all."))
 #<STANDARD-CLASS PERSON>
 
-* (defclass human (person) () (:documentation "A person born of human parents."))
-#<STANDARD-CLASS HUMAN>
+* (defclass soldier (person) () (:documentation "A person trained as a soldier."))
+#<STANDARD-CLASS SOLDIER>
 
-* (defclass martian-raised (person) () (:documentation "A person raised by the Old Ones on Mars."))
-#<STANDARD-CLASS MARTIAN-RAISED>
+* (defclass writer (person) () (:documentation "Someone who writes for a living."))
+#<STANDARD-CLASS WRITER>
 
-* (defclass man-from-mars (human martian-raised) () (:documentation "A human raised on Mars."))
-#<STANDARD-CLASS MAN-FROM-MARS>
+* (defclass colonel-campbell (soldier writer) () (:documentation "A soldier who writes."))
+#<STANDARD-CLASS COLONEL-CAMPBELL>
 
-* (defclass fair-witness (human) () (:documentation "A human trained to report only what is observed."))
-#<STANDARD-CLASS FAIR-WITNESS>
+* (defclass time-agent (soldier) () (:documentation "A soldier trained to report only what is observed."))
+#<STANDARD-CLASS TIME-AGENT>
 
-* (defclass journalist (human) () (:documentation "A human who reports the news."))
+* (defclass journalist (soldier) () (:documentation "A professor of mathematics."))
 #<STANDARD-CLASS JOURNALIST>
 
 * (c2mop:class-direct-subclasses (find-class 'person))
-(#<STANDARD-CLASS MARTIAN-RAISED> #<STANDARD-CLASS HUMAN>)
+(#<STANDARD-CLASS WRITER> #<STANDARD-CLASS SOLDIER>)
 
 * (defun print-hierarchy (class &optional (depth 0) (seen (make-hash-table)))
     "Print CLASS and its subclasses as an indented tree, showing a class reached again by another path only by name, with a mark."
@@ -85,19 +85,19 @@ PRINT-HIERARCHY
 
 * (print-hierarchy (find-class 'person))
  person
-  human
-    fair-witness
+  soldier
+    time-agent
     journalist
-    man-from-mars
-  martian-raised
-    man-from-mars (again)
+    colonel-campbell
+  writer
+    colonel-campbell (again)
 NIL
 
 * (length (c2mop:class-direct-subclasses (find-class 'standard-object)))
 54
 ```
 
-`person`'s direct subclasses are the two defined on it, and the tree shows the rest below them: Mike's class under `human`, and again under `martian-raised`, marked, since it's the same class reached a second way.  The subclasses are sorted by name for printing, because the order CLOS keeps them in isn't specified.
+`person`'s direct subclasses are the two defined on it, and the tree shows the rest below them: Richard's class under `soldier`, and again under `writer`, marked, since it's the same class reached a second way.  The subclasses are sorted by name for printing, because the order CLOS keeps them in isn't specified.
 
 `standard-object` has a great many direct subclasses: every class with no superclass of its own given, in the whole image, including the ones Quicklisp, ASDF and closer-mop defined.  The count depends on what's loaded, which is why the walk starts from `person`.
 

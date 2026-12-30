@@ -51,9 +51,9 @@ Create `logged.lisp`:
   ((owner :initarg :owner :reader owner :documentation "Whose account it is.")
    (balance :initarg :balance :accessor balance :documentation "How much is in it."))
   (:metaclass logged-class)
-  (:documentation "One of Mike's accounts, which Jubal's lawyers watch."))
+  (:documentation "One of Richard's accounts, which Lazarus's lawyers watch."))
 
-(defparameter *account* (make-instance 'bank-account :owner "Mike" :balance 1000000))
+(defparameter *account* (make-instance 'bank-account :owner "Richard" :balance 1000000))
 
 (incf (balance *account*) 250000)
 
@@ -80,21 +80,21 @@ T
     ((owner :initarg :owner :reader owner :documentation "Whose account it is.")
      (balance :initarg :balance :accessor balance :documentation "How much is in it."))
     (:metaclass logged-class)
-    (:documentation "One of Mike's accounts, which Jubal's lawyers watch."))
+    (:documentation "One of Richard's accounts, which Lazarus's lawyers watch."))
 #<LOGGED-CLASS BANK-ACCOUNT>
 
-* (defparameter *account* (make-instance 'bank-account :owner "Mike" :balance 1000000))
+* (defparameter *account* (make-instance 'bank-account :owner "Richard" :balance 1000000))
 *ACCOUNT*
 
 * (incf (balance *account*) 250000)
 1250000
 
 * (owner *account*)
-"Mike"
+"Richard"
 
 * (reverse *access-log*)
-((:WRITE OWNER "Mike") (:WRITE BALANCE 1000000) (:READ BALANCE 1000000)
- (:WRITE BALANCE 1250000) (:READ OWNER "Mike"))
+((:WRITE OWNER "Richard") (:WRITE BALANCE 1000000) (:READ BALANCE 1000000)
+ (:WRITE BALANCE 1250000) (:READ OWNER "Richard"))
 
 * (with-slots (balance) *account*
     (setf balance (floor balance 2)))

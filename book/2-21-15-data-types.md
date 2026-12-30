@@ -91,18 +91,18 @@ field is a name or (name type).  A documentation string can come first."
 (load "quiddity.lisp")
 
 (defkind message
-  "Something that arrives at Jubal's house."
+  "Something that arrives at Lazarus's house."
   (letter (sender string))
   (telegram (sender string) (cost (integer 0)))
-  (grokking))
+  (bulletin))
 
-(list (letter "Jill") (telegram "Ben" 3) (grokking))
+(list (letter "Bill") (telegram "Jake" 3) (bulletin))
 
-(telegram "Ben" -3)
+(telegram "Jake" -3)
 
 (letter 4)
 
-(defparameter *telegram* (telegram "Ben" 3))
+(defparameter *telegram* (telegram "Jake" 3))
 
 (setf (slot-value *telegram* 'cost) "a lot")
 
@@ -117,9 +117,9 @@ field is a name or (name type).  A documentation string can come first."
   (match message
     ((letter from) (format nil "A letter from ~A." from))
     ((telegram from cost) (format nil "A telegram from ~A, which cost ~D." from cost))
-    ((grokking) "Mike has grokked it in fullness.")))
+    ((bulletin) "The Corps sends a bulletin.")))
 
-(mapcar #'describe-message (list (letter "Jill") *telegram* (grokking)))
+(mapcar #'describe-message (list (letter "Bill") *telegram* (bulletin)))
 
 (macroexpand-1 '(match message ((letter from) from)))
 ```
@@ -137,22 +137,22 @@ T
 T
 
 * (defkind message
-    "Something that arrives at Jubal's house."
+    "Something that arrives at Lazarus's house."
     (letter (sender string))
     (telegram (sender string) (cost (integer 0)))
-    (grokking))
+    (bulletin))
 MESSAGE
 
-* (list (letter "Jill") (telegram "Ben" 3) (grokking))
-((LETTER "Jill") (TELEGRAM "Ben" 3) (GROKKING))
+* (list (letter "Bill") (telegram "Jake" 3) (bulletin))
+((LETTER "Bill") (TELEGRAM "Jake" 3) (BULLETIN))
 
-* (telegram "Ben" -3)
+* (telegram "Jake" -3)
 ;; Error (FIELD-ERROR): -3 can't be the COST of a TELEGRAM, which has to be of type (INTEGER 0).
 
 * (letter 4)
 ;; Error (FIELD-ERROR): 4 can't be the SENDER of a LETTER, which has to be of type STRING.
 
-* (defparameter *telegram* (telegram "Ben" 3))
+* (defparameter *telegram* (telegram "Jake" 3))
 *TELEGRAM*
 
 * (setf (slot-value *telegram* 'cost) "a lot")
@@ -171,15 +171,15 @@ MESSAGE
     (match message
       ((letter from) (format nil "A letter from ~A." from))
       ((telegram from cost) (format nil "A telegram from ~A, which cost ~D." from cost))
-      ((grokking) "Mike has grokked it in fullness.")))
+      ((bulletin) "The Corps sends a bulletin.")))
 DESCRIBE-MESSAGE
 
-* (mapcar #'describe-message (list (letter "Jill") *telegram* (grokking)))
-("A letter from Jill." "A telegram from Ben, which cost 5."
- "Mike has grokked it in fullness.")
+* (mapcar #'describe-message (list (letter "Bill") *telegram* (bulletin)))
+("A letter from Bill." "A telegram from Jake, which cost 5."
+ "The Corps sends a bulletin.")
 
 * (macroexpand-1 '(match message ((letter from) from)))
-;; Error (SIMPLE-ERROR): This match on MESSAGE doesn't handle TELEGRAM, GROKKING.
+;; Error (SIMPLE-ERROR): This match on MESSAGE doesn't handle TELEGRAM, BULLETIN.
 ```
 
 Every way of storing a value goes through the same method: the constructor, `slot-value`, and `with-slots` in the last few forms.  A refused value never reaches the object, so the telegram still cost 3 when the 2 was added to it.  `field-error` is a subclass of the standard's `type-error`, so that code which already handles type errors will handle these, and it adds the name of the field, and of the variant that it belongs to.

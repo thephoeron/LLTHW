@@ -22,10 +22,10 @@ This exercise makes the classes for the household's occupations from a list, and
 
 (defclass person ()
   ((name :initarg :name :reader name :documentation "What the person is called."))
-  (:documentation "Anyone in Jubal Harshaw's household."))
+  (:documentation "Anyone in Lazarus Long's household."))
 
 (defparameter *occupations*
-  '((nurse shift) (lawyer clients) (writer books))
+  '((medic shift) (captain clients) (writer books))
   "Each occupation in the household, and the slot that goes with it.")
 
 (dolist (occupation *occupations*)
@@ -36,13 +36,13 @@ This exercise makes the classes for the household's occupations from a list, and
                                                   :initargs (list (intern (symbol-name slot) :keyword))
                                                   :readers (list slot))))))
 
-(find-class 'nurse)
+(find-class 'medic)
 
-(defparameter *jill* (make-instance 'nurse :name "Jill Boardman" :shift "nights"))
+(defparameter *jill* (make-instance 'medic :name "Bill" :shift "nights"))
 
 (list (name *jill*) (shift *jill*) (typep *jill* 'person))
 
-(books (make-instance 'writer :name "Jubal Harshaw" :books 23))
+(books (make-instance 'writer :name "Lazarus Long" :books 23))
 
 (macroexpand-1 '(defclass pilot (person) ((ship :initarg :ship))))
 ```
@@ -55,11 +55,11 @@ This exercise makes the classes for the household's occupations from a list, and
 
 * (defclass person ()
     ((name :initarg :name :reader name :documentation "What the person is called."))
-    (:documentation "Anyone in Jubal Harshaw's household."))
+    (:documentation "Anyone in Lazarus Long's household."))
 #<STANDARD-CLASS PERSON>
 
 * (defparameter *occupations*
-    '((nurse shift) (lawyer clients) (writer books))
+    '((medic shift) (captain clients) (writer books))
     "Each occupation in the household, and the slot that goes with it.")
 *OCCUPATIONS*
 
@@ -72,16 +72,16 @@ This exercise makes the classes for the household's occupations from a list, and
                                                     :readers (list slot))))))
 NIL
 
-* (find-class 'nurse)
-#<STANDARD-CLASS NURSE>
+* (find-class 'medic)
+#<STANDARD-CLASS MEDIC>
 
-* (defparameter *jill* (make-instance 'nurse :name "Jill Boardman" :shift "nights"))
+* (defparameter *jill* (make-instance 'medic :name "Bill" :shift "nights"))
 *JILL*
 
 * (list (name *jill*) (shift *jill*) (typep *jill* 'person))
-("Jill Boardman" "nights" T)
+("Bill" "nights" T)
 
-* (books (make-instance 'writer :name "Jubal Harshaw" :books 23))
+* (books (make-instance 'writer :name "Lazarus Long" :books 23))
 23
 
 * (macroexpand-1 '(defclass pilot (person) ((ship :initarg :ship))))
@@ -102,7 +102,7 @@ NIL
 T
 ```
 
-The three classes exist, as if `defclass` had made them: Jill is a nurse with a shift, and a person, and the reader methods were made too, so `shift` and `books` work.  The keywords for the initargs were made by interning each slot's name in the keyword package, which is what `:initarg` usually names.
+The three classes exist, as if `defclass` had made them: Bill is a medic with a shift, and a person, and the reader methods were made too, so `shift` and `books` work.  The keywords for the initargs were made by interning each slot's name in the keyword package, which is what `:initarg` usually names.
 
 The expansion of a `defclass`, in SBCL, shows the same thing underneath, though SBCL calls internal functions of its own, which end in a call to `ensure-class`, and records source locations and compile-time information as well.  What `defclass` adds is syntax, and the right timing: it makes the class known to the compiler as well as at load time, which a call to `ensure-class` at run time doesn't.
 

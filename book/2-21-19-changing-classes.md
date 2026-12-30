@@ -21,14 +21,14 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
 (defclass visitor ()
   ((name :initarg :name :reader name :documentation "The visitor's name.")
    (age :initarg :age :reader age :documentation "The visitor's age, in Earth years."))
-  (:documentation "Someone visiting Jubal's house."))
+  (:documentation "Someone visiting Lazarus's house."))
 
-(defparameter *ben* (make-instance 'visitor :name "Ben Caxton" :age 32))
+(defparameter *ben* (make-instance 'visitor :name "Jacob Burroughs" :age 32))
 
 (defclass visitor ()
   ((name :initarg :name :reader name :documentation "The visitor's name.")
    (birth-year :initarg :birth-year :reader birth-year :documentation "The year the visitor was born."))
-  (:documentation "Someone visiting Jubal's house, by birth year."))
+  (:documentation "Someone visiting Lazarus's house, by birth year."))
 
 (defmethod update-instance-for-redefined-class :after ((visitor visitor) added discarded plist &rest initargs)
   (declare (ignore initargs))
@@ -39,15 +39,15 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
 
 (slot-exists-p *ben* 'age)
 
-(defclass water-brother (visitor)
-  ((shared-with :initarg :shared-with :reader shared-with :documentation "Who the visitor shared water with."))
-  (:documentation "A visitor who has shared water."))
+(defclass comrade (visitor)
+  ((shared-with :initarg :shared-with :reader shared-with :documentation "Who the visitor swore the oath with."))
+  (:documentation "A visitor who has sworn the oath."))
 
-(defmethod update-instance-for-different-class :after ((old visitor) (new water-brother) &rest initargs)
+(defmethod update-instance-for-different-class :after ((old visitor) (new comrade) &rest initargs)
   (declare (ignore initargs))
-  (setf (slot-value new 'shared-with) "Mike"))
+  (setf (slot-value new 'shared-with) "Richard"))
 
-(change-class *ben* 'water-brother)
+(change-class *ben* 'comrade)
 
 (list (name *ben*) (birth-year *ben*) (shared-with *ben*) (class-name (class-of *ben*)))
 ```
@@ -58,16 +58,16 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
 * (defclass visitor ()
     ((name :initarg :name :reader name :documentation "The visitor's name.")
      (age :initarg :age :reader age :documentation "The visitor's age, in Earth years."))
-    (:documentation "Someone visiting Jubal's house."))
+    (:documentation "Someone visiting Lazarus's house."))
 #<STANDARD-CLASS VISITOR>
 
-* (defparameter *ben* (make-instance 'visitor :name "Ben Caxton" :age 32))
+* (defparameter *ben* (make-instance 'visitor :name "Jacob Burroughs" :age 32))
 *BEN*
 
 * (defclass visitor ()
     ((name :initarg :name :reader name :documentation "The visitor's name.")
      (birth-year :initarg :birth-year :reader birth-year :documentation "The year the visitor was born."))
-    (:documentation "Someone visiting Jubal's house, by birth year."))
+    (:documentation "Someone visiting Lazarus's house, by birth year."))
 #<STANDARD-CLASS VISITOR>
 
 * (defmethod update-instance-for-redefined-class :after ((visitor visitor) added discarded plist &rest initargs)
@@ -83,27 +83,27 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
 * (slot-exists-p *ben* 'age)
 NIL
 
-* (defclass water-brother (visitor)
-    ((shared-with :initarg :shared-with :reader shared-with :documentation "Who the visitor shared water with."))
-    (:documentation "A visitor who has shared water."))
-#<STANDARD-CLASS WATER-BROTHER>
+* (defclass comrade (visitor)
+    ((shared-with :initarg :shared-with :reader shared-with :documentation "Who the visitor swore the oath with."))
+    (:documentation "A visitor who has sworn the oath."))
+#<STANDARD-CLASS COMRADE>
 
-* (defmethod update-instance-for-different-class :after ((old visitor) (new water-brother) &rest initargs)
+* (defmethod update-instance-for-different-class :after ((old visitor) (new comrade) &rest initargs)
     (declare (ignore initargs))
-    (setf (slot-value new 'shared-with) "Mike"))
+    (setf (slot-value new 'shared-with) "Richard"))
 #<STANDARD-METHOD COMMON-LISP:UPDATE-INSTANCE-FOR-DIFFERENT-CLASS :AFTER (VISITOR
-                                                                          WATER-BROTHER) {120AC3ED13}>
+                                                                          COMRADE) {120AC3ED13}>
 
-* (change-class *ben* 'water-brother)
-#<WATER-BROTHER {120A8E9A53}>
+* (change-class *ben* 'comrade)
+#<COMRADE {120A8E9A53}>
 
 * (list (name *ben*) (birth-year *ben*) (shared-with *ben*) (class-name (class-of *ben*)))
-("Ben Caxton" 1994 "Mike" WATER-BROTHER)
+("Jacob Burroughs" 1994 "Richard" COMRADE)
 ```
 
-Ben was made with an age, and then the class was redefined to keep a birth year instead.  The method on `update-instance-for-redefined-class` ran when Ben was next touched, saw the new slot among the added ones and the old age among the discarded values, in the property list, and computed his birth year from it; his object has no `age` slot any more.  Then `change-class` made him a water brother, keeping his name and birth year, and the method for the new class filled the slot the old class didn't have.
+Jake was made with an age, and then the class was redefined to keep a birth year instead.  The method on `update-instance-for-redefined-class` ran when Jake was next touched, saw the new slot among the added ones and the old age among the discarded values, in the property list, and computed his birth year from it; his object has no `age` slot any more.  Then `change-class` made him a comrade, keeping his name and birth year, and the method for the new class filled the slot the old class didn't have.
 
-The method on `update-instance-for-redefined-class` had to be defined after the redefinition, and before Ben was touched again, since the update is lazy, which is how the example could add it in between.  A program that redefines classes in a running image ships those methods with the new definitions, so that every old instance is updated correctly whenever it's next used.
+The method on `update-instance-for-redefined-class` had to be defined after the redefinition, and before Jake was touched again, since the update is lazy, which is how the example could add it in between.  A program that redefines classes in a running image ships those methods with the new definitions, so that every old instance is updated correctly whenever it's next used.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-21-18-costs/">&laquo; Previous</a></li>
