@@ -9,8 +9,8 @@
 
 # Constraint Programming
 
-> "If it can't be expressed in figures, it is not science; it is opinion."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>Have Space Suit&mdash;Will Travel</em>, Ch. 7, "I missed my slipstick.".
+> <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Ishtar, Hamadryad, Galahad, Tamara, Minerva, and the twins Lapis Lazuli and Lorelei Lee), have not been checked against it. -->
 
