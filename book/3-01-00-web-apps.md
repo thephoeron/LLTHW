@@ -9,8 +9,8 @@
 
 # Real-World Web Applications
 
-> "Free will is a golden thread running through the frozen matrix of fixed events."
-> <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
+> TODO(epigraph): <em>To Sail Beyond the Sunset</em>, Ch. 15, "Population pressure works much like a rising river".
+> <footer>Robert A. Heinlein, <em>To Sail Beyond the Sunset</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
