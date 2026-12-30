@@ -9,12 +9,8 @@
 
 # Documentation and Introspection
 
-> "[I'm a] good listener because you never can tell when you will pick up something useful."
-> <footer>Robert A. Heinlein, <em>Podkayne of Mars</em></footer>
-
-<div class="alert alert-danger">
-  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut the beginning off this quotation, and put words of its own in brackets to cover the gap.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
-</div>
+> TODO(epigraph): <em>Have Space Suit&mdash;Will Travel</em>, Ch. 7, "When I don't understand".
+> <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
 <!-- Temporary epigraph (2026-12-23): the author expects to choose a new epigraph for this chapter from his own copy of Podkayne of Mars.  This one is shortened from a quotation on QuotePark, which cites Chapter 6, p. 60, without naming the edition, and has not been checked against the book.  The names taken from the book (Poddy, Clark, Tom) and Clark's notes in invisible ink are to be checked at the same time. -->
 
