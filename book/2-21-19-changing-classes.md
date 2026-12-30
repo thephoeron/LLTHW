@@ -23,7 +23,7 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
    (age :initarg :age :reader age :documentation "The visitor's age, in Earth years."))
   (:documentation "Someone visiting Lazarus's house."))
 
-(defparameter *ben* (make-instance 'visitor :name "Jacob Burroughs" :age 32))
+(defparameter *jake* (make-instance 'visitor :name "Jacob Burroughs" :age 32))
 
 (defclass visitor ()
   ((name :initarg :name :reader name :documentation "The visitor's name.")
@@ -35,9 +35,9 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
   (when (and (member 'birth-year added) (getf plist 'age))
     (setf (slot-value visitor 'birth-year) (- 2026 (getf plist 'age)))))
 
-(birth-year *ben*)
+(birth-year *jake*)
 
-(slot-exists-p *ben* 'age)
+(slot-exists-p *jake* 'age)
 
 (defclass comrade (visitor)
   ((shared-with :initarg :shared-with :reader shared-with :documentation "Who the visitor swore the oath with."))
@@ -47,9 +47,9 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
   (declare (ignore initargs))
   (setf (slot-value new 'shared-with) "Richard"))
 
-(change-class *ben* 'comrade)
+(change-class *jake* 'comrade)
 
-(list (name *ben*) (birth-year *ben*) (shared-with *ben*) (class-name (class-of *ben*)))
+(list (name *jake*) (birth-year *jake*) (shared-with *jake*) (class-name (class-of *jake*)))
 ```
 
 ### What You Should See
@@ -61,8 +61,8 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
     (:documentation "Someone visiting Lazarus's house."))
 #<STANDARD-CLASS VISITOR>
 
-* (defparameter *ben* (make-instance 'visitor :name "Jacob Burroughs" :age 32))
-*BEN*
+* (defparameter *jake* (make-instance 'visitor :name "Jacob Burroughs" :age 32))
+*JAKE*
 
 * (defclass visitor ()
     ((name :initarg :name :reader name :documentation "The visitor's name.")
@@ -77,10 +77,10 @@ Both are protocol, standard Common Lisp, and both are why a running Lisp image, 
 #<STANDARD-METHOD COMMON-LISP:UPDATE-INSTANCE-FOR-REDEFINED-CLASS :AFTER (VISITOR
                                                                           T T T) {120AA116A3}>
 
-* (birth-year *ben*)
+* (birth-year *jake*)
 1994
 
-* (slot-exists-p *ben* 'age)
+* (slot-exists-p *jake* 'age)
 NIL
 
 * (defclass comrade (visitor)
@@ -94,10 +94,10 @@ NIL
 #<STANDARD-METHOD COMMON-LISP:UPDATE-INSTANCE-FOR-DIFFERENT-CLASS :AFTER (VISITOR
                                                                           COMRADE) {120AC3ED13}>
 
-* (change-class *ben* 'comrade)
+* (change-class *jake* 'comrade)
 #<COMRADE {120A8E9A53}>
 
-* (list (name *ben*) (birth-year *ben*) (shared-with *ben*) (class-name (class-of *ben*)))
+* (list (name *jake*) (birth-year *jake*) (shared-with *jake*) (class-name (class-of *jake*)))
 ("Jacob Burroughs" 1994 "Richard" COMRADE)
 ```
 

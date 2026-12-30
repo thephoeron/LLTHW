@@ -57,17 +57,17 @@ Create `history.lisp`:
   (:metaclass history-class)
   (:documentation "An account whose every past balance is remembered."))
 
-(defparameter *mike* (make-instance 'account :owner "Richard" :balance 100))
+(defparameter *richard* (make-instance 'account :owner "Richard" :balance 100))
 
-(setf (balance *mike*) 5000)
+(setf (balance *richard*) 5000)
 
-(decf (balance *mike*) 1200)
+(decf (balance *richard*) 1200)
 
-(setf (balance *mike*) 0)
+(setf (balance *richard*) 0)
 
-(slot-history *mike* 'balance)
+(slot-history *richard* 'balance)
 
-(slot-history *mike* 'owner)
+(slot-history *richard* 'owner)
 
 (hash-table-count *histories*)
 ```
@@ -88,22 +88,22 @@ T
     (:documentation "An account whose every past balance is remembered."))
 #<HISTORY-CLASS ACCOUNT>
 
-* (defparameter *mike* (make-instance 'account :owner "Richard" :balance 100))
-*MIKE*
+* (defparameter *richard* (make-instance 'account :owner "Richard" :balance 100))
+*RICHARD*
 
-* (setf (balance *mike*) 5000)
+* (setf (balance *richard*) 5000)
 5000
 
-* (decf (balance *mike*) 1200)
+* (decf (balance *richard*) 1200)
 3800
 
-* (setf (balance *mike*) 0)
+* (setf (balance *richard*) 0)
 0
 
-* (slot-history *mike* 'balance)
+* (slot-history *richard* 'balance)
 (100 5000 3800 0)
 
-* (slot-history *mike* 'owner)
+* (slot-history *richard* 'owner)
 ("Richard")
 
 * (hash-table-count *histories*)

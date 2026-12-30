@@ -75,15 +75,15 @@ Create `checked.lisp`:
   (:metaclass checked-class)
   (:documentation "A Time Corps agent, whose record must be accurate."))
 
-(defparameter *anne* (make-instance 'time-agent :name "Gwen" :cases 812))
+(defparameter *gwen* (make-instance 'time-agent :name "Gwen" :cases 812))
 
-(incf (cases *anne*))
+(incf (cases *gwen*))
 
-(setf (cases *anne*) -1)
+(setf (cases *gwen*) -1)
 
 (make-instance 'time-agent :name 'gwen :cases 1)
 
-(cases *anne*)
+(cases *gwen*)
 
 (mapcar (lambda (slot) (list (c2mop:slot-definition-name slot) (slot-check slot)))
         (c2mop:class-slots (find-class 'time-agent)))
@@ -110,19 +110,19 @@ POSITIVE-INTEGER-P
     (:documentation "A Time Corps agent, whose record must be accurate."))
 #<CHECKED-CLASS TIME-AGENT>
 
-* (defparameter *anne* (make-instance 'time-agent :name "Gwen" :cases 812))
-*ANNE*
+* (defparameter *gwen* (make-instance 'time-agent :name "Gwen" :cases 812))
+*GWEN*
 
-* (incf (cases *anne*))
+* (incf (cases *gwen*))
 813
 
-* (setf (cases *anne*) -1)
+* (setf (cases *gwen*) -1)
 ;; Error (SIMPLE-ERROR): -1 isn't a valid value for the slot CASES: it fails POSITIVE-INTEGER-P.
 
 * (make-instance 'time-agent :name 'gwen :cases 1)
 ;; Error (SIMPLE-ERROR): GWEN isn't a valid value for the slot NAME: it fails STRINGP.
 
-* (cases *anne*)
+* (cases *gwen*)
 813
 
 * (mapcar (lambda (slot) (list (c2mop:slot-definition-name slot) (slot-check slot)))

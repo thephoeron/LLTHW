@@ -38,9 +38,9 @@ This exercise makes the classes for the household's occupations from a list, and
 
 (find-class 'medic)
 
-(defparameter *jill* (make-instance 'medic :name "Bill" :shift "nights"))
+(defparameter *bill* (make-instance 'medic :name "Bill" :shift "nights"))
 
-(list (name *jill*) (shift *jill*) (typep *jill* 'person))
+(list (name *bill*) (shift *bill*) (typep *bill* 'person))
 
 (books (make-instance 'writer :name "Lazarus Long" :books 23))
 
@@ -75,10 +75,10 @@ NIL
 * (find-class 'medic)
 #<STANDARD-CLASS MEDIC>
 
-* (defparameter *jill* (make-instance 'medic :name "Bill" :shift "nights"))
-*JILL*
+* (defparameter *bill* (make-instance 'medic :name "Bill" :shift "nights"))
+*BILL*
 
-* (list (name *jill*) (shift *jill*) (typep *jill* 'person))
+* (list (name *bill*) (shift *bill*) (typep *bill* 'person))
 ("Bill" "nights" T)
 
 * (books (make-instance 'writer :name "Lazarus Long" :books 23))
