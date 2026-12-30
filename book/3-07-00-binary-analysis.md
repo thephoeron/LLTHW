@@ -14,8 +14,6 @@
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
-**Disclaimer:** *Reverse engineering commercially licensed software may subject you to criminal prosecution. The material in this chapter is presented for informational purposes only, to aid in the authorized porting of software to the Common Lisp language, and the recovery of lost source code by the owners of the software; its use for criminal activities, including but not limited to, intellectual property theft, and circumvention of software authorization and digital-rights management protocols, in violation of the license agreements of commercial software and other digital assets is strictly prohibited.*
-
 Reverse Engineering is an art, more than a science---that being said, it is also a highly skilled area that requires a deep understanding of all aspects of computer science.  While this chapter will cover the essential techniques to analyse compiled programs using the Common Lisp language, it does not attempt to teach the methodology or theory behind reverse engineering.
 
 One of the best ways to understand a compiled program is to build the machine that it runs on.  An *emulator* reads the same octets that the original processor did, works out which instruction each of them stands for, and does what the processor would have done, which is also how a lot of old software is kept alive long after the last computer that could run it has stopped working.
