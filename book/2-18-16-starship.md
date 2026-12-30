@@ -11,14 +11,14 @@
 # Diagnosing a Starship
 
 
-The *Dora* has two alarms and a thrust gauge.  When something goes wrong, the crew sees which alarms are sounding and what the gauge reads, and wants to know what's broken.  The causes and their effects are known, roughly, from experience: how often each part fails, how often each alarm sounds for each fault, and what thrust each fault leaves.  That's a generative model, from fault to evidence, and inference turns it round, from evidence to fault, which is *diagnosis*, one of the oldest uses of probabilistic reasoning.
+Gay Deceiver has two alarms and a thrust gauge.  When something goes wrong, the crew sees which alarms are sounding and what the gauge reads, and wants to know what's broken.  The causes and their effects are known, roughly, from experience: how often each part fails, how often each alarm sounds for each fault, and what thrust each fault leaves.  That's a generative model, from fault to evidence, and inference turns it round, from evidence to fault, which is *diagnosis*, one of the oldest uses of probabilistic reasoning.
 
 The numbers are this exercise's invention, not the book's.  A healthy ship is by far the most likely state, and false alarms happen; a failing fuel pump usually sets off the pressure alarm and cuts thrust; a failing drive usually sets off the temperature alarm and cuts thrust more; and a failing sensor sets off alarms at random, without touching thrust at all.
 
-Create `dora.lisp`:
+Create `gay-deceiver.lisp`:
 
 ```lisp
-;;;; dora.lisp --- diagnosing the starship Dora, stated in Hindsight, from model.lisp
+;;;; gay-deceiver.lisp --- diagnosing Gay Deceiver, stated in Hindsight, from model.lisp
 
 (defparameter *faults* '(none fuel-pump sensor drive)
   "The states the ship can be in.")
@@ -65,7 +65,7 @@ sounding, and the THRUST the gauge reads, which is accurate to within about 10."
 
 (load "model.lisp")
 
-(load "dora.lisp")
+(load "gay-deceiver.lisp")
 
 (rounded (query (diagnosis nil nil 100)))
 
@@ -92,7 +92,7 @@ T
 * (load "model.lisp")
 T
 
-* (load "dora.lisp")
+* (load "gay-deceiver.lisp")
 T
 
 * (rounded (query (diagnosis nil nil 100)))

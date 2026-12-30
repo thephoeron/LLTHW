@@ -11,7 +11,7 @@
 # Learning a Parameter
 
 
-Galahad has a coin he claims is fair.  Flipped ten times, it gives seven heads.  What does that say about the coin's *bias*, its probability of heads?  The bias is a *parameter*, a number the model needs and nobody knows, and learning it from data is inference like any other: put a prior on it, observe the data, and ask for the posterior.
+Zeb has a coin he claims is fair.  Flipped ten times, it gives seven heads.  What does that say about the coin's *bias*, its probability of heads?  The bias is a *parameter*, a number the model needs and nobody knows, and learning it from data is inference like any other: put a prior on it, observe the data, and ask for the posterior.
 
 The bias is a real number from 0 to 1, which enumeration can't handle, but it can be approximated on a *grid*: a finite list of values spread over the range, each equally likely before the data.  A grid of eleven values is coarse; one of 101 is fine enough for most purposes.  For this model there's also an exact answer: with a uniform prior on the bias, and h heads in n flips, the posterior mean of the bias is (h + 1)/(n + 2), which is *Laplace's rule of succession*, so the grid's answers can be checked.
 

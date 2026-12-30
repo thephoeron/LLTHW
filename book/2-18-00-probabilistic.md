@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>The Number of the Beast</em>, Ch. XXI, "Random numbers are to a computer".
 > <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ishtar, Lapis Lazuli and Lorelei Lee, Galahad, Minerva, and the ship Dora), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from The Number of the Beast, written from memory: Zeb, Hilda, and Gay Deceiver; and Lazarus Long and his twin clone sisters, Lapis Lazuli and Lorelei Lee, kept from the earlier epigraph on the understanding that they also appear in the last part of The Number of the Beast, which needs checking. If they don't, they should change too. The clinic Hilda runs (Exercise 2.18.7), the eye colours (2.18.9), the twins' habits (2.18.10), Gay Deceiver's alarms (2.18.16) and Zeb's coin (2.18.20) are invented for the examples. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  The chapter builds its own small probabilistic language on CL-ISAAC, the author's Quicklisp library, for reproducible random choices; there is no maintained probabilistic programming library for Common Lisp in the 2026-11-29 Quicklisp dist.  Exercises 2.18.1 to 2.18.18 are regular; 2.18.19 and 2.18.20 are Extra Credit, and build only on this chapter. -->
 

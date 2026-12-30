@@ -42,11 +42,11 @@ them every time after."
 
 (defun eyes ()
   "Decide eye colours at random, by genome, observe that Lapis has green eyes, and return the colours
-of Lazarus's and Galahad's eyes."
+of Lazarus's and Zeb's eyes."
   (let ((eye-colour (mem (lambda (genome) (uniform-draw '(blue green brown))))))
     (flet ((eyes-of (person) (funcall eye-colour (genome person))))
       (observe (eq (eyes-of 'lapis) 'green))
-      (list (eyes-of 'lazarus) (eyes-of 'galahad)))))
+      (list (eyes-of 'lazarus) (eyes-of 'zeb)))))
 
 (enumerate #'eyes)
 
@@ -78,11 +78,11 @@ GENOME
 
 * (defun eyes ()
     "Decide eye colours at random, by genome, observe that Lapis has green eyes, and return the colours
-of Lazarus's and Galahad's eyes."
+of Lazarus's and Zeb's eyes."
     (let ((eye-colour (mem (lambda (genome) (uniform-draw '(blue green brown))))))
       (flet ((eyes-of (person) (funcall eye-colour (genome person))))
         (observe (eq (eyes-of 'lapis) 'green))
-        (list (eyes-of 'lazarus) (eyes-of 'galahad)))))
+        (list (eyes-of 'lazarus) (eyes-of 'zeb)))))
 EYES
 
 * (enumerate #'eyes)
@@ -104,7 +104,7 @@ EYES
 ((BLUE . 1))
 ```
 
-Observing Lapis's eyes tells the model about Lazarus's, since she has his genome, and nothing about Galahad's: every posterior possibility has Lazarus's eyes green, and Galahad's equally likely to be any colour.  Without `mem`, the second form asks the same question twice and gets nine combinations, three of which agree, which is a function of chance, not a property of a person.
+Observing Lapis's eyes tells the model about Lazarus's, since she has his genome, and nothing about Zeb's: every posterior possibility has Lazarus's eyes green, and Zeb's equally likely to be any colour.  Without `mem`, the second form asks the same question twice and gets nine combinations, three of which agree, which is a function of chance, not a property of a person.
 
 The last form shows where `mem` has to go.  It was made outside the program, so its table outlived the first run: that run chose blue, and every later run found blue in the table, so enumeration reported a certainty that isn't there.  A memoized random function must be made inside the program, as in `eyes`, so that each run starts with an empty table, and decides afresh.
 
