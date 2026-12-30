@@ -9,7 +9,7 @@
 
 # Reflective Programming
 
-> "I know where I came from—but where did all you zombies come from?"
+> TODO(epigraph): "All You Zombies—", "I know where I came from".
 > <footer>Robert A. Heinlein, "All You Zombies—"</footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory, and the names taken from the story (the Temporal Bureau, Pop's Place, the Ouroboros ring, the Unmarried Mother), have not been checked against it.  Also from memory, and to be checked: the dates and authors of 3-Lisp, Brown, Blond, Black and Pink in Exercises 2.23.16 and 2.23.20, and the description of how Black ran unchanged levels directly. -->
