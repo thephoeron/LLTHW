@@ -15,7 +15,7 @@ A data-parallel machine has a fixed number of processors, and a *parallel variab
 
 The machine is *booted* with its shape: a list of dimensions, such as `(16)` for a row of sixteen processors, or `(8 4)` for a grid of eight by four.  Booting sets the number of processors and resets everything else, including a count of the machine's *steps*: one for each operation it does in parallel, however many processors take part, which is how the chapter measures what parallel programs cost.  *Lisp's printer for pvars is `ppp`, for "pretty print pvar", which prints the values in processor order, or as a grid.
 
-Make a folder called `luna`, and start your Lisp there.
+Make a folder called `friday`, and start your Lisp there.
 
 Create `para.lisp`:
 
@@ -87,7 +87,7 @@ dimension; an inactive processor's value prints as a dash."
 
 (boot 8 4)
 
-(ppp (make-pvar 'mike) :end 5)
+(ppp (make-pvar 'friday) :end 5)
 
 (ppp (make-pvar 0) :mode :grid)
 
@@ -115,8 +115,8 @@ T
 * (boot 8 4)
 32
 
-* (ppp (make-pvar 'mike) :end 5)
-MIKE MIKE MIKE MIKE MIKE
+* (ppp (make-pvar 'friday) :end 5)
+FRIDAY FRIDAY FRIDAY FRIDAY FRIDAY
 
 * (ppp (make-pvar 0) :mode :grid)
   0  0  0  0  0  0  0  0

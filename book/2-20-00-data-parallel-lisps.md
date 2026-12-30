@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Friday</em>, Ch. 23, p. 234, "Young Daniel Shipstone saw at once".
 > <footer>Robert A. Heinlein, <em>Friday</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory, and the names taken from the book (Mike, Mannie, Wyoh, Prof, and Luna's catapult), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Friday, written from memory: Friday, Boss, Janet, Georges and Ian, and the Beanstalk. Their ages in Exercise 2.20.13, Boss's computers in 2.20.11, and Friday's scheduling of the Beanstalk's loads in 2.20.17 are invented for the examples. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  The old outline had the reader run *Lisp through STARSIM.  STARSIM's F20 source is on GitHub (LdBeth/star-lisp, ported for ASDF and Clozure CL, described there as public domain, by J. P. Massar, with Thinking Machines' 1990 copyright notices in the files); running it in the workspace was blocked pending the author's approval, so this draft builds its own small simulator with *Lisp's names and conventions, checked against STARSIM's Getting Started guide, and describes STARSIM in Exercise 2.20.12.  If STARSIM runs on SBCL once approved, Exercise 2.20.12 should run its examples instead.  Exercises 2.20.1 to 2.20.18 are regular; 2.20.19 and 2.20.20 are Extra Credit, and build only on this chapter. -->
 

@@ -11,7 +11,7 @@
 # Xappings
 
 
-Connection Machine Lisp, described by Guy Steele and Danny Hillis in 1986, was the more ambitious design that *Lisp stood in for.  Its central data structure is the *xapping*, pronounced "zapping": a set of pairs, each of an *index* and a *value*, written in braces with arrows, `{lapis→19 lorelei→19 mike→3}`.  It's like a hash table, but meant to be spread across the machine, one pair to a processor, and operated on all at once.  An xapping whose indices are 0, 1, 2 and so on is an array, written more simply in square brackets, `[a b c]`, so xappings generalize both arrays and tables.
+Connection Machine Lisp, described by Guy Steele and Danny Hillis in 1986, was the more ambitious design that *Lisp stood in for.  Its central data structure is the *xapping*, pronounced "zapping": a set of pairs, each of an *index* and a *value*, written in braces with arrows, `{boss→70 friday→30 janet→23}`.  It's like a hash table, but meant to be spread across the machine, one pair to a processor, and operated on all at once.  An xapping whose indices are 0, 1, 2 and so on is an array, written more simply in square brackets, `[a b c]`, so xappings generalize both arrays and tables.
 
 This exercise gives xappings a class, a constructor, a printer in the paper's notation, with `->` for the arrow, and an accessor.  The pairs live in a hash table with an `equal` test, so indices can be symbols, numbers or lists, and the printer shows them sorted by their printed form, so that an xapping prints the same way every time.
 
@@ -58,13 +58,13 @@ Create `xapping.lisp`:
 ```lisp
 (load "xapping.lisp")
 
-(defparameter *ages* (xapping 'mannie 30 'wyoh 23 'prof 70 'mike 1))
+(defparameter *ages* (xapping 'friday 30 'janet 23 'boss 70 'georges 35))
 
 *ages*
 
-(xref *ages* 'prof)
+(xref *ages* 'boss)
 
-(xref *ages* 'stu :unknown)
+(xref *ages* 'ian :unknown)
 
 (xvector 'ice 'wheat 'steel)
 
@@ -79,17 +79,17 @@ Create `xapping.lisp`:
 * (load "xapping.lisp")
 T
 
-* (defparameter *ages* (xapping 'mannie 30 'wyoh 23 'prof 70 'mike 1))
+* (defparameter *ages* (xapping 'friday 30 'janet 23 'boss 70 'georges 35))
 *AGES*
 
 * *ages*
-{MANNIE->30 MIKE->1 PROF->70 WYOH->23}
+{BOSS->70 FRIDAY->30 GEORGES->35 JANET->23}
 
-* (xref *ages* 'prof)
+* (xref *ages* 'boss)
 70
 T
 
-* (xref *ages* 'stu :unknown)
+* (xref *ages* 'ian :unknown)
 :UNKNOWN
 NIL
 
