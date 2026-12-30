@@ -9,7 +9,7 @@
 
 # Information Retrieval: Building a Search Engine
 
-> "'Two bodies attract each other directly as the product of their masses and inversely as the square of their distance.' It sounds like a rule for simple physical facts, does it not? But you were seeking some deep meaning for it."
+> TODO(epigraph): <em>Orphans of the Sky</em>, "Two bodies attract each other".
 > <footer>Robert A. Heinlein, <em>Orphans of the Sky</em></footer>
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: information retrieval, as a search engine does it. It is kept separate from Chapter 3.16, State-Space Search, which shares the word "search" but none of its techniques. It builds on databases and S-SQL from Chapter 2.13, and HTTP clients, scraping and parsing from Chapter 3.10. The commercial variant stores its index with LispWorks Common SQL (decided by the Phoeron). -->
