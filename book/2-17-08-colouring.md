@@ -13,7 +13,7 @@
 
 *Map colouring* is the textbook constraint problem: colour each region of a map so that no two regions that share a border have the same colour.  Each region is a variable, its domain is the colours, and each border is a constraint that the two regions differ.  Any map on a plane can be coloured with four colours, which was conjectured in 1852 and proved, with a computer checking the cases, in 1976, but whether a particular map can be coloured with three is a hard question in general, and a constraint solver is a good way to answer it.
 
-The same problem turns up wherever neighbours must differ: radio stations near each other need different frequencies, exams taken by the same students need different time slots, and fields next to each other on a farm do better with different crops, so that pests and blights don't spread from one to the next.  That's the version here, on the farm Lazarus Long works on New Beginnings, whose fields are this exercise's invention.
+The same problem turns up wherever neighbours must differ: radio stations near each other need different frequencies, exams taken by the same students need different time slots, and fields next to each other on a farm do better with different crops, so that pests and blights don't spread from one to the next.  That's the version here, on a farm near Kip's home town, whose fields are this exercise's invention.
 
 ### In the REPL
 

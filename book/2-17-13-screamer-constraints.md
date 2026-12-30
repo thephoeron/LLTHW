@@ -40,13 +40,13 @@ When propagation isn't enough, `solution` searches for values, nondeterministica
 
 (all-values (solution (list *x* *y*) (static-ordering #'linear-force)))
 
-(let ((lapis (an-integer-betweenv 1 6))
-      (lorelei (an-integer-betweenv 1 6))
-      (galahad (an-integer-betweenv 1 6)))
-  (assert! (=v (+v lapis 1) lorelei))
-  (assert! (=v (+v lapis lorelei galahad) 12))
-  (assert! (<v galahad lapis))
-  (all-values (solution (list lapis lorelei galahad) (static-ordering #'linear-force))))
+(let ((kip (an-integer-betweenv 1 6))
+      (peewee (an-integer-betweenv 1 6))
+      (wormface (an-integer-betweenv 1 6)))
+  (assert! (=v (+v kip 1) peewee))
+  (assert! (=v (+v kip peewee wormface) 12))
+  (assert! (<v wormface kip))
+  (all-values (solution (list kip peewee wormface) (static-ordering #'linear-force))))
 
 (in-package :cl-user)
 ```
@@ -88,13 +88,13 @@ NIL
 * (all-values (solution (list *x* *y*) (static-ordering #'linear-force)))
 ((2 6) (3 4))
 
-* (let ((lapis (an-integer-betweenv 1 6))
-        (lorelei (an-integer-betweenv 1 6))
-        (galahad (an-integer-betweenv 1 6)))
-    (assert! (=v (+v lapis 1) lorelei))
-    (assert! (=v (+v lapis lorelei galahad) 12))
-    (assert! (<v galahad lapis))
-    (all-values (solution (list lapis lorelei galahad) (static-ordering #'linear-force))))
+* (let ((kip (an-integer-betweenv 1 6))
+        (peewee (an-integer-betweenv 1 6))
+        (wormface (an-integer-betweenv 1 6)))
+    (assert! (=v (+v kip 1) peewee))
+    (assert! (=v (+v kip peewee wormface) 12))
+    (assert! (<v wormface kip))
+    (all-values (solution (list kip peewee wormface) (static-ordering #'linear-force))))
 ((4 5 3) (5 6 1))
 
 * (in-package :cl-user)
@@ -103,7 +103,7 @@ NIL
 
 Each variable prints in square brackets, with a number Screamer gives it, its type, its bounds and, for small ranges, the list of its values.  After the first constraint, that the product is 12, both have narrowed to the range 2 to 6, since 1 would need a partner of 12, and anything above 6 a partner below 2.  Screamer reasons here about bounds, not divisibility, so 5, which divides nothing into 12, stays until the search tries it.  The second constraint, that x is less than y, narrows both again, x to at most 4 and y to at least 3, and `solution` finds the two pairs left.
 
-The last problem, seats for the twins and Galahad where Lorelei sits just after Lapis, the three numbers add up to 12, and Galahad's number is less than Lapis's, has two answers, found by Screamer's propagation and search together.  Screamer's propagation reasons about bounds of numbers as well as values, which handles arithmetic like this better than the arc consistency of this chapter's solver, written for constraints given as functions it can only call, not look inside.
+The last problem, seats for Kip, Peewee and Wormface where Peewee sits just after Kip, the three numbers add up to 12, and Wormface's number is less than Kip's, has two answers, found by Screamer's propagation and search together.  Screamer's propagation reasons about bounds of numbers as well as values, which handles arithmetic like this better than the arc consistency of this chapter's solver, written for constraints given as functions it can only call, not look inside.
 
 Screamer's variables work best with numbers.  Its `=v`, `/=v`, `<v` and arithmetic are numeric; for other values there are `equalv` and `notv`, and Screamer's documentation says how far they propagate.
 

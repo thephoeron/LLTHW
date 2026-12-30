@@ -11,7 +11,7 @@
 # Constraints
 
 
-A constraint is a condition on some of a problem's variables: "Hamadryad is younger than Ira" is about two of them, "Lazarus's age is a multiple of seven" about one.  The solver keeps each constraint as a list of the variables it's about and a function, which takes their values, in that order, and returns true if the condition holds.  A function can test anything Lisp can compute, so the solver needs no language of its own for conditions.
+A constraint is a condition on some of a problem's variables: "Ace is younger than the Mother Thing" is about two of them, "Iunio's age is a multiple of seven" about one.  The solver keeps each constraint as a list of the variables it's about and a function, which takes their values, in that order, and returns true if the condition holds.  A function can test anything Lisp can compute, so the solver needs no language of its own for conditions.
 
 An *assignment* gives values to some or all of the variables; here it's an alist, from variables to values.  A *partial* assignment leaves some variables out, and the important question about it is whether it already breaks a constraint.  A constraint can only be checked once every one of its variables has a value, so a partial assignment is *consistent* if every constraint whose variables all have values holds.  The constraints whose variables aren't all assigned yet don't count, either way.
 
@@ -42,27 +42,27 @@ Add to the end of `solver.lisp`:
 
 (defparameter *family* (make-instance 'problem))
 
-(add-variable *family* 'lazarus (loop for age from 2000 to 2500 collect age))
+(add-variable *family* 'iunio (loop for age from 2000 to 2500 collect age))
 
-(add-variable *family* 'ira (loop for age from 100 to 300 collect age))
+(add-variable *family* 'mother-thing (loop for age from 100 to 300 collect age))
 
-(add-variable *family* 'hamadryad (loop for age from 1 to 100 collect age))
+(add-variable *family* 'ace (loop for age from 1 to 100 collect age))
 
-(add-constraint *family* '(lazarus) (lambda (lazarus) (zerop (mod lazarus 77))))
+(add-constraint *family* '(iunio) (lambda (iunio) (zerop (mod iunio 77))))
 
-(add-constraint *family* '(ira hamadryad) (lambda (ira hamadryad) (> ira (* 2 hamadryad))))
+(add-constraint *family* '(mother-thing ace) (lambda (mother-thing ace) (> mother-thing (* 2 ace))))
 
 (length (constraints *family*))
 
-(consistent-p *family* '((lazarus . 2002)))
+(consistent-p *family* '((iunio . 2002)))
 
-(consistent-p *family* '((lazarus . 2003)))
+(consistent-p *family* '((iunio . 2003)))
 
-(consistent-p *family* '((ira . 150)))
+(consistent-p *family* '((mother-thing . 150)))
 
-(consistent-p *family* '((ira . 150) (hamadryad . 80)))
+(consistent-p *family* '((mother-thing . 150) (ace . 80)))
 
-(consistent-p *family* '((lazarus . 2002) (ira . 150) (hamadryad . 70)))
+(consistent-p *family* '((iunio . 2002) (mother-thing . 150) (ace . 70)))
 ```
 
 ### What You Should See
@@ -74,41 +74,41 @@ T
 * (defparameter *family* (make-instance 'problem))
 *FAMILY*
 
-* (add-variable *family* 'lazarus (loop for age from 2000 to 2500 collect age))
-LAZARUS
+* (add-variable *family* 'iunio (loop for age from 2000 to 2500 collect age))
+IUNIO
 
-* (add-variable *family* 'ira (loop for age from 100 to 300 collect age))
-IRA
+* (add-variable *family* 'mother-thing (loop for age from 100 to 300 collect age))
+MOTHER-THING
 
-* (add-variable *family* 'hamadryad (loop for age from 1 to 100 collect age))
-HAMADRYAD
+* (add-variable *family* 'ace (loop for age from 1 to 100 collect age))
+ACE
 
-* (add-constraint *family* '(lazarus) (lambda (lazarus) (zerop (mod lazarus 77))))
+* (add-constraint *family* '(iunio) (lambda (iunio) (zerop (mod iunio 77))))
 #<PROBLEM {120C72EEF3}>
 
-* (add-constraint *family* '(ira hamadryad) (lambda (ira hamadryad) (> ira (* 2 hamadryad))))
+* (add-constraint *family* '(mother-thing ace) (lambda (mother-thing ace) (> mother-thing (* 2 ace))))
 #<PROBLEM {120C72EEF3}>
 
 * (length (constraints *family*))
 2
 
-* (consistent-p *family* '((lazarus . 2002)))
+* (consistent-p *family* '((iunio . 2002)))
 T
 
-* (consistent-p *family* '((lazarus . 2003)))
+* (consistent-p *family* '((iunio . 2003)))
 NIL
 
-* (consistent-p *family* '((ira . 150)))
+* (consistent-p *family* '((mother-thing . 150)))
 T
 
-* (consistent-p *family* '((ira . 150) (hamadryad . 80)))
+* (consistent-p *family* '((mother-thing . 150) (ace . 80)))
 NIL
 
-* (consistent-p *family* '((lazarus . 2002) (ira . 150) (hamadryad . 70)))
+* (consistent-p *family* '((iunio . 2002) (mother-thing . 150) (ace . 70)))
 T
 ```
 
-2002 is 26 times 77, so it satisfies the first constraint, and 2003 doesn't.  Ira's age alone breaks nothing, because the second constraint needs Hamadryad's too: the partial assignment is consistent, even though it might turn out to have no consistent completion.  With Hamadryad at 80, it does break the constraint, and nothing assigned later can mend that, which is what a solver can use to stop early.  The last assignment gives every variable a value and breaks no constraint, so it's a *solution*.
+2002 is 26 times 77, so it satisfies the first constraint, and 2003 doesn't.  The Mother Thing's age alone breaks nothing, because the second constraint needs Ace's too: the partial assignment is consistent, even though it might turn out to have no consistent completion.  With Ace at 80, it does break the constraint, and nothing assigned later can mend that, which is what a solver can use to stop early.  The last assignment gives every variable a value and breaks no constraint, so it's a *solution*.
 
 `satisfied-p` finds each variable's pair with `assoc`, and treats a missing pair as "not yet", returning true; it keeps the pairs, not just the values, because a variable's value could itself be `nil`, which `assoc` alone couldn't tell apart from a missing variable.
 

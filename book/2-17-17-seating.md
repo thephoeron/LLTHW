@@ -11,14 +11,14 @@
 # A Seating Plan
 
 
-The problem from the chapter's introduction: Lazarus Long's family at a banquet, around one round table with nine seats, numbered 1 to 9, where seat 9 is next to seat 1.  Lazarus has seat 1, as head of the table; the twins, Lapis Lazuli and Lorelei Lee, sit together; Ira sits next to his daughter Hamadryad, and Ishtar next to Galahad; Minerva sits next to Lazarus; and Tamara and Minerva aren't seated together.  The preferences are this exercise's invention, not the book's.
+The problem from the chapter's introduction: nine guests at a banquet, around one round table with nine seats, numbered 1 to 9, where seat 9 is next to seat 1.  Iunio has seat 1, as head of the table; Kip and Peewee sit together; the Mother Thing sits next to Ace, and Tim next to Wormface; Oscar sits next to Iunio; and Mr. Charton and Oscar aren't seated together.  The preferences are this exercise's invention, not the book's.
 
 That's the whole of the program, once Slipstick is there: a function saying which seats are next to each other, and a `solve` form that's little more than the paragraph above.
 
 Create `banquet.lisp`:
 
 ```lisp
-;;;; banquet.lisp --- seating Lazarus Long's family, stated in Slipstick, from solve.lisp
+;;;; banquet.lisp --- seating the guests at a banquet, stated in Slipstick, from solve.lisp
 
 (defparameter *seats* 9
   "How many seats there are around the table.")
@@ -30,15 +30,15 @@ Create `banquet.lisp`:
 
 (defun seating-plans ()
   "Return every seating plan for the banquet, as alists of guests and seats."
-  (solve-all ((lazarus 1 1)
-              (lapis 1 9) (lorelei 1 9) (ira 1 9) (hamadryad 1 9)
-              (ishtar 1 9) (galahad 1 9) (tamara 1 9) (minerva 1 9))
-    (distinct lazarus lapis lorelei ira hamadryad ishtar galahad tamara minerva)
-    (next-to-p lapis lorelei)
-    (next-to-p ira hamadryad)
-    (next-to-p ishtar galahad)
-    (next-to-p minerva lazarus)
-    (not (next-to-p tamara minerva))))
+  (solve-all ((iunio 1 1)
+              (kip 1 9) (peewee 1 9) (mother-thing 1 9) (ace 1 9)
+              (tim 1 9) (wormface 1 9) (charton 1 9) (oscar 1 9))
+    (distinct iunio kip peewee mother-thing ace tim wormface charton oscar)
+    (next-to-p kip peewee)
+    (next-to-p mother-thing ace)
+    (next-to-p tim wormface)
+    (next-to-p oscar iunio)
+    (not (next-to-p charton oscar))))
 
 (defun print-plan (plan)
   "Print PLAN, an alist of guests and seats, around the table from seat 1."
@@ -66,7 +66,7 @@ Create `banquet.lisp`:
 
 (print-plan (first (last *plans*)))
 
-(count-if (lambda (plan) (= (cdr (assoc 'minerva plan)) 2)) *plans*)
+(count-if (lambda (plan) (= (cdr (assoc 'oscar plan)) 2)) *plans*)
 ```
 
 ### What You Should See
@@ -91,18 +91,18 @@ T
 1247
 
 * (print-plan (first *plans*))
-Lazarus, Minerva, Lapis, Lorelei, Tamara, Ira, Hamadryad, Ishtar, Galahad
+Iunio, Oscar, Kip, Peewee, Charton, Mother-Thing, Ace, Tim, Wormface
 NIL
 
 * (print-plan (first (last *plans*)))
-Lazarus, Galahad, Ishtar, Hamadryad, Ira, Tamara, Lorelei, Lapis, Minerva
+Iunio, Wormface, Tim, Ace, Mother-Thing, Charton, Peewee, Kip, Oscar
 NIL
 
-* (count-if (lambda (plan) (= (cdr (assoc 'minerva plan)) 2)) *plans*)
+* (count-if (lambda (plan) (= (cdr (assoc 'oscar plan)) 2)) *plans*)
 144
 ```
 
-The program finds every plan, and there are 288 of them, because the constraints leave much free: Minerva can sit on either side of Lazarus, and each pair can sit either way round, and the pairs can go in any order around the table.  Half the plans put Minerva in seat 2, and the other half are their mirror images, with Minerva in seat 9.  A host who wanted one plan would add preferences until one was left, and a host who wanted the plan most guests liked would give each preference a cost and use branch and bound, from Exercise 2.17.10.
+The program finds every plan, and there are 288 of them, because the constraints leave much free: Oscar can sit on either side of Iunio, and each pair can sit either way round, and the pairs can go in any order around the table.  Half the plans put Oscar in seat 2, and the other half are their mirror images, with Oscar in seat 9.  A host who wanted one plan would add preferences until one was left, and a host who wanted the plan most guests liked would give each preference a cost and use branch and bound, from Exercise 2.17.10.
 
 `seating-plans` is a function whose body is a `solve-all` form, so the problem is checked, and compiled, when the file is loaded, and the work done at run time is only the search.  Nothing in the problem says how to search, and none of the code that does would change if the table had twelve seats and twelve guests, which is the point of the paradigm.
 

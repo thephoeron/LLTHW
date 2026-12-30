@@ -47,9 +47,9 @@ Screamer is in Quicklisp, and Chapter 3.18 uses it for program synthesis.
 
 (one-value (a-seat-pair 1) :no-seats)
 
-(all-values (let ((twin (a-member-of '(lapis lorelei)))
+(all-values (let ((twin (a-member-of '(kip peewee)))
                   (floor (a-member-of '(ground first second))))
-              (when (and (eq twin 'lorelei) (eq floor 'ground))
+              (when (and (eq twin 'peewee) (eq floor 'ground))
                 (fail))
               (list twin floor)))
 
@@ -94,12 +94,12 @@ A-SEAT-PAIR
 * (one-value (a-seat-pair 1) :no-seats)
 :NO-SEATS
 
-* (all-values (let ((twin (a-member-of '(lapis lorelei)))
+* (all-values (let ((twin (a-member-of '(kip peewee)))
                     (floor (a-member-of '(ground first second))))
-                (when (and (eq twin 'lorelei) (eq floor 'ground))
+                (when (and (eq twin 'peewee) (eq floor 'ground))
                   (fail))
                 (list twin floor)))
-((LAPIS GROUND) (LAPIS FIRST) (LAPIS SECOND) (LORELEI FIRST) (LORELEI SECOND))
+((KIP GROUND) (KIP FIRST) (KIP SECOND) (PEEWEE FIRST) (PEEWEE SECOND))
 
 * (in-package :cl-user)
 #<PACKAGE "COMMON-LISP-USER">

@@ -15,7 +15,7 @@ The simplest solver *generates* every complete assignment, every combination of 
 
 To see the cost, the solver counts its work in a global variable, `*tries*`: one try for each assignment of a value that it tests.
 
-A small problem to try it on: rooms for the twins, Lapis Lazuli and Lorelei Lee, and for Galahad, each wanting a room on one of three floors, where Lapis and Lorelei want to be on the same floor, Galahad wants to be on a different floor from both, and Lorelei refuses the ground floor.
+A small problem to try it on: rooms for Kip, Peewee and Wormface, each wanting a room on one of three floors, where Kip and Peewee want to be on the same floor, Wormface has to be on a different floor from both, and Peewee refuses the ground floor.
 
 Add to the end of `solver.lisp`:
 
@@ -47,16 +47,16 @@ Add to the end of `solver.lisp`:
 
 (defparameter *rooms* (make-instance 'problem))
 
-(dolist (name '(lapis lorelei galahad))
+(dolist (name '(kip peewee wormface))
   (add-variable *rooms* name '(ground first second)))
 
-(add-constraint *rooms* '(lapis lorelei) #'eq)
+(add-constraint *rooms* '(kip peewee) #'eq)
 
-(add-constraint *rooms* '(galahad lapis) (lambda (galahad lapis) (not (eq galahad lapis))))
+(add-constraint *rooms* '(wormface kip) (lambda (wormface kip) (not (eq wormface kip))))
 
-(add-constraint *rooms* '(galahad lorelei) (lambda (galahad lorelei) (not (eq galahad lorelei))))
+(add-constraint *rooms* '(wormface peewee) (lambda (wormface peewee) (not (eq wormface peewee))))
 
-(add-constraint *rooms* '(lorelei) (lambda (lorelei) (not (eq lorelei 'ground))))
+(add-constraint *rooms* '(peewee) (lambda (peewee) (not (eq peewee 'ground))))
 
 (generate-and-test *rooms*)
 
@@ -74,27 +74,27 @@ T
 * (defparameter *rooms* (make-instance 'problem))
 *ROOMS*
 
-* (dolist (name '(lapis lorelei galahad))
+* (dolist (name '(kip peewee wormface))
     (add-variable *rooms* name '(ground first second)))
 NIL
 
-* (add-constraint *rooms* '(lapis lorelei) #'eq)
+* (add-constraint *rooms* '(kip peewee) #'eq)
 #<PROBLEM {120CBFE643}>
 
-* (add-constraint *rooms* '(galahad lapis) (lambda (galahad lapis) (not (eq galahad lapis))))
+* (add-constraint *rooms* '(wormface kip) (lambda (wormface kip) (not (eq wormface kip))))
 #<PROBLEM {120CBFE643}>
 
-* (add-constraint *rooms* '(galahad lorelei) (lambda (galahad lorelei) (not (eq galahad lorelei))))
+* (add-constraint *rooms* '(wormface peewee) (lambda (wormface peewee) (not (eq wormface peewee))))
 #<PROBLEM {120CBFE643}>
 
-* (add-constraint *rooms* '(lorelei) (lambda (lorelei) (not (eq lorelei 'ground))))
+* (add-constraint *rooms* '(peewee) (lambda (peewee) (not (eq peewee 'ground))))
 #<PROBLEM {120CBFE643}>
 
 * (generate-and-test *rooms*)
-(((LAPIS . FIRST) (LORELEI . FIRST) (GALAHAD . GROUND))
- ((LAPIS . FIRST) (LORELEI . FIRST) (GALAHAD . SECOND))
- ((LAPIS . SECOND) (LORELEI . SECOND) (GALAHAD . GROUND))
- ((LAPIS . SECOND) (LORELEI . SECOND) (GALAHAD . FIRST)))
+(((KIP . FIRST) (PEEWEE . FIRST) (WORMFACE . GROUND))
+ ((KIP . FIRST) (PEEWEE . FIRST) (WORMFACE . SECOND))
+ ((KIP . SECOND) (PEEWEE . SECOND) (WORMFACE . GROUND))
+ ((KIP . SECOND) (PEEWEE . SECOND) (WORMFACE . FIRST)))
 
 * *tries*
 27
@@ -103,7 +103,7 @@ NIL
 27
 ```
 
-Four solutions out of 27 assignments, and the solver tested all 27, because it builds each assignment completely before looking at the constraints.  Most of the tests were wasted: every assignment with Lorelei on the ground floor failed, and there were nine of them, but the solver had to build and test each one to find that out.
+Four solutions out of 27 assignments, and the solver tested all 27, because it builds each assignment completely before looking at the constraints.  Most of the tests were wasted: every assignment with Peewee on the ground floor failed, and there were nine of them, but the solver had to build and test each one to find that out.
 
 `all-assignments` builds the assignments for the rest of the variables once, in the `with` clause, and puts each value of the first variable in front of each of them, so the list's length is the product of the domains' sizes, and it's built whole before the testing starts.  For three variables of three values that's nothing.  For twenty variables of ten values it's a hundred billion billion, which no computer will ever finish building, let alone testing.
 

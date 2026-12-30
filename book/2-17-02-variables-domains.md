@@ -53,15 +53,15 @@ Create `solver.lisp`:
 
 (defparameter *ages* (make-instance 'problem))
 
-(add-variable *ages* 'lazarus (loop for age from 2000 to 2500 collect age))
+(add-variable *ages* 'iunio (loop for age from 2000 to 2500 collect age))
 
-(add-variable *ages* 'ira (loop for age from 100 to 300 collect age))
+(add-variable *ages* 'mother-thing (loop for age from 100 to 300 collect age))
 
-(add-variable *ages* 'hamadryad (loop for age from 1 to 100 collect age))
+(add-variable *ages* 'ace (loop for age from 1 to 100 collect age))
 
 (variables *ages*)
 
-(length (domain *ages* 'ira))
+(length (domain *ages* 'mother-thing))
 
 (search-space *ages*)
 ```
@@ -75,19 +75,19 @@ T
 * (defparameter *ages* (make-instance 'problem))
 *AGES*
 
-* (add-variable *ages* 'lazarus (loop for age from 2000 to 2500 collect age))
-LAZARUS
+* (add-variable *ages* 'iunio (loop for age from 2000 to 2500 collect age))
+IUNIO
 
-* (add-variable *ages* 'ira (loop for age from 100 to 300 collect age))
-IRA
+* (add-variable *ages* 'mother-thing (loop for age from 100 to 300 collect age))
+MOTHER-THING
 
-* (add-variable *ages* 'hamadryad (loop for age from 1 to 100 collect age))
-HAMADRYAD
+* (add-variable *ages* 'ace (loop for age from 1 to 100 collect age))
+ACE
 
 * (variables *ages*)
-(LAZARUS IRA HAMADRYAD)
+(IUNIO MOTHER-THING ACE)
 
-* (length (domain *ages* 'ira))
+* (length (domain *ages* 'mother-thing))
 201
 
 * (search-space *ages*)

@@ -11,7 +11,7 @@
 # Constraint Programming
 
 
-Here's a problem.  Lazarus Long is somewhere between twenty and three thousand years old, which narrows it down very little, so add what's known: his age is a multiple of seven, and of eleven, and dividing it by thirteen leaves a remainder of five, and he's older than two thousand.  Any Lisp programmer can find the answer with a loop that tries every age and tests the conditions.  That loop is a solver, of the crudest kind, for a problem made of three parts: an unknown, the *variable*; the values it may take, its *domain*; and the conditions an answer must meet, the *constraints*.
+Here's a problem.  Iunio, the Roman centurion, is somewhere between twenty and three thousand years old, which narrows it down very little, so add what's known: his age is a multiple of seven, and of eleven, and dividing it by thirteen leaves a remainder of five, and he's older than two thousand.  Any Lisp programmer can find the answer with a loop that tries every age and tests the conditions.  That loop is a solver, of the crudest kind, for a problem made of three parts: an unknown, the *variable*; the values it may take, its *domain*; and the conditions an answer must meet, the *constraints*.
 
 The paradigm of *constraint programming* keeps those three parts apart.  The program states the variables, domains and constraints, and nothing else; a general solver, written once, does the searching, and does it as cleverly as it can, which is where all the work of this chapter goes.  Stating a problem this way changes what you write: not how to find the answer, but what the answer must be.
 

@@ -95,12 +95,12 @@ solution if ALL is true."
   (= (+ x y) 12)
   (> x y))
 
-(solve-all ((lapis :in '(ground first second))
-            (lorelei :in '(ground first second))
-            (galahad :in '(ground first second)))
-  (eq lapis lorelei)
-  (distinct galahad lapis)
-  (not (eq lorelei 'ground)))
+(solve-all ((kip :in '(ground first second))
+            (peewee :in '(ground first second))
+            (wormface :in '(ground first second)))
+  (eq kip peewee)
+  (distinct wormface kip)
+  (not (eq peewee 'ground)))
 
 (solve ((a 1 6) (b 1 6) (c 1 6) (d 1 6) (e 1 6) (f 1 6))
   (distinct a b c d e f)
@@ -128,16 +128,16 @@ T
     (> x y))
 (((X . 7) (Y . 5)) ((X . 8) (Y . 4)) ((X . 9) (Y . 3)) ((X . 10) (Y . 2)))
 
-* (solve-all ((lapis :in '(ground first second))
-              (lorelei :in '(ground first second))
-              (galahad :in '(ground first second)))
-    (eq lapis lorelei)
-    (distinct galahad lapis)
-    (not (eq lorelei 'ground)))
-(((LAPIS . FIRST) (LORELEI . FIRST) (GALAHAD . GROUND))
- ((LAPIS . FIRST) (LORELEI . FIRST) (GALAHAD . SECOND))
- ((LAPIS . SECOND) (LORELEI . SECOND) (GALAHAD . GROUND))
- ((LAPIS . SECOND) (LORELEI . SECOND) (GALAHAD . FIRST)))
+* (solve-all ((kip :in '(ground first second))
+              (peewee :in '(ground first second))
+              (wormface :in '(ground first second)))
+    (eq kip peewee)
+    (distinct wormface kip)
+    (not (eq peewee 'ground)))
+(((KIP . FIRST) (PEEWEE . FIRST) (WORMFACE . GROUND))
+ ((KIP . FIRST) (PEEWEE . FIRST) (WORMFACE . SECOND))
+ ((KIP . SECOND) (PEEWEE . SECOND) (WORMFACE . GROUND))
+ ((KIP . SECOND) (PEEWEE . SECOND) (WORMFACE . FIRST)))
 
 * (solve ((a 1 6) (b 1 6) (c 1 6) (d 1 6) (e 1 6) (f 1 6))
     (distinct a b c d e f)
@@ -148,7 +148,7 @@ T
 35523
 ```
 
-The first two forms state the problem of Exercise 2.17.1's kind in two lines, and the third is the rooms problem of Exercise 2.17.4, with `distinct` saying in one constraint what took two there.  Galahad's floor differs from Lapis's, and Lapis's equals Lorelei's, so it also differs from Lorelei's, which the solver works out for itself.
+The first two forms state the problem of Exercise 2.17.1's kind in two lines, and the third is the rooms problem of Exercise 2.17.4, with `distinct` saying in one constraint what took two there.  Wormface's floor differs from Kip's, and Kip's equals Peewee's, so it also differs from Peewee's, which the solver works out for itself.
 
 The last problem shows the first version's weakness.  Every constraint is a function of all six variables, so it can't be checked until all six have values, and none of them is a constraint on two variables, so propagation has nothing to work on: the search is generate and test, and it took tens of thousands of tries for a problem whose answer is obvious.  The next exercise compiles each constraint into a function of just the variables it uses.
 

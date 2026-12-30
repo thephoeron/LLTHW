@@ -50,10 +50,10 @@ partial assignment that already costs as much as the best solution so far."
 (load "solver.lisp")
 
 (defparameter *days*
-  '((plough    (lazarus 3) (ira 4) (galahad 6) (hamadryad 5))
-    (fence     (lazarus 4) (ira 3) (galahad 4) (hamadryad 6))
-    (build-shed (lazarus 6) (ira 7) (galahad 4) (hamadryad 5))
-    (dig-well  (lazarus 5) (ira 4) (galahad 5) (hamadryad 3))))
+  '((plough    (iunio 3) (mother-thing 4) (wormface 6) (ace 5))
+    (fence     (iunio 4) (mother-thing 3) (wormface 4) (ace 6))
+    (build-shed (iunio 6) (mother-thing 7) (wormface 4) (ace 5))
+    (dig-well  (iunio 5) (mother-thing 4) (wormface 5) (ace 3))))
 
 (defun days (job person)
   "Return how many days PERSON takes to do JOB."
@@ -62,7 +62,7 @@ partial assignment that already costs as much as the best solution so far."
 (defparameter *jobs* (make-instance 'problem))
 
 (dolist (job (mapcar #'first *days*))
-  (add-variable *jobs* job '(lazarus ira galahad hamadryad)))
+  (add-variable *jobs* job '(iunio mother-thing wormface ace)))
 
 (loop for (a . rest) on (variables *jobs*)
       do (dolist (b rest)
@@ -86,10 +86,10 @@ partial assignment that already costs as much as the best solution so far."
 T
 
 * (defparameter *days*
-    '((plough    (lazarus 3) (ira 4) (galahad 6) (hamadryad 5))
-      (fence     (lazarus 4) (ira 3) (galahad 4) (hamadryad 6))
-      (build-shed (lazarus 6) (ira 7) (galahad 4) (hamadryad 5))
-      (dig-well  (lazarus 5) (ira 4) (galahad 5) (hamadryad 3))))
+    '((plough    (iunio 3) (mother-thing 4) (wormface 6) (ace 5))
+      (fence     (iunio 4) (mother-thing 3) (wormface 4) (ace 6))
+      (build-shed (iunio 6) (mother-thing 7) (wormface 4) (ace 5))
+      (dig-well  (iunio 5) (mother-thing 4) (wormface 5) (ace 3))))
 *DAYS*
 
 * (defun days (job person)
@@ -101,7 +101,7 @@ DAYS
 *JOBS*
 
 * (dolist (job (mapcar #'first *days*))
-    (add-variable *jobs* job '(lazarus ira galahad hamadryad)))
+    (add-variable *jobs* job '(iunio mother-thing wormface ace)))
 NIL
 
 * (loop for (a . rest) on (variables *jobs*)
@@ -110,7 +110,8 @@ NIL
 NIL
 
 * (minimize *jobs* #'days)
-((PLOUGH . LAZARUS) (FENCE . IRA) (BUILD-SHED . GALAHAD) (DIG-WELL . HAMADRYAD))
+((PLOUGH . IUNIO) (FENCE . MOTHER-THING) (BUILD-SHED . WORMFACE)
+ (DIG-WELL . ACE))
 13
 
 * *tries*

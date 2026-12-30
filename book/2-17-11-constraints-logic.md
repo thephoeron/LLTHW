@@ -33,16 +33,16 @@ ALLOWED; return PROBLEM."
 (load "solver.lisp")
 
 (defparameter *parent*
-  '((maureen lazarus) (ira hamadryad) (lazarus lapis) (lazarus lorelei))
+  '((reisfeld iunio) (mother-thing ace) (iunio kip) (iunio peewee))
   "Pairs of a parent and child, as Datalog facts would give them.")
 
 (defparameter *family* (make-instance 'problem))
 
-(add-variable *family* 'grandparent '(maureen lazarus ira))
+(add-variable *family* 'grandparent '(reisfeld iunio mother-thing))
 
-(add-variable *family* 'parent '(lazarus ira hamadryad))
+(add-variable *family* 'parent '(iunio mother-thing ace))
 
-(add-variable *family* 'grandchild '(lapis lorelei hamadryad ira))
+(add-variable *family* 'grandchild '(kip peewee ace mother-thing))
 
 (add-table-constraint *family* '(grandparent parent) *parent*)
 
@@ -62,20 +62,20 @@ ALLOWED; return PROBLEM."
 T
 
 * (defparameter *parent*
-    '((maureen lazarus) (ira hamadryad) (lazarus lapis) (lazarus lorelei))
+    '((reisfeld iunio) (mother-thing ace) (iunio kip) (iunio peewee))
     "Pairs of a parent and child, as Datalog facts would give them.")
 *PARENT*
 
 * (defparameter *family* (make-instance 'problem))
 *FAMILY*
 
-* (add-variable *family* 'grandparent '(maureen lazarus ira))
+* (add-variable *family* 'grandparent '(reisfeld iunio mother-thing))
 GRANDPARENT
 
-* (add-variable *family* 'parent '(lazarus ira hamadryad))
+* (add-variable *family* 'parent '(iunio mother-thing ace))
 PARENT
 
-* (add-variable *family* 'grandchild '(lapis lorelei hamadryad ira))
+* (add-variable *family* 'grandchild '(kip peewee ace mother-thing))
 GRANDCHILD
 
 * (add-table-constraint *family* '(grandparent parent) *parent*)
@@ -85,17 +85,17 @@ GRANDCHILD
 #<PROBLEM {12061BC213}>
 
 * (backtrack *family* :all t)
-(((GRANDPARENT . MAUREEN) (PARENT . LAZARUS) (GRANDCHILD . LAPIS))
- ((GRANDPARENT . MAUREEN) (PARENT . LAZARUS) (GRANDCHILD . LORELEI)))
+(((GRANDPARENT . REISFELD) (PARENT . IUNIO) (GRANDCHILD . KIP))
+ ((GRANDPARENT . REISFELD) (PARENT . IUNIO) (GRANDCHILD . PEEWEE)))
 
 * (propagate *family*)
 T
 
 * (mapcar (lambda (variable) (list variable (domain *family* variable))) (variables *family*))
-((GRANDPARENT (MAUREEN)) (PARENT (LAZARUS)) (GRANDCHILD (LAPIS LORELEI)))
+((GRANDPARENT (REISFELD)) (PARENT (IUNIO)) (GRANDCHILD (KIP PEEWEE)))
 ```
 
-This is the grandparent rule from Chapter 2.14, as a constraint problem: two table constraints sharing the variable `parent` do what two goals sharing a logic variable did there.  The search found the two grandchildren in the facts, both Maureen's, as she is Lazarus Long's mother, and propagation alone narrowed every domain to the values that take part in some answer, which is close to what a Datalog engine computes, bottom up, for the same rule.
+This is the grandparent rule from Chapter 2.14, as a constraint problem: two table constraints sharing the variable `parent` do what two goals sharing a logic variable did there.  The search found the two grandchildren in the facts, both Professor Reisfeld's, as the facts make him Iunio's parent, and propagation alone narrowed every domain to the values that take part in some answer, which is close to what a Datalog engine computes, bottom up, for the same rule.
 
 The parallel runs only so far.  The constraint problem needs its domains listed in advance, where a logic program finds its values by following the facts, and it has no way to say "an ancestor, any number of generations back", which is a recursive rule; on the other hand, Chapter 2.14's engine had no way to say "these four values are all different" short of writing out every pair, which a constraint solver handles as one constraint, as Exercise 2.17.19 shows.  Each paradigm is the natural one for its own kind of problem.
 
