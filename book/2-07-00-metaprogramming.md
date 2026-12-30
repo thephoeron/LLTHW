@@ -9,7 +9,7 @@
 
 # Metaprogramming
 
-> "One man's 'magic' is another man's engineering.  'Supernatural' is a null word."
+> TODO(epigraph): <em>Time Enough for Love</em>, p. 250, "One man's 'magic'".
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph's wording, and the names taken from the book (Lazarus Long, and Minerva, the computer), have not been checked against it. -->
