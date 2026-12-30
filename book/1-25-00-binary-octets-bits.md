@@ -9,7 +9,7 @@
 
 # Binary Streams, Octet-Vectors, and Bit-Vectors
 
-> "I counted to ten slowly, using binary notation."
+> TODO(epigraph): <em>The Door into Summer</em>, Ch. 8, "I counted to ten slowly".
 > <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
 
 <!-- To be verified by the author (2026-12-23): this epigraph's wording, and the names taken from the book (Dan, Pete, Belle, Miles, Hired Girl and Flexible Frank, and the years 1970 and 2000), have not been checked against it. -->
