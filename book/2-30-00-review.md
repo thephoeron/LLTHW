@@ -9,7 +9,7 @@
 
 # Part Two in Review
 
-> "The best things in life are beyond money; their price is agony and sweat and devotion... and the price demanded for the most precious of all things in life is life itself---ultimate cost for perfect value."
+> TODO(epigraph): <em>Starship Troopers</em>, "The best things in life are beyond money".
 > <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged, and the names the project takes from Starship Troopers: the Rodger Young, Lieutenant Rasczak, Sergeant Jelal, Ace, Carmen, Shujumi, Johnnie Rico and Dizzy Flores, with the ranks and skills the project gives them, which are the project's own. -->
