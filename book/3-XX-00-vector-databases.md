@@ -1,4 +1,6 @@
-<div class="alert alert-warning">Marked for the author's review (2026-12-24): Chapter 3.11 has been written as one file per exercise, starting at <code>3-11-00-vector-databases.md</code>.  This outline is no longer linked from the book.  It has not been deleted.</div>
+<div class="alert alert-danger">
+  <p><strong>Marked for the author's review (2026-12-30):</strong> The old outline of Vector Databases, a chapter of exercises, replaced by the Case Study and Project outline in <code>3-11-00-vector-databases.md</code>. Its exercises are in <code>3-XX-01-vector-databases.md</code> to <code>3-XX-20-hybrid.md</code>. This file is no longer linked from the book. It has not been deleted.</p>
+</div>
 
 <ol class="breadcrumb">
   <li><a href="/">Home</a></li>

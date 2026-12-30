@@ -14,7 +14,7 @@
 
 <!-- The epigraph is whole. It was first quoted from memory; on 2026-12-25 its words were found to match several quotation sites, which punctuate it differently, some with a dash and some without. Still to be checked against the book, with the others. Names, where the chapter needs any, come from the same novel (STYLE.md, Section 4): Lazarus Long, Minerva, Ira Weatheral, Galahad, Ishtar and Hamadryad. -->
 
-<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), recasting the finished exercises that came from Part Two with this chapter (Decision 42). Approved by the Phoeron, "for now", the same day. Requires Chapters 1.27 (13) and 2.13. The finished exercises that it recasts are in the repository's history, at commit a636554, as book/3-11-01 to 3-11-20. Their twelve sayings with vectors made by hand give way to real data; they may survive as the worked example of Stage 2.
+<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), recasting the finished exercises that came from Part Two with this chapter (Decision 42). Approved by the Phoeron, "for now", the same day. Requires Chapters 1.27 (13) and 2.13. The finished exercises that it recasts are marked for the author's review, in 3-XX-01-vector-databases.md to 3-XX-20-hybrid.md. Their twelve sayings with vectors made by hand give way to real data; they may survive as the worked example of Stage 2.
 
 pgvector: version 1.0.0 came out on 2026-12-08. The chapter needs 0.8.2 or later, which fixes CVE-2026-3172, a buffer overflow in parallel HNSW index builds, and every transcript is run on the current release.
 
