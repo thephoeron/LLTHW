@@ -24,12 +24,12 @@ When a function calls another one, Lisp has to remember where to come back to.  
 > backtrace 5
 > abort
 
-(defun find-egg (room)
+(defun find-bug (room)
   (if (zerop room)
-      (error "No egg here.")
-      (find-egg (1- room))))
+      (error "No bug here.")
+      (find-bug (1- room))))
 
-(find-egg 3)
+(find-bug 3)
 > backtrace 3
 > abort
 
@@ -73,31 +73,31 @@ Backtrace for: #<SB-THREAD:THREAD tid=1484 "main thread" RUNNING {1200038003}>
 
 0] abort
 
-* (defun find-egg (room)
+* (defun find-bug (room)
     (if (zerop room)
-        (error "No egg here.")
-        (find-egg (1- room))))
-FIND-EGG
+        (error "No bug here.")
+        (find-bug (1- room))))
+FIND-BUG
 
-* (find-egg 3)
+* (find-bug 3)
 
 debugger invoked on a SIMPLE-ERROR in thread
 #<THREAD tid=1484 "main thread" RUNNING {1200038003}>:
-  No egg here.
+  No bug here.
 
 Type HELP for debugger help, or (SB-EXT:EXIT) to exit from SBCL.
 
 restarts (invokable by number or by possibly-abbreviated name):
   0: [ABORT] Exit debugger, returning to top level.
 
-(FIND-EGG 0)
-   source: (ERROR "No egg here.")
+(FIND-BUG 0)
+   source: (ERROR "No bug here.")
 0] backtrace 3
 
 Backtrace for: #<SB-THREAD:THREAD tid=1484 "main thread" RUNNING {1200038003}>
-0: (FIND-EGG 0)
-1: (SB-INT:SIMPLE-EVAL-IN-LEXENV (FIND-EGG 3) #<NULL-LEXENV>)
-2: (EVAL (FIND-EGG 3))
+0: (FIND-BUG 0)
+1: (SB-INT:SIMPLE-EVAL-IN-LEXENV (FIND-BUG 3) #<NULL-LEXENV>)
+2: (EVAL (FIND-BUG 3))
 
 0] abort
 
@@ -128,7 +128,7 @@ restarts (invokable by number or by possibly-abbreviated name):
 
 The first backtrace shows every call to `count-rooms`, from the last one, with `0`, back to the first, with `3`.  Below them come SBCL's own frames, starting with the one that evaluated what you typed.  When you're faced with a long backtrace, start at the top, and look for the first name that you recognize.
 
-`find-egg` called itself just as many times, but only one of its calls is there.  The others were *tail calls*, as you learned in Exercise 1.11.8: there was nothing left to do after them, so SBCL reused the frame.  `count-rooms` still had to add one after each call, so it needed them all.  Keep that in mind when a function seems to be missing from a backtrace.  It may have been there, and handed its place to the function it called.
+`find-bug` called itself just as many times, but only one of its calls is there.  The others were *tail calls*, as you learned in Exercise 1.11.8: there was nothing left to do after them, so SBCL reused the frame.  `count-rooms` still had to add one after each call, so it needed them all.  Keep that in mind when a function seems to be missing from a backtrace.  It may have been there, and handed its place to the function it called.
 
 `march` has no base case, so it calls itself until there's no more room on the stack.  SBCL notices, and signals a condition before anything worse can happen.  It isn't really an error in the Standard's sense, but a `STORAGE-CONDITION`, which is a serious condition of another kind.  If you ever see "Control stack exhausted", look for a recursive function that never reaches its base case.  Choose `ABORT`, and your Lisp will be fine.
 

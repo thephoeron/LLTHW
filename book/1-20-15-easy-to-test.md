@@ -31,7 +31,7 @@ Create `tests.lisp`, in the `drop` folder that you made in Exercise 1.15.12:
 (defun call-with-fresh-game (function)
   "Call FUNCTION with the game's variables bound to a small world."
   (let ((drop::*player*
-          (list :name "Oscar" :health 3 :location :landing-zone))
+          (list :name "Rico" :health 3 :location :landing-zone))
         (drop::*item-places* (make-hash-table :test 'equalp))
         (drop::*bugs* '())
         (drop::*turn* 0))
@@ -52,9 +52,9 @@ Create `tests.lisp`, in the `drop` folder that you made in Exercise 1.15.12:
 
 (5am:test asking
   (let ((*query-io* (make-two-way-stream
-                     (make-string-input-stream (format nil "Star~%"))
+                     (make-string-input-stream (format nil "Carmen~%"))
                      (make-broadcast-stream))))
-    (5am:is (string= "Star" (drop::ask "What's your name?")))))
+    (5am:is (string= "Carmen" (drop::ask "What's your name?")))))
 
 (5am:test taking-an-item
   (call-with-fresh-game

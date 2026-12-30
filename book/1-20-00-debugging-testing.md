@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Starship Troopers</em>, Ch. 13, p. 248, "Bugs, Mr. Rico.".
 > <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
 
-<!-- To be verified by the author (2026-12-23): this epigraph's wording, and the few names and things taken from the book (Oscar, Star, and the search for the Egg), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Starship Troopers, written from memory: Rico and Carmen (Exercise 1.20.15), and the bugs. -->
 
 No matter what you do, how hard you try, your code will eventually break.  You, or someone else maintaining your code, will make a mistake, or overlook that one use-case that brings your whole program down.  It happens.  Software is fragile by nature, and programmers *are* only human.  So remember this: the debugger is your friend.  It's only there to help you.
 
