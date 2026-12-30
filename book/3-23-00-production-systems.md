@@ -9,10 +9,8 @@
 
 # Production Systems: The Rules Decide
 
-> "Everybody is equal. Everybody! That's the law."
->
-> "They are? Only from on top."
-> <footer>Robert A. Heinlein, <em>Starman Jones</em></footer>
+> TODO(epigraph): <em>The Door into Summer</em>, Ch. 12, "They made the predictable fuss".
+> <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
 
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decision 37, and approved by the Phoeron the same day. Scope: forward-chaining production systems, built from nothing and then on LISA and KnowledgeWorks, in a Project where rules decide and a language model only translates and explains. It's the other way around from Chapter 3.22, where a model answers and a knowledge base checks it. Requires Chapters 1.29, 2.14, 3.18 and 3.22.
 
