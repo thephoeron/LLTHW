@@ -9,7 +9,7 @@
 
 # Structured Programming
 
-> "Place your clothes and weapons where you can find them in the dark."
+> TODO(epigraph): <em>Time Enough for Love</em>, "Place your clothes and weapons".
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph's wording, and the names taken from the book (Lazarus Long and Dora, his ship's computer), have not been checked against it. -->
