@@ -9,7 +9,7 @@
 
 # Game Development: Worlds From a Script
 
-> "For modern man one of the most troubling aspects of eternity lies in getting used to the slippery quality of time."
+> TODO(epigraph): <em>Job: A Comedy of Justice</em>, Ch. 28, p. 429, "For a creature to act out its own minor art".
 > <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
 
 <!-- Outline rewritten on 2026-12-25 (STYLE.md, Section 9), at the Phoeron's direction: Chapter 2.25 stays the 2D game chapter, and this one becomes a 3D game engine that takes a plain-text script, in the style of a screenplay, and makes a game from it, the way that holodecks are programmed in Star Trek, with a mix of prefabs, procedural generation and AI. It comes right after Production Systems, so that it can make full use of pathfinding, planning, scheduling and AI. He approved this version the same day, and Stage 11, The Score, after that; whether a language model can choose a fitting style is to be prototyped before drafting. Screenshots follow STYLE.md, Section 5: each stage that changes the picture ends with one.
