@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Between Planets</em>, Ch. 8, "Instead, pay it forward".
 > <footer>Robert A. Heinlein, <em>Between Planets</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged. -->
+<!-- The chapter's examples take no names from the book, so changing the epigraph to Between Planets (2026-12-30) changed none of them. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the old exercise stubs, and revising the old introduction; the author's review of the revised introduction is requested.  Corrected: Quicklisp calls itself a library manager, not a package manager, and a Lisp "package" is something else, which the chapter has to keep apart.  Replaced: Prove, as a test framework of its own exercise, since its author has since written Rove as its successor; Parachute, which is actively maintained, takes its place, and Prove and Rove are mentioned there.  Added: package-inferred systems, Ultralisp and ocicl, in Extra Credit, and a release-checks language.  Exercises 2.29.1 to 2.29.16 are regular; 2.29.17 and 2.29.18 are Extra Credit, and build only on this chapter. -->
 
