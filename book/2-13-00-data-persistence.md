@@ -9,7 +9,7 @@
 
 # Persistence and Databases
 
-> "You have attributed conditions to villainy that simply result from stupidity."
+> TODO(epigraph): <em>Logic of Empire</em>, "You have attributed conditions to villainy".
 > <footer>Robert A. Heinlein, <em>Logic of Empire</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the names taken from the epigraph's book (Humphrey Wingate, Sam Houston Jones, and Venus) have not been checked against it, and the chapter's ledger of labour contracts follows the story's premise. -->
