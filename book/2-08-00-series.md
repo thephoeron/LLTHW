@@ -9,7 +9,7 @@
 
 # Series, Generators, and Gatherers
 
-> "I'm not lazy, I'm efficient."
+> TODO(epigraph): <em>Citizen of the Galaxy</em>, Ch. 15, p. 164, "I'm not lazy, I'm efficient.".
 > <footer>Robert A. Heinlein, <em>Citizen of the Galaxy</em></footer>
 
 <!-- To be verified by the author (2026-12-12): this epigraph is taken from Wikiquote, which cites Citizen of the Galaxy, Chapter 15, p. 164; its wording and its speaker have not been checked against the book. Citizen of the Galaxy is also the source of the epigraphs of Chapters 1.6 and 1.27. Example names will come from the novel (Thorby, Baslim, the Sisu, Jubbul and others), checked against the Heinlein Society concordance when the chapter is drafted. -->
