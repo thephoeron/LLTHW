@@ -9,8 +9,8 @@
 
 # Write a Tree-Shaker
 
-> "Whatever the answers are, here's one monkey that's going to keep on climbing, and looking around him to see what he can see, as long as the tree holds out."
-> <footer>Robert A. Heinlein, <em>Methuselah's Children</em></footer>
+> TODO(epigraph): <em>I Will Fear No Evil</em>, Ch. 24, p. 406, "We may eliminate death someday".
+> <footer>Robert A. Heinlein, <em>I Will Fear No Evil</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged.  Also to be checked (2026-12-25): the names of the New Frontiers, Captain King, Lazarus, Mary, Zaccur and Eleanor in Exercise 2.26.15, taken from memory. -->
 
