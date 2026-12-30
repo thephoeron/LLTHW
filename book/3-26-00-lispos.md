@@ -9,8 +9,8 @@
 
 # A Simple LispOS
 
-> "The difference between science and the fuzzy subjects is that science requires reasoning, while those other subjects merely require scholarship."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>For Us, the Living</em>, a second passage, from your copy: none of its quotations online fit.
+> <footer>Robert A. Heinlein, <em>For Us, the Living</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). Scope: the reader's own LispOS, with Mezzano as a contrast in the Case Study (Decisions 47 and 49). It runs on the reader's own 64-bit machine from Chapter 3.25, and is written in the Common Lisp that the reader's compiler accepts. The CADR and Lisp Machine Lisp are covered as history. Tested so far: the prototype of 3.25 has a clock and a screen, and nothing else in this chapter's Project is tested; the way to show the screen in a window on the host is still to be chosen. Screenshots follow STYLE.md, Section 5, from the step where the terminal first draws its own characters: the terminal, the REPL, and the shell. -->
 
