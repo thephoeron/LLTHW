@@ -18,7 +18,7 @@ Common Lisp is an excellent language to learn it in.  With exact integers and ra
 
 We will start with logic, and how to prove a statement by having Lisp check every possible case.  From there, we will move on to whole numbers, complex numbers, geometry, linear algebra, and calculus, building each of the tools ourselves in portable Common Lisp.  By the end of the chapter, you will be able to describe a solid object as a list of points, turn it around in space, and draw it in perspective, using nothing but code.  We will be building on the same techniques in Part Three, to create a complete 3D game.
 
-<!-- To be verified by the author (2026-12-23): the epigraph's wording, and the names taken from the book (the Sisu, the raider, and the planets Jubbul, Hekate and Woolamurra), have not been checked against it.  McCarthy describes the differentiation program in his History of Lisp, https://www-formal.stanford.edu/jmc/history/lisp/node2.html -->
+<!-- To be verified by the author (2026-12-30): the names taken from The Rolling Stones, written from memory: the Rolling Stone, an asteroid it heads for, its stops at Luna, Mars and Titan, and its cargo of bicycles and flat cats (Exercises 1.27.12 and 1.27.13).  McCarthy describes the differentiation program in his History of Lisp, https://www-formal.stanford.edu/jmc/history/lisp/node2.html -->
 
 This chapter contains:
 

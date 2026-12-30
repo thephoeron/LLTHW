@@ -54,18 +54,18 @@ Add to the end of `vectors.lisp`:
 (acos 1.0000000000000002d0)
 
 (defparameter *cargo*
-  '((:jubbul . #(90 5 10))
-    (:hekate . #(4 80 60))
-    (:woolamurra . #(45 3 4))))
+  '((:mars . #(90 5 10))
+    (:luna . #(4 80 60))
+    (:titan . #(45 3 4))))
 
 (defun cargo (planet)
   (cdr (assoc planet *cargo*)))
 
-(similarity (cargo :jubbul) (cargo :woolamurra))
+(similarity (cargo :mars) (cargo :titan))
 
-(similarity (cargo :jubbul) (cargo :hekate))
+(similarity (cargo :mars) (cargo :luna))
 
-(distance (cargo :jubbul) (cargo :woolamurra))
+(distance (cargo :mars) (cargo :titan))
 ```
 
 ### What You Should See
@@ -99,22 +99,22 @@ T
 #C(0.0d0 2.1073424255447017d-8)
 
 * (defparameter *cargo*
-    '((:jubbul . #(90 5 10))
-      (:hekate . #(4 80 60))
-      (:woolamurra . #(45 3 4))))
+    '((:mars . #(90 5 10))
+      (:luna . #(4 80 60))
+      (:titan . #(45 3 4))))
 *CARGO*
 
 * (defun cargo (planet)
     (cdr (assoc planet *cargo*)))
 CARGO
 
-* (similarity (cargo :jubbul) (cargo :woolamurra))
+* (similarity (cargo :mars) (cargo :titan))
 0.9996968
 
-* (similarity (cargo :jubbul) (cargo :hekate))
+* (similarity (cargo :mars) (cargo :luna))
 0.14983863
 
-* (distance (cargo :jubbul) (cargo :woolamurra))
+* (distance (cargo :mars) (cargo :titan))
 45.442272
 ```
 
@@ -122,7 +122,7 @@ When the dot product is zero, the two vectors are at right angles to each other.
 
 By dividing the dot product by both of the magnitudes, you get the cosine of the angle between the vectors, no matter how long they are.  Because of rounding errors, a result that is supposed to be exactly 1 can come out a tiny bit larger, and as you saw in Exercise 1.27.11, `acos` would then return a complex number.  With `max` and `min`, `angle-between` keeps the cosine within the range where the angle is a real one.
 
-The last few examples have nothing to do with geometry.  Each vector lists how many tons of furs, jewels, and machinery a planet buys in a year.  Woolamurra buys about half as much as Jubbul, so the distance between their vectors is large, but they buy goods in almost the same proportions, and the cosine is close to 1.  Hekate has very different needs, and the cosine is much smaller.
+The last few examples have nothing to do with geometry.  Each vector lists how many tons of bicycles, flat cats, and machinery a world buys in a year.  Titan buys about half as much as Mars, so the distance between their vectors is large, but they buy goods in almost the same proportions, and the cosine is close to 1.  Luna has very different needs, and the cosine is much smaller.
 
 This use of the dot product is called *cosine similarity*, and it's one of the standard ways to measure how alike two lists of numbers are.  Many search engines and recommendation systems work by turning documents or products into vectors, and looking for the ones that point in the same direction, as we will see with vector databases in Chapter 3.11.
 

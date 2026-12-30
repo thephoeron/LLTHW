@@ -54,21 +54,21 @@ Create `vectors.lisp`:
 ```lisp
 (load "vectors.lisp")
 
-(defparameter *sisu* #(100 200 50))
+(defparameter *stone* #(100 200 50))
 
 (defparameter *velocity* #(3 -2 1))
 
-(v+ *sisu* *velocity*)
+(v+ *stone* *velocity*)
 
-(v+ *sisu* (scale 60 *velocity*))
+(v+ *stone* (scale 60 *velocity*))
 
-(defparameter *raider* #(400 200 450))
+(defparameter *rock* #(400 200 450))
 
-(v- *raider* *sisu*)
+(v- *rock* *stone*)
 
-(distance *sisu* *raider*)
+(distance *stone* *rock*)
 
-(direction (v- *raider* *sisu*))
+(direction (v- *rock* *stone*))
 
 (magnitude #(1 1 1 1))
 
@@ -85,28 +85,28 @@ Create `vectors.lisp`:
 * (load "vectors.lisp")
 T
 
-* (defparameter *sisu* #(100 200 50))
-*SISU*
+* (defparameter *stone* #(100 200 50))
+*STONE*
 
 * (defparameter *velocity* #(3 -2 1))
 *VELOCITY*
 
-* (v+ *sisu* *velocity*)
+* (v+ *stone* *velocity*)
 #(103 198 51)
 
-* (v+ *sisu* (scale 60 *velocity*))
+* (v+ *stone* (scale 60 *velocity*))
 #(280 80 110)
 
-* (defparameter *raider* #(400 200 450))
-*RAIDER*
+* (defparameter *rock* #(400 200 450))
+*ROCK*
 
-* (v- *raider* *sisu*)
+* (v- *rock* *stone*)
 #(300 0 400)
 
-* (distance *sisu* *raider*)
+* (distance *stone* *rock*)
 500.0
 
-* (direction (v- *raider* *sisu*))
+* (direction (v- *rock* *stone*))
 #(0.6 0.0 0.8)
 
 * (magnitude #(1 1 1 1))
@@ -122,11 +122,11 @@ T
 ;; Error (DIVISION-BY-ZERO): arithmetic error DIVISION-BY-ZERO signalled Operation was (/ 1.0 0.0).
 ```
 
-After sixty seconds at a constant velocity, the *Sisu* has moved by sixty times its velocity, so you can find its new position with a single `scale` and a single `v+`.  To find out which way the raider is, you subtract your own position from its position, and `direction` then gives you the way to point, without the distance.
+After sixty seconds at a constant velocity, the *Rolling Stone* has moved by sixty times its velocity, so you can find its new position with a single `scale` and a single `v+`.  To find out which way the asteroid is, you subtract your own position from its position, and `direction` then gives you the way to point, without the distance.
 
 Seen from above, using only the first and third dimensions, the two calculations look like this:
 
-<picture>![The Sisu near the bottom left, with a short arrow to where it will be in sixty seconds, and a long arrow to the raider at the top](/static/img/1-27-12-ships.svg)</picture>
+<picture>![The Rolling Stone near the bottom left, with a short arrow to where it will be in sixty seconds, and a long arrow to the asteroid at the top](/static/img/1-27-12-ships.svg)</picture>
 
 A vector can stand for a position, like the two dots, or for the way from one position to another, like the two arrows.  The numbers look the same, but it helps to keep track of which kind you have.
 
