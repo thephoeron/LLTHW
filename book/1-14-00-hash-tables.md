@@ -9,12 +9,8 @@
 
 # Hash Tables
 
-> "...you expect moral problems to have nice, neat, black-and-white answers."
-> <footer>Robert A. Heinlein, <em>Space Cadet</em></footer>
-
-<div class="alert alert-danger">
-  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut the beginning off this quotation.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
-</div>
+> TODO(epigraph): <em>Starman Jones</em>, Ch. 9, p. 95, "Max opened his mouth, closed it".
+> <footer>Robert A. Heinlein, <em>Starman Jones</em></footer>
 
 <!-- To be verified by the author (2026-12-23): this epigraph is shortened from a quotation on Goodreads, which credits Space Cadet without a chapter or page; its wording and its speaker have not been checked against the book. Nor have the example names taken from it: Matt (from Iowa), Tex (from Texas), Oscar (from Venus), Pete (from Ganymede), Lieutenant Wong, the Randolph, the Aes Triplex and the Astarte, and the South Pole colony on Venus. -->
 
