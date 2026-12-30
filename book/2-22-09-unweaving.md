@@ -13,7 +13,7 @@
 
 An aspect that can be added at run time should be removable at run time, and since `weave` returns the methods it added, removing them is a loop over the list, calling `remove-method` on each, with its generic function, which a method knows, through `c2mop:method-generic-function`.  An aspect becomes an object, with its name, its pointcut, its advice and the methods it has woven, so that weaving and unweaving can be done by the aspect's name, and weaving the same aspect twice can be refused, since it would add a second copy of every method, or rather replace the first, silently.
 
-A method with the same generic function, qualifiers and specializers as an existing one replaces it, which is how `defmethod` redefines a method.  So weaving a logging aspect and then a timing aspect, both `:around` methods on troopers, would leave only the second: aspects that share a join point must differ in qualifier or specializer, a limit of weaving with methods that Exercise 2.22.20 returns to.
+A method with the same generic function, qualifiers and specializers as an existing one replaces it, which is how `defmethod` redefines a method.  So weaving a logging aspect and then a timing aspect, both `:around` methods on crewmen, would leave only the second: aspects that share a join point must differ in qualifier or specializer, a limit of weaving with methods that Exercise 2.22.20 returns to.
 
 Add to the end of `aspects.lisp`:
 
@@ -61,21 +61,21 @@ Add to the end of `aspects.lisp`:
   "Every order given, newest first.")
 
 (defparameter *logging*
-  (make-instance 'aspect :name "logging" :kind :after :class-name 'trooper
+  (make-instance 'aspect :name "logging" :kind :after :class-name 'crewman
                          :pointcut (named 'advance 'take-cover 'fire)
                          :advice (lambda (name arguments) (declare (ignore arguments)) (push name *log*))))
 
 (weave-aspect *logging*)
 
-(defparameter *carl* (make-instance 'trooper :name "Carl"))
+(defparameter *babcock* (make-instance 'crewman :name "Babcock"))
 
-(advance *carl* 10)
+(advance *babcock* 10)
 
 (weave-aspect *logging*)
 
 (unweave-aspect *logging*)
 
-(advance *carl* 10)
+(advance *babcock* 10)
 
 (list *log* (length (c2mop:generic-function-methods #'advance)))
 
@@ -99,7 +99,7 @@ T
 *LOG*
 
 * (defparameter *logging*
-    (make-instance 'aspect :name "logging" :kind :after :class-name 'trooper
+    (make-instance 'aspect :name "logging" :kind :after :class-name 'crewman
                            :pointcut (named 'advance 'take-cover 'fire)
                            :advice (lambda (name arguments) (declare (ignore arguments)) (push name *log*))))
 *LOGGING*
@@ -107,11 +107,11 @@ T
 * (weave-aspect *logging*)
 #<ASPECT logging, woven at 3 join points>
 
-* (defparameter *carl* (make-instance 'trooper :name "Carl"))
-*CARL*
+* (defparameter *babcock* (make-instance 'crewman :name "Babcock"))
+*BABCOCK*
 
-* (advance *carl* 10)
-"Carl advances 10 metres."
+* (advance *babcock* 10)
+"Babcock advances 10 metres."
 
 * (weave-aspect *logging*)
 ;; Error (SIMPLE-ERROR): The aspect logging is already woven.
@@ -119,8 +119,8 @@ T
 * (unweave-aspect *logging*)
 #<ASPECT logging, unwoven>
 
-* (advance *carl* 10)
-"Carl advances 10 metres."
+* (advance *babcock* 10)
+"Babcock advances 10 metres."
 
 * (list *log* (length (c2mop:generic-function-methods #'advance)))
 ((ADVANCE) 1)
@@ -129,7 +129,7 @@ T
 #<ASPECT logging, woven at 3 join points>
 ```
 
-Woven, the aspect logged Carl's advance, and refused to be woven a second time.  Unwoven, it removed its three methods, so the next advance wasn't logged, and `advance` is back to its one primary method.  Woven again, it's back at three join points: an aspect can be switched on and off as often as needed, in a running program.
+Woven, the aspect logged Babcock's advance, and refused to be woven a second time.  Unwoven, it removed its three methods, so the next advance wasn't logged, and `advance` is back to its one primary method.  Woven again, it's back at three join points: an aspect can be switched on and off as often as needed, in a running program.
 
 The aspect prints its state, woven or not, and at how many join points, which is the first thing to want to know when a program behaves as if advice were there, or weren't.  Development environments for aspect-oriented languages show it in the editor, beside each advised method; in Lisp, the MOP can answer the question at the REPL, for any generic function, by looking at its methods.
 

@@ -56,30 +56,30 @@ value; :AROUND methods wrap it all, as in the standard method combination."
 
 (load "contracts.lisp")
 
-(defgeneric spend-rounds (trooper rounds)
+(defgeneric spend-rounds (crewman rounds)
   (:method-combination contract)
-  (:documentation "Have TROOPER fire ROUNDS rounds, and return how many are left."))
+  (:documentation "Have CREWMAN fire ROUNDS rounds, and return how many are left."))
 
-(defmethod spend-rounds ((trooper trooper) rounds)
-  (decf (ammunition trooper) rounds))
+(defmethod spend-rounds ((crewman crewman) rounds)
+  (decf (ammunition crewman) rounds))
 
-(defmethod spend-rounds :require ((trooper trooper) rounds)
+(defmethod spend-rounds :require ((crewman crewman) rounds)
   (and (integerp rounds) (plusp rounds)))
 
-(defmethod spend-rounds :require ((trooper trooper) rounds)
-  (<= rounds (ammunition trooper)))
+(defmethod spend-rounds :require ((crewman crewman) rounds)
+  (<= rounds (ammunition crewman)))
 
-(defmethod spend-rounds :ensure ((trooper trooper) rounds)
+(defmethod spend-rounds :ensure ((crewman crewman) rounds)
   (declare (ignore rounds))
-  (not (minusp (ammunition trooper))))
+  (not (minusp (ammunition crewman))))
 
-(defparameter *zim* (make-instance 'trooper :name "Zim" :ammunition 10))
+(defparameter *steve* (make-instance 'crewman :name "Steve" :ammunition 10))
 
-(spend-rounds *zim* 4)
+(spend-rounds *steve* 4)
 
-(spend-rounds *zim* 20)
+(spend-rounds *steve* 20)
 
-(ammunition *zim*)
+(ammunition *steve*)
 
 (length (c2mop:generic-function-methods #'spend-rounds))
 ```
@@ -96,45 +96,45 @@ T
 * (load "contracts.lisp")
 T
 
-* (defgeneric spend-rounds (trooper rounds)
+* (defgeneric spend-rounds (crewman rounds)
     (:method-combination contract)
-    (:documentation "Have TROOPER fire ROUNDS rounds, and return how many are left."))
+    (:documentation "Have CREWMAN fire ROUNDS rounds, and return how many are left."))
 #<STANDARD-GENERIC-FUNCTION SPEND-ROUNDS (0)>
 
-* (defmethod spend-rounds ((trooper trooper) rounds)
-    (decf (ammunition trooper) rounds))
-#<STANDARD-METHOD SPEND-ROUNDS (TROOPER T) {120324F123}>
+* (defmethod spend-rounds ((crewman crewman) rounds)
+    (decf (ammunition crewman) rounds))
+#<STANDARD-METHOD SPEND-ROUNDS (CREWMAN T) {120324F123}>
 
-* (defmethod spend-rounds :require ((trooper trooper) rounds)
+* (defmethod spend-rounds :require ((crewman crewman) rounds)
     (and (integerp rounds) (plusp rounds)))
-#<STANDARD-METHOD SPEND-ROUNDS :REQUIRE (TROOPER T) {12032CA7D3}>
+#<STANDARD-METHOD SPEND-ROUNDS :REQUIRE (CREWMAN T) {12032CA7D3}>
 
-* (defmethod spend-rounds :require ((trooper trooper) rounds)
-    (<= rounds (ammunition trooper)))
-#<STANDARD-METHOD SPEND-ROUNDS :REQUIRE (TROOPER T) {12033306D3}>
+* (defmethod spend-rounds :require ((crewman crewman) rounds)
+    (<= rounds (ammunition crewman)))
+#<STANDARD-METHOD SPEND-ROUNDS :REQUIRE (CREWMAN T) {12033306D3}>
 
-* (defmethod spend-rounds :ensure ((trooper trooper) rounds)
+* (defmethod spend-rounds :ensure ((crewman crewman) rounds)
     (declare (ignore rounds))
-    (not (minusp (ammunition trooper))))
-#<STANDARD-METHOD SPEND-ROUNDS :ENSURE (TROOPER T) {1203336933}>
+    (not (minusp (ammunition crewman))))
+#<STANDARD-METHOD SPEND-ROUNDS :ENSURE (CREWMAN T) {1203336933}>
 
-* (defparameter *zim* (make-instance 'trooper :name "Zim" :ammunition 10))
-*ZIM*
+* (defparameter *steve* (make-instance 'crewman :name "Steve" :ammunition 10))
+*STEVE*
 
-* (spend-rounds *zim* 4)
+* (spend-rounds *steve* 4)
 6
 
-* (spend-rounds *zim* 20)
-;; Error (ERROR): The contract #<STANDARD-METHOD COMMON-LISP-USER::SPEND-ROUNDS :REQUIRE (TROOPER T) {12033306D3}> was broken.
+* (spend-rounds *steve* 20)
+;; Error (ERROR): The contract #<STANDARD-METHOD COMMON-LISP-USER::SPEND-ROUNDS :REQUIRE (CREWMAN T) {12033306D3}> was broken.
 
-* (ammunition *zim*)
+* (ammunition *steve*)
 6
 
 * (length (c2mop:generic-function-methods #'spend-rounds))
 3
 ```
 
-Spending four rounds met the precondition and left six.  Spending twenty didn't: the precondition failed, the contract error named the method that refused, and Zim's ammunition was untouched, since the primary method never ran.  But only three methods are on the generic function, not four: the second `:require` method replaced the first, since both had the same qualifier and specializers, so the check that the number of rounds is a positive integer is gone.
+Spending four rounds met the precondition and left six.  Spending twenty didn't: the precondition failed, the contract error named the method that refused, and Steve's ammunition was untouched, since the primary method never ran.  But only three methods are on the generic function, not four: the second `:require` method replaced the first, since both had the same qualifier and specializers, so the check that the number of rounds is a positive integer is gone.
 
 That's a real trap of the design, not of this example: methods are identified by qualifiers and specializers, so a class can have only one `:require` method per generic function, and two conditions must go in one method, joined with `and`.  Contract systems in other languages let a function have any number of conditions; here, the method combination would need another way to tell them apart, such as a second qualifier, a name, so that a method is qualified `:require positive`, which the long form's qualifier patterns can match, with `(:require *)`.
 

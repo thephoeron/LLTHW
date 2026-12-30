@@ -15,7 +15,7 @@ The `aspect` class of Exercise 2.22.9 is made with `make-instance` and a list of
 
 ```lisp
 (aspect "logging"
-  (:on trooper)
+  (:on crewman)
   (:pointcut (named advance take-cover fire))
   (:after (order arguments)
     (push order *log*)))
@@ -60,19 +60,19 @@ advice clause, (:BEFORE (ORDER ARGUMENTS) FORM ...), (:AFTER (ORDER ARGUMENTS) F
   "Every order given, newest first.")
 
 (macroexpand-1 '(aspect "logging"
-                  (:on trooper)
+                  (:on crewman)
                   (:pointcut (named advance take-cover fire))
                   (:after (order arguments) (declare (ignore arguments)) (push order *log*))))
 
 (defparameter *logging*
   (aspect "logging"
-    (:on trooper)
+    (:on crewman)
     (:pointcut (named advance take-cover fire))
     (:after (order arguments) (declare (ignore arguments)) (push order *log*))))
 
 (defparameter *ration-fire*
   (aspect "ration fire"
-    (:on trooper)
+    (:on crewman)
     (:pointcut (named-like "fire"))
     (:around (order arguments next)
       (declare (ignore order))
@@ -84,9 +84,9 @@ advice clause, (:BEFORE (ORDER ARGUMENTS) FORM ...), (:AFTER (ORDER ARGUMENTS) F
 
 (weave-aspect *ration-fire*)
 
-(defparameter *ace* (make-instance 'trooper :name "Ace" :ammunition 1))
+(defparameter *pat* (make-instance 'crewman :name "Pat" :ammunition 1))
 
-(list (fire *ace* "the bugs") (fire *ace* "the bugs") (advance *ace* 5))
+(list (fire *pat* "the natives") (fire *pat* "the natives") (advance *pat* 5))
 
 *log*
 ```
@@ -108,10 +108,10 @@ T
 *LOG*
 
 * (macroexpand-1 '(aspect "logging"
-                    (:on trooper)
+                    (:on crewman)
                     (:pointcut (named advance take-cover fire))
                     (:after (order arguments) (declare (ignore arguments)) (push order *log*))))
-(MAKE-INSTANCE 'ASPECT :NAME "logging" :CLASS-NAME 'TROOPER :POINTCUT
+(MAKE-INSTANCE 'ASPECT :NAME "logging" :CLASS-NAME 'CREWMAN :POINTCUT
                (NAMED 'ADVANCE 'TAKE-COVER 'FIRE) :KIND :AFTER :ADVICE
                (LAMBDA (ORDER ARGUMENTS)
                  (DECLARE (IGNORE ARGUMENTS))
@@ -120,14 +120,14 @@ T
 
 * (defparameter *logging*
     (aspect "logging"
-      (:on trooper)
+      (:on crewman)
       (:pointcut (named advance take-cover fire))
       (:after (order arguments) (declare (ignore arguments)) (push order *log*))))
 *LOGGING*
 
 * (defparameter *ration-fire*
     (aspect "ration fire"
-      (:on trooper)
+      (:on crewman)
       (:pointcut (named-like "fire"))
       (:around (order arguments next)
         (declare (ignore order))
@@ -142,17 +142,18 @@ T
 * (weave-aspect *ration-fire*)
 #<ASPECT ration fire, woven at 1 join point>
 
-* (defparameter *ace* (make-instance 'trooper :name "Ace" :ammunition 1))
-*ACE*
+* (defparameter *pat* (make-instance 'crewman :name "Pat" :ammunition 1))
+*PAT*
 
-* (list (fire *ace* "the bugs") (fire *ace* "the bugs") (advance *ace* 5))
-("Ace fires at the bugs." "Hold fire: no ammunition." "Ace advances 5 metres.")
+* (list (fire *pat* "the natives") (fire *pat* "the natives") (advance *pat* 5))
+("Pat fires at the natives." "Hold fire: no ammunition."
+ "Pat advances 5 metres.")
 
 * *log*
 (ADVANCE FIRE)
 ```
 
-The expansion is a `make-instance` with the pointcut built from its expression, names quoted, and the advice as a `lambda` with the clause's parameters and body.  Two aspects were woven at once, the logging after advice on three orders and the rationing around advice on `fire`; they don't collide, because their methods have different qualifiers.  Ace fired his one round, was refused the second time, and advanced, and the refused order wasn't logged.
+The expansion is a `make-instance` with the pointcut built from its expression, names quoted, and the advice as a `lambda` with the clause's parameters and body.  Two aspects were woven at once, the logging after advice on three orders and the rationing around advice on `fire`; they don't collide, because their methods have different qualifiers.  Pat fired his one round, was refused the second time, and advanced, and the refused order wasn't logged.
 
 That last detail is aspect interaction, and it can surprise: an `:around` method wraps everything else, `:after` methods included, so when the rationing advice decided not to call the next method, the logging advice never ran, and the log records orders carried out, not orders given.  Whether that's right depends on what the log is for, which is a question of design no weaving mechanism can answer.
 

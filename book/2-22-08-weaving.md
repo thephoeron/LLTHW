@@ -56,27 +56,27 @@ function that calls the next method; return the method."
 
 (defun log-order (name arguments)
   "Advice: log an order, by its generic function's NAME and its ARGUMENTS."
-  (push (cons name (mapcar (lambda (argument) (if (typep argument 'trooper) (name argument) argument)) arguments))
+  (push (cons name (mapcar (lambda (argument) (if (typep argument 'crewman) (name argument) argument)) arguments))
         *log*))
 
 (defparameter *woven*
-  (weave (named 'advance 'take-cover 'fire) *package* :after #'log-order 'trooper))
+  (weave (named 'advance 'take-cover 'fire) *package* :after #'log-order 'crewman))
 
 *woven*
 
-(defparameter *flores* (make-instance 'trooper :name "Flores"))
+(defparameter *vicky* (make-instance 'crewman :name "Vicky"))
 
-(list (advance *flores* 30) (fire *flores* "the bugs") (take-cover *flores*))
+(list (advance *vicky* 30) (fire *vicky* "the natives") (take-cover *vicky*))
 
 (reverse *log*)
 
-(defgeneric dig-in (trooper)
-  (:documentation "Order TROOPER to dig a foxhole."))
+(defgeneric dig-in (crewman)
+  (:documentation "Order CREWMAN to dig a foxhole."))
 
-(defmethod dig-in ((trooper trooper))
-  (format nil "~A digs in." (name trooper)))
+(defmethod dig-in ((crewman crewman))
+  (format nil "~A digs in." (name crewman)))
 
-(dig-in *flores*)
+(dig-in *vicky*)
 
 (length *log*)
 ```
@@ -99,44 +99,44 @@ T
 
 * (defun log-order (name arguments)
     "Advice: log an order, by its generic function's NAME and its ARGUMENTS."
-    (push (cons name (mapcar (lambda (argument) (if (typep argument 'trooper) (name argument) argument)) arguments))
+    (push (cons name (mapcar (lambda (argument) (if (typep argument 'crewman) (name argument) argument)) arguments))
           *log*))
 LOG-ORDER
 
 * (defparameter *woven*
-    (weave (named 'advance 'take-cover 'fire) *package* :after #'log-order 'trooper))
+    (weave (named 'advance 'take-cover 'fire) *package* :after #'log-order 'crewman))
 *WOVEN*
 
 * *woven*
-(#<STANDARD-METHOD ADVANCE :AFTER (TROOPER T) {12017F1B73}>
- #<STANDARD-METHOD FIRE :AFTER (TROOPER T) {12017F6923}>
- #<STANDARD-METHOD TAKE-COVER :AFTER (TROOPER) {1201869F63}>)
+(#<STANDARD-METHOD ADVANCE :AFTER (CREWMAN T) {12017F1B73}>
+ #<STANDARD-METHOD FIRE :AFTER (CREWMAN T) {12017F6923}>
+ #<STANDARD-METHOD TAKE-COVER :AFTER (CREWMAN) {1201869F63}>)
 
-* (defparameter *flores* (make-instance 'trooper :name "Flores"))
-*FLORES*
+* (defparameter *vicky* (make-instance 'crewman :name "Vicky"))
+*VICKY*
 
-* (list (advance *flores* 30) (fire *flores* "the bugs") (take-cover *flores*))
-("Flores advances 30 metres." "Flores fires at the bugs." "Flores takes cover.")
+* (list (advance *vicky* 30) (fire *vicky* "the natives") (take-cover *vicky*))
+("Vicky advances 30 metres." "Vicky fires at the natives." "Vicky takes cover.")
 
 * (reverse *log*)
-((ADVANCE "Flores" 30) (FIRE "Flores" "the bugs") (TAKE-COVER "Flores"))
+((ADVANCE "Vicky" 30) (FIRE "Vicky" "the natives") (TAKE-COVER "Vicky"))
 
-* (defgeneric dig-in (trooper)
-    (:documentation "Order TROOPER to dig a foxhole."))
+* (defgeneric dig-in (crewman)
+    (:documentation "Order CREWMAN to dig a foxhole."))
 #<STANDARD-GENERIC-FUNCTION DIG-IN (0)>
 
-* (defmethod dig-in ((trooper trooper))
-    (format nil "~A digs in." (name trooper)))
-#<STANDARD-METHOD DIG-IN (TROOPER) {1201BD1F83}>
+* (defmethod dig-in ((crewman crewman))
+    (format nil "~A digs in." (name crewman)))
+#<STANDARD-METHOD DIG-IN (CREWMAN) {1201BD1F83}>
 
-* (dig-in *flores*)
-"Flores digs in."
+* (dig-in *vicky*)
+"Vicky digs in."
 
 * (length *log*)
 3
 ```
 
-One call to `weave` added three `:after` methods, one to each order the pointcut named, and every order Flores was given was logged, with her name instead of the object, since the advice turned troopers into names.  Nothing in `drill.lisp` changed, and the advice is written once, as `log-order`.
+One call to `weave` added three `:after` methods, one to each order the pointcut named, and every order Vicky was given was logged, with her name instead of the object, since the advice turned crewmen into names.  Nothing in `drill.lisp` changed, and the advice is written once, as `log-order`.
 
 `dig-in`, defined after the weaving, wasn't logged: weaving applies to the join points that exist when it runs.  AspectJ, which weaves at compile time, has the same property for code compiled without the aspect.  An aspect that must cover future functions has to be woven again after they're defined, or woven by a hook that runs when generic functions are created, which the MOP makes possible, by specializing `ensure-generic-function-using-class`, and which is a step further than this chapter goes.
 

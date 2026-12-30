@@ -44,35 +44,35 @@ Create `layers.lisp`:
 
 (load "layers.lisp")
 
-(defparameter *first* (aspect "first" (:on trooper) (:pointcut (named fire))
+(defparameter *first* (aspect "first" (:on crewman) (:pointcut (named fire))
                         (:around (order arguments next) (declare (ignore order arguments)) (list :first (funcall next)))))
 
-(defparameter *second* (aspect "second" (:on trooper) (:pointcut (named fire))
+(defparameter *second* (aspect "second" (:on crewman) (:pointcut (named fire))
                          (:around (order arguments next) (declare (ignore order arguments)) (list :second (funcall next)))))
 
 (weave-aspect *first*)
 
 (weave-aspect *second*)
 
-(fire (make-instance 'trooper :name "Rico") "the bugs")
+(fire (make-instance 'crewman :name "Tom") "the natives")
 
 (unweave-aspect *first*)
 
-(fire (make-instance 'trooper :name "Rico") "the bugs")
+(fire (make-instance 'crewman :name "Tom") "the natives")
 
 (unweave-aspect *second*)
 
-(defgeneric patrol (trooper)
+(defgeneric patrol (crewman)
   (:method-combination layered)
-  (:documentation "Order TROOPER to patrol, with any number of layers of advice."))
+  (:documentation "Order CREWMAN to patrol, with any number of layers of advice."))
 
-(defmethod patrol ((trooper trooper)) (list :patrol (name trooper)))
+(defmethod patrol ((crewman crewman)) (list :patrol (name crewman)))
 
-(defmethod patrol :around :inner ((trooper trooper)) (list :checked (call-next-method)))
+(defmethod patrol :around :inner ((crewman crewman)) (list :checked (call-next-method)))
 
-(defmethod patrol :around :outer ((trooper trooper)) (list :logged (call-next-method)))
+(defmethod patrol :around :outer ((crewman crewman)) (list :logged (call-next-method)))
 
-(patrol (make-instance 'trooper :name "Rico"))
+(patrol (make-instance 'crewman :name "Tom"))
 
 (length (c2mop:generic-function-methods #'patrol))
 ```
@@ -92,11 +92,11 @@ T
 * (load "layers.lisp")
 T
 
-* (defparameter *first* (aspect "first" (:on trooper) (:pointcut (named fire))
+* (defparameter *first* (aspect "first" (:on crewman) (:pointcut (named fire))
                           (:around (order arguments next) (declare (ignore order arguments)) (list :first (funcall next)))))
 *FIRST*
 
-* (defparameter *second* (aspect "second" (:on trooper) (:pointcut (named fire))
+* (defparameter *second* (aspect "second" (:on crewman) (:pointcut (named fire))
                            (:around (order arguments next) (declare (ignore order arguments)) (list :second (funcall next)))))
 *SECOND*
 
@@ -106,34 +106,34 @@ T
 * (weave-aspect *second*)
 #<ASPECT second, woven at 1 join point>
 
-* (fire (make-instance 'trooper :name "Rico") "the bugs")
-(:SECOND "Rico fires at the bugs.")
+* (fire (make-instance 'crewman :name "Tom") "the natives")
+(:SECOND "Tom fires at the natives.")
 
 * (unweave-aspect *first*)
-;; Error (ERROR): There is no applicable method for the generic function #<STANDARD-GENERIC-FUNCTION COMMON-LISP:REMOVE-METHOD (1)> when called with arguments (NIL #<STANDARD-METHOD :AROUND (#<STANDARD-CLASS COMMON-LISP-USER::TROOPER> #<SB-PCL:SYSTEM-CLASS COMMON-LISP:T>) {120544EBB3}>). See also: The ANSI Standard, Section 7.6.6
+;; Error (ERROR): There is no applicable method for the generic function #<STANDARD-GENERIC-FUNCTION COMMON-LISP:REMOVE-METHOD (1)> when called with arguments (NIL #<STANDARD-METHOD :AROUND (#<STANDARD-CLASS COMMON-LISP-USER::CREWMAN> #<SB-PCL:SYSTEM-CLASS COMMON-LISP:T>) {120544EBB3}>). See also: The ANSI Standard, Section 7.6.6
 
-* (fire (make-instance 'trooper :name "Rico") "the bugs")
-(:SECOND "Rico fires at the bugs.")
+* (fire (make-instance 'crewman :name "Tom") "the natives")
+(:SECOND "Tom fires at the natives.")
 
 * (unweave-aspect *second*)
 #<ASPECT second, unwoven>
 
-* (defgeneric patrol (trooper)
+* (defgeneric patrol (crewman)
     (:method-combination layered)
-    (:documentation "Order TROOPER to patrol, with any number of layers of advice."))
+    (:documentation "Order CREWMAN to patrol, with any number of layers of advice."))
 #<STANDARD-GENERIC-FUNCTION PATROL (0)>
 
-* (defmethod patrol ((trooper trooper)) (list :patrol (name trooper)))
-#<STANDARD-METHOD PATROL (TROOPER) {12056EB873}>
+* (defmethod patrol ((crewman crewman)) (list :patrol (name crewman)))
+#<STANDARD-METHOD PATROL (CREWMAN) {12056EB873}>
 
-* (defmethod patrol :around :inner ((trooper trooper)) (list :checked (call-next-method)))
-#<STANDARD-METHOD PATROL :AROUND :INNER (TROOPER) {12057B3CA3}>
+* (defmethod patrol :around :inner ((crewman crewman)) (list :checked (call-next-method)))
+#<STANDARD-METHOD PATROL :AROUND :INNER (CREWMAN) {12057B3CA3}>
 
-* (defmethod patrol :around :outer ((trooper trooper)) (list :logged (call-next-method)))
-#<STANDARD-METHOD PATROL :AROUND :OUTER (TROOPER) {120580E083}>
+* (defmethod patrol :around :outer ((crewman crewman)) (list :logged (call-next-method)))
+#<STANDARD-METHOD PATROL :AROUND :OUTER (CREWMAN) {120580E083}>
 
-* (patrol (make-instance 'trooper :name "Rico"))
-(:LOGGED (:CHECKED (:PATROL "Rico")))
+* (patrol (make-instance 'crewman :name "Tom"))
+(:LOGGED (:CHECKED (:PATROL "Tom")))
 
 * (length (c2mop:generic-function-methods #'patrol))
 3

@@ -15,41 +15,41 @@ In aspect-oriented programming, code added to a function from outside is *advice
 
 So the drill's orders become generic functions, with primary methods that do only the drill, and the logging is an `:after` method on each, written separately, which the primary methods know nothing about.  An `:after` method specialized on `t` would apply to every argument, but each order still needs its own, one per generic function, which is the problem the later exercises solve.
 
-Make a folder called `roughnecks`, and start your Lisp there.
+Make a folder called `landing-party`, and start your Lisp there.
 
 Create `drill.lisp`:
 
 ```lisp
-;;;; drill.lisp --- the Roughnecks' drill: troopers and the orders they're given
+;;;; drill.lisp --- the Landing-party' drill: crewmen and the orders they're given
 
-(defclass trooper ()
-  ((name :initarg :name :reader name :documentation "The trooper's name.")
-   (rank :initarg :rank :initform :private :reader rank :documentation "The trooper's rank, as a keyword.")
+(defclass crewman ()
+  ((name :initarg :name :reader name :documentation "The crewman's name.")
+   (rank :initarg :rank :initform :private :reader rank :documentation "The crewman's rank, as a keyword.")
    (ammunition :initarg :ammunition :initform 10 :accessor ammunition :documentation "Rounds left."))
-  (:documentation "A trooper in Rasczak's Roughnecks."))
+  (:documentation "A crewman in Urquhart's Landing-party."))
 
-(defmethod print-object ((trooper trooper) stream)
-  (print-unreadable-object (trooper stream :type t)
-    (princ (name trooper) stream)))
+(defmethod print-object ((crewman crewman) stream)
+  (print-unreadable-object (crewman stream :type t)
+    (princ (name crewman) stream)))
 
-(defgeneric advance (trooper metres)
-  (:documentation "Order TROOPER to advance METRES, and return a report of it."))
+(defgeneric advance (crewman metres)
+  (:documentation "Order CREWMAN to advance METRES, and return a report of it."))
 
-(defgeneric take-cover (trooper)
-  (:documentation "Order TROOPER to take cover, and return a report of it."))
+(defgeneric take-cover (crewman)
+  (:documentation "Order CREWMAN to take cover, and return a report of it."))
 
-(defgeneric fire (trooper target)
-  (:documentation "Order TROOPER to fire at TARGET, and return a report of it."))
+(defgeneric fire (crewman target)
+  (:documentation "Order CREWMAN to fire at TARGET, and return a report of it."))
 
-(defmethod advance ((trooper trooper) metres)
-  (format nil "~A advances ~D metres." (name trooper) metres))
+(defmethod advance ((crewman crewman) metres)
+  (format nil "~A advances ~D metres." (name crewman) metres))
 
-(defmethod take-cover ((trooper trooper))
-  (format nil "~A takes cover." (name trooper)))
+(defmethod take-cover ((crewman crewman))
+  (format nil "~A takes cover." (name crewman)))
 
-(defmethod fire ((trooper trooper) target)
-  (decf (ammunition trooper))
-  (format nil "~A fires at ~A." (name trooper) target))
+(defmethod fire ((crewman crewman) target)
+  (decf (ammunition crewman))
+  (format nil "~A fires at ~A." (name crewman) target))
 ```
 
 ### In the REPL
@@ -60,22 +60,22 @@ Create `drill.lisp`:
 (defvar *log* '()
   "Every order given, newest first.")
 
-(defmethod advance :after ((trooper trooper) metres)
-  (push (list :advance (name trooper) metres) *log*))
+(defmethod advance :after ((crewman crewman) metres)
+  (push (list :advance (name crewman) metres) *log*))
 
-(defmethod take-cover :after ((trooper trooper))
-  (push (list :take-cover (name trooper)) *log*))
+(defmethod take-cover :after ((crewman crewman))
+  (push (list :take-cover (name crewman)) *log*))
 
-(defmethod fire :after ((trooper trooper) target)
-  (push (list :fire (name trooper) target) *log*))
+(defmethod fire :after ((crewman crewman) target)
+  (push (list :fire (name crewman) target) *log*))
 
-(defparameter *rico* (make-instance 'trooper :name "Rico"))
+(defparameter *tom* (make-instance 'crewman :name "Tom"))
 
-(list (advance *rico* 50) (take-cover *rico*) (fire *rico* "the bugs"))
+(list (advance *tom* 50) (take-cover *tom*) (fire *tom* "the natives"))
 
 (reverse *log*)
 
-(ammunition *rico*)
+(ammunition *tom*)
 ```
 
 ### What You Should See
@@ -88,28 +88,28 @@ T
     "Every order given, newest first.")
 *LOG*
 
-* (defmethod advance :after ((trooper trooper) metres)
-    (push (list :advance (name trooper) metres) *log*))
-#<STANDARD-METHOD ADVANCE :AFTER (TROOPER T) {120C35BDC3}>
+* (defmethod advance :after ((crewman crewman) metres)
+    (push (list :advance (name crewman) metres) *log*))
+#<STANDARD-METHOD ADVANCE :AFTER (CREWMAN T) {120C35BDC3}>
 
-* (defmethod take-cover :after ((trooper trooper))
-    (push (list :take-cover (name trooper)) *log*))
-#<STANDARD-METHOD TAKE-COVER :AFTER (TROOPER) {120C3B24F3}>
+* (defmethod take-cover :after ((crewman crewman))
+    (push (list :take-cover (name crewman)) *log*))
+#<STANDARD-METHOD TAKE-COVER :AFTER (CREWMAN) {120C3B24F3}>
 
-* (defmethod fire :after ((trooper trooper) target)
-    (push (list :fire (name trooper) target) *log*))
-#<STANDARD-METHOD FIRE :AFTER (TROOPER T) {120C410DB3}>
+* (defmethod fire :after ((crewman crewman) target)
+    (push (list :fire (name crewman) target) *log*))
+#<STANDARD-METHOD FIRE :AFTER (CREWMAN T) {120C410DB3}>
 
-* (defparameter *rico* (make-instance 'trooper :name "Rico"))
-*RICO*
+* (defparameter *tom* (make-instance 'crewman :name "Tom"))
+*TOM*
 
-* (list (advance *rico* 50) (take-cover *rico*) (fire *rico* "the bugs"))
-("Rico advances 50 metres." "Rico takes cover." "Rico fires at the bugs.")
+* (list (advance *tom* 50) (take-cover *tom*) (fire *tom* "the natives"))
+("Tom advances 50 metres." "Tom takes cover." "Tom fires at the natives.")
 
 * (reverse *log*)
-((:ADVANCE "Rico" 50) (:TAKE-COVER "Rico") (:FIRE "Rico" "the bugs"))
+((:ADVANCE "Tom" 50) (:TAKE-COVER "Tom") (:FIRE "Tom" "the natives"))
 
-* (ammunition *rico*)
+* (ammunition *tom*)
 9
 ```
 

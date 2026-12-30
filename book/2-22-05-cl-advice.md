@@ -20,31 +20,31 @@ cl-advice converts a function by wrapping it in a funcallable object, from Exerc
 ```lisp
 (ql:quickload "cl-advice" :silent t)
 
-(cl-advice:defun-advisable salute (trooper officer)
-  "Return TROOPER's salute to OFFICER."
-  (format nil "~A salutes ~A." trooper officer))
+(cl-advice:defun-advisable salute (crewman officer)
+  "Return CREWMAN's salute to OFFICER."
+  (format nil "~A salutes ~A." crewman officer))
 
-(defun note-salute (trooper officer)
+(defun note-salute (crewman officer)
   "Before advice: print a note of the salute."
-  (format t "~&(noted: ~A to ~A)~%" trooper officer))
+  (format t "~&(noted: ~A to ~A)~%" crewman officer))
 
-(defun loud (next trooper officer)
+(defun loud (next crewman officer)
   "Around advice: return NEXT's result in capitals."
-  (string-upcase (funcall next trooper officer)))
+  (string-upcase (funcall next crewman officer)))
 
 (cl-advice:add-advice :before 'salute 'note-salute)
 
-(salute "Rico" "Zim")
+(salute "Tom" "Steve")
 
 (cl-advice:add-advice :around 'salute 'loud)
 
-(salute "Rico" "Zim")
+(salute "Tom" "Steve")
 
 (cl-advice:list-advice 'salute)
 
 (cl-advice:remove-advice :around 'salute 'loud)
 
-(salute "Carl" "Rasczak")
+(salute "Babcock" "Urquhart")
 
 (cl-advice:advisable-function-p #'salute)
 ```
@@ -55,34 +55,34 @@ cl-advice converts a function by wrapping it in a funcallable object, from Exerc
 * (ql:quickload "cl-advice" :silent t)
 ("cl-advice")
 
-* (cl-advice:defun-advisable salute (trooper officer)
-    "Return TROOPER's salute to OFFICER."
-    (format nil "~A salutes ~A." trooper officer))
+* (cl-advice:defun-advisable salute (crewman officer)
+    "Return CREWMAN's salute to OFFICER."
+    (format nil "~A salutes ~A." crewman officer))
 NIL
 
-* (defun note-salute (trooper officer)
+* (defun note-salute (crewman officer)
     "Before advice: print a note of the salute."
-    (format t "~&(noted: ~A to ~A)~%" trooper officer))
+    (format t "~&(noted: ~A to ~A)~%" crewman officer))
 NOTE-SALUTE
 
-* (defun loud (next trooper officer)
+* (defun loud (next crewman officer)
     "Around advice: return NEXT's result in capitals."
-    (string-upcase (funcall next trooper officer)))
+    (string-upcase (funcall next crewman officer)))
 LOUD
 
 * (cl-advice:add-advice :before 'salute 'note-salute)
 NOTE-SALUTE
 
-* (salute "Rico" "Zim")
-(noted: Rico to Zim)
-"Rico salutes Zim."
+* (salute "Tom" "Steve")
+(noted: Tom to Steve)
+"Tom salutes Steve."
 
 * (cl-advice:add-advice :around 'salute 'loud)
 LOUD
 
-* (salute "Rico" "Zim")
-(noted: Rico to Zim)
-"RICO SALUTES ZIM."
+* (salute "Tom" "Steve")
+(noted: Tom to Steve)
+"TOM SALUTES STEVE."
 
 * (cl-advice:list-advice 'salute)
 (NOTE-SALUTE)
@@ -92,15 +92,15 @@ NIL
 * (cl-advice:remove-advice :around 'salute 'loud)
 NIL
 
-* (salute "Carl" "Rasczak")
-(noted: Carl to Rasczak)
-"Carl salutes Rasczak."
+* (salute "Babcock" "Urquhart")
+(noted: Babcock to Urquhart)
+"Babcock salutes Urquhart."
 
 * (cl-advice:advisable-function-p #'salute)
 T
 ```
 
-The before advice printed its note, then the function returned its salute; with the around advice too, the salute came back in capitals.  `list-advice` shows what's installed, and after the around advice was removed by name, Carl's salute was ordinary again, still noted.  The function object is now an advisable function, the library's funcallable instance.
+The before advice printed its note, then the function returned its salute; with the around advice too, the salute came back in capitals.  `list-advice` shows what's installed, and after the around advice was removed by name, Babcock's salute was ordinary again, still noted.  The function object is now an advisable function, the library's funcallable instance.
 
 The library and CLOS's methods are two ways of doing the same thing, for the two kinds of function: advice on generic functions as methods, which CLOS combines for you, and advice on ordinary functions as a wrapper, which cl-advice dispatches itself.  The rest of the chapter works with generic functions, because the MOP lets a program find them and their methods, which is what pointcuts need.
 

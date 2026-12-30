@@ -11,7 +11,7 @@
 # Cross-Cutting Concerns
 
 
-Here's a platoon's drill, written the obvious way.  Each order is a function, and the platoon wants a log of every order given, so each function writes to the log as well as doing its job.  It works, and it has two problems that grow with the program.  The logging *tangles* each function's real work, two lines of drill, with a line that has nothing to do with drill; and it *scatters* the logging concern across every function, so a change to how logging works, a timestamp, a different log, means changing every one of them, and a new order written without the logging line is a silent gap in the record.
+Here's a landing party's drill, written the obvious way.  Each order is a function, and the landing party wants a log of every order given, so each function writes to the log as well as doing its job.  It works, and it has two problems that grow with the program.  The logging *tangles* each function's real work, two lines of drill, with a line that has nothing to do with drill; and it *scatters* the logging concern across every function, so a change to how logging works, a timestamp, a different log, means changing every one of them, and a new order written without the logging line is a silent gap in the record.
 
 A concern like this, which cuts across the program's natural division into functions, is a *cross-cutting concern*.  Logging is the classic example; so are permission checks, timing, caching, transactions and retries.  Aspect-oriented programming is about writing each of them once.
 
@@ -21,21 +21,21 @@ A concern like this, which cuts across the program's natural division into funct
 (defvar *log* '()
   "Every order given, newest first.")
 
-(defun advance (trooper metres)
-  "Order TROOPER to advance METRES, and return where they are now."
-  (push (list :advance trooper metres) *log*)
-  (format nil "~A advances ~D metres." trooper metres))
+(defun advance (crewman metres)
+  "Order CREWMAN to advance METRES, and return where they are now."
+  (push (list :advance crewman metres) *log*)
+  (format nil "~A advances ~D metres." crewman metres))
 
-(defun take-cover (trooper)
-  "Order TROOPER to take cover."
-  (push (list :take-cover trooper) *log*)
-  (format nil "~A takes cover." trooper))
+(defun take-cover (crewman)
+  "Order CREWMAN to take cover."
+  (push (list :take-cover crewman) *log*)
+  (format nil "~A takes cover." crewman))
 
-(defun fire (trooper target)
-  "Order TROOPER to fire at TARGET."
-  (format nil "~A fires at ~A." trooper target))
+(defun fire (crewman target)
+  "Order CREWMAN to fire at TARGET."
+  (format nil "~A fires at ~A." crewman target))
 
-(list (advance "Rico" 50) (take-cover "Ace") (fire "Flores" "the bugs"))
+(list (advance "Tom" 50) (take-cover "Pat") (fire "Vicky" "the natives"))
 
 (reverse *log*)
 ```
@@ -47,28 +47,28 @@ A concern like this, which cuts across the program's natural division into funct
     "Every order given, newest first.")
 *LOG*
 
-* (defun advance (trooper metres)
-    "Order TROOPER to advance METRES, and return where they are now."
-    (push (list :advance trooper metres) *log*)
-    (format nil "~A advances ~D metres." trooper metres))
+* (defun advance (crewman metres)
+    "Order CREWMAN to advance METRES, and return where they are now."
+    (push (list :advance crewman metres) *log*)
+    (format nil "~A advances ~D metres." crewman metres))
 ADVANCE
 
-* (defun take-cover (trooper)
-    "Order TROOPER to take cover."
-    (push (list :take-cover trooper) *log*)
-    (format nil "~A takes cover." trooper))
+* (defun take-cover (crewman)
+    "Order CREWMAN to take cover."
+    (push (list :take-cover crewman) *log*)
+    (format nil "~A takes cover." crewman))
 TAKE-COVER
 
-* (defun fire (trooper target)
-    "Order TROOPER to fire at TARGET."
-    (format nil "~A fires at ~A." trooper target))
+* (defun fire (crewman target)
+    "Order CREWMAN to fire at TARGET."
+    (format nil "~A fires at ~A." crewman target))
 FIRE
 
-* (list (advance "Rico" 50) (take-cover "Ace") (fire "Flores" "the bugs"))
-("Rico advances 50 metres." "Ace takes cover." "Flores fires at the bugs.")
+* (list (advance "Tom" 50) (take-cover "Pat") (fire "Vicky" "the natives"))
+("Tom advances 50 metres." "Pat takes cover." "Vicky fires at the natives.")
 
 * (reverse *log*)
-((:ADVANCE "Rico" 50) (:TAKE-COVER "Ace"))
+((:ADVANCE "Tom" 50) (:TAKE-COVER "Pat"))
 ```
 
 Three orders were given, and two were logged: `fire` was written without the line that logs, and nothing noticed.  The log is only as complete as the discipline of everyone who writes an order, which is exactly the kind of thing a program should take care of itself.

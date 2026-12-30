@@ -42,24 +42,24 @@ Add to the end of `aspects.lisp`:
 
 (defparameter *tracing*
   (aspect "tracing"
-    (:on trooper)
+    (:on crewman)
     (:pointcut (named advance take-cover fire))
     (:before (order arguments)
       (format t "~&-> ~(~A~) ~A~%" order (name (first arguments))))))
 
-(defparameter *dizzy* (make-instance 'trooper :name "Dizzy"))
+(defparameter *dusty* (make-instance 'crewman :name "Dusty"))
 
 (with-aspects (*tracing*)
-  (advance *dizzy* 15)
-  (fire *dizzy* "the bugs"))
+  (advance *dusty* 15)
+  (fire *dusty* "the natives"))
 
-(advance *dizzy* 15)
+(advance *dusty* 15)
 
 *tracing*
 
 (handler-case (with-aspects (*tracing*)
-                (take-cover *dizzy*)
-                (error "The bugs broke through."))
+                (take-cover *dusty*)
+                (error "The natives broke through."))
   (error (condition) (princ-to-string condition)))
 
 *tracing*
@@ -79,34 +79,34 @@ T
 
 * (defparameter *tracing*
     (aspect "tracing"
-      (:on trooper)
+      (:on crewman)
       (:pointcut (named advance take-cover fire))
       (:before (order arguments)
         (format t "~&-> ~(~A~) ~A~%" order (name (first arguments))))))
 *TRACING*
 
-* (defparameter *dizzy* (make-instance 'trooper :name "Dizzy"))
-*DIZZY*
+* (defparameter *dusty* (make-instance 'crewman :name "Dusty"))
+*DUSTY*
 
 * (with-aspects (*tracing*)
-    (advance *dizzy* 15)
-    (fire *dizzy* "the bugs"))
--> advance Dizzy
--> fire Dizzy
-"Dizzy fires at the bugs."
+    (advance *dusty* 15)
+    (fire *dusty* "the natives"))
+-> advance Dusty
+-> fire Dusty
+"Dusty fires at the natives."
 
-* (advance *dizzy* 15)
-"Dizzy advances 15 metres."
+* (advance *dusty* 15)
+"Dusty advances 15 metres."
 
 * *tracing*
 #<ASPECT tracing, unwoven>
 
 * (handler-case (with-aspects (*tracing*)
-                  (take-cover *dizzy*)
-                  (error "The bugs broke through."))
+                  (take-cover *dusty*)
+                  (error "The natives broke through."))
     (error (condition) (princ-to-string condition)))
--> take-cover Dizzy
-"The bugs broke through."
+-> take-cover Dusty
+"The natives broke through."
 
 * *tracing*
 #<ASPECT tracing, unwoven>

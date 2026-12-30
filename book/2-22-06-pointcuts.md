@@ -11,7 +11,7 @@
 # Join Points and Pointcuts
 
 
-A *join point* is a place in a program's execution where advice can run: in AspectJ, a method call, a field access, an object's construction; in this chapter, a call to a generic function, on arguments of a given class.  A *pointcut* is a description of a set of join points: "every call to a generic function whose name starts with `fire`", "every call on a trooper", "every order but `take-cover`".  An aspect is a pointcut and its advice, and that combination, rather than the advice alone, is what lets an aspect apply to code it doesn't list, including code written after it.
+A *join point* is a place in a program's execution where advice can run: in AspectJ, a method call, a field access, an object's construction; in this chapter, a call to a generic function, on arguments of a given class.  A *pointcut* is a description of a set of join points: "every call to a generic function whose name starts with `fire`", "every call on a crewman", "every order but `take-cover`".  An aspect is a pointcut and its advice, and that combination, rather than the advice alone, is what lets an aspect apply to code it doesn't list, including code written after it.
 
 Pointcuts here are predicates on generic functions: functions that take a generic function and return true if it's in the set.  Small ones are made by functions that return predicates, and combined by `all-of`, `any-of` and `none-of`, so that pointcuts are built the way Chapter 1.10 built functions from functions.  This exercise writes the pointcuts; the next finds the generic functions to test them on.
 
@@ -67,9 +67,9 @@ Create `aspects.lisp`:
 
 (chosen (named-like "fire"))
 
-(chosen (specializes-on 'trooper))
+(chosen (specializes-on 'crewman))
 
-(chosen (all-of (specializes-on 'trooper) (none-of (named 'take-cover))))
+(chosen (all-of (specializes-on 'crewman) (none-of (named 'take-cover))))
 
 (chosen (any-of (named 'fire) (named-like "cover")))
 ```
@@ -97,19 +97,19 @@ CHOSEN
 * (chosen (named-like "fire"))
 (FIRE)
 
-* (chosen (specializes-on 'trooper))
+* (chosen (specializes-on 'crewman))
 (ADVANCE TAKE-COVER FIRE PRINT-OBJECT)
 
-* (chosen (all-of (specializes-on 'trooper) (none-of (named 'take-cover))))
+* (chosen (all-of (specializes-on 'crewman) (none-of (named 'take-cover))))
 (ADVANCE FIRE PRINT-OBJECT)
 
 * (chosen (any-of (named 'fire) (named-like "cover")))
 (TAKE-COVER FIRE)
 ```
 
-Each pointcut picked its set from the four generic functions.  `specializes-on` chose all four, including `print-object`, since `drill.lisp` defined a `print-object` method for troopers; combined with `none-of`, it excluded `take-cover`, but not `print-object`, which is the kind of surprise pointcuts produce: a predicate written with "orders" in mind matched something else that happens to fit it.
+Each pointcut picked its set from the four generic functions.  `specializes-on` chose all four, including `print-object`, since `drill.lisp` defined a `print-object` method for crewmen; combined with `none-of`, it excluded `take-cover`, but not `print-object`, which is the kind of surprise pointcuts produce: a predicate written with "orders" in mind matched something else that happens to fit it.
 
-That's the central difficulty of aspect-oriented programming, sometimes called the *fragile pointcut* problem.  A pointcut by name pattern matches new functions whose names happen to fit, and misses ones that don't; a pointcut by structure, such as specializing on `trooper`, matches anything that touches troopers.  The safest pointcuts name their functions explicitly, which gives up some of the paradigm's reach, and the next exercises make choosing visible before advice is woven in.
+That's the central difficulty of aspect-oriented programming, sometimes called the *fragile pointcut* problem.  A pointcut by name pattern matches new functions whose names happen to fit, and misses ones that don't; a pointcut by structure, such as specializing on `crewman`, matches anything that touches crewmen.  The safest pointcuts name their functions explicitly, which gives up some of the paradigm's reach, and the next exercises make choosing visible before advice is woven in.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-22-05-cl-advice/">&laquo; Previous</a></li>

@@ -45,15 +45,15 @@ Add to the end of `aspects.lisp`:
 
 (mapcar #'c2mop:generic-function-name (generic-functions-in *package*))
 
-(mapcar #'c2mop:generic-function-name (join-points (specializes-on 'trooper) *package*))
+(mapcar #'c2mop:generic-function-name (join-points (specializes-on 'crewman) *package*))
 
-(defgeneric dig-in (trooper)
-  (:documentation "Order TROOPER to dig a foxhole."))
+(defgeneric dig-in (crewman)
+  (:documentation "Order CREWMAN to dig a foxhole."))
 
-(defmethod dig-in ((trooper trooper))
-  (format nil "~A digs in." (name trooper)))
+(defmethod dig-in ((crewman crewman))
+  (format nil "~A digs in." (name crewman)))
 
-(mapcar #'c2mop:generic-function-name (join-points (specializes-on 'trooper) *package*))
+(mapcar #'c2mop:generic-function-name (join-points (specializes-on 'crewman) *package*))
 
 (mapcar (lambda (function)
           (list (c2mop:generic-function-name function) (length (c2mop:generic-function-methods function))))
@@ -75,18 +75,18 @@ T
 * (mapcar #'c2mop:generic-function-name (generic-functions-in *package*))
 (ADVANCE AMMUNITION FIRE NAME RANK TAKE-COVER)
 
-* (mapcar #'c2mop:generic-function-name (join-points (specializes-on 'trooper) *package*))
+* (mapcar #'c2mop:generic-function-name (join-points (specializes-on 'crewman) *package*))
 (ADVANCE AMMUNITION FIRE NAME RANK TAKE-COVER)
 
-* (defgeneric dig-in (trooper)
-    (:documentation "Order TROOPER to dig a foxhole."))
+* (defgeneric dig-in (crewman)
+    (:documentation "Order CREWMAN to dig a foxhole."))
 #<STANDARD-GENERIC-FUNCTION DIG-IN (0)>
 
-* (defmethod dig-in ((trooper trooper))
-    (format nil "~A digs in." (name trooper)))
-#<STANDARD-METHOD DIG-IN (TROOPER) {1201122A23}>
+* (defmethod dig-in ((crewman crewman))
+    (format nil "~A digs in." (name crewman)))
+#<STANDARD-METHOD DIG-IN (CREWMAN) {1201122A23}>
 
-* (mapcar #'c2mop:generic-function-name (join-points (specializes-on 'trooper) *package*))
+* (mapcar #'c2mop:generic-function-name (join-points (specializes-on 'crewman) *package*))
 (ADVANCE AMMUNITION DIG-IN FIRE NAME RANK TAKE-COVER)
 
 * (mapcar (lambda (function)
@@ -96,9 +96,9 @@ T
  (TAKE-COVER 1))
 ```
 
-The package's own generic functions are the drill's three orders and the readers and writer `defclass` made for troopers, `name`, `rank`, `ammunition` and its `setf`, which is a generic function named by a list, `(setf ammunition)`, and so is missed by a search of symbols' functions; `print-object` isn't there, since it's Common Lisp's.  The pointcut on `trooper` chose the orders and the readers.  A new order, `dig-in`, defined after the first search, was found by the second, which is the point: a pointcut applied to a package covers what the package holds now.
+The package's own generic functions are the drill's three orders and the readers and writer `defclass` made for crewmen, `name`, `rank`, `ammunition` and its `setf`, which is a generic function named by a list, `(setf ammunition)`, and so is missed by a search of symbols' functions; `print-object` isn't there, since it's Common Lisp's.  The pointcut on `crewman` chose the orders and the readers.  A new order, `dig-in`, defined after the first search, was found by the second, which is the point: a pointcut applied to a package covers what the package holds now.
 
-The readers being chosen is the fragile pointcut again.  An aspect meant for orders, given `specializes-on 'trooper`, would advise `name` and `rank` too, and run on every access to them, including the ones its own advice makes, which for a logging aspect that prints a trooper's name would be an endless loop.  The drill's aspects will name their functions, or exclude the readers.
+The readers being chosen is the fragile pointcut again.  An aspect meant for orders, given `specializes-on 'crewman`, would advise `name` and `rank` too, and run on every access to them, including the ones its own advice makes, which for a logging aspect that prints a crewman's name would be an endless loop.  The drill's aspects will name their functions, or exclude the readers.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-22-06-pointcuts/">&laquo; Previous</a></li>

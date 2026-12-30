@@ -99,21 +99,21 @@ advice clause, (:BEFORE (ORDER ARGUMENTS) FORM ...), (:AFTER (ORDER ARGUMENTS) F
 
 (load "aspects.lisp")
 
-(macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named fire)) (:around (order arguments) (print order))))
+(macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named fire)) (:around (order arguments) (print order))))
 
-(macroexpand-1 '(aspect "a" (:on bug) (:pointcut (named fire)) (:after (order arguments) order)))
+(macroexpand-1 '(aspect "a" (:on native) (:pointcut (named fire)) (:after (order arguments) order)))
 
-(macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (called fire)) (:after (order arguments) order)))
+(macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (called fire)) (:after (order arguments) order)))
 
-(macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named-like fire)) (:after (order arguments) order)))
+(macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named-like fire)) (:after (order arguments) order)))
 
-(macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named fire))))
+(macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named fire))))
 
-(macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named fire)) (:after (o a) o) (:before (o a) o)))
+(macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named fire)) (:after (o a) o) (:before (o a) o)))
 
-(macroexpand-1 '(aspect "a" (:on trooper) (:poincut (named fire)) (:after (o a) o)))
+(macroexpand-1 '(aspect "a" (:on crewman) (:poincut (named fire)) (:after (o a) o)))
 
-(handler-case (macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (all-of (named fire) (bogus))) (:after (o a) o)))
+(handler-case (macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (all-of (named fire) (bogus))) (:after (o a) o)))
   (aspect-error (condition) (list (type-of condition) (aspect-error-part condition))))
 ```
 
@@ -129,28 +129,28 @@ T
 * (load "aspects.lisp")
 T
 
-* (macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named fire)) (:around (order arguments) (print order))))
+* (macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named fire)) (:around (order arguments) (print order))))
 ;; Error (ERROR): :AROUND advice takes 3 parameters: the order, its arguments, and the next method: (:AROUND (ORDER ARGUMENTS) (PRINT ORDER))
 
-* (macroexpand-1 '(aspect "a" (:on bug) (:pointcut (named fire)) (:after (order arguments) order)))
-;; Error (ERROR): The :on clause must name a class: (:ON BUG)
+* (macroexpand-1 '(aspect "a" (:on native) (:pointcut (named fire)) (:after (order arguments) order)))
+;; Error (ERROR): The :on clause must name a class: (:ON NATIVE)
 
-* (macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (called fire)) (:after (order arguments) order)))
+* (macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (called fire)) (:after (order arguments) order)))
 ;; Error (ERROR): The pointcut isn't NAMED, NAMED-LIKE, SPECIALIZES-ON, ALL-OF, ANY-OF or NONE-OF: (CALLED FIRE)
 
-* (macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named-like fire)) (:after (order arguments) order)))
+* (macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named-like fire)) (:after (order arguments) order)))
 ;; Error (ERROR): NAMED-LIKE takes one string: (NAMED-LIKE FIRE)
 
-* (macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named fire))))
+* (macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named fire))))
 ;; Error (ERROR): An aspect has exactly one :before, :after or :around clause: NIL
 
-* (macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (named fire)) (:after (o a) o) (:before (o a) o)))
+* (macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (named fire)) (:after (o a) o) (:before (o a) o)))
 ;; Error (ERROR): An aspect has exactly one :before, :after or :around clause: ((:AFTER (O A) O) (:BEFORE (O A) O))
 
-* (macroexpand-1 '(aspect "a" (:on trooper) (:poincut (named fire)) (:after (o a) o)))
+* (macroexpand-1 '(aspect "a" (:on crewman) (:poincut (named fire)) (:after (o a) o)))
 ;; Error (ERROR): The clause isn't one of :on, :pointcut, :before, :after or :around: (:POINCUT (NAMED FIRE))
 
-* (handler-case (macroexpand-1 '(aspect "a" (:on trooper) (:pointcut (all-of (named fire) (bogus))) (:after (o a) o)))
+* (handler-case (macroexpand-1 '(aspect "a" (:on crewman) (:pointcut (all-of (named fire) (bogus))) (:after (o a) o)))
     (aspect-error (condition) (list (type-of condition) (aspect-error-part condition))))
 (ASPECT-ERROR (BOGUS))
 ```

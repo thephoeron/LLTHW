@@ -18,25 +18,25 @@ An aspect belongs in a file of its own, so that the program's main code can be r
 Create `logging.lisp`:
 
 ```lisp
-;;;; logging.lisp --- the logging aspect: every order given to a trooper is logged
+;;;; logging.lisp --- the logging aspect: every order given to a crewman is logged
 
 (defvar *log* '()
   "Every order given, newest first.")
 
-(defmethod advance :after ((trooper trooper) metres)
-  (push (list :advance (name trooper) metres) *log*))
+(defmethod advance :after ((crewman crewman) metres)
+  (push (list :advance (name crewman) metres) *log*))
 
-(defmethod take-cover :after ((trooper trooper))
-  (push (list :take-cover (name trooper)) *log*))
+(defmethod take-cover :after ((crewman crewman))
+  (push (list :take-cover (name crewman)) *log*))
 
-(defmethod fire :after ((trooper trooper) target)
-  (push (list :fire (name trooper) target) *log*))
+(defmethod fire :after ((crewman crewman) target)
+  (push (list :fire (name crewman) target) *log*))
 
 (defun remove-logging ()
   "Remove the logging aspect's methods, and return how many were removed."
-  (loop for (function . specializers) in (list (list #'advance 'trooper t)
-                                               (list #'take-cover 'trooper)
-                                               (list #'fire 'trooper t))
+  (loop for (function . specializers) in (list (list #'advance 'crewman t)
+                                               (list #'take-cover 'crewman)
+                                               (list #'fire 'crewman t))
         for method = (find-method function '(:after) (mapcar #'find-class specializers) nil)
         when method
           count (progn (remove-method function method) t)))
@@ -49,17 +49,17 @@ Create `logging.lisp`:
 
 (load "logging.lisp")
 
-(defparameter *ace* (make-instance 'trooper :name "Ace"))
+(defparameter *pat* (make-instance 'crewman :name "Pat"))
 
-(advance *ace* 20)
+(advance *pat* 20)
 
-(fire *ace* "the bugs")
+(fire *pat* "the natives")
 
 (reverse *log*)
 
 (remove-logging)
 
-(fire *ace* "the bugs")
+(fire *pat* "the natives")
 
 (length *log*)
 
@@ -75,23 +75,23 @@ T
 * (load "logging.lisp")
 T
 
-* (defparameter *ace* (make-instance 'trooper :name "Ace"))
-*ACE*
+* (defparameter *pat* (make-instance 'crewman :name "Pat"))
+*PAT*
 
-* (advance *ace* 20)
-"Ace advances 20 metres."
+* (advance *pat* 20)
+"Pat advances 20 metres."
 
-* (fire *ace* "the bugs")
-"Ace fires at the bugs."
+* (fire *pat* "the natives")
+"Pat fires at the natives."
 
 * (reverse *log*)
-((:ADVANCE "Ace" 20) (:FIRE "Ace" "the bugs"))
+((:ADVANCE "Pat" 20) (:FIRE "Pat" "the natives"))
 
 * (remove-logging)
 3
 
-* (fire *ace* "the bugs")
-"Ace fires at the bugs."
+* (fire *pat* "the natives")
+"Pat fires at the natives."
 
 * (length *log*)
 2
@@ -100,7 +100,7 @@ T
 0
 ```
 
-With the aspect loaded, Ace's orders were logged; after `remove-logging` took its three methods away, his next order wasn't, and the log still held only the two from before.  Calling it again removed nothing, since the methods were already gone, and `find-method`, given `nil` as its fourth argument, returns `nil` instead of signalling an error when there's no method to find.
+With the aspect loaded, Pat's orders were logged; after `remove-logging` took its three methods away, his next order wasn't, and the log still held only the two from before.  Calling it again removed nothing, since the methods were already gone, and `find-method`, given `nil` as its fourth argument, returns `nil` instead of signalling an error when there's no method to find.
 
 `remove-logging` has to name every method it removes, with its specializers, which repeats what the `defmethod` forms already said: a second list to keep in step with the first, the kind of duplication that goes wrong.  An aspect that recorded its own methods as it added them could remove them without being told, which is what Exercise 2.22.9 does.
 
