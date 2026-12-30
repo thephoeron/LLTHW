@@ -9,7 +9,7 @@
 
 # Reactive Programming
 
-> "Climate is what we expect, weather is what we get."
+> TODO(epigraph): <em>Time Enough for Love</em>, "Climate is what you expect".
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Minerva, Hamadryad, and the ship Dora), have not been checked against it. -->
