@@ -11,8 +11,8 @@
 
 <!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to The Rolling Stones have not been checked against the book. -->
 
-> "Everything is theoretically impossible, until it is done."
-> <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
+> TODO(epigraph): <em>Beyond This Horizon</em>, Ch. 15, p. 146, "You're mistaken, son. To believe".
+> <footer>Robert A. Heinlein, <em>Beyond This Horizon</em></footer>
 
 One of the neater features of Lisp that result from lexical scope is the *closure*.  You may well have met closures before, since many other languages have borrowed them, but they have always felt most at home in Lisp.  A closure is a function together with the lexical bindings of its *free variables*---the variables it uses but doesn't bind itself---captured at the moment the function is created.  For now, you can think of closures as a means to preserve state in functional programming.
 
