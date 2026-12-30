@@ -9,8 +9,8 @@
 
 # Command-Line Utilities
 
-> "My old man says when it's time to be counted, the important thing is to be man enough to stand up."
-> <footer>Robert A. Heinlein, <em>Between Planets</em></footer>
+> TODO(epigraph): <em>The Pursuit of the Pankera</em>, "Don't bang your head against a stone wall" (chapter unknown).
+> <footer>Robert A. Heinlein, <em>The Pursuit of the Pankera</em></footer>
 
 <!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Between Planets have not been checked against the book. -->
 
