@@ -9,8 +9,8 @@
 
 # Native Mobile Applications
 
-> "Progress doesn't come from early risers---progress is made by lazy men looking for easier ways to do things."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>The Rolling Stones</em>, Ch. 16, p. 208, "Wherever there is power and mass".
+> <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
