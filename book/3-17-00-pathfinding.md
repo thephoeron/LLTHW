@@ -9,7 +9,7 @@
 
 # Pathfinding: Routing on Real Roads
 
-> "So you want to be an astrogator?"
+> TODO(epigraph): <em>Starman Jones</em>, Ch. 11, "A distance 'as the crow flies'".
 > <footer>Robert A. Heinlein, <em>Starman Jones</em></footer>
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: pathfinding on road networks, built on Chapter 3.16, State-Space Search. Path queries in graph databases are left out by the Phoeron's decision, and pathfinding for game characters is Stage 8 of Chapter 3.24. -->
