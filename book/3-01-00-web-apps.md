@@ -12,25 +12,15 @@
 > "Free will is a golden thread running through the frozen matrix of fixed events."
 > <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
 There is no other problem-domain more complicated than the Web.  To be a successful web developer these days, you have to wear a lot of hats---you need to be a programmer, a graphic designer, a system administrator, a DBA, a security expert, you have to know the quirks of every platform and browser, mobile or desktop, you have to keep abreast of the cutting edge.  It's an endless journey, and you'll always find the need to be better than you are.
 
-One of the biggest problems with the Web is just how many languages you need to know to create a straightforward web application.  It's not just HTML, CSS, a splattering of JavaScript, and your choice of PHP, Python, or Perl anymore.  Now you need to learn a web framework, the language it's written in to write the server-side logic, an arbitrary templating language to create your interfaces, and new protocols like Comet or Websockets for real-time two-way communication between the server and client.
+One of the biggest problems with the Web is just how many languages you need to know to create a straightforward web application.  On top of HTML, CSS and JavaScript, there's the language that you write the server-side logic in, the web framework that goes with it, a templating language for your interfaces, SQL for your database, and a protocol like Websockets for real-time two-way communication between the server and client.
 
-Lisp solves all these issues, and will give you an edge over the competition.  You only need to know Lisp, and you can run a web server on any platform, generate your HTML, CSS, JavaScript front-end interfaces, JSON or XML data feeds, and communicate with your clients over AJAX, Comet, REST, or Websockets.  Using a sensible front-end library, you can also ensure a graceful experience for all your users on every platform.  And never have to write a single line of any other language.
+In Lisp, you can write nearly all of it in one language, from the queries that you send to the database to the pages that you send to the browser, and change any part of it while the server is running.
 
----
-
-Extend upon the material covered earlier for building simple web apps; cover the feature and security requirements of web applications, REST endpoints, websockets, etc.
-
-Review web frameworks in Lisp: Weblocks, RESTAS, Clack/Caveman, Anti-Web, REDSHIFTNET; refresher on underlying servers, Hunchentoot, Wookie, IOLib, teepeedee2, etc., database libraries, crane, postmodern, etc., and other web-related libraries, cl-who, cl-css, parenscript, etc.
-
-Web app should be a live-updating feed, pulling from some standard data source in JSON.
-
-Focus on 100% Lisp to generate/parse web languages.
-
-Also, include an exercise that shows how to set up a secure load-balanced cloud lisp web application.
+In this chapter, you'll build a web application that's ready for real traffic.  You'll choose a server, serve HTML and a JSON API from the same Lisp image, keep your data in a database, push updates to the browser over Websockets, and give your users accounts and sessions, before you deploy the whole thing to a cloud server, behind TLS, where it has to survive a restart.
 
 This chapter contains:
 
