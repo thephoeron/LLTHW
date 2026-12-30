@@ -9,8 +9,8 @@
 
 # Probabilistic Programming
 
-> "Certainly the game is rigged.  Don't let that stop you; if you don't bet, you can't win."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>The Number of the Beast</em>, Ch. XXI, "Random numbers are to a computer".
+> <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ishtar, Lapis Lazuli and Lorelei Lee, Galahad, Minerva, and the ship Dora), have not been checked against it. -->
 
