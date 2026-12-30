@@ -9,8 +9,8 @@
 
 # A Simple Web Application
 
-> "Life is short, but the years are long."
-> <footer>Robert A. Heinlein, <em>Methuselah's Children</em></footer>
+> TODO(epigraph): <em>I Will Fear No Evil</em>, Ch. 24, p. 408, "When you're rich, you don't have friends".
+> <footer>Robert A. Heinlein, <em>I Will Fear No Evil</em></footer>
 
 <!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Methuselah's Children have not been checked against the book. -->
 
