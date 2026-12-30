@@ -9,8 +9,8 @@
 
 # Number Theory
 
-> "Some people insist that 'mediocre' is better than 'best.' They delight in clipping wings because they themselves can't fly. They despise brains because they have none. Pfah!"
-> <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
+> TODO(epigraph): <em>Citizen of the Galaxy</em>, Ch. 3, p. 30, "But mathematics Thorby saw no use in".
+> <footer>Robert A. Heinlein, <em>Citizen of the Galaxy</em></footer>
 
 Number theory is a fun, but challenging domain for computer scientists---it's the study of nothing more than whole numbers, and yet, many of its problems are intractable for classical computation.  You can multiply two large primes in an instant, but to get them back from their product, there is no efficient algorithm known for any classical computer, and the security of a large part of the internet depends on it.  In 1994, Peter Shor found an efficient one for quantum computers, and an entire industry has been working on building a machine large enough to run it ever since.
 
