@@ -9,8 +9,8 @@
 
 # Packaging Lisp Libraries
 
-> "A 'critic' is a man who creates nothing and thereby feels qualified to judge the work of creative men. There is logic in this; he is unbiased---he hates all creative people equally."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>Between Planets</em>, Ch. 8, "Instead, pay it forward".
+> <footer>Robert A. Heinlein, <em>Between Planets</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged. -->
 
