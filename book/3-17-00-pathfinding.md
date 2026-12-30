@@ -12,7 +12,7 @@
 > "So you want to be an astrogator?"
 > <footer>Robert A. Heinlein, <em>Starman Jones</em></footer>
 
-<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: pathfinding on road networks, built on Chapter 3.16, State-Space Search. Path queries in graph databases are left out by the Phoeron's decision; NPC pathfinding was the Extra Credit Project until 2026-12-25, when the game chapter moved to 3.24 and took it over, as its Stage 8. -->
+<!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: pathfinding on road networks, built on Chapter 3.16, State-Space Search. Path queries in graph databases are left out by the Phoeron's decision, and pathfinding for game characters is Stage 8 of Chapter 3.24. -->
 
 <!-- Epigraph to verify against the book: the line is attested for Starman Jones, chapter 2, by the citation for "astrogator" in the Historical Dictionary of Science Fiction (sfdictionary.com), but the speaker and the surrounding text have not been checked. Starman Jones is chosen because Max Jones's talent is finding the ship's way between the stars. Code examples take their names from Starman Jones (STYLE.md, Section 4), for example the Asgard, Halcyon and Garson's Planet; the names are confirmed against the book when the chapter is drafted. -->
 
