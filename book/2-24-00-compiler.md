@@ -9,8 +9,8 @@
 
 # The Compiler
 
-> "I will accept the rules that you feel necessary to your freedom. I am free, no matter what rules surround me. If I find them tolerable, I tolerate them; if I find them too obnoxious, I break them. I am free because I know that I alone am morally responsible for everything I do."
-> <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
+> TODO(epigraph): <em>Space Cadet</em>, Ch. 15, p. 180, "Precedent is merely the assumption".
+> <footer>Robert A. Heinlein, <em>Space Cadet</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the names taken from the book for the chapter's examples (Mike, Mannie, Wyoh, Prof, the catapult), alongside the existing epigraph; and, from memory, the CL-PPCRE benchmark against Perl in the introduction, and CMUCL's `purify` in Exercise 2.24.20. -->
 
