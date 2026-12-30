@@ -9,12 +9,8 @@
 
 # Logic Programming: Explaining What Went Wrong
 
-> "...most things are right or wrong only in their backgrounds; few things are good or evil in themselves."
+> TODO(epigraph): <em>Citizen of the Galaxy</em>, Ch. 11, p. 124, "Most things are right or wrong" to "really are so.".
 > <footer>Robert A. Heinlein, <em>Citizen of the Galaxy</em></footer>
-
-<div class="alert alert-danger">
-  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> This quotation is missing its beginning, and the sentence after it that completes the thought.  Claude copied it that way from a quotations site.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
-</div>
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9), following the Logic Programming decisions in the Writing Plan. Scope: logic programming itself, not implementing its algorithms. The open-source (Screamer) and commercial (KnowledgeWorks) variants of the Project stay at about the same level. Chapter 3.16 comes before it; Chapters 3.19 (Theorem Proving), 3.20 (Planning) and 3.21 (Scheduling) build on it. -->
 
