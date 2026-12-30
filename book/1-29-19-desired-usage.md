@@ -15,25 +15,25 @@ Now write the programs you want to be able to write in your language, as if it a
 For the rota, the program to write is the card itself, as a definition that gives the rota a name:
 
 ```lisp
-(defrota front
-  (turns anne dorcas miriam)
+(defrota watch
+  (turns john betty mrs-stuart)
   (skip saturday sunday)
-  (swap thursday miriam))
+  (swap thursday mrs-stuart))
 ```
 
-What should that do?  The natural answer, in Lisp, is to define a function called `front` that takes a day and returns whoever is on duty, or `nil` if nobody is.  So the next thing to write down is what `front` should return for every day of the week, worked out by hand from the decisions you made in the last exercise.  Write them as a list of *checks*: each one a form to evaluate, paired with the answer it should give.  Save them in a file called `rota-checks.lisp`.
+What should that do?  The natural answer, in Lisp, is to define a function called `watch` that takes a day and returns whoever is on duty, or `nil` if nobody is.  So the next thing to write down is what `watch` should return for every day of the week, worked out by hand from the decisions you made in the last exercise.  Write them as a list of *checks*: each one a form to evaluate, paired with the answer it should give.  Save them in a file called `rota-checks.lisp`.
 
 ### In the File
 
 ```lisp
-(defparameter *front-checks*
-  '(((front 'monday) . anne)
-    ((front 'tuesday) . dorcas)
-    ((front 'wednesday) . miriam)
-    ((front 'thursday) . miriam)
-    ((front 'friday) . dorcas)
-    ((front 'saturday) . nil)
-    ((front 'sunday) . nil)))
+(defparameter *watch-checks*
+  '(((watch 'monday) . john)
+    ((watch 'tuesday) . betty)
+    ((watch 'wednesday) . mrs-stuart)
+    ((watch 'thursday) . mrs-stuart)
+    ((watch 'friday) . betty)
+    ((watch 'saturday) . nil)
+    ((watch 'sunday) . nil)))
 ```
 
 ### In the REPL
@@ -41,11 +41,11 @@ What should that do?  The natural answer, in Lisp, is to define a function calle
 ```lisp
 (load "rota-checks.lisp")
 
-(length *front-checks*)
+(length *watch-checks*)
 
-(first *front-checks*)
+(first *watch-checks*)
 
-(front 'monday)
+(watch 'monday)
 ```
 
 ### What You Should See
@@ -54,23 +54,23 @@ What should that do?  The natural answer, in Lisp, is to define a function calle
 * (load "rota-checks.lisp")
 T
 
-* (length *front-checks*)
+* (length *watch-checks*)
 7
 
-* (first *front-checks*)
-((FRONT 'MONDAY) . ANNE)
+* (first *watch-checks*)
+((WATCH 'MONDAY) . JOHN)
 
-* (front 'monday)
-;; Error (UNDEFINED-FUNCTION): The function COMMON-LISP-USER::FRONT is undefined.
+* (watch 'monday)
+;; Error (UNDEFINED-FUNCTION): The function COMMON-LISP-USER::WATCH is undefined.
 ```
 
-The checks load, because they're only quoted data, but the first one can't run yet: there's no `front`, and calling it signals an `undefined-function` error.  SBCL also prints a style warning about the undefined function before the error, which you can ignore; other Lisps may not.  That's the state every DSL should start in.  When you've written the implementation, you'll run every check, and each one that fails will tell you exactly which promise you broke.
+The checks load, because they're only quoted data, but the first one can't run yet: there's no `watch`, and calling it signals an `undefined-function` error.  SBCL also prints a style warning about the undefined function before the error, which you can ignore; other Lisps may not.  That's the state every DSL should start in.  When you've written the implementation, you'll run every check, and each one that fails will tell you exactly which promise you broke.
 
-Look at how the checks encode the decisions from Exercise 1.29.18.  Thursday is Miriam's because of the swap, but Friday is still Dorcas's: the swap moved nobody else.  The turns run Anne, Dorcas, Miriam from Monday, so without the swap Thursday would have been Anne's again; and Saturday and Sunday are `nil`, because skipped days belong to nobody.  If you'd made the other decisions, these answers would be different, which is exactly why they're worth writing down before the code.  The check for Wednesday is one you might be tempted to leave out, because it's not interesting; keep it, because an implementation that gets the dull cases wrong is just as broken.
+Look at how the checks encode the decisions from Exercise 1.29.18.  Thursday is Mrs. Stuart's because of the swap, but Friday is still Betty's: the swap moved nobody else.  The turns run John, Betty, Mrs. Stuart from Monday, so without the swap Thursday would have been John's again; and Saturday and Sunday are `nil`, because skipped days belong to nobody.  If you'd made the other decisions, these answers would be different, which is exactly why they're worth writing down before the code.  The check for Wednesday is one you might be tempted to leave out, because it's not interesting; keep it, because an implementation that gets the dull cases wrong is just as broken.
 
 ### Your Own DSL
 
-Write two or three complete programs in your DSL, the way you'd like to write them, in a file in your `dsl` folder.  Decide what each one should do when it's evaluated---define a function, define a variable, return a value---and write a list of checks for it in the same form as `*front-checks*`: a form to evaluate, and the answer it should give.  Include at least one check for an ordinary case, one for an edge case, and one for each decision about meaning you wrote down in the last exercise.  Then load the file, and make sure the checks are there and that none of them can run yet.
+Write two or three complete programs in your DSL, the way you'd like to write them, in a file in your `dsl` folder.  Decide what each one should do when it's evaluated---define a function, define a variable, return a value---and write a list of checks for it in the same form as `*watch-checks*`: a form to evaluate, and the answer it should give.  Include at least one check for an ordinary case, one for an edge case, and one for each decision about meaning you wrote down in the last exercise.  Then load the file, and make sure the checks are there and that none of them can run yet.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-29-18-natural-expression/">&laquo; Previous</a></li>

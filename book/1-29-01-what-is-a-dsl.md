@@ -21,12 +21,12 @@ Here is one small job---printing a list of names separated by commas---written i
 ```lisp
 (ql:quickload "iterate" :silent t)
 
-(defpackage :water-brothers
+(defpackage :hroshii
   (:use :cl :iterate))
 
-(in-package :water-brothers)
+(in-package :hroshii)
 
-(defparameter *names* '(mike jill ben))
+(defparameter *names* '(lummox john betty))
 
 (format nil "~{~A~^, ~}" *names*)
 
@@ -52,36 +52,36 @@ Here is one small job---printing a list of names separated by commas---written i
 * (ql:quickload "iterate" :silent t)
 ("iterate")
 
-* (defpackage :water-brothers
+* (defpackage :hroshii
     (:use :cl :iterate))
-#<PACKAGE "WATER-BROTHERS">
+#<PACKAGE "HROSHII">
 
-* (in-package :water-brothers)
-#<PACKAGE "WATER-BROTHERS">
+* (in-package :hroshii)
+#<PACKAGE "HROSHII">
 
-* (defparameter *names* '(mike jill ben))
+* (defparameter *names* '(lummox john betty))
 *NAMES*
 
 * (format nil "~{~A~^, ~}" *names*)
-"MIKE, JILL, BEN"
+"LUMMOX, JOHN, BETTY"
 
 * (with-output-to-string (out)
     (loop for (name . more) on *names*
           do (princ name out)
           when more
             do (princ ", " out)))
-"MIKE, JILL, BEN"
+"LUMMOX, JOHN, BETTY"
 
 * (with-output-to-string (out)
     (iter (for (name . more) on *names*)
           (princ name out)
           (when more
             (princ ", " out))))
-"MIKE, JILL, BEN"
+"LUMMOX, JOHN, BETTY"
 
 * (let ((control "~{~A~^ and ~}"))
     (format nil control *names*))
-"MIKE and JILL and BEN"
+"LUMMOX and JOHN and BETTY"
 ```
 
 All three give the same string, but they aren't equally good at it.  The control string says what the output looks like and almost nothing else: `~{...~}` loops over the list, `~A` prints each name, and `~^` stops before the last separator.  That's what a good DSL does---it lets you write in the terms of the domain, which here is a line of text.  The `loop` and `iter` versions have to spell out the iteration and the separator test themselves, because iteration is their domain, not text.

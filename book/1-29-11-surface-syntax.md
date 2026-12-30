@@ -45,33 +45,33 @@ Then add these definitions to the end of the file.
         *rules* '()))
 ```
 
-Now replace everything in `nest.lisp` with the same program, written in Datalog.  It gets a package of its own, which uses `datalog` as well as `cl`.
+Now replace everything in `circle.lisp` with the same program, written in Datalog.  It gets a package of its own, which uses `datalog` as well as `cl`.
 
 ### In the File
 
 ```lisp
-(defpackage :nest
+(defpackage :circle
   (:use :cl :datalog))
 
-(in-package :nest)
+(in-package :circle)
 
-(deffact (shared-water mike jill))
-(deffact (shared-water mike ben))
-(deffact (shared-water mike jubal))
-(deffact (shared-water jubal anne))
+(deffact (met lummox john))
+(deffact (met lummox betty))
+(deffact (met lummox kiku))
+(deffact (met kiku ftaeml))
 
-(defrule (water-brother ?x ?y)
-  (shared-water ?x ?y))
+(defrule (knows ?x ?y)
+  (met ?x ?y))
 
-(defrule (water-brother ?x ?y)
-  (shared-water ?y ?x))
+(defrule (knows ?x ?y)
+  (met ?y ?x))
 
-(defrule (nest ?x ?y)
-  (water-brother ?x ?y))
+(defrule (circle ?x ?y)
+  (knows ?x ?y))
 
-(defrule (nest ?x ?z)
-  (nest ?x ?y)
-  (water-brother ?y ?z))
+(defrule (circle ?x ?z)
+  (circle ?x ?y)
+  (knows ?y ?z))
 ```
 
 ### In the REPL
@@ -79,19 +79,19 @@ Now replace everything in `nest.lisp` with the same program, written in Datalog.
 ```lisp
 (load "datalog.lisp")
 
-(load "nest.lisp")
+(load "circle.lisp")
 
-(in-package :nest)
+(in-package :circle)
 
-(?- (nest anne ?who))
+(?- (circle ftaeml ?who))
 
-(?- (water-brother jill ?who))
+(?- (knows john ?who))
 
-(macroexpand-1 '(deffact (shared-water mike jill)))
+(macroexpand-1 '(deffact (met lummox john)))
 
-(macroexpand-1 '(defrule (nest ?x ?y) (water-brother ?x ?y)))
+(macroexpand-1 '(defrule (circle ?x ?y) (knows ?x ?y)))
 
-(macroexpand-1 '(?- (nest anne ?who)))
+(macroexpand-1 '(?- (circle ftaeml ?who)))
 ```
 
 ### What You Should See
@@ -100,39 +100,39 @@ Now replace everything in `nest.lisp` with the same program, written in Datalog.
 * (load "datalog.lisp")
 T
 
-* (load "nest.lisp")
+* (load "circle.lisp")
 T
 
-* (in-package :nest)
-#<PACKAGE "NEST">
+* (in-package :circle)
+#<PACKAGE "CIRCLE">
 
-* (?- (nest anne ?who))
-(((?WHO . JUBAL)) ((?WHO . ANNE)) ((?WHO . MIKE)) ((?WHO . BEN))
- ((?WHO . JILL)))
+* (?- (circle ftaeml ?who))
+(((?WHO . KIKU)) ((?WHO . FTAEML)) ((?WHO . LUMMOX)) ((?WHO . BETTY))
+ ((?WHO . JOHN)))
 
-* (?- (water-brother jill ?who))
-(((?WHO . MIKE)))
+* (?- (knows john ?who))
+(((?WHO . LUMMOX)))
 
-* (macroexpand-1 '(deffact (shared-water mike jill)))
-(DATALOG::ADD-FACT '(SHARED-WATER MIKE JILL))
+* (macroexpand-1 '(deffact (met lummox john)))
+(DATALOG::ADD-FACT '(MET LUMMOX JOHN))
 T
 
-* (macroexpand-1 '(defrule (nest ?x ?y) (water-brother ?x ?y)))
-(PUSHNEW '((NEST ?X ?Y) (WATER-BROTHER ?X ?Y)) DATALOG::*RULES* :TEST #'EQUAL)
+* (macroexpand-1 '(defrule (circle ?x ?y) (knows ?x ?y)))
+(PUSHNEW '((CIRCLE ?X ?Y) (KNOWS ?X ?Y)) DATALOG::*RULES* :TEST #'EQUAL)
 T
 
-* (macroexpand-1 '(?- (nest anne ?who)))
-(DATALOG::QUERY '(NEST ANNE ?WHO)
+* (macroexpand-1 '(?- (circle ftaeml ?who)))
+(DATALOG::QUERY '(CIRCLE FTAEML ?WHO)
                 (DATALOG::NAIVE-EVAL (REVERSE DATALOG::*RULES*)
                                      DATALOG::*FACTS*))
 T
 ```
 
-Compare `nest.lisp` with the version from Exercise 1.29.9.  It says exactly the same things, but now every line is a statement in the language: a fact, a rule, or a question.  There are no quotes, because the macros quote their arguments for you, and the head and body of a rule are laid out the way you'd read them, "this, if that".  The answers haven't changed, because the program hasn't.
+Compare `circle.lisp` with the version from Exercise 1.29.9.  It says exactly the same things, but now every line is a statement in the language: a fact, a rule, or a question.  There are no quotes, because the macros quote their arguments for you, and the head and body of a rule are laid out the way you'd read them, "this, if that".  The answers haven't changed, because the program hasn't.
 
 Look at how little the macros do.  Each one expands into a single call to a function you'd already written and tested, as `person-test` did in Exercise 1.29.3.  That's the pattern to follow in your own DSLs: build and test the functions first, then add macros at the end to give them a syntax.  `defrule` keeps its rules in the order they're written by pushing them onto the front of `*rules*` and having `?-` reverse the list; the order doesn't change the answer, but it makes the evaluation easier to follow when you're tracing it.
 
-The expansions also show something about packages.  You typed them in the `nest` package, but they refer to `DATALOG::ADD-FACT` and `DATALOG::*RULES*`, which `datalog` doesn't export.  The printer shows the package prefix because those symbols aren't accessible in `nest`, but the expansion doesn't need them to be: the symbols in a macro's expansion are the ones that were read when the macro was defined, in the `datalog` package.  Only the names a user types---`deffact`, `defrule`, `?-` and `clear-database`---need exporting.  The variables and constants in the program, like `?x` and `mike`, are interned in `nest`, and Datalog doesn't mind: `variable-p` only looks at a symbol's name.
+The expansions also show something about packages.  You typed them in the `circle` package, but they refer to `DATALOG::ADD-FACT` and `DATALOG::*RULES*`, which `datalog` doesn't export.  The printer shows the package prefix because those symbols aren't accessible in `circle`, but the expansion doesn't need them to be: the symbols in a macro's expansion are the ones that were read when the macro was defined, in the `datalog` package.  Only the names a user types---`deffact`, `defrule`, `?-` and `clear-database`---need exporting.  The variables and constants in the program, like `?x` and `lummox`, are interned in `circle`, and Datalog doesn't mind: `variable-p` only looks at a symbol's name.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-29-10-queries/">&laquo; Previous</a></li>

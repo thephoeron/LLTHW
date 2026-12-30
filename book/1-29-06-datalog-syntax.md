@@ -12,7 +12,7 @@
 
 Before you write any code for a language, write down its *grammar*: the rules that say which programs are well formed.  A grammar is the specification your implementation has to meet, and writing it first makes you decide things you'd otherwise discover by accident.
 
-Datalog's grammar is short.  An *atom* is a list whose first element names a *predicate*, like `water-brother`, followed by its arguments, the *terms*.  A term is either a *constant*, like `mike`, or a *variable*.  Logicians usually write variables with capital letters, but the Lisp reader turns everything into upper case, so we need another way to tell them apart: a variable is a symbol whose name begins with a question mark, like `?x` or `?who`.  A fact is an atom with no variables in it, and a rule is a list of atoms, the head followed by the body.
+Datalog's grammar is short.  An *atom* is a list whose first element names a *predicate*, like `knows`, followed by its arguments, the *terms*.  A term is either a *constant*, like `lummox`, or a *variable*.  Logicians usually write variables with capital letters, but the Lisp reader turns everything into upper case, so we need another way to tell them apart: a variable is a symbol whose name begins with a question mark, like `?x` or `?who`.  A fact is an atom with no variables in it, and a rule is a list of atoms, the head followed by the body.
 
 Your Datalog will grow over the next few exercises, so it gets a file and a package of its own, as you learned in Exercise 1.12.6.  Create `datalog.lisp` in your `dsl` folder, with the grammar written down at the top as comments.
 
@@ -53,7 +53,7 @@ Your Datalog will grow over the next few exercises, so it gets a file and a pack
 
 (variable-p '?who)
 
-(variable-p 'mike)
+(variable-p 'lummox)
 
 (variable-p '?)
 
@@ -74,7 +74,7 @@ T
 * (variable-p '?who)
 T
 
-* (variable-p 'mike)
+* (variable-p 'lummox)
 NIL
 
 * (variable-p '?)

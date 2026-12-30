@@ -10,7 +10,7 @@
 
 # Negation and Its Safety Rule
 
-Sooner or later, every user of a logic language wants to say *not*.  Who in Jubal's household isn't in anyone's nest?  Your Datalog can't ask that yet, because every literal in a body has to match a fact.
+Sooner or later, every user of a logic language wants to say *not*.  Who that's party to the case isn't in anyone's circle?  Your Datalog can't ask that yet, because every literal in a body has to match a fact.
 
 So add one more kind of literal, `(not atom)`, which holds when the atom *can't* be derived.  That's not the same as "is false": your database has no way to say that something is false, only facts that are true.  Treating everything you can't derive as false is called the *closed-world assumption*, and it's what a database does when it tells you a name isn't in it.
 
@@ -53,25 +53,25 @@ A negated literal can't bind anything: it can only throw away the sets of bindin
                  rule variable literal))))))
 ```
 
-Finally, add Jubal's household and two new rules to the end of `nest.lisp`.
+Finally, add the parties to the case and two new rules to the end of `circle.lisp`.
 
 ### In the File
 
 ```lisp
-(deffact (household jubal))
-(deffact (household anne))
-(deffact (household duke))
-(deffact (household miriam))
-(deffact (household dorcas))
-(deffact (household mike))
-(deffact (household jill))
+(deffact (party kiku))
+(deffact (party ftaeml))
+(deffact (party greenberg))
+(deffact (party mrs-stuart))
+(deffact (party dreiser))
+(deffact (party lummox))
+(deffact (party john))
 
-(defrule (in-nest ?x)
-  (water-brother ?x ?y))
+(defrule (in-circle ?x)
+  (knows ?x ?y))
 
 (defrule (outsider ?x)
-  (household ?x)
-  (not (in-nest ?x)))
+  (party ?x)
+  (not (in-circle ?x)))
 ```
 
 ### In the REPL
@@ -79,20 +79,20 @@ Finally, add Jubal's household and two new rules to the end of `nest.lisp`.
 ```lisp
 (load "datalog.lisp")
 
-(load "nest.lisp")
+(load "circle.lisp")
 
-(in-package :nest)
+(in-package :circle)
 
-(?- (in-nest ?who))
+(?- (in-circle ?who))
 
 (?- (outsider ?who))
 
 (macroexpand-1 '(defrule (stranger ?x)
-                 (not (household ?x))))
+                 (not (party ?x))))
 
 (macroexpand-1 '(defrule (lonely ?x)
-                 (household ?x)
-                 (not (water-brother ?x ?y))))
+                 (party ?x)
+                 (not (knows ?x ?y))))
 ```
 
 ### What You Should See
@@ -101,37 +101,37 @@ Finally, add Jubal's household and two new rules to the end of `nest.lisp`.
 * (load "datalog.lisp")
 T
 
-* (load "nest.lisp")
+* (load "circle.lisp")
 T
 
-* (in-package :nest)
-#<PACKAGE "NEST">
+* (in-package :circle)
+#<PACKAGE "CIRCLE">
 
-* (?- (in-nest ?who))
-(((?WHO . JUBAL)) ((?WHO . MIKE)) ((?WHO . ANNE)) ((?WHO . BEN))
- ((?WHO . JILL)))
+* (?- (in-circle ?who))
+(((?WHO . KIKU)) ((?WHO . LUMMOX)) ((?WHO . FTAEML)) ((?WHO . BETTY))
+ ((?WHO . JOHN)))
 
 * (?- (outsider ?who))
-(((?WHO . JILL)) ((?WHO . MIKE)) ((?WHO . DORCAS)) ((?WHO . MIRIAM))
- ((?WHO . DUKE)) ((?WHO . ANNE)) ((?WHO . JUBAL)))
+(((?WHO . JOHN)) ((?WHO . LUMMOX)) ((?WHO . DREISER)) ((?WHO . MRS-STUART))
+ ((?WHO . GREENBERG)) ((?WHO . FTAEML)) ((?WHO . KIKU)))
 
 * (macroexpand-1 '(defrule (stranger ?x)
-                   (not (household ?x))))
-;; Error (SIMPLE-ERROR): Unsafe rule ((STRANGER ?X) (NOT (HOUSEHOLD ?X))): head variable ?X is not in a positive literal.
+                   (not (party ?x))))
+;; Error (SIMPLE-ERROR): Unsafe rule ((STRANGER ?X) (NOT (PARTY ?X))): head variable ?X is not in a positive literal.
 
 * (macroexpand-1 '(defrule (lonely ?x)
-                   (household ?x)
-                   (not (water-brother ?x ?y))))
-;; Error (SIMPLE-ERROR): Unsafe rule ((LONELY ?X) (HOUSEHOLD ?X) (NOT (WATER-BROTHER ?X ?Y))): ?Y in (NOT (WATER-BROTHER ?X ?Y)) is not bound by a positive literal.
+                   (party ?x)
+                   (not (knows ?x ?y))))
+;; Error (SIMPLE-ERROR): Unsafe rule ((LONELY ?X) (PARTY ?X) (NOT (KNOWS ?X ?Y))): ?Y in (NOT (KNOWS ?X ?Y)) is not bound by a positive literal.
 ```
 
-The safety checks work: `stranger` would mean everyone in the world who isn't in the household, which is the same infinite answer you met in Exercise 1.29.12, and `lonely` asks about a `?y` that nothing has bound.
+The safety checks work: `stranger` would mean everyone in the world who isn't party to the case, which is the same infinite answer you met in Exercise 1.29.12, and `lonely` asks about a `?y` that nothing has bound.
 
-But look at the outsiders.  Every member of the household is listed, including Mike, Jill, Anne and Jubal, who are all in nests---the `in-nest` query just said so.  The language has given a wrong answer, and every line of your code did exactly what it was written to do.
+But look at the outsiders.  Every party to the case is listed, including Lummox, John Thomas, Dr. Ftaeml and Mr. Kiku, who are all in circles---the `in-circle` query just said so.  The language has given a wrong answer, and every line of your code did exactly what it was written to do.
 
-The problem is in the meaning of `not`.  In the first round of `naive-eval`, the `in-nest` rule runs against the facts you started with, which say nothing about water brothers yet, so it finds nobody; and the `outsider` rule, in the same round, sees no `in-nest` facts at all, so it decides that everyone is an outsider.  In the next round the `in-nest` facts arrive, but the `outsider` facts are already in the list, and naive evaluation never takes a fact back.  Until now, that never mattered: with only positive literals, more facts could only ever mean more conclusions, never fewer.  A language with that property is called *monotonic*, and `not` breaks it.  "Can't be derived" only makes sense once everything that can be derived has been, and `naive-eval` asks the question too early.
+The problem is in the meaning of `not`.  In the first round of `naive-eval`, the `in-circle` rule runs against the facts you started with, which say nothing yet about who knows whom, so it finds nobody; and the `outsider` rule, in the same round, sees no `in-circle` facts at all, so it decides that everyone is an outsider.  In the next round the `in-circle` facts arrive, but the `outsider` facts are already in the list, and naive evaluation never takes a fact back.  Until now, that never mattered: with only positive literals, more facts could only ever mean more conclusions, never fewer.  A language with that property is called *monotonic*, and `not` breaks it.  "Can't be derived" only makes sense once everything that can be derived has been, and `naive-eval` asks the question too early.
 
-Nothing in the syntax warned you about this.  `(not (in-nest ?x))` is a perfectly well-formed literal; the trouble is entirely in what it means, and fixing it means changing how the whole program is evaluated.  That's the subject of the next exercise.
+Nothing in the syntax warned you about this.  `(not (in-circle ?x))` is a perfectly well-formed literal; the trouble is entirely in what it means, and fixing it means changing how the whole program is evaluated.  That's the subject of the next exercise.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-29-13-semi-naive-evaluation/">&laquo; Previous</a></li>

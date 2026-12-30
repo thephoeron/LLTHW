@@ -54,24 +54,24 @@ Add these definitions to the end of `datalog.lisp`.
             (return (values facts rounds)))))))
 ```
 
-Then make a second file in the same folder, `nest.lisp`, with the facts and rules of the example.
+Then make a second file in the same folder, `circle.lisp`, with the facts and rules of the example.
 
 ### In the File
 
 ```lisp
 (in-package :datalog)
 
-(dolist (fact '((shared-water mike jill)
-                (shared-water mike ben)
-                (shared-water mike jubal)
-                (shared-water jubal anne)))
+(dolist (fact '((met lummox john)
+                (met lummox betty)
+                (met lummox kiku)
+                (met kiku ftaeml)))
   (add-fact fact))
 
-(defparameter *nest-rules*
-  '(((water-brother ?x ?y) (shared-water ?x ?y))
-    ((water-brother ?x ?y) (shared-water ?y ?x))
-    ((nest ?x ?y) (water-brother ?x ?y))
-    ((nest ?x ?z) (nest ?x ?y) (water-brother ?y ?z))))
+(defparameter *circle-rules*
+  '(((knows ?x ?y) (met ?x ?y))
+    ((knows ?x ?y) (met ?y ?x))
+    ((circle ?x ?y) (knows ?x ?y))
+    ((circle ?x ?z) (circle ?x ?y) (knows ?y ?z))))
 ```
 
 ### In the REPL
@@ -79,22 +79,22 @@ Then make a second file in the same folder, `nest.lisp`, with the facts and rule
 ```lisp
 (load "datalog.lisp")
 
-(load "nest.lisp")
+(load "circle.lisp")
 
 (in-package :datalog)
 
-(body-solutions '((shared-water mike ?y) (shared-water ?y ?z)) *facts*)
+(body-solutions '((met lummox ?y) (met ?y ?z)) *facts*)
 
-(apply-rule (second *nest-rules*) *facts*)
+(apply-rule (second *circle-rules*) *facts*)
 
-(multiple-value-bind (facts rounds) (naive-eval *nest-rules* *facts*)
+(multiple-value-bind (facts rounds) (naive-eval *circle-rules* *facts*)
   (list (length facts) rounds))
 
-(remove-if-not (lambda (fact) (eq (first fact) 'water-brother))
-               (naive-eval *nest-rules* *facts*))
+(remove-if-not (lambda (fact) (eq (first fact) 'knows))
+               (naive-eval *circle-rules* *facts*))
 
-(remove-if-not (lambda (fact) (equal (subseq fact 0 2) '(nest anne)))
-               (naive-eval *nest-rules* *facts*))
+(remove-if-not (lambda (fact) (equal (subseq fact 0 2) '(circle ftaeml)))
+               (naive-eval *circle-rules* *facts*))
 ```
 
 ### What You Should See
@@ -103,42 +103,42 @@ Then make a second file in the same folder, `nest.lisp`, with the facts and rule
 * (load "datalog.lisp")
 T
 
-* (load "nest.lisp")
+* (load "circle.lisp")
 T
 
 * (in-package :datalog)
 #<PACKAGE "DATALOG">
 
-* (body-solutions '((shared-water mike ?y) (shared-water ?y ?z)) *facts*)
-(((?Z . ANNE) (?Y . JUBAL)))
+* (body-solutions '((met lummox ?y) (met ?y ?z)) *facts*)
+(((?Z . FTAEML) (?Y . KIKU)))
 
-* (apply-rule (second *nest-rules*) *facts*)
-((WATER-BROTHER ANNE JUBAL) (WATER-BROTHER JUBAL MIKE) (WATER-BROTHER BEN MIKE)
- (WATER-BROTHER JILL MIKE))
+* (apply-rule (second *circle-rules*) *facts*)
+((KNOWS FTAEML KIKU) (KNOWS KIKU LUMMOX) (KNOWS BETTY LUMMOX)
+ (KNOWS JOHN LUMMOX))
 
-* (multiple-value-bind (facts rounds) (naive-eval *nest-rules* *facts*)
+* (multiple-value-bind (facts rounds) (naive-eval *circle-rules* *facts*)
     (list (length facts) rounds))
 (37 5)
 
-* (remove-if-not (lambda (fact) (eq (first fact) 'water-brother))
-                 (naive-eval *nest-rules* *facts*))
-((WATER-BROTHER JUBAL ANNE) (WATER-BROTHER MIKE JUBAL) (WATER-BROTHER MIKE BEN)
- (WATER-BROTHER MIKE JILL) (WATER-BROTHER ANNE JUBAL)
- (WATER-BROTHER JUBAL MIKE) (WATER-BROTHER BEN MIKE) (WATER-BROTHER JILL MIKE))
+* (remove-if-not (lambda (fact) (eq (first fact) 'knows))
+                 (naive-eval *circle-rules* *facts*))
+((KNOWS KIKU FTAEML) (KNOWS LUMMOX KIKU) (KNOWS LUMMOX BETTY)
+ (KNOWS LUMMOX JOHN) (KNOWS FTAEML KIKU) (KNOWS KIKU LUMMOX)
+ (KNOWS BETTY LUMMOX) (KNOWS JOHN LUMMOX))
 
-* (remove-if-not (lambda (fact) (equal (subseq fact 0 2) '(nest anne)))
-                 (naive-eval *nest-rules* *facts*))
-((NEST ANNE JUBAL) (NEST ANNE ANNE) (NEST ANNE MIKE) (NEST ANNE BEN)
- (NEST ANNE JILL))
+* (remove-if-not (lambda (fact) (equal (subseq fact 0 2) '(circle ftaeml)))
+                 (naive-eval *circle-rules* *facts*))
+((CIRCLE FTAEML KIKU) (CIRCLE FTAEML FTAEML) (CIRCLE FTAEML LUMMOX)
+ (CIRCLE FTAEML BETTY) (CIRCLE FTAEML JOHN))
 ```
 
-The first form shows a body with two literals.  `(shared-water mike ?y)` fits three facts, giving three sets of bindings for `?y`; only one of them, `jubal`, also fits `(shared-water ?y ?z)`, because Jubal is the only one of the three who shared water with anyone else.
+The first form shows a body with two literals.  `(met lummox ?y)` fits three facts, giving three sets of bindings for `?y`; only one of them, `kiku`, also fits `(met ?y ?z)`, because Mr. Kiku is the only one of the three who met anyone else.
 
 `naive-eval` applies every rule to every fact it has, in *rounds*.  Each round collects the facts that aren't already known and appends them to the list, and the next round starts again from the top with the bigger list.  When a round finds nothing new, the facts can't change any more: applying the rules again would give exactly the same set.  That point is called a *fixpoint*, and the facts at the fixpoint are the answer to the program.  `naive-eval` returns two values, the facts and the number of rounds, with the `values` you met in Exercise 1.1.3.  At the REPL, `multiple-value-bind` binds a variable to each value in turn, much as `let` would, so the third form can count the facts and show the rounds together.  Where only one value is wanted, as in the last two forms, the second is simply ignored.
 
-The second rule is *symmetric*: it says that water brotherhood runs both ways, so every `shared-water` fact gives two `water-brother` facts.  The fourth rule is the recursive one.  In each round, it reaches one step further along the chains of water brothers.  That's why the evaluation takes five rounds: the first finds the water brothers, the next three find nests one, two and three steps long---Anne is three steps from Jill and from Ben---and the fifth finds nothing new.  And it stops, even though the rule refers to itself, because every fact it can make is built from the five constants in the database.  There are only so many such facts, and once they've all been found, a round finds nothing new.
+The second rule is *symmetric*: it says that knowing runs both ways, so every `met` fact gives two `knows` facts.  The fourth rule is the recursive one.  In each round, it reaches one step further along the chains of people who know each other.  That's why the evaluation takes five rounds: the first finds who knows whom, the next three find circles one, two and three steps long---Dr. Ftaeml is three steps from John Thomas and from Betty---and the fifth finds nothing new.  And it stops, even though the rule refers to itself, because every fact it can make is built from the five constants in the database.  There are only so many such facts, and once they've all been found, a round finds nothing new.
 
-Anne turns up in her own nest, because Jubal is her water brother and she is his.  Every rule did exactly what it said, and the conclusion follows; whether it's what you meant is another matter, which you'll come back to when you write queries.
+Dr. Ftaeml turns up in his own circle, because he knows Mr. Kiku and Mr. Kiku knows him.  Every rule did exactly what it said, and the conclusion follows; whether it's what you meant is another matter, which you'll come back to when you write queries.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-29-08-matching/">&laquo; Previous</a></li>

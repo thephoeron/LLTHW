@@ -17,7 +17,7 @@ The work goes in a helper function, `compile-test`, which takes a test and retur
 ### In the REPL
 
 ```lisp
-(load "household.lisp")
+(load "party.lisp")
 
 (defun compile-test (test person)
   (case (first test)
@@ -34,21 +34,21 @@ The work goes in a helper function, `compile-test`, which takes a test and retur
     `(lambda (,person)
        ,(compile-test test person))))
 
-(compile-test '(is :role nurse) 'p)
+(compile-test '(is :role keeper) 'p)
 
-(macroexpand-1 '(person-test (and (is :role reporter)
-                                  (not (is :name ben)))))
+(macroexpand-1 '(person-test (and (is :role advocate)
+                                  (not (is :name betty)))))
 
-(remove-if-not (person-test (or (is :role nurse) (is :role lawyer)))
-               *household*)
+(remove-if-not (person-test (or (is :role keeper) (is :role diplomat)))
+               *party*)
 
-(macroexpand-1 '(person-test (is-not :name ben)))
+(macroexpand-1 '(person-test (is-not :name betty)))
 ```
 
 ### What You Should See
 
 ```lisp
-* (load "household.lisp")
+* (load "party.lisp")
 T
 
 * (defun compile-test (test person)
@@ -68,25 +68,25 @@ COMPILE-TEST
          ,(compile-test test person))))
 PERSON-TEST
 
-* (compile-test '(is :role nurse) 'p)
-(EQ (GETF P :ROLE) 'NURSE)
+* (compile-test '(is :role keeper) 'p)
+(EQ (GETF P :ROLE) 'KEEPER)
 
-* (macroexpand-1 '(person-test (and (is :role reporter)
-                                    (not (is :name ben)))))
+* (macroexpand-1 '(person-test (and (is :role advocate)
+                                    (not (is :name betty)))))
 (LAMBDA (#:PERSON357)
   (AND (EQ (GETF #:PERSON357 :ROLE) 'REPORTER)
-       (NOT (EQ (GETF #:PERSON357 :NAME) 'BEN))))
+       (NOT (EQ (GETF #:PERSON357 :NAME) 'BETTY))))
 T
 
-* (remove-if-not (person-test (or (is :role nurse) (is :role lawyer)))
-                 *household*)
-((:NAME JILL :ROLE NURSE) (:NAME JUBAL :ROLE LAWYER))
+* (remove-if-not (person-test (or (is :role keeper) (is :role diplomat)))
+                 *party*)
+((:NAME JOHN :ROLE KEEPER) (:NAME KIKU :ROLE DIPLOMAT))
 
-* (macroexpand-1 '(person-test (is-not :name ben)))
-;; Error (SIMPLE-ERROR): Unknown test: (IS-NOT :NAME BEN)
+* (macroexpand-1 '(person-test (is-not :name betty)))
+;; Error (SIMPLE-ERROR): Unknown test: (IS-NOT :NAME BETTY)
 ```
 
-Calling `compile-test` on its own shows you the translation: the test `(is :role nurse)` becomes the form `(eq (getf p :role) 'nurse)`, which is exactly what you'd have written by hand.  `macroexpand-1`, from Exercise 1.11.14, shows the whole expansion of `person-test`: a `lambda` whose body is a plain Lisp `and`, `eq` and `not`.  When the compiler compiles that `lambda`, the test language is gone.  Nothing is left to walk at run time.
+Calling `compile-test` on its own shows you the translation: the test `(is :role keeper)` becomes the form `(eq (getf p :role) 'keeper)`, which is exactly what you'd have written by hand.  `macroexpand-1`, from Exercise 1.11.14, shows the whole expansion of `person-test`: a `lambda` whose body is a plain Lisp `and`, `eq` and `not`.  When the compiler compiles that `lambda`, the test language is gone.  Nothing is left to walk at run time.
 
 The `lambda`'s parameter is made with `gensym`, as you learned in Exercise 1.11.18.  The tests themselves never contain Lisp code, so nothing in them could capture the name, but `gensym` costs nothing and keeps it that way if you add an operator later that does take Lisp code.  The numbers after `#:PERSON` count every `gensym` call in your Lisp session, so yours will be different.
 

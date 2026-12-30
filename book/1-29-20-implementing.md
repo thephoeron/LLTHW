@@ -65,27 +65,27 @@ Save this in a file called `rota.lisp`.
 
 (load "rota-checks.lisp")
 
-(rota-table '((turns anne dorcas miriam)
+(rota-table '((turns john betty mrs-stuart)
               (skip saturday sunday)
-              (swap thursday miriam)))
+              (swap thursday mrs-stuart)))
 
-(defrota front
-  (turns anne dorcas miriam)
+(defrota watch
+  (turns john betty mrs-stuart)
   (skip saturday sunday)
-  (swap thursday miriam))
+  (swap thursday mrs-stuart))
 
-(run-checks *front-checks*)
+(run-checks *watch-checks*)
 
-(run-checks '(((front 'friday) . miriam)))
-
-(macroexpand-1 '(defrota oops
-                 (turns anne)
-                 (swap funday anne)))
+(run-checks '(((watch 'friday) . mrs-stuart)))
 
 (macroexpand-1 '(defrota oops
-                 (turns anne dorcas)
+                 (turns john)
+                 (swap funday john)))
+
+(macroexpand-1 '(defrota oops
+                 (turns john betty)
                  (skip sunday)
-                 (swap sunday dorcas)))
+                 (swap sunday betty)))
 
 (macroexpand-1 '(defrota oops
                  (skip sunday)))
@@ -100,33 +100,33 @@ T
 * (load "rota-checks.lisp")
 T
 
-* (rota-table '((turns anne dorcas miriam)
+* (rota-table '((turns john betty mrs-stuart)
                 (skip saturday sunday)
-                (swap thursday miriam)))
-((MONDAY . ANNE) (TUESDAY . DORCAS) (WEDNESDAY . MIRIAM) (THURSDAY . MIRIAM)
- (FRIDAY . DORCAS))
+                (swap thursday mrs-stuart)))
+((MONDAY . JOHN) (TUESDAY . BETTY) (WEDNESDAY . MRS-STUART)
+ (THURSDAY . MRS-STUART) (FRIDAY . BETTY))
 
-* (defrota front
-    (turns anne dorcas miriam)
+* (defrota watch
+    (turns john betty mrs-stuart)
     (skip saturday sunday)
-    (swap thursday miriam))
-FRONT
+    (swap thursday mrs-stuart))
+WATCH
 
-* (run-checks *front-checks*)
+* (run-checks *watch-checks*)
 NIL
 
-* (run-checks '(((front 'friday) . miriam)))
-(((FRONT 'FRIDAY) :EXPECTED MIRIAM :GOT DORCAS))
+* (run-checks '(((watch 'friday) . mrs-stuart)))
+(((WATCH 'FRIDAY) :EXPECTED MRS-STUART :GOT BETTY))
 
 * (macroexpand-1 '(defrota oops
-                   (turns anne)
-                   (swap funday anne)))
-;; Error (SIMPLE-ERROR): FUNDAY in (SWAP FUNDAY ANNE) is not a day of the week.
+                   (turns john)
+                   (swap funday john)))
+;; Error (SIMPLE-ERROR): FUNDAY in (SWAP FUNDAY JOHN) is not a day of the week.
 
 * (macroexpand-1 '(defrota oops
-                   (turns anne dorcas)
+                   (turns john betty)
                    (skip sunday)
-                   (swap sunday dorcas)))
+                   (swap sunday betty)))
 ;; Error (SIMPLE-ERROR): SUNDAY is skipped, so nobody can be swapped onto it.
 
 * (macroexpand-1 '(defrota oops
@@ -134,7 +134,7 @@ NIL
 ;; Error (SIMPLE-ERROR): A rota needs a TURNS clause.
 ```
 
-Test `rota-table` on its own first, as the third form does, before the macro is even involved; that's the same habit that let you test `match` and `naive-eval` at the REPL before `?-` existed.  The table it returns is the whole meaning of the rota: five working days, the turns going round without counting the weekend, and Thursday swapped to Miriam without moving Friday.  `defrota` puts that table in a `defun`, so `front` only looks a day up; all the work was done once, when the macro expanded.
+Test `rota-table` on its own first, as the third form does, before the macro is even involved; that's the same habit that let you test `match` and `naive-eval` at the REPL before `?-` existed.  The table it returns is the whole meaning of the rota: five working days, the turns going round without counting the weekend, and Thursday swapped to Mrs. Stuart without moving Friday.  `defrota` puts that table in a `defun`, so `watch` only looks a day up; all the work was done once, when the macro expanded.
 
 Then the checks.  `run-checks` evaluates each form with `eval`, from Exercise 1.3.2, and compares the result with the answer you wrote down, and an empty list means every promise from Exercise 1.29.19 has been kept.  The next form shows what a failure looks like, with a deliberately wrong check: you get the form, the answer you expected, and the answer you got.
 

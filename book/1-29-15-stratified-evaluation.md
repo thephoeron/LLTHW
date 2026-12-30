@@ -10,7 +10,7 @@
 
 # Stratified Evaluation
 
-The fix for `not` follows from what went wrong.  Before a rule can ask whether `in-nest` facts *can't* be derived, every `in-nest` fact that *can* be derived has to be there already.  So evaluate the program in layers, called *strata*: first every predicate that doesn't depend on a negation, all the way to its fixpoint; then the predicates that negate those; and so on, upwards.
+The fix for `not` follows from what went wrong.  Before a rule can ask whether `in-circle` facts *can't* be derived, every `in-circle` fact that *can* be derived has to be there already.  So evaluate the program in layers, called *strata*: first every predicate that doesn't depend on a negation, all the way to its fixpoint; then the predicates that negate those; and so on, upwards.
 
 To find the layers, look at how the predicates depend on each other.  Every rule makes its head's predicate depend on each predicate in its body, and the dependency is *negative* when the body literal is negated.  Those dependencies form a directed graph, like the graphs of Exercises 1.5.14--1.5.16, with the predicates as nodes.  A predicate's stratum has to be at least as high as the stratum of everything it depends on, and strictly higher than anything it depends on negatively.
 
@@ -81,9 +81,9 @@ Then add these definitions to the end of the file.
 ```lisp
 (load "datalog.lisp")
 
-(load "nest.lisp")
+(load "circle.lisp")
 
-(in-package :nest)
+(in-package :circle)
 
 (datalog::dependencies (reverse datalog::*rules*))
 
@@ -91,11 +91,11 @@ Then add these definitions to the end of the file.
 
 (?- (outsider ?who))
 
-(?- (in-nest ?who))
+(?- (in-circle ?who))
 
-(datalog::stratify '(((groks ?x) (household ?x) (not (groks-not ?x)))
-                     ((groks-not ?x) (household ?x) (not (groks ?x))))
-                   '((household mike)))
+(datalog::stratify '(((friendly ?x) (party ?x) (not (hostile ?x)))
+                     ((hostile ?x) (party ?x) (not (friendly ?x))))
+                   '((party lummox)))
 ```
 
 ### What You Should See
@@ -104,35 +104,34 @@ Then add these definitions to the end of the file.
 * (load "datalog.lisp")
 T
 
-* (load "nest.lisp")
+* (load "circle.lisp")
 T
 
-* (in-package :nest)
-#<PACKAGE "NEST">
+* (in-package :circle)
+#<PACKAGE "CIRCLE">
 
 * (datalog::dependencies (reverse datalog::*rules*))
-((WATER-BROTHER SHARED-WATER NIL) (WATER-BROTHER SHARED-WATER NIL)
- (NEST WATER-BROTHER NIL) (NEST NEST NIL) (NEST WATER-BROTHER NIL)
- (IN-NEST WATER-BROTHER NIL) (OUTSIDER HOUSEHOLD NIL) (OUTSIDER IN-NEST T))
+((KNOWS MET NIL) (KNOWS MET NIL) (CIRCLE KNOWS NIL) (CIRCLE CIRCLE NIL)
+ (CIRCLE KNOWS NIL) (IN-CIRCLE KNOWS NIL) (OUTSIDER PARTY NIL)
+ (OUTSIDER IN-CIRCLE T))
 
 * (datalog::stratify (reverse datalog::*rules*) datalog::*facts*)
-((OUTSIDER . 1) (SHARED-WATER . 0) (NEST . 0) (WATER-BROTHER . 0)
- (HOUSEHOLD . 0) (IN-NEST . 0))
+((OUTSIDER . 1) (MET . 0) (CIRCLE . 0) (KNOWS . 0) (PARTY . 0) (IN-CIRCLE . 0))
 
 * (?- (outsider ?who))
-(((?WHO . DORCAS)) ((?WHO . MIRIAM)) ((?WHO . DUKE)))
+(((?WHO . DREISER)) ((?WHO . MRS-STUART)) ((?WHO . GREENBERG)))
 
-* (?- (in-nest ?who))
-(((?WHO . JUBAL)) ((?WHO . MIKE)) ((?WHO . ANNE)) ((?WHO . BEN))
- ((?WHO . JILL)))
+* (?- (in-circle ?who))
+(((?WHO . KIKU)) ((?WHO . LUMMOX)) ((?WHO . FTAEML)) ((?WHO . BETTY))
+ ((?WHO . JOHN)))
 
-* (datalog::stratify '(((groks ?x) (household ?x) (not (groks-not ?x)))
-                       ((groks-not ?x) (household ?x) (not (groks ?x))))
-                     '((household mike)))
-;; Error (SIMPLE-ERROR): Not stratifiable: GROKS-NOT depends on its own negation.
+* (datalog::stratify '(((friendly ?x) (party ?x) (not (hostile ?x)))
+                       ((hostile ?x) (party ?x) (not (friendly ?x))))
+                     '((party lummox)))
+;; Error (SIMPLE-ERROR): Not stratifiable: HOSTILE depends on its own negation.
 ```
 
-Each dependency is a list of three things: the predicate that depends, the predicate it depends on, and whether the dependency goes through a `not`.  `destructuring-bind`, from Exercise 1.9.15, takes each one apart.  `stratify` starts every predicate at stratum 0 and keeps raising strata until every dependency is satisfied.  Only one is negative, `outsider` on `in-nest`, so `outsider` ends up alone in stratum 1.  `stratified-eval` then runs the rules of stratum 0 to their fixpoint before the `outsider` rule ever runs, and the answer is right: Duke, Miriam and Dorcas are the outsiders.
+Each dependency is a list of three things: the predicate that depends, the predicate it depends on, and whether the dependency goes through a `not`.  `destructuring-bind`, from Exercise 1.9.15, takes each one apart.  `stratify` starts every predicate at stratum 0 and keeps raising strata until every dependency is satisfied.  Only one is negative, `outsider` on `in-circle`, so `outsider` ends up alone in stratum 1.  `stratified-eval` then runs the rules of stratum 0 to their fixpoint before the `outsider` rule ever runs, and the answer is right: Greenberg, Mrs. Stuart and Chief Dreiser are the outsiders.
 
 Not every program can be layered.  The last form defines two predicates, each true of a person when the other isn't, so each has to be in a higher stratum than the other.  Each time round the loop, both strata go up, and they'd go up for ever.  The `limit` stops it: with *n* predicates, a stratum higher than *n* needs a chain of more than *n* negative dependencies, which has to come back to some predicate with at least one `not` on the way---a cycle that passes through a `not`.  A program with such a cycle is *not stratifiable*, and the honest thing for a language to do is refuse it, with an error that names the predicate.
 

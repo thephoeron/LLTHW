@@ -14,7 +14,7 @@ You've built one DSL from start to finish.  Before you build your own, it's wort
 
 1. *Choose a domain.*  Datalog's domain is drawing conclusions from facts.
 2. *Find its natural expression.*  Facts, rules and queries, with variables that stand for anyone; you wrote the grammar down before any code.
-3. *Write the programs you want to be able to write,* with the answers they should give.  The facts and rules of the nest, and the people who should be in Anne's nest.
+3. *Write the programs you want to be able to write,* with the answers they should give.  The facts and rules of the circle, and the people who should be in Dr. Ftaeml's circle.
 4. *Implement it:* the functions first---matching, evaluation, queries---tested at the REPL one at a time, and the macros last, to give the functions a syntax.
 
 There's one more thing to learn from Datalog, and it's the hardest part of the job.  The meaning of a language can force decisions that its syntax never shows.  Here's what happens if you write a rule with `not` in it, which your grammar doesn't allow.
@@ -24,22 +24,22 @@ There's one more thing to learn from Datalog, and it's the hardest part of the j
 ```lisp
 (load "datalog.lisp")
 
-(load "nest.lisp")
+(load "circle.lisp")
 
-(in-package :nest)
+(in-package :circle)
 
-(deffact (household duke))
+(deffact (party greenberg))
 
-(deffact (household jubal))
+(deffact (party kiku))
 
-(defrule (in-nest ?x)
-  (water-brother ?x ?y))
+(defrule (in-circle ?x)
+  (knows ?x ?y))
 
 (defrule (outsider ?x)
-  (household ?x)
-  (not (in-nest ?x)))
+  (party ?x)
+  (not (in-circle ?x)))
 
-(?- (in-nest ?who))
+(?- (in-circle ?who))
 
 (?- (outsider ?who))
 ```
@@ -50,49 +50,44 @@ There's one more thing to learn from Datalog, and it's the hardest part of the j
 * (load "datalog.lisp")
 T
 
-* (load "nest.lisp")
+* (load "circle.lisp")
 T
 
-* (in-package :nest)
-#<PACKAGE "NEST">
+* (in-package :circle)
+#<PACKAGE "CIRCLE">
 
-* (deffact (household duke))
-((HOUSEHOLD DUKE) (SHARED-WATER JUBAL ANNE) (SHARED-WATER MIKE JUBAL)
- (SHARED-WATER MIKE BEN) (SHARED-WATER MIKE JILL))
+* (deffact (party greenberg))
+((PARTY GREENBERG) (MET KIKU FTAEML) (MET LUMMOX KIKU) (MET LUMMOX BETTY)
+ (MET LUMMOX JOHN))
 
-* (deffact (household jubal))
-((HOUSEHOLD JUBAL) (HOUSEHOLD DUKE) (SHARED-WATER JUBAL ANNE)
- (SHARED-WATER MIKE JUBAL) (SHARED-WATER MIKE BEN) (SHARED-WATER MIKE JILL))
+* (deffact (party kiku))
+((PARTY KIKU) (PARTY GREENBERG) (MET KIKU FTAEML) (MET LUMMOX KIKU)
+ (MET LUMMOX BETTY) (MET LUMMOX JOHN))
 
-* (defrule (in-nest ?x)
-    (water-brother ?x ?y))
-(((IN-NEST ?X) (WATER-BROTHER ?X ?Y))
- ((NEST ?X ?Z) (NEST ?X ?Y) (WATER-BROTHER ?Y ?Z))
- ((NEST ?X ?Y) (WATER-BROTHER ?X ?Y))
- ((WATER-BROTHER ?X ?Y) (SHARED-WATER ?Y ?X))
- ((WATER-BROTHER ?X ?Y) (SHARED-WATER ?X ?Y)))
+* (defrule (in-circle ?x)
+    (knows ?x ?y))
+(((IN-CIRCLE ?X) (KNOWS ?X ?Y)) ((CIRCLE ?X ?Z) (CIRCLE ?X ?Y) (KNOWS ?Y ?Z))
+ ((CIRCLE ?X ?Y) (KNOWS ?X ?Y)) ((KNOWS ?X ?Y) (MET ?Y ?X))
+ ((KNOWS ?X ?Y) (MET ?X ?Y)))
 
 * (defrule (outsider ?x)
-    (household ?x)
-    (not (in-nest ?x)))
-(((OUTSIDER ?X) (HOUSEHOLD ?X) (NOT (IN-NEST ?X)))
- ((IN-NEST ?X) (WATER-BROTHER ?X ?Y))
- ((NEST ?X ?Z) (NEST ?X ?Y) (WATER-BROTHER ?Y ?Z))
- ((NEST ?X ?Y) (WATER-BROTHER ?X ?Y))
- ((WATER-BROTHER ?X ?Y) (SHARED-WATER ?Y ?X))
- ((WATER-BROTHER ?X ?Y) (SHARED-WATER ?X ?Y)))
+    (party ?x)
+    (not (in-circle ?x)))
+(((OUTSIDER ?X) (PARTY ?X) (NOT (IN-CIRCLE ?X))) ((IN-CIRCLE ?X) (KNOWS ?X ?Y))
+ ((CIRCLE ?X ?Z) (CIRCLE ?X ?Y) (KNOWS ?Y ?Z)) ((CIRCLE ?X ?Y) (KNOWS ?X ?Y))
+ ((KNOWS ?X ?Y) (MET ?Y ?X)) ((KNOWS ?X ?Y) (MET ?X ?Y)))
 
-* (?- (in-nest ?who))
-(((?WHO . JUBAL)) ((?WHO . MIKE)) ((?WHO . ANNE)) ((?WHO . BEN))
- ((?WHO . JILL)))
+* (?- (in-circle ?who))
+(((?WHO . KIKU)) ((?WHO . LUMMOX)) ((?WHO . FTAEML)) ((?WHO . BETTY))
+ ((?WHO . JOHN)))
 
 * (?- (outsider ?who))
 NIL
 ```
 
-Duke is in the household and in nobody's nest, so he's an outsider---but the query finds no outsiders at all, and no error was signalled.  Your Datalog read `(not (in-nest ?x))` as an ordinary atom, with a predicate called `not`, and since there are no `not` facts, the rule never fired.  `check-rule` checks that a rule is safe, but not that its body follows the grammar.  That's the first lesson: check every part of the grammar, because a DSL that quietly misreads a program is worse than one that refuses it.  If you did the Extra Credit exercises, your `datalog.lisp` understands `not` and your `nest.lisp` already has these facts and rules, so what you see here will be different.
+Greenberg is party to the case and in nobody's circle, so he's an outsider---but the query finds no outsiders at all, and no error was signalled.  Your Datalog read `(not (in-circle ?x))` as an ordinary atom, with a predicate called `not`, and since there are no `not` facts, the rule never fired.  `check-rule` checks that a rule is safe, but not that its body follows the grammar.  That's the first lesson: check every part of the grammar, because a DSL that quietly misreads a program is worse than one that refuses it.  If you did the Extra Credit exercises, your `datalog.lisp` understands `not` and your `circle.lisp` already has these facts and rules, so what you see here will be different.
 
-The second lesson is in what `not` would have to mean.  "Duke is not in a nest" can only be decided once every `in-nest` fact that can be derived has been.  But your evaluator works in rounds, deriving facts as it goes, and a rule that asks "is this *not* a fact?" in an early round can get an answer that a later round would contradict---and the evaluator never takes a fact back.  So adding `not` isn't a matter of syntax at all.  It changes how the whole program has to be evaluated: the rules have to be run in layers, every predicate that's negated finished before any rule that negates it, and some programs---two predicates that each negate the other---have no sensible layering and have to be refused.  Extra Credit Exercises 1.29.14 and 1.29.15 build exactly that.
+The second lesson is in what `not` would have to mean.  "Greenberg is not in a circle" can only be decided once every `in-circle` fact that can be derived has been.  But your evaluator works in rounds, deriving facts as it goes, and a rule that asks "is this *not* a fact?" in an early round can get an answer that a later round would contradict---and the evaluator never takes a fact back.  So adding `not` isn't a matter of syntax at all.  It changes how the whole program has to be evaluated: the rules have to be run in layers, every predicate that's negated finished before any rule that negates it, and some programs---two predicates that each negate the other---have no sensible layering and have to be refused.  Extra Credit Exercises 1.29.14 and 1.29.15 build exactly that.
 
 So add a fifth step to the list, between the third and the fourth: *test the meaning before the syntax.*  For each feature, ask what a program using it should mean in every case you can think of---especially the awkward ones---and only then decide how to write it and how to implement it.  The syntax is the easy part; Lisp's reader does most of it for you.
 
