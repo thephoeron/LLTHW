@@ -28,7 +28,7 @@ with DIARY:READ-DIARY."
 
 (pax:document diary::@diary :format :plain)
 
-(pax:transcribe "(diary:write-entry \"Poddy\" \"Clark is up to something.\")" nil)
+(pax:transcribe "(diary:write-entry \"Peewee\" \"Kip is up to something.\")" nil)
 
 (pax:transcribe "(* 6 7)
 => 43" nil :check-consistency t)
@@ -74,8 +74,8 @@ with DIARY:READ-DIARY.
     Leave out the ones in invisible ink, unless SECRETS is true.
 NIL
 
-* (pax:transcribe "(diary:write-entry \"Poddy\" \"Clark is up to something.\")" nil)
-"(diary:write-entry \"Poddy\" \"Clark is up to something.\")
+* (pax:transcribe "(diary:write-entry \"Peewee\" \"Kip is up to something.\")" nil)
+"(diary:write-entry \"Peewee\" \"Kip is up to something.\")
 => 1
 "
 T

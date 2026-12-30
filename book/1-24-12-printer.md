@@ -28,7 +28,7 @@ This is what you need when you're looking inside something big.
   (prin1-to-string *cabins*))
 
 (let ((*print-case* :downcase))
-  (prin1-to-string '(poddy clark "Tom")))
+  (prin1-to-string '(peewee kip "Oscar")))
 
 (let ((*print-base* 16))
   (prin1-to-string '(255 cabin 10)))
@@ -36,7 +36,7 @@ This is what you need when you're looking inside something big.
 (let ((*print-base* 16) (*print-radix* t))
   (prin1-to-string '(255 cabin 10)))
 
-(write-to-string '(poddy 255) :case :downcase :base 2 :radix t)
+(write-to-string '(peewee 255) :case :downcase :base 2 :radix t)
 
 (read-from-string (let ((*print-length* 3))
                     (prin1-to-string *cabins*)))
@@ -60,8 +60,8 @@ This is what you need when you're looking inside something big.
 "((:CABIN 1 #) (:CABIN 2 #) (:CABIN 3 #) ...)"
 
 * (let ((*print-case* :downcase))
-    (prin1-to-string '(poddy clark "Tom")))
-"(poddy clark \"Tom\")"
+    (prin1-to-string '(peewee kip "Oscar")))
+"(peewee kip \"Oscar\")"
 
 * (let ((*print-base* 16))
     (prin1-to-string '(255 cabin 10)))
@@ -71,8 +71,8 @@ This is what you need when you're looking inside something big.
     (prin1-to-string '(255 cabin 10)))
 "(#xFF CABIN #xA)"
 
-* (write-to-string '(poddy 255) :case :downcase :base 2 :radix t)
-"(poddy #b11111111)"
+* (write-to-string '(peewee 255) :case :downcase :base 2 :radix t)
+"(peewee #b11111111)"
 
 * (read-from-string (let ((*print-length* 3))
                       (prin1-to-string *cabins*)))

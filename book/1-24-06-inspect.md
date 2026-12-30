@@ -19,14 +19,14 @@ The commands are SBCL's.  In another Lisp, you'll have different ones, or even a
 ```lisp
 (defvar *luggage* (make-hash-table))
 
-(setf (gethash :poddy *luggage*) '(:bags 2 :contents (diary slippers)))
+(setf (gethash :peewee *luggage*) '(:bags 2 :contents (diary slippers)))
 
-(setf (gethash :clark *luggage*) '(:bags 1 :contents (:unknown)))
+(setf (gethash :kip *luggage*) '(:bags 1 :contents (:unknown)))
 
 (inspect *luggage*)
 ```
 
-At the `>` prompt, type `4`, and then `3`, to get to what Poddy packed.  Then type `(length sb-ext:*inspected*)`, then `u` to go up again, and `q` to leave.  After that, inspect a condition, and type `q` when you've seen enough:
+At the `>` prompt, type `4`, and then `3`, to get to what Peewee packed.  Then type `(length sb-ext:*inspected*)`, then `u` to go up again, and `q` to leave.  After that, inspect a condition, and type `q` when you've seen enough:
 
 ```lisp
 (defun sols-each (people)
@@ -41,10 +41,10 @@ At the `>` prompt, type `4`, and then `3`, to get to what Poddy packed.  Then ty
 * (defvar *luggage* (make-hash-table))
 *LUGGAGE*
 
-* (setf (gethash :poddy *luggage*) '(:bags 2 :contents (diary slippers)))
+* (setf (gethash :peewee *luggage*) '(:bags 2 :contents (diary slippers)))
 (:BAGS 2 :CONTENTS (DIARY SLIPPERS))
 
-* (setf (gethash :clark *luggage*) '(:bags 1 :contents (:unknown)))
+* (setf (gethash :kip *luggage*) '(:bags 1 :contents (:unknown)))
 (:BAGS 1 :CONTENTS (:UNKNOWN))
 
 * (inspect *luggage*)
@@ -54,7 +54,7 @@ The object is a STRUCTURE-OBJECT of type HASH-TABLE.
 1. PUTHASH-IMPL: #<FUNCTION SB-IMPL::PUTHASH/EQL-HASH/FLAT>
 2. REMHASH-IMPL: #<FUNCTION SB-IMPL::REMHASH/EQL-HASH/FLAT>
 3. %HASH-FUN-STATE: -1
-4. PAIRS: #(2 0 :PODDY (:BAGS 2 :CONTENTS (DIARY SLIPPERS)) :CLARK
+4. PAIRS: #(2 0 :PEEWEE (:BAGS 2 :CONTENTS (DIARY SLIPPERS)) :KIP
             (:BAGS 1 :CONTENTS (:UNKNOWN)) 0 0 0 0 0 0 0 0 0 0 0 0 0)
 5. CACHE: -7
 6. INDEX-VECTOR: #(0 0)
@@ -71,9 +71,9 @@ The object is a STRUCTURE-OBJECT of type HASH-TABLE.
 The object is a (VECTOR T) of length 19.
 0. 2
 1. 0
-2. :PODDY
+2. :PEEWEE
 3. (:BAGS 2 :CONTENTS (DIARY SLIPPERS))
-4. :CLARK
+4. :KIP
 5. (:BAGS 1 :CONTENTS (:UNKNOWN))
 6. 0
 7. 0
@@ -94,9 +94,9 @@ The object is a proper list of length 4.
 The object is a (VECTOR T) of length 19.
 0. 2
 1. 0
-2. :PODDY
+2. :PEEWEE
 3. (:BAGS 2 :CONTENTS (DIARY SLIPPERS))
-4. :CLARK
+4. :KIP
 5. (:BAGS 1 :CONTENTS (:UNKNOWN))
 6. 0
 7. 0
@@ -116,7 +116,7 @@ The object is a CONDITION of type DIVISION-BY-ZERO.
 > q
 ```
 
-The first thing that you see is how a hash table is built.  You asked for an object with two entries in it, and got fifteen slots that you've never heard of.  `inspect` doesn't care what's meant to be private.  Look for something that you know, such as `:PODDY`, and go that way.
+The first thing that you see is how a hash table is built.  You asked for an object with two entries in it, and got fifteen slots that you've never heard of.  `inspect` doesn't care what's meant to be private.  Look for something that you know, such as `:PEEWEE`, and go that way.
 
 Two steps later, you're holding the list.  At the `>` prompt, anything that isn't one of the inspector's own commands is evaluated, and `sb-ext:*inspected*` is the object that you're looking at.  So you don't only have to look.  You can count it, search it, or save it in a variable for later.
 

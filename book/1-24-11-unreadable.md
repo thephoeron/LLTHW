@@ -15,9 +15,9 @@ In Exercise 1.18.9, you saw what a function or a hash table looks like when it's
 ### In the REPL
 
 ```lisp
-(prin1-to-string '(poddy 15 "Mars" #\M 1/3))
+(prin1-to-string '(peewee 11 "Mars" #\M 1/3))
 
-(read-from-string (prin1-to-string '(poddy 15 "Mars" #\M 1/3)))
+(read-from-string (prin1-to-string '(peewee 11 "Mars" #\M 1/3)))
 
 (prin1-to-string #'car)
 
@@ -27,7 +27,7 @@ In Exercise 1.18.9, you saw what a function or a hash table looks like when it's
 
 (read-from-string (princ-to-string "Mars"))
 
-(let* ((original (list 'poddy 'clark))
+(let* ((original (list 'peewee 'kip))
        (copy (read-from-string (prin1-to-string original))))
   (list (equal original copy) (eq original copy)))
 ```
@@ -35,12 +35,12 @@ In Exercise 1.18.9, you saw what a function or a hash table looks like when it's
 ### What You Should See
 
 ```lisp
-* (prin1-to-string '(poddy 15 "Mars" #\M 1/3))
-"(PODDY 15 \"Mars\" #\\M 1/3)"
+* (prin1-to-string '(peewee 11 "Mars" #\M 1/3))
+"(PEEWEE 11 \"Mars\" #\\M 1/3)"
 
-* (read-from-string (prin1-to-string '(poddy 15 "Mars" #\M 1/3)))
-(PODDY 15 "Mars" #\M 1/3)
-25
+* (read-from-string (prin1-to-string '(peewee 11 "Mars" #\M 1/3)))
+(PEEWEE 11 "Mars" #\M 1/3)
+26
 
 * (prin1-to-string #'car)
 "#<FUNCTION CAR>"
@@ -55,7 +55,7 @@ In Exercise 1.18.9, you saw what a function or a hash table looks like when it's
 MARS
 4
 
-* (let* ((original (list 'poddy 'clark))
+* (let* ((original (list 'peewee 'kip))
          (copy (read-from-string (prin1-to-string original))))
     (list (equal original copy) (eq original copy)))
 (T NIL)

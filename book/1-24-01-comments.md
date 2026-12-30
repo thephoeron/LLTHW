@@ -34,11 +34,11 @@ Here's the same function three times.  It turns days into *sols*, which is what 
 
 (round (days-to-sols 687))
 
-(list 'poddy #| 'clark |# 'tom)
+(list 'peewee #| 'kip |# 'oscar)
 
-(list 'poddy #+(or) (error "Clark did it.") 'tom)
+(list 'peewee #+(or) (error "Kip did it.") 'oscar)
 
-(read-from-string "(list 'poddy 'tom ; 'clark)")
+(read-from-string "(list 'peewee 'oscar ; 'kip)")
 ```
 
 ### What You Should See
@@ -68,13 +68,13 @@ DAYS-TO-SOLS
 669
 -1347/3551
 
-* (list 'poddy #| 'clark |# 'tom)
-(PODDY TOM)
+* (list 'peewee #| 'kip |# 'oscar)
+(PEEWEE OSCAR)
 
-* (list 'poddy #+(or) (error "Clark did it.") 'tom)
-(PODDY TOM)
+* (list 'peewee #+(or) (error "Kip did it.") 'oscar)
+(PEEWEE OSCAR)
 
-* (read-from-string "(list 'poddy 'tom ; 'clark)")
+* (read-from-string "(list 'peewee 'oscar ; 'kip)")
 ;; Error (END-OF-FILE): end of file on #<SB-IMPL::STRING-INPUT-STREAM {120311B9F3}>
 ```
 

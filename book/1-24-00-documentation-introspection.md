@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Have Space Suit&mdash;Will Travel</em>, Ch. 7, "When I don't understand".
 > <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
-<!-- Temporary epigraph (2026-12-23): the author expects to choose a new epigraph for this chapter from his own copy of Podkayne of Mars.  This one is shortened from a quotation on QuotePark, which cites Chapter 6, p. 60, without naming the edition, and has not been checked against the book.  The names taken from the book (Poddy, Clark, Tom) and Clark's notes in invisible ink are to be checked at the same time. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Have Space Suit—Will Travel, written from memory: Peewee, Kip, and Oscar, Kip's spacesuit; and their ages, 11 and 17 (Exercise 1.24.13). Peewee's diary and Kip's notes in invisible ink are invented for the examples. -->
 
 When you explore a new library, its documentation is the first thing you look for, and often the last thing its author thought about.  Whether a project succeeds or fails can rest squarely on how well it has been documented.  And if you write a library that has no competition, people will use it even without documentation, and then they'll ask you.  How much time and effort can you save by providing clear documentation, examples and tutorials up-front?
 

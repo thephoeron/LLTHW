@@ -32,10 +32,10 @@ Start a *new* Lisp session in the folder, and type in the example, exactly as it
 ```lisp
 (load "diary.lisp")
 
-(diary:write-entry "Poddy" "I am going to be a captain.")
+(diary:write-entry "Peewee" "I am going to be a captain.")
 
 (diary:with-invisible-ink
-  (diary:write-entry "Clark" "Not on my ship."))
+  (diary:write-entry "Kip" "Not on my ship."))
 
 (diary:read-diary)
 
@@ -48,18 +48,18 @@ Start a *new* Lisp session in the folder, and type in the example, exactly as it
 * (load "diary.lisp")
 T
 
-* (diary:write-entry "Poddy" "I am going to be a captain.")
+* (diary:write-entry "Peewee" "I am going to be a captain.")
 1
 
 * (diary:with-invisible-ink
-    (diary:write-entry "Clark" "Not on my ship."))
+    (diary:write-entry "Kip" "Not on my ship."))
 2
 
 * (diary:read-diary)
-(("Poddy" "I am going to be a captain."))
+(("Peewee" "I am going to be a captain."))
 
 * (diary:read-diary :secrets t)
-(("Poddy" "I am going to be a captain.") ("Clark" "Not on my ship."))
+(("Peewee" "I am going to be a captain.") ("Kip" "Not on my ship."))
 ```
 
 Why a new session?  Because yours has all sorts of things in it by now: packages that you've loaded, and variables that you've set, and you've long since forgotten about them.  Your reader hasn't got any of those.  An example that doesn't work is worse than no example at all, because it's the first thing that they'll try, and it'll be the last.

@@ -33,16 +33,16 @@ be read back."
         (read in)))))
 
 (let ((*print-length* 2))
-  (save-data '(:poddy 15 :clark 11 :ratio 15/11) "ages.data"))
+  (save-data '(:peewee 11 :kip 17 :ratio 11/17) "ages.data"))
 
 (restore-data "ages.data")
 
-(save-data (list :poddy #'car) "ages.data")
+(save-data (list :peewee #'car) "ages.data")
 
 (restore-data "ages.data")
 
 (let ((*read-eval* nil))
-  (read-from-string "(:poddy #.(delete-file \"ages.data\"))"))
+  (read-from-string "(:peewee #.(delete-file \"ages.data\"))"))
 
 (delete-file "ages.data")
 ```
@@ -70,20 +70,20 @@ SAVE-DATA
 RESTORE-DATA
 
 * (let ((*print-length* 2))
-    (save-data '(:poddy 15 :clark 11 :ratio 15/11) "ages.data"))
+    (save-data '(:peewee 11 :kip 17 :ratio 11/17) "ages.data"))
 "ages.data"
 
 * (restore-data "ages.data")
-(:PODDY 15 :CLARK 11 :RATIO 15/11)
+(:PEEWEE 11 :KIP 17 :RATIO 11/17)
 
-* (save-data (list :poddy #'car) "ages.data")
+* (save-data (list :peewee #'car) "ages.data")
 ;; Error (PRINT-NOT-READABLE): #<FUNCTION CAR> cannot be printed readably.
 
 * (restore-data "ages.data")
-(:PODDY 15 :CLARK 11 :RATIO 15/11)
+(:PEEWEE 11 :KIP 17 :RATIO 11/17)
 
 * (let ((*read-eval* nil))
-    (read-from-string "(:poddy #.(delete-file \"ages.data\"))"))
+    (read-from-string "(:peewee #.(delete-file \"ages.data\"))"))
 ;; Error (READER-ERROR): can't read #. while *READ-EVAL* is NIL
 
 * (delete-file "ages.data")

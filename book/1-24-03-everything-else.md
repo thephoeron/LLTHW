@@ -10,7 +10,7 @@
 
 # Documenting Everything Else
 
-Functions aren't the only things that can have a docstring.  In this exercise, you'll write a small library that has nearly all of the other kinds, and use it for the rest of the chapter.  It keeps a diary, and lets a little brother add notes to it in invisible ink.
+Functions aren't the only things that can have a docstring.  In this exercise, you'll write a small library that has nearly all of the other kinds, and use it for the rest of the chapter.  It keeps a diary, and lets a friend add notes to it in invisible ink.
 
 Create a folder named `diary`, and start Lisp there.
 
@@ -72,10 +72,10 @@ Signal an ENTRY-TOO-LONG error if TEXT has over +LONGEST-ENTRY+ characters."
 ```lisp
 (load "diary.lisp")
 
-(diary:write-entry "Poddy" "Nobody ever reads my diary.")
+(diary:write-entry "Peewee" "Nobody ever reads my diary.")
 
 (diary:with-invisible-ink
-  (diary:write-entry "Clark" "That's what she thinks."))
+  (diary:write-entry "Kip" "That's what she thinks."))
 
 (diary:read-diary)
 
@@ -107,18 +107,18 @@ Signal an ENTRY-TOO-LONG error if TEXT has over +LONGEST-ENTRY+ characters."
 * (load "diary.lisp")
 T
 
-* (diary:write-entry "Poddy" "Nobody ever reads my diary.")
+* (diary:write-entry "Peewee" "Nobody ever reads my diary.")
 1
 
 * (diary:with-invisible-ink
-    (diary:write-entry "Clark" "That's what she thinks."))
+    (diary:write-entry "Kip" "That's what she thinks."))
 2
 
 * (diary:read-diary)
-(("Poddy" "Nobody ever reads my diary."))
+(("Peewee" "Nobody ever reads my diary."))
 
 * (diary:read-diary :secrets t)
-(("Poddy" "Nobody ever reads my diary.") ("Clark" "That's what she thinks."))
+(("Peewee" "Nobody ever reads my diary.") ("Kip" "That's what she thinks."))
 
 * (documentation 'diary:*entries* 'variable)
 "All of the entries, newest first, as lists of author, ink and text."

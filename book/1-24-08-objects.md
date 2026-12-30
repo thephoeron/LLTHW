@@ -19,7 +19,7 @@ Every object in Lisp knows its own type.  You've used `typecase` since Exercise 
 
 (type-of 687)
 
-(type-of "Poddy")
+(type-of "Peewee")
 
 (type-of :invisible)
 
@@ -27,7 +27,7 @@ Every object in Lisp knows its own type.  You've used `typecase` since Exercise 
 
 (class-of 687)
 
-(class-name (class-of "Poddy"))
+(class-name (class-of "Peewee"))
 
 (typep 687 'integer)
 
@@ -53,8 +53,8 @@ T
 * (type-of 687)
 (INTEGER 0 4611686018427387903)
 
-* (type-of "Poddy")
-(SIMPLE-ARRAY CHARACTER (5))
+* (type-of "Peewee")
+(SIMPLE-ARRAY CHARACTER (6))
 
 * (type-of :invisible)
 KEYWORD
@@ -65,7 +65,7 @@ PACKAGE
 * (class-of 687)
 #<BUILT-IN-CLASS COMMON-LISP:FIXNUM>
 
-* (class-name (class-of "Poddy"))
+* (class-name (class-of "Peewee"))
 SB-KERNEL:SIMPLE-CHARACTER-STRING
 
 * (typep 687 'integer)

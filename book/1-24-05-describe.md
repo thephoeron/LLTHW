@@ -26,7 +26,7 @@ You used `describe` in Exercise 1.8.2 to see what a variable was.  It works on a
 (describe 'diary:read-diary)
 
 (length (with-output-to-string (out)
-          (describe "Poddy" out)))
+          (describe "Peewee" out)))
 ```
 
 ### What You Should See
@@ -79,8 +79,8 @@ READ-DIARY names a compiled function:
   Source file: /home/you/diary/diary.lisp
 
 * (length (with-output-to-string (out)
-            (describe "Poddy" out)))
-61
+            (describe "Peewee" out)))
+62
 ```
 
 When you describe a symbol, you get everything that it names, all in one place.  For a function, SBCL shows its lambda list, which is how you call it; its docstring, if it has one; and the file that it came from, which will be different on your computer.  It also shows a *derived type*.  That's what the compiler worked out for itself about the arguments and the return value, and it's sometimes more honest than the docstring.
