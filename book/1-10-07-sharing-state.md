@@ -21,17 +21,17 @@ Closures created in the same environment share the bindings in it.  When one of 
           (lambda (price) (incf balance price))
           (lambda () balance))))
 
-(defparameter *twins-ledger* (make-ledger))
+(defparameter *felixs-ledger* (make-ledger))
 
-(funcall (first *twins-ledger*) 300)
+(funcall (first *felixs-ledger*) 300)
 
-(funcall (second *twins-ledger*) 500)
+(funcall (second *felixs-ledger*) 500)
 
-(funcall (third *twins-ledger*))
+(funcall (third *felixs-ledger*))
 
-(defparameter *hazels-ledger* (make-ledger))
+(defparameter *mordans-ledger* (make-ledger))
 
-(funcall (third *hazels-ledger*))
+(funcall (third *mordans-ledger*))
 ```
 
 ### What You Should See
@@ -44,28 +44,28 @@ Closures created in the same environment share the bindings in it.  When one of 
             (lambda () balance))))
 MAKE-LEDGER
 
-* (defparameter *twins-ledger* (make-ledger))
-*TWINS-LEDGER*
+* (defparameter *felixs-ledger* (make-ledger))
+*FELIXS-LEDGER*
 
-* (funcall (first *twins-ledger*) 300)
+* (funcall (first *felixs-ledger*) 300)
 -300
 
-* (funcall (second *twins-ledger*) 500)
+* (funcall (second *felixs-ledger*) 500)
 200
 
-* (funcall (third *twins-ledger*))
+* (funcall (third *felixs-ledger*))
 200
 
-* (defparameter *hazels-ledger* (make-ledger))
-*HAZELS-LEDGER*
+* (defparameter *mordans-ledger* (make-ledger))
+*MORDANS-LEDGER*
 
-* (funcall (third *hazels-ledger*))
+* (funcall (third *mordans-ledger*))
 0
 ```
 
-`make-ledger` creates one binding of `balance` and three closures over it: one to buy, one to sell, and one to check the balance.  Castor and Pollux spend 300 on bicycles and sell them on Mars for 500, and the third closure sees a balance of 200, because all three closures share the same `balance`.  Hazel's ledger came from a separate call, so it has a balance of its own, still 0.
+`make-ledger` creates one binding of `balance` and three closures over it: one to buy, one to sell, and one to check the balance.  Felix buys a pistol for 300 and sells it for 500, and the third closure sees a balance of 200, because all three closures share the same `balance`.  Mordan's ledger came from a separate call, so it has a balance of its own, still 0.
 
-Returning the closures in a list works, but `(first *twins-ledger*)` doesn't say much about what it does.  Exercise 1.10.11 shows a tidier way to bundle closures that share state, and how closely that resembles an object.
+Returning the closures in a list works, but `(first *felixs-ledger*)` doesn't say much about what it does.  Exercise 1.10.11 shows a tidier way to bundle closures that share state, and how closely that resembles an object.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-10-06-first-closure/">&laquo; Previous</a></li>

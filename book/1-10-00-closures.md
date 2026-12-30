@@ -9,7 +9,7 @@
 
 # Closures
 
-<!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to The Rolling Stones have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): the names and things taken from Beyond This Horizon, written from memory: Hamilton Felix, Phyllis, Mordan, the Monroe-Alpha family, the Survivors Club, the planning of families, and pistols carried in a polite, armed society. -->
 
 > TODO(epigraph): <em>Beyond This Horizon</em>, Ch. 15, p. 146, "You're mistaken, son. To believe".
 > <footer>Robert A. Heinlein, <em>Beyond This Horizon</em></footer>

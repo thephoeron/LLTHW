@@ -15,55 +15,55 @@ A closure is a function that has captured the lexical environment it was created
 ### In the REPL
 
 ```lisp
-(defun make-flat-cat-counter (start)
-  (let ((cats start))
-    (lambda (litter)
-      (incf cats litter))))
+(defun make-family-counter (start)
+  (let ((children start))
+    (lambda (births)
+      (incf children births))))
 
-(defparameter *fuzzy-britches* (make-flat-cat-counter 1))
+(defparameter *hamiltons* (make-family-counter 1))
 
-(funcall *fuzzy-britches* 4)
+(funcall *hamiltons* 4)
 
-(funcall *fuzzy-britches* 4)
+(funcall *hamiltons* 4)
 
-(defparameter *bright-eyes* (make-flat-cat-counter 1))
+(defparameter *monroe-alphas* (make-family-counter 1))
 
-(funcall *bright-eyes* 2)
+(funcall *monroe-alphas* 2)
 
-(funcall *fuzzy-britches* 0)
+(funcall *hamiltons* 0)
 ```
 
 ### What You Should See
 
 ```lisp
-* (defun make-flat-cat-counter (start)
-    (let ((cats start))
-      (lambda (litter)
-        (incf cats litter))))
-MAKE-FLAT-CAT-COUNTER
+* (defun make-family-counter (start)
+    (let ((children start))
+      (lambda (births)
+        (incf children births))))
+MAKE-FAMILY-COUNTER
 
-* (defparameter *fuzzy-britches* (make-flat-cat-counter 1))
-*FUZZY-BRITCHES*
+* (defparameter *hamiltons* (make-family-counter 1))
+*HAMILTONS*
 
-* (funcall *fuzzy-britches* 4)
+* (funcall *hamiltons* 4)
 5
 
-* (funcall *fuzzy-britches* 4)
+* (funcall *hamiltons* 4)
 9
 
-* (defparameter *bright-eyes* (make-flat-cat-counter 1))
-*BRIGHT-EYES*
+* (defparameter *monroe-alphas* (make-family-counter 1))
+*MONROE-ALPHAS*
 
-* (funcall *bright-eyes* 2)
+* (funcall *monroe-alphas* 2)
 3
 
-* (funcall *fuzzy-britches* 0)
+* (funcall *hamiltons* 0)
 9
 ```
 
-`make-flat-cat-counter` binds `cats` to its starting number and returns a function that adds each litter to `cats`.  The `let` returns at once, but the binding of `cats` lives on inside the closure, so each call to `*fuzzy-britches*` adds to the same count: 1, then 5, then 9.
+`make-family-counter` binds `children` to its starting number and returns a function that adds each year's births to `children`.  The `let` returns at once, but the binding of `children` lives on inside the closure, so each call to `*hamiltons*` adds to the same count: 1, then 5, then 9.
 
-`*bright-eyes*` came from a separate call to `make-flat-cat-counter`, so it has a binding of its own, and counting its litters leaves Fuzzy Britches's count alone.  No code outside the closures can read or change either count; only by calling a closure can you reach its `cats`.  In fact, the `let` isn't strictly necessary.  A parameter is a binding too, as you learned in Exercise 1.8.8, so the closure could capture `start` directly; the `let` just makes the state easy to see.
+`*monroe-alphas*` came from a separate call to `make-family-counter`, so it has a binding of its own, and counting its births leaves the Hamiltons' count alone.  No code outside the closures can read or change either count; only by calling a closure can you reach its `children`.  In fact, the `let` isn't strictly necessary.  A parameter is a binding too, as you learned in Exercise 1.8.8, so the closure could capture `start` directly; the `let` just makes the state easy to see.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-10-05-higher-order-functions/">&laquo; Previous</a></li>

@@ -15,63 +15,63 @@ A closure is a function with private state, and an object is state with operatio
 ### In the REPL
 
 ```lisp
-(defun make-ship (name)
-  (let ((fuel 100))
+(defun make-pistol (name)
+  (let ((rounds 6))
     (lambda (message &optional amount)
       (case message
         (:name name)
-        (:fuel fuel)
-        (:burn (decf fuel amount))
-        (:refuel (setf fuel 100))
-        (t (error "The ~A doesn't understand ~S." name message))))))
+        (:rounds rounds)
+        (:fire (decf rounds amount))
+        (:reload (setf rounds 6))
+        (t (error "~A doesn't understand ~S." name message))))))
 
-(defparameter *rock* (make-ship "Rolling Stone"))
+(defparameter *sidearm* (make-pistol "Felix's pistol"))
 
-(funcall *rock* :name)
+(funcall *sidearm* :name)
 
-(funcall *rock* :burn 30)
+(funcall *sidearm* :fire 2)
 
-(funcall *rock* :fuel)
+(funcall *sidearm* :rounds)
 
-(funcall *rock* :refuel)
+(funcall *sidearm* :reload)
 
-(funcall *rock* :dance)
+(funcall *sidearm* :dance)
 ```
 
 ### What You Should See
 
 ```lisp
-* (defun make-ship (name)
-    (let ((fuel 100))
+* (defun make-pistol (name)
+    (let ((rounds 6))
       (lambda (message &optional amount)
         (case message
           (:name name)
-          (:fuel fuel)
-          (:burn (decf fuel amount))
-          (:refuel (setf fuel 100))
-          (t (error "The ~A doesn't understand ~S." name message))))))
-MAKE-SHIP
+          (:rounds rounds)
+          (:fire (decf rounds amount))
+          (:reload (setf rounds 6))
+          (t (error "~A doesn't understand ~S." name message))))))
+MAKE-PISTOL
 
-* (defparameter *rock* (make-ship "Rolling Stone"))
-*ROCK*
+* (defparameter *sidearm* (make-pistol "Felix's pistol"))
+*SIDEARM*
 
-* (funcall *rock* :name)
-"Rolling Stone"
+* (funcall *sidearm* :name)
+"Felix's pistol"
 
-* (funcall *rock* :burn 30)
-70
+* (funcall *sidearm* :fire 2)
+4
 
-* (funcall *rock* :fuel)
-70
+* (funcall *sidearm* :rounds)
+4
 
-* (funcall *rock* :refuel)
-100
+* (funcall *sidearm* :reload)
+6
 
-* (funcall *rock* :dance)
-;; Error (SIMPLE-ERROR): The Rolling Stone doesn't understand :DANCE.
+* (funcall *sidearm* :dance)
+;; Error (SIMPLE-ERROR): Felix's pistol doesn't understand :DANCE.
 ```
 
-`make-ship` binds `name` and `fuel` and returns a single closure that understands four messages.  `*rock*` is the *Rolling Stone*: ask it its name or its fuel, tell it to burn some fuel or to refuel, and it answers from its own private bindings.  A message it doesn't understand falls through to the `t` clause and signals an error.
+`make-pistol` binds `name` and `rounds` and returns a single closure that understands four messages.  `*sidearm*` is Felix's pistol: ask it its name or how many rounds it holds, tell it to fire some or to reload, and it answers from its own private bindings.  A message it doesn't understand falls through to the `t` clause and signals an error.
 
 This is a real object in the ways that matter most: it has state that only its operations can reach, and an interface of messages.  What it lacks is everything else an object system gives you: classes that describe many objects at once, inheritance, and a way to add operations without rewriting the closure.  The funcallable instances of Exercise 1.9.16 come at the same idea from the other side, as objects that are also functions, and the Object System in Chapter 2.5 provides the rest.
 

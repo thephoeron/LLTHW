@@ -26,9 +26,9 @@
 (funcall (partial #'+ 1 2) 3 4)
 
 (defparameter *trade*
-  (partial #'format nil "~A and ~A sell ~A on Mars."))
+  (partial #'format nil "~A and ~A plan ~A with Mordan."))
 
-(funcall *trade* "Castor" "Pollux" "bicycles")
+(funcall *trade* "Felix" "Phyllis" "a family")
 ```
 
 ### What You Should See
@@ -49,11 +49,11 @@ PARTIAL
 10
 
 * (defparameter *trade*
-    (partial #'format nil "~A and ~A sell ~A on Mars."))
+    (partial #'format nil "~A and ~A plan ~A with Mordan."))
 *TRADE*
 
-* (funcall *trade* "Castor" "Pollux" "bicycles")
-"Castor and Pollux sell bicycles on Mars."
+* (funcall *trade* "Felix" "Phyllis" "a family")
+"Felix and Phyllis plan a family with Mordan."
 ```
 
 `partial` captures `function` and the list of `fixed` arguments, and returns a closure that appends the arguments it's called with to the fixed ones and applies the function to them all.  `(partial #'* 2)` is a doubling function, and `(partial #'+ 1 2)`, called with 3 and 4, adds all four.  Any function will do, even `format`: `*trade*` has its destination and its control string fixed, and needs only the twins' names and their cargo.

@@ -15,33 +15,33 @@ In Chapter 1.9, you learned that a function is an object, which you can store in
 ### In the REPL
 
 ```lisp
-(defparameter *twins* (list #'string-upcase #'string-capitalize))
+(defparameter *couple* (list #'string-upcase #'string-capitalize))
 
-(funcall (first *twins*) "castor")
+(funcall (first *couple*) "felix")
 
-(funcall (second *twins*) "pollux")
+(funcall (second *couple*) "phyllis")
 
 (defun pick-voice (loud)
   (if loud
       #'string-upcase
       #'string-downcase))
 
-(funcall (pick-voice t) "Flat cats for sale!")
+(funcall (pick-voice t) "Duel at dawn!")
 
-(funcall (pick-voice nil) "Flat cats for sale!")
+(funcall (pick-voice nil) "Duel at dawn!")
 ```
 
 ### What You Should See
 
 ```lisp
-* (defparameter *twins* (list #'string-upcase #'string-capitalize))
-*TWINS*
+* (defparameter *couple* (list #'string-upcase #'string-capitalize))
+*COUPLE*
 
-* (funcall (first *twins*) "castor")
-"CASTOR"
+* (funcall (first *couple*) "felix")
+"FELIX"
 
-* (funcall (second *twins*) "pollux")
-"Pollux"
+* (funcall (second *couple*) "phyllis")
+"Phyllis"
 
 * (defun pick-voice (loud)
     (if loud
@@ -49,14 +49,14 @@ In Chapter 1.9, you learned that a function is an object, which you can store in
         #'string-downcase))
 PICK-VOICE
 
-* (funcall (pick-voice t) "Flat cats for sale!")
-"FLAT CATS FOR SALE!"
+* (funcall (pick-voice t) "Duel at dawn!")
+"DUEL AT DAWN!"
 
-* (funcall (pick-voice nil) "Flat cats for sale!")
-"flat cats for sale!"
+* (funcall (pick-voice nil) "Duel at dawn!")
+"duel at dawn!"
 ```
 
-`*twins*` is a list of two functions, the standard `string-upcase` and `string-capitalize`, and `funcall` calls whichever one `first` or `second` picks out.  `pick-voice` returns a function, chosen by its argument, and `funcall` calls the result straight away.
+`*couple*` is a list of two functions, the standard `string-upcase` and `string-capitalize`, and `funcall` calls whichever one `first` or `second` picks out.  `pick-voice` returns a function, chosen by its argument, and `funcall` calls the result straight away.
 
 None of these functions is a closure: `string-upcase`, `string-capitalize` and `string-downcase` are global functions, and they don't depend on anything from the place where they were picked.  That's the step the next two exercises take.  Exercise 1.12.4 comes back to first-class functions once more, alongside the separate namespaces for functions and variables.
 

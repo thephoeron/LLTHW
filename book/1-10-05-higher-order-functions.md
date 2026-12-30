@@ -57,7 +57,7 @@ T
 "Luna City"
 ```
 
-`twice` takes any function of one argument and calls it twice, so `(twice #'1+ 5)` adds 1 twice, and the anonymous function quadruples two flat cats twice, to 32.  `twice` doesn't need to know anything about the function it's given; it only needs to know how to call it.
+`twice` takes any function of one argument and calls it twice, so `(twice #'1+ 5)` adds 1 twice, and the anonymous function quadruples two cats twice, to 32.  `twice` doesn't need to know anything about the function it's given; it only needs to know how to call it.
 
 `(complement #'zerop)` returns a new function that's true whenever `zerop` is false.  `(constantly "Luna City")` returns a function that accepts any arguments at all and always returns `"Luna City"`, which is why `twice` gets the same answer whatever it starts with.  Now think about what `complement` and `constantly` must do to work: each returns a function that remembers something it was given, a predicate or a value.  A function that remembers values from the place where it was created is exactly what you'll write next.
 

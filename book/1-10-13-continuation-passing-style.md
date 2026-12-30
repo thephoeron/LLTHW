@@ -33,18 +33,18 @@ In *continuation-passing style*, a function never returns its result directly.  
 
 (total-cargo/k '(10 20 30) (lambda (sum) (format nil "~D tons" sum)))
 
-(defun find-flat-cat (cargo found missing)
+(defun find-gun (cargo found missing)
   (if (null cargo)
       (funcall missing)
-      (if (eq (first cargo) :flat-cat)
+      (if (eq (first cargo) :gun)
           (funcall found cargo)
-          (find-flat-cat (rest cargo) found missing))))
+          (find-gun (rest cargo) found missing))))
 
-(find-flat-cat '(:bicycles :flat-cat :ice)
+(find-gun '(:books :gun :coffee)
                (lambda (rest) (length rest))
                (lambda () :none))
 
-(find-flat-cat '(:bicycles :ice)
+(find-gun '(:books :coffee)
                (lambda (rest) (length rest))
                (lambda () :none))
 ```
@@ -75,20 +75,20 @@ TOTAL-CARGO/K
 * (total-cargo/k '(10 20 30) (lambda (sum) (format nil "~D tons" sum)))
 "60 tons"
 
-* (defun find-flat-cat (cargo found missing)
+* (defun find-gun (cargo found missing)
     (if (null cargo)
         (funcall missing)
-        (if (eq (first cargo) :flat-cat)
+        (if (eq (first cargo) :gun)
             (funcall found cargo)
-            (find-flat-cat (rest cargo) found missing))))
-FIND-FLAT-CAT
+            (find-gun (rest cargo) found missing))))
+FIND-GUN
 
-* (find-flat-cat '(:bicycles :flat-cat :ice)
+* (find-gun '(:books :gun :coffee)
                  (lambda (rest) (length rest))
                  (lambda () :none))
 2
 
-* (find-flat-cat '(:bicycles :ice)
+* (find-gun '(:books :coffee)
                  (lambda (rest) (length rest))
                  (lambda () :none))
 :NONE
@@ -96,7 +96,7 @@ FIND-FLAT-CAT
 
 `total-cargo` adds up its crates the usual way: each call waits for the recursive call to return, then adds its own crate.  `total-cargo/k` passes the work forward instead.  Each call makes a new continuation, a closure over its own crate and the continuation it was given, which will add the crate to a sum and pass the total on.  When the crates run out, the last continuation is called with 0, and the chain of closures unwinds into the answer.  Pass `#'identity`, which just returns its argument, and you get the number; pass a different continuation, and the same function formats the answer for you, without changing a line.
 
-`find-flat-cat` takes two continuations, one for success and one for failure, and calls exactly one of them.  That's how continuation-passing style handles choices: no special return values to check, just the right continuation for each outcome.  One caution, though.  Every recursive call in `total-cargo/k` is a *tail call*, the last thing its caller does, but the Standard doesn't require implementations to optimize tail calls away, so a very long list can still exhaust the stack.  Chapter 1.11 covers tail calls.
+`find-gun` takes two continuations, one for success and one for failure, and calls exactly one of them.  That's how continuation-passing style handles choices: no special return values to check, just the right continuation for each outcome.  One caution, though.  Every recursive call in `total-cargo/k` is a *tail call*, the last thing its caller does, but the Standard doesn't require implementations to optimize tail calls away, so a very long list can still exhaust the stack.  Chapter 1.11 covers tail calls.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-10-12-partial-application/">&laquo; Previous</a></li>
