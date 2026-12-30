@@ -9,12 +9,8 @@
 
 # Cooperative Programming
 
-> "The toast must fall butter side down---but the cat must land on its feet."
+> TODO(epigraph): <em>Variable Star</em>, "They strap toast onto a cat's back" (chapter unknown), the whole exchange.
 > <footer>Robert A. Heinlein and Spider Robinson, <em>Variable Star</em></footer>
-
-<div class="alert alert-danger">
-  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> This isn't one quotation.  Claude joined two separate pieces of dialogue with a dash, and nothing on the page says so.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
-</div>
 
 <!-- To be verified by the author (2026-12-25): the epigraph is joined from two adjacent pieces of dialogue as Goodreads quotes them, and its wording, its speakers and what stands between the pieces have not been checked against the book.  Spider Robinson wrote the novel from Heinlein's outline, so the words are probably his; the footer credits both.  Also from the book, and to be checked: Joel, his saxophone and his trade as a farmer; Evelyn; the Sheffield, its decks (Alpha to Echo), and its six relativists, who keep the drive running, named here from memory as Solomon, Hideo, London and Peter. -->
 
