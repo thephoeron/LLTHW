@@ -9,8 +9,8 @@
 
 # A Simple Text Adventure
 
-> "Morals&mdash;all correct moral laws&mdash;derive from the instinct to survive. Moral behavior is survival behavior above the individual level."
-> <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
+> TODO(epigraph): <em>Glory Road</em>, Ch. 3, "I wanted the hurtling moons of Barsoom".
+> <footer>Robert A. Heinlein, <em>Glory Road</em></footer>
 
 <!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Starship Troopers have not been checked against the book. -->
 
