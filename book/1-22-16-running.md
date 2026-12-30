@@ -14,10 +14,10 @@ The last piece is the server: a dispatch table that connects each path to its pa
 
 ### In the File
 
-Add `(:file "server")` to the end of the `:components` list in `howard-records.asd`:
+Add `(:file "server")` to the end of the `:components` list in `smith-records.asd`:
 
 ```lisp
-(defsystem "howard-records"
+(defsystem "smith-records"
   ;; ... the other options stay the same ...
   :components ((:file "package")
                (:file "records")
@@ -28,7 +28,7 @@ Add `(:file "server")` to the end of the `:components` list in `howard-records.a
 Create `server.lisp`:
 
 ```lisp
-(in-package :howard-records)
+(in-package :smith-records)
 
 (defvar *acceptor* nil)
 
@@ -55,7 +55,7 @@ Create `server.lisp`:
               (hunchentoot:create-regex-dispatcher "^/member/[a-z-]+$" 'serve-member)
               (hunchentoot:create-folder-dispatcher-and-handler
                "/static/"
-               (asdf:system-relative-pathname "howard-records" "static/"))))
+               (asdf:system-relative-pathname "smith-records" "static/"))))
   (setf *acceptor* (make-instance 'hunchentoot:easy-acceptor :port port))
   (hunchentoot:start *acceptor*))
 
@@ -65,19 +65,19 @@ Create `server.lisp`:
     (setf *acceptor* nil)))
 ```
 
-Then make a `static` folder inside `howard-records`, and copy `founding.txt` into it from the `howard/static/` folder you made in Exercise 1.22.8.
+Then make a `static` folder inside `smith-records`, and copy `founding.txt` into it from the `smith/static/` folder you made in Exercise 1.22.8.
 
 ### In the REPL
 
 ```lisp
-(ql:quickload "howard-records" :silent t)
+(ql:quickload "smith-records" :silent t)
 
-(howard-records:start)
+(smith-records:start)
 ```
 
 ### On the Command Line
 
-Open `http://localhost:4242/` in your browser, and follow the links to each member's page.  Your pages are styled by your LASS style sheet, and the footer counts the years since 1875 by itself.  From a terminal:
+Open `http://localhost:4242/` in your browser, and follow the links to each member's page.  Your pages are styled by your LASS style sheet, and the footer counts the years since 2012 by itself.  From a terminal:
 
 ```
 $ curl http://localhost:4242/
@@ -85,28 +85,28 @@ $ curl http://localhost:4242/
 <html lang=en>
  <head>
   <meta charset=utf-8>
-  <title>Members | The Howard Families</title>
+  <title>Members | The Smith Companies</title>
   <link rel=stylesheet href="/style.css">
  </head>
  <body>
   <header>
-   <a href="/">The Howard Families</a>
+   <a href="/">The Smith Companies</a>
   </header>
   <main>
    <h1>Members</h1>
    <ul>
-    <li><a href="/member/lazarus-long">Lazarus Long</a>
-    <li><a href="/member/mary-sperling">Mary Sperling</a>
-    <li><a href="/member/zaccur-barstow">Zaccur Barstow</a>
+    <li><a href="/member/johann-smith">Johann Smith</a>
+    <li><a href="/member/eunice-branca">Eunice Branca</a>
+    <li><a href="/member/jake-salomon">Jake Salomon</a>
    </ul>
   </main>
   <footer>
-   <span id=founded>The Howard Foundation, founded 1875.</span>
+   <span id=founded>The Smith Foundation, founded 2012.</span>
   </footer>
-  <script>document.getElementById('founded').textContent = 'The Howard Foundation, founded ' + ((new Date()).getFullYear() - 1875) + ' years ago.';</script>
+  <script>document.getElementById('founded').textContent = 'The Smith Foundation, founded ' + ((new Date()).getFullYear() - 2012) + ' years ago.';</script>
  </body>
 </html>
-$ curl -i http://localhost:4242/member/ira-howard
+$ curl -i http://localhost:4242/member/joe-branca
 HTTP/1.1 404 Not Found
 Content-Length: 538
 Date: Fri, 11 Dec 2026 12:23:04 GMT
@@ -117,52 +117,52 @@ Content-Type: text/html; charset=utf-8
 <html lang=en>
  <head>
   <meta charset=utf-8>
-  <title>Not Found | The Howard Families</title>
+  <title>Not Found | The Smith Companies</title>
   <link rel=stylesheet href="/style.css">
  </head>
  <body>
   <header>
-   <a href="/">The Howard Families</a>
+   <a href="/">The Smith Companies</a>
   </header>
   <main>
    <h1>No Such Member</h1>
   </main>
   <footer>
-   <span id=founded>The Howard Foundation, founded 1875.</span>
+   <span id=founded>The Smith Foundation, founded 2012.</span>
   </footer>
-  <script>document.getElementById('founded').textContent = 'The Howard Foundation, founded ' + ((new Date()).getFullYear() - 1875) + ' years ago.';</script>
+  <script>document.getElementById('founded').textContent = 'The Smith Foundation, founded ' + ((new Date()).getFullYear() - 2012) + ' years ago.';</script>
  </body>
 </html>
 $ curl http://localhost:4242/static/founding.txt
-The Howard Foundation was established in 1875 by the will of Ira Howard.
+The Smith Foundation was established in 2012 by the will of Johann Smith.
 ```
 
 Then, back in the REPL:
 
 ```lisp
-(howard-records:start :port 8080)
+(smith-records:start :port 8080)
 
-(howard-records:stop)
+(smith-records:stop)
 
-(howard-records:stop)
+(smith-records:stop)
 ```
 
 ### What You Should See
 
 ```lisp
-* (ql:quickload "howard-records" :silent t)
-("howard-records")
+* (ql:quickload "smith-records" :silent t)
+("smith-records")
 
-* (howard-records:start)
+* (smith-records:start)
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>
 
-* (howard-records:start :port 8080)
+* (smith-records:start :port 8080)
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 8080)>
 
-* (howard-records:stop)
+* (smith-records:stop)
 NIL
 
-* (howard-records:stop)
+* (smith-records:stop)
 NIL
 ```
 
@@ -175,7 +175,7 @@ Each dispatcher in `start` uses a regex with `^` and `$`, so each answers exactl
 You don't have to start your site from a REPL you're working in.  This command starts a fresh SBCL, loads your system, starts the server, and leaves you at a REPL where Hunchentoot logs each request; with another Lisp, use the same forms with its own option for evaluating them:
 
 ```
-$ sbcl --eval '(ql:quickload "howard-records" :silent t)' --eval '(howard-records:start)'
+$ sbcl --eval '(ql:quickload "smith-records" :silent t)' --eval '(smith-records:start)'
 ```
 
 To keep your site running on its own, after you close the terminal, you'll turn it into a standalone program that runs as a *daemon*, a background service, in Chapter 1.23.

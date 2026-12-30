@@ -19,20 +19,20 @@ Parenscript isn't Common Lisp running in a browser.  It's a language with Lisp's
 ```lisp
 (ql:quickload (list "parenscript" "spinneret") :silent t)
 
-(ps:ps (alert "Welcome aboard the New Frontiers"))
+(ps:ps (alert "Welcome in the Smith mansion"))
 
 (ps:ps
   (defun years-since (year)
     (- (ps:chain (ps:new (*date)) (get-full-year)) year)))
 
 (spinneret:with-html-string
-  (:p :id "founded" "Founded in 1875.")
+  (:p :id "founded" "Founded in 2012.")
   (:script
    (:raw
     (ps:ps
       (setf (ps:chain document (get-element-by-id "founded") text-content)
             (+ "Founded "
-               (- (ps:chain (ps:new (*date)) (get-full-year)) 1875)
+               (- (ps:chain (ps:new (*date)) (get-full-year)) 2012)
                " years ago."))))))
 
 (ps:ps (new (*date)))
@@ -46,8 +46,8 @@ Parenscript isn't Common Lisp running in a browser.  It's a language with Lisp's
 * (ql:quickload (list "parenscript" "spinneret") :silent t)
 ("parenscript" "spinneret")
 
-* (ps:ps (alert "Welcome aboard the New Frontiers"))
-"alert('Welcome aboard the New Frontiers');"
+* (ps:ps (alert "Welcome in the Smith mansion"))
+"alert('Welcome in the Smith mansion');"
 
 * (ps:ps
     (defun years-since (year)
@@ -58,16 +58,16 @@ Parenscript isn't Common Lisp running in a browser.  It's a language with Lisp's
 };"
 
 * (spinneret:with-html-string
-    (:p :id "founded" "Founded in 1875.")
+    (:p :id "founded" "Founded in 2012.")
     (:script
      (:raw
       (ps:ps
         (setf (ps:chain document (get-element-by-id "founded") text-content)
               (+ "Founded "
-                 (- (ps:chain (ps:new (*date)) (get-full-year)) 1875)
+                 (- (ps:chain (ps:new (*date)) (get-full-year)) 2012)
                  " years ago."))))))
-"<p id=founded>Founded in 1875.
-<script>document.getElementById('founded').textContent = 'Founded ' + ((new Date()).getFullYear() - 1875) + ' years ago.';</script>"
+"<p id=founded>Founded in 2012.
+<script>document.getElementById('founded').textContent = 'Founded ' + ((new Date()).getFullYear() - 2012) + ' years ago.';</script>"
 
 * (ps:ps (new (*date)))
 "new(Date());"
@@ -78,7 +78,7 @@ Parenscript isn't Common Lisp running in a browser.  It's a language with Lisp's
 
 The first form calls JavaScript's `alert`, which pops up a message in the browser.  The `defun` compiles to a JavaScript function that returns the number of years since a given year, by asking a new `Date` object for the current year.  Parenscript gives every function a `return`, because Lisp functions return their last value and JavaScript functions don't unless you say so.  The line `__PS_MV_REG = [];` is Parenscript's own bookkeeping, part of the way it gives JavaScript something like Lisp's multiple values; you can ignore it.
 
-In the third form, the script is in the page itself.  When a browser loads it, the script finds the paragraph by its `id`, and replaces its text with the number of years since 1875, worked out from the visitor's own clock, so the page stays right year after year without your server doing anything.  `:raw` tells Spinneret not to escape the script's text, which it would otherwise do to every string; here, unlike user-supplied text, you want the quotes and symbols sent exactly as they are.  Only ever put text you wrote yourself in `:raw`.
+In the third form, the script is in the page itself.  When a browser loads it, the script finds the paragraph by its `id`, and replaces its text with the number of years since 2012, worked out from the visitor's own clock, so the page stays right year after year without your server doing anything.  `:raw` tells Spinneret not to escape the script's text, which it would otherwise do to every string; here, unlike user-supplied text, you want the quotes and symbols sent exactly as they are.  Only ever put text you wrote yourself in `:raw`.
 
 The last two forms are counterexamples, and both run without errors, which is what makes them dangerous.  In `(new (*date))`, the Lisp reader reads `new` as a symbol in your own package, `CL-USER::NEW`, not as `PS:NEW`, so Parenscript treats it as a call to a function named `new`; the packages you learned about in Chapter 1.12 matter here.  And `format` isn't part of Parenscript, so it's compiled into a call to a JavaScript function named `format`, which doesn't exist; it would fail in the browser, not in your REPL.  Check your Parenscript's output whenever you're not sure, and check your browser's developer console for errors when a page doesn't behave.
 

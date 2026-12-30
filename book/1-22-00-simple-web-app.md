@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>I Will Fear No Evil</em>, Ch. 24, p. 408, "When you're rich, you don't have friends".
 > <footer>Robert A. Heinlein, <em>I Will Fear No Evil</em></footer>
 
-<!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Methuselah's Children have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): the names taken from I Will Fear No Evil, written from memory: Johann Smith, Eunice Branca, Joe Branca, Jake Salomon, the Smith Companies, and the Smith Foundation, established by Johann's will in 2012, a year invented for the examples. -->
 
 Now that you've gotten a taste for Lisp, how would you like to write a web-app just like the *Learn Lisp The Hard Way* site?  If you already know HTML, CSS, JavaScript, and one of the many options available for server-side Web Application programming these days, such as Ruby on Rails, Python and Django, or PHP, you may be surprised, horrified, and maybe a little pleased to know that you can replace every disparate language of the Web with Common Lisp.  And if you've never done any web development before, you can take a moment to celebrate that learning Lisp lets you program seamlessly everywhere.
 
@@ -22,7 +22,7 @@ You can write a straightforward web application entirely in Common Lisp.  You do
 
 We'll start at the bottom, with the sockets and streams that every web server is built on, and talk to a browser by hand before handing the job over to Hunchentoot, the web server most Lispers reach for.  The regular expressions from Chapter 1.21 will tell it which page to send.  Then we'll write pages with three small *Domain-Specific Languages*: Spinneret for HTML, LASS for CSS, and Parenscript for JavaScript, which Spinneret can also embed directly in your pages.  Add 3bmd to turn Markdown into HTML, and an ASDF system like the one you built in Chapter 1.12 to hold it all together, and you have everything you need for your first web application.
 
-Like the text adventure in Chapter 1.15, you'll build two of these at once: mine, a small records site for the Howard Families, and your own, a site on any subject you like, one step at a time.
+Like the text adventure in Chapter 1.15, you'll build two of these at once: mine, a small records site for the Smith Companies, and your own, a site on any subject you like, one step at a time.
 
 <div class="alert alert-info">
   <p><strong>Note:</strong> Every library in this chapter is in Quicklisp's main dist, so <code>ql:quickload</code> will download each one the first time you load it, as you saw in Exercise 1.12.17.  If you added Ultralisp in that exercise, you may get newer versions of some of them.  With ocicl, run <code>ocicl install usocket hunchentoot spinneret lass parenscript 3bmd</code> in your project's folder instead.  To see your pages, you'll need a web browser, and <code>curl</code>, a command-line program that fetches a web page and prints it; it comes with macOS, Windows 10 and later, and most Linux distributions.</p>

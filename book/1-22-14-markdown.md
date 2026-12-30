@@ -22,12 +22,12 @@ Type the `defparameter` form with its string exactly as shown, starting each lin
 (ql:quickload "3bmd" :silent t)
 
 (defparameter *record*
-  "# Mary Sperling
+  "# Eunice Branca
 
-A member of the **Howard Families**.
+A member of the **Smith Companies**.
 
-* Family: Sperling
-* Records kept by: *the Howard Foundation*
+* Family: Branca
+* Records kept by: *the Smith Foundation*
 ")
 
 (with-output-to-string (out)
@@ -44,24 +44,24 @@ A member of the **Howard Families**.
 ("3bmd")
 
 * (defparameter *record*
-    "# Mary Sperling
+    "# Eunice Branca
 
-A member of the **Howard Families**.
+A member of the **Smith Companies**.
 
-* Family: Sperling
-* Records kept by: *the Howard Foundation*
+* Family: Branca
+* Records kept by: *the Smith Foundation*
 ")
 *RECORD*
 
 * (with-output-to-string (out)
     (3bmd:parse-string-and-print-to-stream *record* out))
-"<h1>Mary Sperling</h1>
+"<h1>Eunice Branca</h1>
 
-<p>A member of the <strong>Howard Families</strong>.</p>
+<p>A member of the <strong>Smith Companies</strong>.</p>
 
 <ul>
-<li>Family: Sperling</li>
-<li>Records kept by: <em>the Howard Foundation</em></li>
+<li>Family: Branca</li>
+<li>Records kept by: <em>the Smith Foundation</em></li>
 </ul>
 "
 

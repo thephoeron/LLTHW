@@ -24,9 +24,9 @@ Hunchentoot uses `cl-ppcre`, too, and loads it for you.  `create-regex-dispatche
 
 (hunchentoot:start *acceptor*)
 
-(cl-ppcre:scan "^/member/[a-z-]+$" "/member/mary-sperling")
+(cl-ppcre:scan "^/member/[a-z-]+$" "/member/eunice-branca")
 
-(cl-ppcre:scan "^/member/[a-z-]+$" "/member/Mary-Sperling")
+(cl-ppcre:scan "^/member/[a-z-]+$" "/member/Eunice-Branca")
 
 (cl-ppcre:scan "^/member/[a-z-]+$" "/member/")
 
@@ -43,14 +43,14 @@ Hunchentoot uses `cl-ppcre`, too, and loads it for you.  `create-regex-dispatche
 ### On the Command Line
 
 ```
-$ curl http://localhost:4242/member/lazarus-long
-The record of Lazarus Long.
-$ curl http://localhost:4242/member/zaccur-barstow
-The record of Zaccur Barstow.
-$ curl http://localhost:4242/member/Lazarus
-<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1>The requested URL /member/Lazarus was not found on this server.<p><hr><address><a href='http://weitz.de/hunchentoot/'>Hunchentoot 1.3.1</a> <a href='http://www.sbcl.org/'>(SBCL 2.6.11)</a> at 127.0.0.1:4242</address></p></body></html>
-$ curl http://localhost:4242/member/lazarus/long
-<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1>The requested URL /member/lazarus/long was not found on this server.<p><hr><address><a href='http://weitz.de/hunchentoot/'>Hunchentoot 1.3.1</a> <a href='http://www.sbcl.org/'>(SBCL 2.6.11)</a> at 127.0.0.1:4242</address></p></body></html>
+$ curl http://localhost:4242/member/johann-smith
+The record of Johann Smith.
+$ curl http://localhost:4242/member/jake-salomon
+The record of Jake Salomon.
+$ curl http://localhost:4242/member/Johann
+<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1>The requested URL /member/Johann was not found on this server.<p><hr><address><a href='http://weitz.de/hunchentoot/'>Hunchentoot 1.3.1</a> <a href='http://www.sbcl.org/'>(SBCL 2.6.11)</a> at 127.0.0.1:4242</address></p></body></html>
+$ curl http://localhost:4242/member/johann/long
+<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1>The requested URL /member/johann/long was not found on this server.<p><hr><address><a href='http://weitz.de/hunchentoot/'>Hunchentoot 1.3.1</a> <a href='http://www.sbcl.org/'>(SBCL 2.6.11)</a> at 127.0.0.1:4242</address></p></body></html>
 ```
 
 Then stop the server:
@@ -72,13 +72,13 @@ Then stop the server:
 * (hunchentoot:start *acceptor*)
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>
 
-* (cl-ppcre:scan "^/member/[a-z-]+$" "/member/mary-sperling")
+* (cl-ppcre:scan "^/member/[a-z-]+$" "/member/eunice-branca")
 0
 21
 #()
 #()
 
-* (cl-ppcre:scan "^/member/[a-z-]+$" "/member/Mary-Sperling")
+* (cl-ppcre:scan "^/member/[a-z-]+$" "/member/Eunice-Branca")
 NIL
 
 * (cl-ppcre:scan "^/member/[a-z-]+$" "/member/")
@@ -102,9 +102,9 @@ MEMBER-PAGE
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>
 ```
 
-Trying the regex with `scan` first shows you what it lets through.  `Mary-Sperling` fails because `[a-z-]` allows only lower-case letters, and `/member/` alone fails because `+` needs at least one character after the slash.
+Trying the regex with `scan` first shows you what it lets through.  `Eunice-Branca` fails because `[a-z-]` allows only lower-case letters, and `/member/` alone fails because `+` needs at least one character after the slash.
 
-The dispatcher uses the same test on every request's path.  `member-page` then takes the rest of the path after `/member/`, the part people call a *slug*, with `subseq`, which you met in Exercise 1.3.6, turns its hyphens into spaces with `substitute`, and capitalizes each word with `string-capitalize`.  `/member/lazarus/long` doesn't match, because a slash isn't in `[a-z-]`, so unlike the prefix dispatcher, this one can't be fooled by extra parts on the end of a path.
+The dispatcher uses the same test on every request's path.  `member-page` then takes the rest of the path after `/member/`, the part people call a *slug*, with `subseq`, which you met in Exercise 1.3.6, turns its hyphens into spaces with `substitute`, and capitalizes each word with `string-capitalize`.  `/member/johann/long` doesn't match, because a slash isn't in `[a-z-]`, so unlike the prefix dispatcher, this one can't be fooled by extra parts on the end of a path.
 
 ### Your Own Web App
 

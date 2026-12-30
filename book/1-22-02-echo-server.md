@@ -47,10 +47,10 @@ The last form doesn't return; your REPL is waiting in `socket-accept`.  Open a s
 
 ```
 $ nc 127.0.0.1 4242
-Hello, Mary.
-You said: Hello, Mary.
-The Howard Families
-You said: The Howard Families
+Hello, Eunice.
+You said: Hello, Eunice.
+The Smith Companies
+You said: The Smith Companies
 bye
 Goodbye.
 ```

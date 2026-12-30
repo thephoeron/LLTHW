@@ -43,8 +43,8 @@ hunchentoot:*dispatch-table*
 ```
 $ curl http://localhost:4242/families
 Families index, at /families
-$ curl http://localhost:4242/families/barstow
-Families index, at /families/barstow
+$ curl http://localhost:4242/families/salomon
+Families index, at /families/salomon
 $ curl http://localhost:4242/familiesxyz
 Families index, at /familiesxyz
 $ curl http://localhost:4242/family

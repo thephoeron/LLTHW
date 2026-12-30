@@ -25,12 +25,12 @@ Pieces of a page can be ordinary functions, too.  Spinneret's `with-html` macro 
      (:html
       (:head
        (:meta :charset "utf-8")
-       (:title ,title " | The Howard Families")
+       (:title ,title " | The Smith Companies")
        (:link :rel "stylesheet" :href "/style.css"))
       (:body
-       (:header (:a :href "/" "The Howard Families"))
+       (:header (:a :href "/" "The Smith Companies"))
        (:main ,@body)
-       (:footer "Records of the Howard Foundation")))))
+       (:footer "Records of the Smith Foundation")))))
 
 (defun member-list (names)
   (spinneret:with-html
@@ -39,7 +39,7 @@ Pieces of a page can be ordinary functions, too.  Spinneret's `with-html` macro 
 
 (with-page (:title "Elders")
   (:h1 "Elders")
-  (member-list '("Mary Sperling" "Zaccur Barstow")))
+  (member-list '("Eunice Branca" "Jake Salomon")))
 
 (macroexpand-1 '(with-page (:title "Elders") (:h1 "Elders")))
 ```
@@ -56,12 +56,12 @@ Pieces of a page can be ordinary functions, too.  Spinneret's `with-html` macro 
        (:html
         (:head
          (:meta :charset "utf-8")
-         (:title ,title " | The Howard Families")
+         (:title ,title " | The Smith Companies")
          (:link :rel "stylesheet" :href "/style.css"))
         (:body
-         (:header (:a :href "/" "The Howard Families"))
+         (:header (:a :href "/" "The Smith Companies"))
          (:main ,@body)
-         (:footer "Records of the Howard Foundation")))))
+         (:footer "Records of the Smith Foundation")))))
 WITH-PAGE
 
 * (defun member-list (names)
@@ -72,27 +72,27 @@ MEMBER-LIST
 
 * (with-page (:title "Elders")
     (:h1 "Elders")
-    (member-list '("Mary Sperling" "Zaccur Barstow")))
+    (member-list '("Eunice Branca" "Jake Salomon")))
 "<!DOCTYPE html>
 <html lang=en>
  <head>
   <meta charset=utf-8>
-  <title>Elders | The Howard Families</title>
+  <title>Elders | The Smith Companies</title>
   <link rel=stylesheet href=\"/style.css\">
  </head>
  <body>
   <header>
-   <a href=\"/\">The Howard Families</a>
+   <a href=\"/\">The Smith Companies</a>
   </header>
   <main>
    <h1>Elders</h1>
    <ul>
-    <li>Mary Sperling
-    <li>Zaccur Barstow
+    <li>Eunice Branca
+    <li>Jake Salomon
    </ul>
   </main>
   <footer>
-   Records of the Howard Foundation
+   Records of the Smith Foundation
   </footer>
  </body>
 </html>"
@@ -101,10 +101,10 @@ MEMBER-LIST
 (SPINNERET:WITH-HTML-STRING
   (:DOCTYPE)
   (:HTML
-   (:HEAD (:META :CHARSET "utf-8") (:TITLE "Elders" " | The Howard Families")
+   (:HEAD (:META :CHARSET "utf-8") (:TITLE "Elders" " | The Smith Companies")
     (:LINK :REL "stylesheet" :HREF "/style.css"))
-   (:BODY (:HEADER (:A :HREF "/" "The Howard Families")) (:MAIN (:H1 "Elders"))
-    (:FOOTER "Records of the Howard Foundation"))))
+   (:BODY (:HEADER (:A :HREF "/" "The Smith Companies")) (:MAIN (:H1 "Elders"))
+    (:FOOTER "Records of the Smith Foundation"))))
 T
 ```
 

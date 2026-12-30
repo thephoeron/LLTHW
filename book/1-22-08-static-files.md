@@ -14,13 +14,13 @@ Not every page needs a handler.  Images, downloads, and text that never changes 
 
 ### In the File
 
-In your home folder, create a folder named `howard`, and inside it a folder named `static`.  In `howard/static/`, create a file named `founding.txt` containing this line:
+In your home folder, create a folder named `smith`, and inside it a folder named `static`.  In `smith/static/`, create a file named `founding.txt` containing this line:
 
 ```
-The Howard Foundation was established in 1875 by the will of Ira Howard.
+The Smith Foundation was established in 2012 by the will of Johann Smith.
 ```
 
-<!-- To be verified by the author (2026-12-11): the founding year and Ira Howard's will are from Methuselah's Children as Claude recalls it, and have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): that the Smith Foundation comes from Johann Smith's will is from I Will Fear No Evil as Claude recalls it; the year 2012 is invented. -->
 
 ### In the REPL
 
@@ -33,13 +33,13 @@ The Howard Foundation was established in 1875 by the will of Ira Howard.
 (hunchentoot:start *acceptor*)
 
 (defparameter *static-folder*
-  (merge-pathnames "howard/static/" (user-homedir-pathname)))
+  (merge-pathnames "smith/static/" (user-homedir-pathname)))
 
 (push (hunchentoot:create-folder-dispatcher-and-handler "/static/" *static-folder*)
       hunchentoot:*dispatch-table*)
 
 (hunchentoot:create-folder-dispatcher-and-handler
- "/static/" (merge-pathnames "howard/static" (user-homedir-pathname)))
+ "/static/" (merge-pathnames "smith/static" (user-homedir-pathname)))
 ```
 
 ### On the Command Line
@@ -56,7 +56,7 @@ Accept-Ranges: bytes
 Last-Modified: Fri, 11 Dec 2026 12:12:20 GMT
 Content-Type: text/plain; charset=utf-8
 
-The Howard Foundation was established in 1875 by the will of Ira Howard.
+The Smith Foundation was established in 2012 by the will of Johann Smith.
 
 $ curl -i http://localhost:4242/static/missing.txt
 HTTP/1.1 404 Not Found
@@ -97,7 +97,7 @@ Then stop the server:
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>
 
 * (defparameter *static-folder*
-    (merge-pathnames "howard/static/" (user-homedir-pathname)))
+    (merge-pathnames "smith/static/" (user-homedir-pathname)))
 *STATIC-FOLDER*
 
 * (push (hunchentoot:create-folder-dispatcher-and-handler "/static/" *static-folder*)
@@ -108,8 +108,8 @@ Then stop the server:
  HUNCHENTOOT:DISPATCH-EASY-HANDLERS)
 
 * (hunchentoot:create-folder-dispatcher-and-handler
-   "/static/" (merge-pathnames "howard/static" (user-homedir-pathname)))
-;; Error (ERROR): #P"/home/you/howard/static" is supposed to denote a directory.
+   "/static/" (merge-pathnames "smith/static" (user-homedir-pathname)))
+;; Error (ERROR): #P"/home/you/smith/static" is supposed to denote a directory.
 
 * (hunchentoot:stop *acceptor*)
 #<HUNCHENTOOT:EASY-ACCEPTOR (host *, port 4242)>

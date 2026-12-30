@@ -29,12 +29,12 @@ The ANSI Standard doesn't define sockets, so every implementation has its own in
 (streamp (usocket:socket-stream *client*))
 
 (let ((out (usocket:socket-stream *client*)))
-  (write-line "Lazarus Long, reporting." out)
+  (write-line "Johann Smith, reporting." out)
   (finish-output out))
 
 (read-line (usocket:socket-stream *server*))
 
-(format (usocket:socket-stream *server*) "Welcome back, ~a.~%" "Lazarus")
+(format (usocket:socket-stream *server*) "Welcome back, ~a.~%" "Johann")
 
 (finish-output (usocket:socket-stream *server*))
 
@@ -71,22 +71,22 @@ The ANSI Standard doesn't define sockets, so every implementation has its own in
 T
 
 * (let ((out (usocket:socket-stream *client*)))
-    (write-line "Lazarus Long, reporting." out)
+    (write-line "Johann Smith, reporting." out)
     (finish-output out))
 NIL
 
 * (read-line (usocket:socket-stream *server*))
-"Lazarus Long, reporting."
+"Johann Smith, reporting."
 NIL
 
-* (format (usocket:socket-stream *server*) "Welcome back, ~a.~%" "Lazarus")
+* (format (usocket:socket-stream *server*) "Welcome back, ~a.~%" "Johann")
 NIL
 
 * (finish-output (usocket:socket-stream *server*))
 NIL
 
 * (read-line (usocket:socket-stream *client*))
-"Welcome back, Lazarus."
+"Welcome back, Johann."
 NIL
 
 * (usocket:socket-close *client*)

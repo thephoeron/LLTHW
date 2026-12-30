@@ -18,10 +18,10 @@ Spinneret is an HTML DSL that does properly what your `tag` macro did roughly.  
 (ql:quickload "spinneret" :silent t)
 
 (spinneret:with-html-string
-  (:h1 "The Howard Families"))
+  (:h1 "The Smith Companies"))
 
 (defparameter *members*
-  '("Lazarus Long" "Mary Sperling" "Zaccur Barstow" "Andrew Jackson Libby"))
+  '("Johann Smith" "Eunice Branca" "Jake Salomon" "Joe Branca"))
 
 (spinneret:with-html-string
   (:section :id "members"
@@ -32,7 +32,7 @@ Spinneret is an HTML DSL that does properly what your `tag` macro did roughly.  
                 name))))))
 
 (spinneret:with-html-string
-  (:p "Libby & Lazarus <aboard the New Frontiers>"))
+  (:p "Joe & Johann <in the Smith mansion>"))
 
 (spinneret:with-html-string
   (:blink "Ships away!"))
@@ -45,11 +45,11 @@ Spinneret is an HTML DSL that does properly what your `tag` macro did roughly.  
 ("spinneret")
 
 * (spinneret:with-html-string
-    (:h1 "The Howard Families"))
-"<h1>The Howard Families</h1>"
+    (:h1 "The Smith Companies"))
+"<h1>The Smith Companies</h1>"
 
 * (defparameter *members*
-    '("Lazarus Long" "Mary Sperling" "Zaccur Barstow" "Andrew Jackson Libby"))
+    '("Johann Smith" "Eunice Branca" "Jake Salomon" "Joe Branca"))
 *MEMBERS*
 
 * (spinneret:with-html-string
@@ -62,16 +62,16 @@ Spinneret is an HTML DSL that does properly what your `tag` macro did roughly.  
 "<section id=members>
  <h2>Members</h2>
  <ul>
-  <li><a href=\"/member/lazarus-long\">Lazarus Long</a>
-  <li><a href=\"/member/mary-sperling\">Mary Sperling</a>
-  <li><a href=\"/member/zaccur-barstow\">Zaccur Barstow</a>
-  <li><a href=\"/member/andrew-jackson-libby\">Andrew Jackson Libby</a>
+  <li><a href=\"/member/johann-smith\">Johann Smith</a>
+  <li><a href=\"/member/eunice-branca\">Eunice Branca</a>
+  <li><a href=\"/member/jake-salomon\">Jake Salomon</a>
+  <li><a href=\"/member/andrew-jackson-joe\">Joe Branca</a>
  </ul>
 </section>"
 
 * (spinneret:with-html-string
-    (:p "Libby & Lazarus <aboard the New Frontiers>"))
-"<p>Libby &amp; Lazarus &lt;aboard the New Frontiers&gt;"
+    (:p "Joe & Johann <in the Smith mansion>"))
+"<p>Joe &amp; Johann &lt;in the Smith mansion&gt;"
 
 * (spinneret:with-html-string
     (:blink "Ships away!"))

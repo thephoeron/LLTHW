@@ -12,7 +12,7 @@
 
 A *handler* is a function that answers a request.  Whatever string it returns becomes the body of the response.  The `define-easy-handler` macro defines a handler and connects it to a path on your site in one form: you give it a name, a `:uri`, and a list of parameters, and it does the rest.
 
-The parameters are the interesting part.  A URL can end with a *query string*, a `?` followed by `name=value` pairs, as in `/member?name=Mary`.  Each parameter you list in `define-easy-handler` is bound to the value of the query-string parameter of the same name, or to `nil` if there isn't one.  The parameter list looks like a lambda list from Chapter 1.9, with each parameter either a symbol or a list of a symbol and keyword options.
+The parameters are the interesting part.  A URL can end with a *query string*, a `?` followed by `name=value` pairs, as in `/member?name=Eunice`.  Each parameter you list in `define-easy-handler` is bound to the value of the query-string parameter of the same name, or to `nil` if there isn't one.  The parameter list looks like a lambda list from Chapter 1.9, with each parameter either a symbol or a list of a symbol and keyword options.
 
 ### In the REPL
 
@@ -26,7 +26,7 @@ The parameters are the interesting part.  A URL can end with a *query string*, a
 
 (hunchentoot:define-easy-handler (home :uri "/") ()
   (setf (hunchentoot:content-type*) "text/plain")
-  "The Howard Families: records of the Howard Foundation.")
+  "The Smith Companies: records of the Smith Foundation.")
 
 (hunchentoot:define-easy-handler (member-record :uri "/member") (name)
   (setf (hunchentoot:content-type*) "text/plain")
@@ -46,11 +46,11 @@ Leave the server running.  In a URL, a space is written `%20`:
 
 ```
 $ curl http://localhost:4242/
-The Howard Families: records of the Howard Foundation.
+The Smith Companies: records of the Smith Foundation.
 $ curl http://localhost:4242/member
 Which member?
-$ curl "http://localhost:4242/member?name=Mary%20Sperling"
-The record of Mary Sperling.
+$ curl "http://localhost:4242/member?name=Eunice%20Branca"
+The record of Eunice Branca.
 $ curl "http://localhost:4242/generation?n=3"
 Generation: 3
 $ curl "http://localhost:4242/generation?n=three"
@@ -78,7 +78,7 @@ Then stop the server:
 
 * (hunchentoot:define-easy-handler (home :uri "/") ()
     (setf (hunchentoot:content-type*) "text/plain")
-    "The Howard Families: records of the Howard Foundation.")
+    "The Smith Companies: records of the Smith Foundation.")
 HOME
 
 * (hunchentoot:define-easy-handler (member-record :uri "/member") (name)

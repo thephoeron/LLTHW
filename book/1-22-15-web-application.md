@@ -14,11 +14,11 @@ Now put the pieces together.  A web application is a program like any other, so 
 
 ### In the File
 
-In `~/quicklisp/local-projects/`, create a folder named `howard-records`, and inside it a folder named `records`.  Create `howard-records.asd`, with your own name in the `:author` line:
+In `~/quicklisp/local-projects/`, create a folder named `smith-records`, and inside it a folder named `records`.  Create `smith-records.asd`, with your own name in the `:author` line:
 
 ```lisp
-(defsystem "howard-records"
-  :description "Records of the Howard Families, a first web application."
+(defsystem "smith-records"
+  :description "Records of the Smith Companies, a first web application."
   :version "1.0.0"
   :license "MIT"
   :author "Your Name <you@example.org>"
@@ -32,7 +32,7 @@ In `~/quicklisp/local-projects/`, create a folder named `howard-records`, and in
 Create `package.lisp`:
 
 ```lisp
-(defpackage :howard-records
+(defpackage :smith-records
   (:use :cl)
   (:export #:start #:stop))
 ```
@@ -40,10 +40,10 @@ Create `package.lisp`:
 Create `records.lisp`:
 
 ```lisp
-(in-package :howard-records)
+(in-package :smith-records)
 
 (defparameter *records-folder*
-  (asdf:system-relative-pathname "howard-records" "records/"))
+  (asdf:system-relative-pathname "smith-records" "records/"))
 
 (defun record-slugs ()
   (sort (mapcar #'pathname-name
@@ -65,13 +65,13 @@ Create `records.lisp`:
 Create `pages.lisp`, which gathers up your template, style sheet and script from Exercises 1.22.11 to 1.22.13:
 
 ```lisp
-(in-package :howard-records)
+(in-package :smith-records)
 
 (defparameter *script*
   (ps:ps
     (setf (ps:chain document (get-element-by-id "founded") text-content)
-          (+ "The Howard Foundation, founded "
-             (- (ps:chain (ps:new (*date)) (get-full-year)) 1875)
+          (+ "The Smith Foundation, founded "
+             (- (ps:chain (ps:new (*date)) (get-full-year)) 2012)
              " years ago."))))
 
 (defmacro with-page ((&key title) &body body)
@@ -80,12 +80,12 @@ Create `pages.lisp`, which gathers up your template, style sheet and script from
      (:html
       (:head
        (:meta :charset "utf-8")
-       (:title ,title " | The Howard Families")
+       (:title ,title " | The Smith Companies")
        (:link :rel "stylesheet" :href "/style.css"))
       (:body
-       (:header (:a :href "/" "The Howard Families"))
+       (:header (:a :href "/" "The Smith Companies"))
        (:main ,@body)
-       (:footer (:span :id "founded" "The Howard Foundation, founded 1875."))
+       (:footer (:span :id "founded" "The Smith Foundation, founded 2012."))
        (:script (:raw *script*))))))
 
 (defun style-sheet ()
@@ -114,104 +114,104 @@ Create `pages.lisp`, which gathers up your template, style sheet and script from
         (:raw html)))))
 ```
 
-Finally, in the `records` folder, create three Markdown files.  `lazarus-long.md`:
+Finally, in the `records` folder, create three Markdown files.  `johann-smith.md`:
 
 ```
-# Lazarus Long
+# Johann Smith
 
-The eldest of the **Howard Families**.
+The head of the **Smith Companies**.
 
-* Records kept by: *the Howard Foundation*
+* Records kept by: *the Smith Foundation*
 ```
 
-`mary-sperling.md`:
+`eunice-branca.md`:
 
 ```
-# Mary Sperling
+# Eunice Branca
 
-A member of the **Howard Families**.
+A member of the **Smith Companies**.
 
-* Records kept by: *the Howard Foundation*
+* Records kept by: *the Smith Foundation*
 ```
 
-And `zaccur-barstow.md`:
+And `jake-salomon.md`:
 
 ```
-# Zaccur Barstow
+# Jake Salomon
 
-A member of the **Howard Families**.
+A member of the **Smith Companies**.
 
-* Records kept by: *the Howard Foundation*
+* Records kept by: *the Smith Foundation*
 ```
 
-<!-- To be verified by the author (2026-12-11): that Lazarus Long is the eldest of the Howard Families, and the Foundation's founding year of 1875, are from Methuselah's Children as Claude recalls it, and have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): Johann Smith as the head of the Smith Companies, and Eunice Branca and Jake Salomon as members of them, are from I Will Fear No Evil as Claude recalls it; the Foundation's year of 2012 is invented. -->
 
 ### What You Should See
 
 In a fresh Lisp session:
 
 ```lisp
-* (ql:quickload "howard-records")
-To load "howard-records":
+* (ql:quickload "smith-records")
+To load "smith-records":
   Load 1 ASDF system:
-    howard-records
-; Loading "howard-records"
+    smith-records
+; Loading "smith-records"
 ..................................................
 ..................................................
-[package howard-records]...
-("howard-records")
+[package smith-records]...
+("smith-records")
 
-* (howard-records::record-slugs)
-("lazarus-long" "mary-sperling" "zaccur-barstow")
+* (smith-records::record-slugs)
+("johann-smith" "eunice-branca" "jake-salomon")
 
-* (howard-records::slug-name "zaccur-barstow")
-"Zaccur Barstow"
+* (smith-records::slug-name "jake-salomon")
+"Jake Salomon"
 
-* (howard-records::record-html "mary-sperling")
-"<h1>Mary Sperling</h1>
+* (smith-records::record-html "eunice-branca")
+"<h1>Eunice Branca</h1>
 
-<p>A member of the <strong>Howard Families</strong>.</p>
+<p>A member of the <strong>Smith Companies</strong>.</p>
 
 <ul>
-<li>Records kept by: <em>the Howard Foundation</em></li>
+<li>Records kept by: <em>the Smith Foundation</em></li>
 </ul>
 "
 
-* (howard-records::record-html "ira-howard")
+* (smith-records::record-html "joe-branca")
 NIL
 
-* (howard-records::member-page "mary-sperling")
+* (smith-records::member-page "eunice-branca")
 "<!DOCTYPE html>
 <html lang=en>
  <head>
   <meta charset=utf-8>
-  <title>Mary Sperling | The Howard Families</title>
+  <title>Eunice Branca | The Smith Companies</title>
   <link rel=stylesheet href=\"/style.css\">
  </head>
  <body>
   <header>
-   <a href=\"/\">The Howard Families</a>
+   <a href=\"/\">The Smith Companies</a>
   </header>
-  <main><h1>Mary Sperling</h1>
+  <main><h1>Eunice Branca</h1>
 
-<p>A member of the <strong>Howard Families</strong>.</p>
+<p>A member of the <strong>Smith Companies</strong>.</p>
 
 <ul>
-<li>Records kept by: <em>the Howard Foundation</em></li>
+<li>Records kept by: <em>the Smith Foundation</em></li>
 </ul>
 
   </main>
   <footer>
-   <span id=founded>The Howard Foundation, founded 1875.</span>
+   <span id=founded>The Smith Foundation, founded 2012.</span>
   </footer>
-  <script>document.getElementById('founded').textContent = 'The Howard Foundation, founded ' + ((new Date()).getFullYear() - 1875) + ' years ago.';</script>
+  <script>document.getElementById('founded').textContent = 'The Smith Foundation, founded ' + ((new Date()).getFullYear() - 2012) + ' years ago.';</script>
  </body>
 </html>"
 ```
 
 `ql:quickload` loads the five libraries your system depends on, downloading any you don't have yet, and then your three files.  If it has to download or compile anything, you'll see more lines and dots than this.
 
-The records are files, not Lisp data, so you can add a member without touching your code.  `asdf:system-relative-pathname` finds the `records` folder inside your system's own folder, wherever that is on your computer.  `record-slugs` lists the Markdown files with `directory` and a wildcard, `*.md`, and keeps just their names, sorted.  `record-html` reads a record with `uiop:read-file-string`, from Exercise 1.12.14, and converts it with 3bmd, or returns `NIL` when there's no such file, as there's no record for Ira Howard.  `member-page` passes that `NIL` on rather than building a page, so the server can tell the difference between a member and a missing one.
+The records are files, not Lisp data, so you can add a member without touching your code.  `asdf:system-relative-pathname` finds the `records` folder inside your system's own folder, wherever that is on your computer.  `record-slugs` lists the Markdown files with `directory` and a wildcard, `*.md`, and keeps just their names, sorted.  `record-html` reads a record with `uiop:read-file-string`, from Exercise 1.12.14, and converts it with 3bmd, or returns `NIL` when there's no such file, as there's no record for Ira Smith.  `member-page` passes that `NIL` on rather than building a page, so the server can tell the difference between a member and a missing one.
 
 `member-page` puts the record's HTML into the template with `:raw`, because 3bmd's output is already HTML, and escaping it again would print the tags as text.  That's safe here because you wrote every record yourself; as Exercise 1.22.14 warned, it wouldn't be if your visitors could write them.
 
