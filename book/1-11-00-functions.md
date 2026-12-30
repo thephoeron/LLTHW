@@ -9,8 +9,8 @@
 
 # Functions and Macros
 
-> "The greatest productive force is human selfishness."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>The Number of the Beast</em>, Ch. XVII, "'Magic,' I stated".
+> <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
 
 <!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Time Enough for Love have not been checked against the book. -->
 
