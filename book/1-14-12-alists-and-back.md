@@ -28,13 +28,13 @@ Alists are easy to type, print and save in a file, and hash tables are quick to 
     alist))
 
 (defparameter *ranks*
-  '(("Matt" . :cadet) ("Wong" . :lieutenant) ("Matt" . :candidate)))
+  '(("Max" . :chartman) ("Hendrix" . :astrogator) ("Max" . :steward)))
 
 (defparameter *rank-table* (alist-to-table *ranks* :test 'equal))
 
-(cdr (assoc "Matt" *ranks* :test #'equal))
+(cdr (assoc "Max" *ranks* :test #'equal))
 
-(gethash "Matt" *rank-table*)
+(gethash "Max" *rank-table*)
 
 (length *ranks*)
 
@@ -70,17 +70,17 @@ ALIST-TO-TABLE
 TABLE-TO-ALIST
 
 * (defparameter *ranks*
-    '(("Matt" . :cadet) ("Wong" . :lieutenant) ("Matt" . :candidate)))
+    '(("Max" . :chartman) ("Hendrix" . :astrogator) ("Max" . :steward)))
 *RANKS*
 
 * (defparameter *rank-table* (alist-to-table *ranks* :test 'equal))
 *RANK-TABLE*
 
-* (cdr (assoc "Matt" *ranks* :test #'equal))
-:CADET
+* (cdr (assoc "Max" *ranks* :test #'equal))
+:CHARTMAN
 
-* (gethash "Matt" *rank-table*)
-:CADET
+* (gethash "Max" *rank-table*)
+:CHARTMAN
 T
 
 * (length *ranks*)
@@ -90,7 +90,7 @@ T
 2
 
 * (sort (table-to-alist *rank-table*) #'string< :key #'car)
-(("Matt" . :CADET) ("Wong" . :LIEUTENANT))
+(("Hendrix" . :ASTROGATOR) ("Max" . :CHARTMAN))
 
 * (defparameter *copy*
     (alist-to-table (table-to-alist *rank-table*) :test 'equal))
@@ -106,7 +106,7 @@ NIL
 T
 ```
 
-Matt appears twice in `*ranks*`: once as a cadet, and once as the candidate he used to be.  `assoc` finds the first entry, so the table should hold that one.  But when you store two values under one key, the *last* one wins.  That's why `alist-to-table` goes through a reversed copy of the list: the first entry is stored last, and the table agrees with `assoc`.  Take out the `reverse`, and Matt is demoted.
+Max appears twice in `*ranks*`: once as a chartman, and once as the steward's mate he used to be.  `assoc` finds the first entry, so the table should hold that one.  But when you store two values under one key, the *last* one wins.  That's why `alist-to-table` goes through a reversed copy of the list: the first entry is stored last, and the table agrees with `assoc`.  Take out the `reverse`, and Max is demoted.
 
 Two things are lost on the way.  The hidden entry is gone, so three entries became two, and so is the order, since a table has none.  That's why the example sorts the alist it gets back.  If either of those matters to you, keep the original alist.
 

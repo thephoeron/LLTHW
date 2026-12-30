@@ -19,23 +19,23 @@ That default leads to the mistake that nearly everyone makes with their first ha
 ```lisp
 (defparameter *ships* (make-hash-table))
 
-(setf (gethash "Aes Triplex" *ships*) :patrol)
+(setf (gethash "Asgard" *ships*) :patrol)
 
-(gethash "Aes Triplex" *ships*)
+(gethash "Asgard" *ships*)
 
-(setf (gethash "Aes Triplex" *ships*) :patrol)
+(setf (gethash "Asgard" *ships*) :patrol)
 
 (hash-table-count *ships*)
 
 (defparameter *fleet* (make-hash-table :test 'equal))
 
-(setf (gethash "Aes Triplex" *fleet*) :patrol)
+(setf (gethash "Asgard" *fleet*) :patrol)
 
-(gethash "Aes Triplex" *fleet*)
+(gethash "Asgard" *fleet*)
 
-(gethash "AES TRIPLEX" *fleet*)
+(gethash "ASGARD" *fleet*)
 
-(setf (gethash "Aes Triplex" *fleet*) :patrol)
+(setf (gethash "Asgard" *fleet*) :patrol)
 
 (hash-table-count *fleet*)
 
@@ -50,14 +50,14 @@ That default leads to the mistake that nearly everyone makes with their first ha
 * (defparameter *ships* (make-hash-table))
 *SHIPS*
 
-* (setf (gethash "Aes Triplex" *ships*) :patrol)
+* (setf (gethash "Asgard" *ships*) :patrol)
 :PATROL
 
-* (gethash "Aes Triplex" *ships*)
+* (gethash "Asgard" *ships*)
 NIL
 NIL
 
-* (setf (gethash "Aes Triplex" *ships*) :patrol)
+* (setf (gethash "Asgard" *ships*) :patrol)
 :PATROL
 
 * (hash-table-count *ships*)
@@ -66,18 +66,18 @@ NIL
 * (defparameter *fleet* (make-hash-table :test 'equal))
 *FLEET*
 
-* (setf (gethash "Aes Triplex" *fleet*) :patrol)
+* (setf (gethash "Asgard" *fleet*) :patrol)
 :PATROL
 
-* (gethash "Aes Triplex" *fleet*)
+* (gethash "Asgard" *fleet*)
 :PATROL
 T
 
-* (gethash "AES TRIPLEX" *fleet*)
+* (gethash "ASGARD" *fleet*)
 NIL
 NIL
 
-* (setf (gethash "Aes Triplex" *fleet*) :patrol)
+* (setf (gethash "Asgard" *fleet*) :patrol)
 :PATROL
 
 * (hash-table-count *fleet*)
@@ -90,7 +90,7 @@ EQL
 EQUAL
 ```
 
-You put the *Aes Triplex* in `*ships*`, and then couldn't find it.  Every time you type `"Aes Triplex"`, the reader makes a new string, and two separate strings are never `eql`, as you learned in Exercise 1.13.4.  So `gethash` looked for a key that isn't in the table, and storing the ship a second time added a second entry instead of replacing the first.  Now there are two ships in the table, and you can't reach either of them by typing its name.  Nothing signalled an error, either.
+You put the *Asgard* in `*ships*`, and then couldn't find it.  Every time you type `"Asgard"`, the reader makes a new string, and two separate strings are never `eql`, as you learned in Exercise 1.13.4.  So `gethash` looked for a key that isn't in the table, and storing the ship a second time added a second entry instead of replacing the first.  Now there are two ships in the table, and you can't reach either of them by typing its name.  Nothing signalled an error, either.
 
 An `equal` table compares strings by their characters, so `*fleet*` finds the ship, and storing it again changes the entry that's already there.  It still cares about case, just as `equal` does.
 

@@ -16,18 +16,18 @@ Two jobs come up so often that you should learn their solutions by heart: counti
 
 ```lisp
 (defparameter *roster*
-  '((matt :earth) (tex :earth) (oscar :venus) (pete :ganymede)))
+  '((max :earth) (sam :earth) (ellie :nova-terra) (chips :halcyon)))
 
 (defun count-homes (roster)
   (let ((counts (make-hash-table)))
-    (dolist (cadet roster counts)
-      (incf (gethash (second cadet) counts 0)))))
+    (dolist (person roster counts)
+      (incf (gethash (second person) counts 0)))))
 
 (defparameter *counts* (count-homes *roster*))
 
 (gethash :earth *counts*)
 
-(gethash :venus *counts*)
+(gethash :nova-terra *counts*)
 
 (gethash :mars *counts* 0)
 
@@ -35,8 +35,8 @@ Two jobs come up so often that you should learn their solutions by heart: counti
 
 (defun group-by-home (roster)
   (let ((groups (make-hash-table)))
-    (dolist (cadet roster groups)
-      (push (first cadet) (gethash (second cadet) groups)))))
+    (dolist (person roster groups)
+      (push (first person) (gethash (second person) groups)))))
 
 (defparameter *groups* (group-by-home *roster*))
 
@@ -49,13 +49,13 @@ Two jobs come up so often that you should learn their solutions by heart: counti
 
 ```lisp
 * (defparameter *roster*
-    '((matt :earth) (tex :earth) (oscar :venus) (pete :ganymede)))
+    '((max :earth) (sam :earth) (ellie :nova-terra) (chips :halcyon)))
 *ROSTER*
 
 * (defun count-homes (roster)
     (let ((counts (make-hash-table)))
-      (dolist (cadet roster counts)
-        (incf (gethash (second cadet) counts 0)))))
+      (dolist (person roster counts)
+        (incf (gethash (second person) counts 0)))))
 COUNT-HOMES
 
 * (defparameter *counts* (count-homes *roster*))
@@ -65,7 +65,7 @@ COUNT-HOMES
 2
 T
 
-* (gethash :venus *counts*)
+* (gethash :nova-terra *counts*)
 1
 T
 
@@ -78,15 +78,15 @@ NIL
 
 * (defun group-by-home (roster)
     (let ((groups (make-hash-table)))
-      (dolist (cadet roster groups)
-        (push (first cadet) (gethash (second cadet) groups)))))
+      (dolist (person roster groups)
+        (push (first person) (gethash (second person) groups)))))
 GROUP-BY-HOME
 
 * (defparameter *groups* (group-by-home *roster*))
 *GROUPS*
 
 * (gethash :earth *groups*)
-(TEX MATT)
+(SAM MAX)
 T
 
 * (gethash :mars *groups*)
@@ -94,11 +94,11 @@ NIL
 NIL
 ```
 
-`count-homes` steps through the roster with `dolist`, and adds 1 to the count for each cadet's home world.  The default is what makes it work.  The first time a world comes up, there's no entry for it, so `gethash` returns `0`, `incf` adds 1, and the result is stored under the new key.  Leave the default out, as in `(incf (gethash :mars *counts*))`, and `incf` tries to add 1 to `NIL`, which isn't a number.
+`count-homes` steps through the roster with `dolist`, and adds 1 to the count for each person's home world.  The default is what makes it work.  The first time a world comes up, there's no entry for it, so `gethash` returns `0`, `incf` adds 1, and the result is stored under the new key.  Leave the default out, as in `(incf (gethash :mars *counts*))`, and `incf` tries to add 1 to `NIL`, which isn't a number.
 
-`group-by-home` doesn't need a default, because the one you get for free is exactly right.  `NIL` is the empty list, so `push` can add the first cadet to it.  Since `push` adds to the front, each group comes out in the reverse of the roster's order: Tex, then Matt.  When the order matters, `reverse` each group when you're done.
+`group-by-home` doesn't need a default, because the one you get for free is exactly right.  `NIL` is the empty list, so `push` can add the first person to it.  Since `push` adds to the front, each group comes out in the reverse of the roster's order: Sam, then Max.  When the order matters, `reverse` each group when you're done.
 
-Both functions give the table as `dolist`'s third element, its result form, so it's returned once the list runs out.  You could write either of them with an alist, but you'd have to search it once for every cadet.  With a hash table, each cadet takes about the same time, however many worlds there are.
+Both functions give the table as `dolist`'s third element, its result form, so it's returned once the list runs out.  You could write either of them with an alist, but you'd have to search it once for every person.  With a hash table, each person takes about the same time, however many worlds there are.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-14-07-never-change-key/">&laquo; Previous</a></li>

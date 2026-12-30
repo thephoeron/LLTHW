@@ -30,28 +30,28 @@ Serapeum has no short nickname, either, so this exercise gives it a package-loca
 (in-package :ship-records)
 
 (defparameter *ship*
-  (sera:dict :name "Aes Triplex"
-             :crew (sera:dict "Matt" :pilot "Tex" :radio)))
+  (sera:dict :name "Asgard"
+             :crew (sera:dict "Max" :pilot "Sam" :radio)))
 
 (hash-table-test *ship*)
 
-(gethash "Matt" (gethash :crew *ship*))
+(gethash "Max" (gethash :crew *ship*))
 
-(sera:href *ship* :crew "Matt")
+(sera:href *ship* :crew "Max")
 
-(setf (sera:href *ship* :crew "Oscar") :engines)
+(setf (sera:href *ship* :crew "Ellie") :engines)
 
-(sera:href *ship* :crew "Oscar")
+(sera:href *ship* :crew "Ellie")
 
-(sera:href *ship* :crew "Pete")
+(sera:href *ship* :crew "Chips")
 
-(sera:href *ship* :cargo "Pete")
+(sera:href *ship* :cargo "Chips")
 
-(sera:href-default :none *ship* :cargo "Pete")
+(sera:href-default :none *ship* :cargo "Chips")
 
-(sera:pophash "Tex" (sera:href *ship* :crew))
+(sera:pophash "Sam" (sera:href *ship* :crew))
 
-(sera:href *ship* :crew "Tex")
+(sera:href *ship* :crew "Sam")
 
 (defparameter *merged*
   (sera:merge-tables (sera:dict :fuel 10 :air 8)
@@ -80,44 +80,44 @@ Serapeum has no short nickname, either, so this exercise gives it a package-loca
 #<PACKAGE "SHIP-RECORDS">
 
 * (defparameter *ship*
-    (sera:dict :name "Aes Triplex"
-               :crew (sera:dict "Matt" :pilot "Tex" :radio)))
+    (sera:dict :name "Asgard"
+               :crew (sera:dict "Max" :pilot "Sam" :radio)))
 *SHIP*
 
 * (hash-table-test *ship*)
 EQUAL
 
-* (gethash "Matt" (gethash :crew *ship*))
+* (gethash "Max" (gethash :crew *ship*))
 :PILOT
 T
 
-* (sera:href *ship* :crew "Matt")
+* (sera:href *ship* :crew "Max")
 :PILOT
 T
 
-* (setf (sera:href *ship* :crew "Oscar") :engines)
+* (setf (sera:href *ship* :crew "Ellie") :engines)
 :ENGINES
 
-* (sera:href *ship* :crew "Oscar")
+* (sera:href *ship* :crew "Ellie")
 :ENGINES
 T
 
-* (sera:href *ship* :crew "Pete")
+* (sera:href *ship* :crew "Chips")
 NIL
 NIL
 
-* (sera:href *ship* :cargo "Pete")
+* (sera:href *ship* :cargo "Chips")
 ;; Error (TYPE-ERROR): The value NIL is not of type HASH-TABLE
 
-* (sera:href-default :none *ship* :cargo "Pete")
+* (sera:href-default :none *ship* :cargo "Chips")
 :NONE
 NIL
 
-* (sera:pophash "Tex" (sera:href *ship* :crew))
+* (sera:pophash "Sam" (sera:href *ship* :crew))
 :RADIO
 T
 
-* (sera:href *ship* :crew "Tex")
+* (sera:href *ship* :crew "Sam")
 NIL
 NIL
 
@@ -145,7 +145,7 @@ NIL
 
 `dict` takes keys and values in turn, like a plist, and builds a table from them.  Its test is `equal` unless you say otherwise, so string keys work without any fuss.
 
-`href` looks up a key, and then looks up the next key in the result, and so on, for as many keys as you give it.  Compare it with the nested `gethash` calls above it, which you have to read from the inside out.  It works with `setf`, and it returns the same second value as `gethash`, so a missing crew member gives you `NIL` and `NIL`.  A missing table along the way is another matter.  There's no `:cargo`, so `href` tries to look up `"Pete"` in `NIL`, and that's an error.  `href-default` returns its first argument instead, wherever along the way the lookup fails.
+`href` looks up a key, and then looks up the next key in the result, and so on, for as many keys as you give it.  Compare it with the nested `gethash` calls above it, which you have to read from the inside out.  It works with `setf`, and it returns the same second value as `gethash`, so a missing crew member gives you `NIL` and `NIL`.  A missing table along the way is another matter.  There's no `:cargo`, so `href` tries to look up `"Chips"` in `NIL`, and that's an error.  `href-default` returns its first argument instead, wherever along the way the lookup fails.
 
 The others save you a few lines each.  `pophash` returns a key's value and removes the entry, both at once.  `merge-tables` makes a new table from several, and when they share a key, the last one wins, so there are 12 units of air.  `pretty-print-hash-table` prints a table as a call to `dict`, so you can read what's in it, and then returns it.  And `do-hash-table` is to `maphash` what `dolist` is to a function that walks a list: the same walk, without the `lambda`.  Like `maphash`, it makes no promise about the order.
 

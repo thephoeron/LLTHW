@@ -19,24 +19,24 @@ For anything else, collect what you need during the walk, and make your changes 
 ```lisp
 (defparameter *air* (make-hash-table :test 'equal))
 
-(setf (gethash "Matt" *air*) 10)
+(setf (gethash "Max" *air*) 10)
 
-(setf (gethash "Tex" *air*) 3)
+(setf (gethash "Sam" *air*) 3)
 
-(setf (gethash "Oscar" *air*) 8)
+(setf (gethash "Ellie" *air*) 8)
 
 (maphash (lambda (name hours)
            (setf (gethash name *air*) (1- hours)))
          *air*)
 
-(gethash "Matt" *air*)
+(gethash "Max" *air*)
 
 (maphash (lambda (name hours)
            (when (< hours 5)
              (remhash name *air*)))
          *air*)
 
-(gethash "Tex" *air*)
+(gethash "Sam" *air*)
 
 (defun add-spares (table)
   (let ((names '()))
@@ -49,7 +49,7 @@ For anything else, collect what you need during the walk, and make your changes 
 
 (add-spares *air*)
 
-(gethash (list "Matt" :spare) *air*)
+(gethash (list "Max" :spare) *air*)
 ```
 
 ### What You Should See
@@ -58,13 +58,13 @@ For anything else, collect what you need during the walk, and make your changes 
 * (defparameter *air* (make-hash-table :test 'equal))
 *AIR*
 
-* (setf (gethash "Matt" *air*) 10)
+* (setf (gethash "Max" *air*) 10)
 10
 
-* (setf (gethash "Tex" *air*) 3)
+* (setf (gethash "Sam" *air*) 3)
 3
 
-* (setf (gethash "Oscar" *air*) 8)
+* (setf (gethash "Ellie" *air*) 8)
 8
 
 * (maphash (lambda (name hours)
@@ -72,7 +72,7 @@ For anything else, collect what you need during the walk, and make your changes 
            *air*)
 NIL
 
-* (gethash "Matt" *air*)
+* (gethash "Max" *air*)
 9
 T
 
@@ -82,7 +82,7 @@ T
            *air*)
 NIL
 
-* (gethash "Tex" *air*)
+* (gethash "Sam" *air*)
 NIL
 NIL
 
@@ -99,14 +99,14 @@ ADD-SPARES
 * (add-spares *air*)
 4
 
-* (gethash (list "Matt" :spare) *air*)
+* (gethash (list "Max" :spare) *air*)
 12
 T
 ```
 
-The first walk takes an hour of air from everyone, by storing a new value under the key it's looking at.  The second removes anyone with less than five hours left, again only touching the current entry, and Tex, who was down to two, is gone from the table.  He's back aboard, refilling his tanks.  Both are allowed.
+The first walk takes an hour of air from everyone, by storing a new value under the key it's looking at.  The second removes anyone with less than five hours left, again only touching the current entry, and Sam, who was down to two, is gone from the table.  He's back aboard, refilling his tanks.  Both are allowed.
 
-`add-spares` needs to add new keys, which isn't, so it works in two steps.  First it walks the table and only collects names.  Then, with the walk finished, `dolist` goes through the names and adds a spare tank for each.  Two cadets with a spare each make four entries.
+`add-spares` needs to add new keys, which isn't, so it works in two steps.  First it walks the table and only collects names.  Then, with the walk finished, `dolist` goes through the names and adds a spare tank for each.  Two travellers with a spare each make four entries.
 
 The same rule holds for every way of walking a table that you'll meet in this book, not just `maphash`.  If you're ever unsure whether a change is safe, collecting first always is.
 

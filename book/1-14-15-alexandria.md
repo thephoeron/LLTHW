@@ -14,26 +14,26 @@ You wrote `alist-to-table` and `table-to-alist` yourself in Exercise 1.14.12, be
 
 <!-- To be verified (2026-12-23): alexandria is in ocicl's registry, but the ocicl command above has not been run here. -->
 
-As in Chapter 1.13, the examples use the prefix `alex:`, a package-local nickname like the one in Exercise 1.12.7, this time in a package named `CADET-RECORDS`.
+As in Chapter 1.13, the examples use the prefix `alex:`, a package-local nickname like the one in Exercise 1.12.7, this time in a package named `CREW-RECORDS`.
 
 ### In the REPL
 
 ```lisp
 (ql:quickload "alexandria" :silent t)
 
-(defpackage :cadet-records
+(defpackage :crew-records
   (:use :cl)
   (:local-nicknames (:alex :alexandria)))
 
-(in-package :cadet-records)
+(in-package :crew-records)
 
 (defparameter *ranks*
-  '(("Matt" . :cadet) ("Wong" . :lieutenant) ("Matt" . :candidate)))
+  '(("Max" . :chartman) ("Hendrix" . :astrogator) ("Max" . :steward)))
 
 (defparameter *rank-table*
   (alex:alist-hash-table *ranks* :test 'equal))
 
-(gethash "Matt" *rank-table*)
+(gethash "Max" *rank-table*)
 
 (sort (alex:hash-table-keys *rank-table*) #'string<)
 
@@ -41,17 +41,17 @@ As in Chapter 1.13, the examples use the prefix `alex:`, a package-local nicknam
 
 (sort (alex:hash-table-alist *rank-table*) #'string< :key #'car)
 
-(alex:ensure-gethash "Tex" *rank-table* :cadet)
+(alex:ensure-gethash "Sam" *rank-table* :chartman)
 
-(alex:ensure-gethash "Tex" *rank-table* :admiral)
+(alex:ensure-gethash "Sam" *rank-table* :captain)
 
-(gethash "Tex" *rank-table*)
+(gethash "Sam" *rank-table*)
 
 (defparameter *backup* (alex:copy-hash-table *rank-table*))
 
-(remhash "Tex" *rank-table*)
+(remhash "Sam" *rank-table*)
 
-(gethash "Tex" *backup*)
+(gethash "Sam" *backup*)
 
 (in-package :cl-user)
 ```
@@ -62,66 +62,66 @@ As in Chapter 1.13, the examples use the prefix `alex:`, a package-local nicknam
 * (ql:quickload "alexandria" :silent t)
 ("alexandria")
 
-* (defpackage :cadet-records
+* (defpackage :crew-records
     (:use :cl)
     (:local-nicknames (:alex :alexandria)))
-#<PACKAGE "CADET-RECORDS">
+#<PACKAGE "CREW-RECORDS">
 
-* (in-package :cadet-records)
-#<PACKAGE "CADET-RECORDS">
+* (in-package :crew-records)
+#<PACKAGE "CREW-RECORDS">
 
 * (defparameter *ranks*
-    '(("Matt" . :cadet) ("Wong" . :lieutenant) ("Matt" . :candidate)))
+    '(("Max" . :chartman) ("Hendrix" . :astrogator) ("Max" . :steward)))
 *RANKS*
 
 * (defparameter *rank-table*
     (alex:alist-hash-table *ranks* :test 'equal))
 *RANK-TABLE*
 
-* (gethash "Matt" *rank-table*)
-:CADET
+* (gethash "Max" *rank-table*)
+:CHARTMAN
 T
 
 * (sort (alex:hash-table-keys *rank-table*) #'string<)
-("Matt" "Wong")
+("Hendrix" "Max")
 
 * (length (alex:hash-table-values *rank-table*))
 2
 
 * (sort (alex:hash-table-alist *rank-table*) #'string< :key #'car)
-(("Matt" . :CADET) ("Wong" . :LIEUTENANT))
+(("Hendrix" . :ASTROGATOR) ("Max" . :CHARTMAN))
 
-* (alex:ensure-gethash "Tex" *rank-table* :cadet)
-:CADET
+* (alex:ensure-gethash "Sam" *rank-table* :chartman)
+:CHARTMAN
 NIL
 
-* (alex:ensure-gethash "Tex" *rank-table* :admiral)
-:CADET
+* (alex:ensure-gethash "Sam" *rank-table* :captain)
+:CHARTMAN
 T
 
-* (gethash "Tex" *rank-table*)
-:CADET
+* (gethash "Sam" *rank-table*)
+:CHARTMAN
 T
 
 * (defparameter *backup* (alex:copy-hash-table *rank-table*))
 *BACKUP*
 
-* (remhash "Tex" *rank-table*)
+* (remhash "Sam" *rank-table*)
 T
 
-* (gethash "Tex" *backup*)
-:CADET
+* (gethash "Sam" *backup*)
+:CHARTMAN
 T
 
 * (in-package :cl-user)
 #<PACKAGE "COMMON-LISP-USER">
 ```
 
-`alist-hash-table` agrees with `assoc` about which Matt to keep, as yours did, and it passes any other arguments, like `:test`, along to `make-hash-table`.  `hash-table-keys`, `hash-table-values` and `hash-table-alist` each return a new list, in no particular order, so it's safe to give the result to `sort`.
+`alist-hash-table` agrees with `assoc` about which Max to keep, as yours did, and it passes any other arguments, like `:test`, along to `make-hash-table`.  `hash-table-keys`, `hash-table-values` and `hash-table-alist` each return a new list, in no particular order, so it's safe to give the result to `sort`.
 
-`ensure-gethash` is the most useful of them.  It looks a key up, and if the key isn't there, it stores the default you gave and returns that.  The first call added Tex as a cadet.  The second found him already there, so it returned `:CADET` and ignored `:ADMIRAL`.  Compare that with the default you can give to `gethash`, which is only returned, never stored.  The second value works as `gethash`'s does, telling you whether the key was there *before* the call.  It's a macro, so the default form is evaluated only when it's needed, which matters when working it out is slow.
+`ensure-gethash` is the most useful of them.  It looks a key up, and if the key isn't there, it stores the default you gave and returns that.  The first call added Sam as a chartman.  The second found him already there, so it returned `:CHARTMAN` and ignored `:CAPTAIN`.  Compare that with the default you can give to `gethash`, which is only returned, never stored.  The second value works as `gethash`'s does, telling you whether the key was there *before* the call.  It's a macro, so the default form is evaluated only when it's needed, which matters when working it out is slow.
 
-`copy-hash-table` makes a new table with the same entries, so removing Tex from one leaves him in the other.  Only the table is copied, though, not the keys and values inside it.
+`copy-hash-table` makes a new table with the same entries, so removing Sam from one leaves him in the other.  Only the table is copied, though, not the keys and values inside it.
 
 The last form goes back to `CL-USER`, where `alex` no longer means anything.
 

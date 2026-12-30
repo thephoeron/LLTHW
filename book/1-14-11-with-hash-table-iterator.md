@@ -19,15 +19,15 @@ Each call returns three values.  The first is true if there was another entry, a
 ```lisp
 (defparameter *watch* (make-hash-table))
 
-(setf (gethash 'matt *watch*) 4)
+(setf (gethash 'max *watch*) 4)
 
 (with-hash-table-iterator (next-entry *watch*)
   (list (multiple-value-list (next-entry))
         (multiple-value-list (next-entry))))
 
-(setf (gethash 'tex *watch*) 8)
+(setf (gethash 'sam *watch*) 8)
 
-(setf (gethash 'oscar *watch*) 0)
+(setf (gethash 'ellie *watch*) 0)
 
 (defun find-entry (test table)
   (with-hash-table-iterator (next-entry table)
@@ -49,18 +49,18 @@ Each call returns three values.  The first is true if there was another entry, a
 * (defparameter *watch* (make-hash-table))
 *WATCH*
 
-* (setf (gethash 'matt *watch*) 4)
+* (setf (gethash 'max *watch*) 4)
 4
 
 * (with-hash-table-iterator (next-entry *watch*)
     (list (multiple-value-list (next-entry))
           (multiple-value-list (next-entry))))
-((T MATT 4) (NIL))
+((T MAX 4) (NIL))
 
-* (setf (gethash 'tex *watch*) 8)
+* (setf (gethash 'sam *watch*) 8)
 8
 
-* (setf (gethash 'oscar *watch*) 0)
+* (setf (gethash 'ellie *watch*) 0)
 0
 
 * (defun find-entry (test table)
@@ -74,7 +74,7 @@ Each call returns three values.  The first is true if there was another entry, a
 FIND-ENTRY
 
 * (find-entry #'zerop *watch*)
-(OSCAR 0)
+(ELLIE 0)
 
 * (find-entry #'minusp *watch*)
 NIL

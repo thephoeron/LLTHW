@@ -19,13 +19,13 @@ Three more functions round out the basics: `hash-table-count` tells you how many
 ```lisp
 (defparameter *posts* (make-hash-table))
 
-(setf (gethash :pilot *posts*) "Matt")
+(setf (gethash :pilot *posts*) "Max")
 
-(setf (gethash :radio *posts*) "Tex")
+(setf (gethash :radio *posts*) "Sam")
 
 (hash-table-count *posts*)
 
-(setf (gethash :pilot *posts*) "Oscar")
+(setf (gethash :pilot *posts*) "Ellie")
 
 (gethash :pilot *posts*)
 
@@ -50,20 +50,20 @@ Three more functions round out the basics: `hash-table-count` tells you how many
 * (defparameter *posts* (make-hash-table))
 *POSTS*
 
-* (setf (gethash :pilot *posts*) "Matt")
-"Matt"
+* (setf (gethash :pilot *posts*) "Max")
+"Max"
 
-* (setf (gethash :radio *posts*) "Tex")
-"Tex"
+* (setf (gethash :radio *posts*) "Sam")
+"Sam"
 
 * (hash-table-count *posts*)
 2
 
-* (setf (gethash :pilot *posts*) "Oscar")
-"Oscar"
+* (setf (gethash :pilot *posts*) "Ellie")
+"Ellie"
 
 * (gethash :pilot *posts*)
-"Oscar"
+"Ellie"
 T
 
 * (hash-table-count *posts*)
@@ -90,7 +90,7 @@ NIL
 NIL
 ```
 
-Oscar took over from Matt, and the count stayed at 2.  There's no hidden `"Matt"` waiting behind him, the way there would be if you had used `push` or `acons` to add a second entry to an alist.
+Ellie took over from Max, and the count stayed at 2.  There's no hidden `"Max"` waiting behind him, the way there would be if you had used `push` or `acons` to add a second entry to an alist.
 
 `remhash` takes the key and then the table, like `gethash`, and returns a generalized boolean: true when there was an entry to remove, and false when there wasn't.  Removing a key that isn't there does no harm.  Don't store `NIL` when you mean to remove an entry, though.  As the last exercise showed, a key whose value is `NIL` is still in the table, and `hash-table-count` still counts it.
 

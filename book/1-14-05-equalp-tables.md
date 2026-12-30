@@ -17,17 +17,17 @@ But as you saw in Exercise 1.13.6, `equalp` forgives more than case, and a table
 ### In the REPL
 
 ```lisp
-(defparameter *cadets* (make-hash-table :test 'equalp))
+(defparameter *crew* (make-hash-table :test 'equalp))
 
-(setf (gethash "Tex" *cadets*) :randolph)
+(setf (gethash "Sam" *crew*) :asgard)
 
-(gethash "TEX" *cadets*)
+(gethash "SAM" *crew*)
 
-(gethash "tex" *cadets*)
+(gethash "sam" *crew*)
 
-(setf (gethash "TEX" *cadets*) :aes-triplex)
+(setf (gethash "SAM" *crew*) :asgard)
 
-(hash-table-count *cadets*)
+(hash-table-count *crew*)
 
 (defparameter *orbits* (make-hash-table :test 'equalp))
 
@@ -45,24 +45,24 @@ But as you saw in Exercise 1.13.6, `equalp` forgives more than case, and a table
 ### What You Should See
 
 ```lisp
-* (defparameter *cadets* (make-hash-table :test 'equalp))
-*CADETS*
+* (defparameter *crew* (make-hash-table :test 'equalp))
+*CREW*
 
-* (setf (gethash "Tex" *cadets*) :randolph)
-:RANDOLPH
+* (setf (gethash "Sam" *crew*) :asgard)
+:ASGARD
 
-* (gethash "TEX" *cadets*)
-:RANDOLPH
+* (gethash "SAM" *crew*)
+:ASGARD
 T
 
-* (gethash "tex" *cadets*)
-:RANDOLPH
+* (gethash "sam" *crew*)
+:ASGARD
 T
 
-* (setf (gethash "TEX" *cadets*) :aes-triplex)
-:AES-TRIPLEX
+* (setf (gethash "SAM" *crew*) :asgard)
+:ASGARD
 
-* (hash-table-count *cadets*)
+* (hash-table-count *crew*)
 1
 
 * (defparameter *orbits* (make-hash-table :test 'equalp))
@@ -86,7 +86,7 @@ T
 ;; Error (SIMPLE-ERROR): Unknown :TEST for MAKE-HASH-TABLE: STRING-EQUAL
 ```
 
-`"Tex"`, `"TEX"` and `"tex"` are one key to `*cadets*`, so storing a value under `"TEX"` changed Tex's entry rather than adding another.
+`"Sam"`, `"SAM"` and `"sam"` are one key to `*crew*`, so storing a value under `"SAM"` changed Sam's entry rather than adding another.
 
 `*orbits*` shows the price.  To `equalp`, `3` and `3.0` are the same number, and `#\a` and `#\A` are the same character.  If your program needs to tell those apart, an `equalp` table will quietly mix them up.  Use one when you know that all of your keys are strings, and you know that you want case ignored.
 

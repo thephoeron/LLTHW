@@ -17,11 +17,11 @@ Looking up one key at a time is what hash tables are best at, but sooner or late
 ```lisp
 (defparameter *berths* (make-hash-table))
 
-(setf (gethash 'matt *berths*) 3)
+(setf (gethash 'max *berths*) 3)
 
-(setf (gethash 'tex *berths*) 1)
+(setf (gethash 'sam *berths*) 1)
 
-(setf (gethash 'oscar *berths*) 2)
+(setf (gethash 'ellie *berths*) 2)
 
 (maphash (lambda (name berth)
            (format t "~A has berth ~D.~%" name berth))
@@ -47,21 +47,21 @@ Looking up one key at a time is what hash tables are best at, but sooner or late
 * (defparameter *berths* (make-hash-table))
 *BERTHS*
 
-* (setf (gethash 'matt *berths*) 3)
+* (setf (gethash 'max *berths*) 3)
 3
 
-* (setf (gethash 'tex *berths*) 1)
+* (setf (gethash 'sam *berths*) 1)
 1
 
-* (setf (gethash 'oscar *berths*) 2)
+* (setf (gethash 'ellie *berths*) 2)
 2
 
 * (maphash (lambda (name berth)
              (format t "~A has berth ~D.~%" name berth))
            *berths*)
-MATT has berth 3.
-TEX has berth 1.
-OSCAR has berth 2.
+MAX has berth 3.
+SAM has berth 1.
+ELLIE has berth 2.
 NIL
 
 * (defun table-entries (table)
@@ -73,13 +73,13 @@ NIL
 TABLE-ENTRIES
 
 * (table-entries *berths*)
-((OSCAR 2) (TEX 1) (MATT 3))
+((ELLIE 2) (SAM 1) (MAX 3))
 
 * (sort (table-entries *berths*) #'< :key #'second)
-((TEX 1) (OSCAR 2) (MATT 3))
+((SAM 1) (ELLIE 2) (MAX 3))
 
 * (sort (table-entries *berths*) #'string< :key #'first)
-((MATT 3) (OSCAR 2) (TEX 1))
+((ELLIE 2) (MAX 3) (SAM 1))
 ```
 
 `maphash` is for side effects.  It always returns `NIL`, whatever your function returns, so to get anything back, you have to collect it yourself.  `table-entries` shows the usual way: the `lambda` closes over `entries`, as you learned in Chapter 1.10, and pushes a list for each entry onto it.

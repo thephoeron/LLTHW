@@ -14,7 +14,7 @@ A *hash table* stores *entries*, each of them a key and its value, just like an 
 
 You make a table with `make-hash-table`, and look up a key with `gethash`.  There's no separate function for adding an entry: a call to `gethash` is a *place*, like the ones you met in Exercise 1.8.12, so you store into it with `setf`.
 
-The examples in this chapter borrow their names from *Space Cadet*: Matt, Tex, Oscar and Pete, four cadets who come from Iowa, Texas, Venus and Ganymede.
+The examples in this chapter borrow their names from *Starman Jones*: Max, Sam and Ellie, who travel on the starship *Asgard*, and Chips, Ellie's pet.
 
 ### In the REPL
 
@@ -23,21 +23,21 @@ The examples in this chapter borrow their names from *Space Cadet*: Matt, Tex, O
 
 *homes*
 
-(setf (gethash 'matt *homes*) "Iowa")
+(setf (gethash 'max *homes*) "Ozarks")
 
-(setf (gethash 'tex *homes*) "Texas")
+(setf (gethash 'sam *homes*) "Earth")
 
-(setf (gethash 'oscar *homes*) "Venus")
+(setf (gethash 'ellie *homes*) "Nova Terra")
 
-(gethash 'oscar *homes*)
+(gethash 'ellie *homes*)
 
-(gethash 'pete *homes*)
+(gethash 'chips *homes*)
 
 *homes*
 
 (hash-table-p *homes*)
 
-(hash-table-p '((matt . "Iowa") (tex . "Texas")))
+(hash-table-p '((max . "Ozarks") (sam . "Earth")))
 ```
 
 ### What You Should See
@@ -49,20 +49,20 @@ The examples in this chapter borrow their names from *Space Cadet*: Matt, Tex, O
 * *homes*
 #<HASH-TABLE :TEST EQL :COUNT 0 {1201D9FB93}>
 
-* (setf (gethash 'matt *homes*) "Iowa")
-"Iowa"
+* (setf (gethash 'max *homes*) "Ozarks")
+"Ozarks"
 
-* (setf (gethash 'tex *homes*) "Texas")
-"Texas"
+* (setf (gethash 'sam *homes*) "Earth")
+"Earth"
 
-* (setf (gethash 'oscar *homes*) "Venus")
-"Venus"
+* (setf (gethash 'ellie *homes*) "Nova Terra")
+"Nova Terra"
 
-* (gethash 'oscar *homes*)
-"Venus"
+* (gethash 'ellie *homes*)
+"Nova Terra"
 T
 
-* (gethash 'pete *homes*)
+* (gethash 'chips *homes*)
 NIL
 NIL
 
@@ -72,11 +72,11 @@ NIL
 * (hash-table-p *homes*)
 T
 
-* (hash-table-p '((matt . "Iowa") (tex . "Texas")))
+* (hash-table-p '((max . "Ozarks") (sam . "Earth")))
 NIL
 ```
 
-Look at the order of the arguments: `gethash` takes the key first, then the table, as `assoc` does with its alist.  `getf`, from Exercise 1.5.2, takes them the other way around, so it's worth saying "get the hash of Oscar in homes" to yourself until it sticks.
+Look at the order of the arguments: `gethash` takes the key first, then the table, as `assoc` does with its alist.  `getf`, from Exercise 1.5.2, takes them the other way around, so it's worth saying "get the hash of Ellie in homes" to yourself until it sticks.
 
 Each lookup printed two lines, because `gethash` returns two values.  The first is the value you stored, or `NIL` if the key isn't there; the next exercise is all about the second.
 

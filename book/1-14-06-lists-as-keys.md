@@ -32,11 +32,11 @@ A key can be any object at all.  In an `equal` table, that includes lists, and i
 
 (scan-sector 5 5)
 
-(setf (gethash '(:venus "South Pole") *chart*) :colony)
+(setf (gethash '(:charity "South Pole") *chart*) :colony)
 
-(gethash '(:venus "South Pole") *chart*)
+(gethash '(:charity "South Pole") *chart*)
 
-(gethash '(:venus "south pole") *chart*)
+(gethash '(:charity "south pole") *chart*)
 ```
 
 ### What You Should See
@@ -71,14 +71,14 @@ T
 :EMPTY-SPACE
 NIL
 
-* (setf (gethash '(:venus "South Pole") *chart*) :colony)
+* (setf (gethash '(:charity "South Pole") *chart*) :colony)
 :COLONY
 
-* (gethash '(:venus "South Pole") *chart*)
+* (gethash '(:charity "South Pole") *chart*)
 :COLONY
 T
 
-* (gethash '(:venus "south pole") *chart*)
+* (gethash '(:charity "south pole") *chart*)
 NIL
 NIL
 ```
@@ -87,7 +87,7 @@ Each `(list 3 4)` is a new list, but `equal` compares lists by their contents, s
 
 `scan-sector` hides the list from the rest of your program.  Whoever calls it passes two numbers, and never needs to know how the chart stores them.  Its default value does something useful, too.  Most of space is empty, so the chart only needs entries for the sectors that have something in them.  You could do the same job with a two-dimensional array, from Chapter 1.7, but an array needs an element for every sector, whether there's anything there or not.
 
-The elements of the list don't have to be numbers, or even all of the same type, as `(:venus "South Pole")` shows.  They're compared with `equal`, all the way down, so strings inside a key still have to match in case.
+The elements of the list don't have to be numbers, or even all of the same type, as `(:charity "South Pole")` shows.  They're compared with `equal`, all the way down, so strings inside a key still have to match in case.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-14-05-equalp-tables/">&laquo; Previous</a></li>

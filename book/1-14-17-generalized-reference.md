@@ -25,13 +25,13 @@ This exercise needs version 1.1.0 or later.  Quicklisp's main dist may still hav
 
 (defparameter *station* (make-hash-table :test 'equal))
 
-(setf (gethash "crew" *station*) (list (cons 'matt 3) (cons 'tex 1)))
+(setf (gethash "crew" *station*) (list (cons 'max 3) (cons 'sam 1)))
 
-(setf (gethash "docks" *station*) (vector :empty (list :ship "Astarte" :fuel 40)))
+(setf (gethash "docks" *station*) (vector :empty (list :ship "Asgard" :fuel 40)))
 
-(cdr (assoc 'matt (gethash "crew" *station*)))
+(cdr (assoc 'max (gethash "crew" *station*)))
 
-(gref:ref *station* "crew" 'matt)
+(gref:ref *station* "crew" 'max)
 
 (getf (aref (gethash "docks" *station*) 1) :fuel)
 
@@ -41,13 +41,13 @@ This exercise needs version 1.1.0 or later.  Quicklisp's main dist may still hav
 
 (gref:$ *station* "docks" 1)
 
-(setf (gref:$ *station* "crew" 'oscar) 2)
+(setf (gref:$ *station* "crew" 'ellie) 2)
 
 (gethash "crew" *station*)
 
 (gref:$ *station* "lounge")
 
-(gref:$ *station* "crew" 'pete)
+(gref:$ *station* "crew" 'chips)
 
 (setf (gethash "airlock" *station*) nil)
 
@@ -63,16 +63,16 @@ This exercise needs version 1.1.0 or later.  Quicklisp's main dist may still hav
 * (defparameter *station* (make-hash-table :test 'equal))
 *STATION*
 
-* (setf (gethash "crew" *station*) (list (cons 'matt 3) (cons 'tex 1)))
-((MATT . 3) (TEX . 1))
+* (setf (gethash "crew" *station*) (list (cons 'max 3) (cons 'sam 1)))
+((MAX . 3) (SAM . 1))
 
-* (setf (gethash "docks" *station*) (vector :empty (list :ship "Astarte" :fuel 40)))
-#(:EMPTY (:SHIP "Astarte" :FUEL 40))
+* (setf (gethash "docks" *station*) (vector :empty (list :ship "Asgard" :fuel 40)))
+#(:EMPTY (:SHIP "Asgard" :FUEL 40))
 
-* (cdr (assoc 'matt (gethash "crew" *station*)))
+* (cdr (assoc 'max (gethash "crew" *station*)))
 3
 
-* (gref:ref *station* "crew" 'matt)
+* (gref:ref *station* "crew" 'max)
 3
 
 * (getf (aref (gethash "docks" *station*) 1) :fuel)
@@ -85,19 +85,19 @@ This exercise needs version 1.1.0 or later.  Quicklisp's main dist may still hav
 100
 
 * (gref:$ *station* "docks" 1)
-(:SHIP "Astarte" :FUEL 100)
+(:SHIP "Asgard" :FUEL 100)
 
-* (setf (gref:$ *station* "crew" 'oscar) 2)
+* (setf (gref:$ *station* "crew" 'ellie) 2)
 2
 
 * (gethash "crew" *station*)
-((OSCAR . 2) (MATT . 3) (TEX . 1))
+((ELLIE . 2) (MAX . 3) (SAM . 1))
 T
 
 * (gref:$ *station* "lounge")
 :NOT-FOUND
 
-* (gref:$ *station* "crew" 'pete)
+* (gref:$ *station* "crew" 'chips)
 NIL
 
 * (setf (gethash "airlock" *station*) nil)
@@ -109,7 +109,7 @@ NIL
 
 `*station*` is a hash table that holds an alist of the crew and a vector of docks, and the second dock holds a plist.  Reaching the fuel with the standard operators takes three of them, nested inside each other.  With `$`, you just list the keys, from the outside in.
 
-`ref` and `$` both work with `setf`.  Changing the fuel stored a new value in the plist.  Adding Oscar did a little more: a new key goes at the front of an alist, which makes a new list, so the library also stored that new list back into the table, under `"crew"`.
+`ref` and `$` both work with `setf`.  Changing the fuel stored a new value in the plist.  Adding Ellie did a little more: a new key goes at the front of an alist, which makes a new list, so the library also stored that new list back into the table, under `"crew"`.
 
 Missing keys need some care.  When a key isn't in a hash table, `ref` returns the keyword `:NOT-FOUND`, rather than `NIL` with a second value.  That tells a missing lounge apart from an airlock whose value is `NIL`, which is the same problem you solved with `multiple-value-bind` in Exercise 1.14.2.  In an alist or a plist, though, a missing key gives you plain `NIL`, as `assoc` and `getf` would.  And because `:NOT-FOUND` is an ordinary keyword, and counts as true, don't use `ref` by itself as the test in an `if`; compare its result with `:not-found` instead.
 

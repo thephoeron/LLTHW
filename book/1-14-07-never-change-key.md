@@ -35,7 +35,7 @@ What you can see is how to avoid it.
 
 (defparameter *owners* (make-hash-table :test 'eq))
 
-(setf (gethash *position* *owners*) :randolph)
+(setf (gethash *position* *owners*) :asgard)
 
 (setf (first *position*) 6)
 
@@ -73,14 +73,14 @@ NIL
 * (defparameter *owners* (make-hash-table :test 'eq))
 *OWNERS*
 
-* (setf (gethash *position* *owners*) :randolph)
-:RANDOLPH
+* (setf (gethash *position* *owners*) :asgard)
+:ASGARD
 
 * (setf (first *position*) 6)
 6
 
 * (gethash *position* *owners*)
-:RANDOLPH
+:ASGARD
 T
 
 * (gethash (list 6 4) *owners*)
