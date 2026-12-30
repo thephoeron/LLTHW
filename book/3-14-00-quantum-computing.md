@@ -9,8 +9,8 @@
 
 # Quantum Computing
 
-> "Who taught me that the world is not only stranger than we imagine but stranger than we <em>can</em> imagine? Who has already taken me into two universes that are <em>not</em> this one... and brought me safely home?"
-> <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
+> TODO(epigraph): <em>The Cat Who Walks Through Walls</em>, Ch. 28, p. 364, "Quantum mechanics and Schrödinger's cat".
+> <footer>Robert A. Heinlein, <em>The Cat Who Walks Through Walls</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). OPEN-BLACKFIRE is the chapter's framework, and quilc and the QVM are only mentioned as alternatives (decided by the Phoeron, 2026-12-30). Described from the README of OPEN-BLACKFIRE 0.8.0; its language for circuits is still to come, so check every name against the current release when drafting, and again at 1.0.0, together with Exercise 1.28.24. -->
 
