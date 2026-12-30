@@ -9,8 +9,8 @@
 
 # Data-Parallel Lisps
 
-> "There ain't no such thing as a free lunch."
-> <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
+> TODO(epigraph): <em>Friday</em>, Ch. 23, p. 234, "Young Daniel Shipstone saw at once".
+> <footer>Robert A. Heinlein, <em>Friday</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory, and the names taken from the book (Mike, Mannie, Wyoh, Prof, and Luna's catapult), have not been checked against it. -->
 
