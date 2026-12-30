@@ -14,9 +14,9 @@
 A BDI agent is mostly data: its first beliefs, its desires, and its plans, which Exercises 2.15.7 and 2.15.8 passed to `make-instance` as quoted lists.  Hexapod, the chapter's language, puts that data in one form that reads like a description of the agent, with one more part, its *actions*: the things it can do, which its `act` method knows how to carry out.  An `agent` form names the agent's class, which supplies `perceive` and `act`, and its name, and then gives each part by keyword.
 
 ```lisp
-(agent housekeeper "Minerva"
+(agent housekeeper "Mary"
   :actions (open-door greet close-door)
-  :beliefs ((guest ira))
+  :beliefs ((guest zaccur))
   :desires (((welcomed ?who) (guest ?who) (arrived ?who)))
   :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who)))))
 ```
@@ -60,20 +60,20 @@ ACTIONS lists what the agent can do."
             (close-door (remove '(door-open) facts :test #'equal))
             (greet (progn (believe agent (list 'welcomed (second action))) facts))))))
 
-(macroexpand-1 '(agent housekeeper "Minerva"
+(macroexpand-1 '(agent housekeeper "Mary"
                   :actions (open-door greet close-door)
-                  :beliefs ((guest ira))
+                  :beliefs ((guest zaccur))
                   :desires (((welcomed ?who) (guest ?who) (arrived ?who)))
                   :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
 
-(defparameter *minerva*
-  (agent housekeeper "Minerva"
+(defparameter *mary*
+  (agent housekeeper "Mary"
     :actions (open-door greet close-door)
-    :beliefs ((guest ira) (guest ishtar))
+    :beliefs ((guest zaccur) (guest ford))
     :desires (((welcomed ?who) (guest ?who) (arrived ?who)))
     :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
 
-(run (list *minerva*) (make-world 'facts '((arrived ishtar))) 4)
+(run (list *mary*) (make-world 'facts '((arrived ford))) 4)
 ```
 
 ### What You Should See
@@ -102,34 +102,33 @@ T
               (greet (progn (believe agent (list 'welcomed (second action))) facts))))))
 #<STANDARD-METHOD ACT (HOUSEKEEPER T T) {120CBDDB63}>
 
-* (macroexpand-1 '(agent housekeeper "Minerva"
+* (macroexpand-1 '(agent housekeeper "Mary"
                     :actions (open-door greet close-door)
-                    :beliefs ((guest ira))
+                    :beliefs ((guest zaccur))
                     :desires (((welcomed ?who) (guest ?who) (arrived ?who)))
                     :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
 (LET ((#:AGENT836
-       (MAKE-INSTANCE 'HOUSEKEEPER :NAME "Minerva" :DESIRES
+       (MAKE-INSTANCE 'HOUSEKEEPER :NAME "Mary" :DESIRES
                       '(((WELCOMED ?WHO) (GUEST ?WHO) (ARRIVED ?WHO))) :PLANS
                       '(((WELCOMED ?WHO) ((ARRIVED ?WHO))
                          ((OPEN-DOOR) (CLOSE-DOOR) (GREET ?WHO))))
                       :COMMITMENT :OPEN)))
-  (DOLIST (FACT '((GUEST IRA)) #:AGENT836) (BELIEVE #:AGENT836 FACT)))
+  (DOLIST (FACT '((GUEST ZACCUR)) #:AGENT836) (BELIEVE #:AGENT836 FACT)))
 T
 
-* (defparameter *minerva*
-    (agent housekeeper "Minerva"
+* (defparameter *mary*
+    (agent housekeeper "Mary"
       :actions (open-door greet close-door)
-      :beliefs ((guest ira) (guest ishtar))
+      :beliefs ((guest zaccur) (guest ford))
       :desires (((welcomed ?who) (guest ?who) (arrived ?who)))
       :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
-*MINERVA*
+*MARY*
 
-* (run (list *minerva*) (make-world 'facts '((arrived ishtar))) 4)
-((1 "Minerva" (OPEN-DOOR)) (2 "Minerva" (CLOSE-DOOR))
- (3 "Minerva" (GREET ISHTAR)))
+* (run (list *mary*) (make-world 'facts '((arrived ford))) 4)
+((1 "Mary" (OPEN-DOOR)) (2 "Mary" (CLOSE-DOOR)) (3 "Mary" (GREET FORD)))
 ```
 
-The expansion is the code you'd have written by hand, with the agent's parts quoted, and the agent it makes behaves as in Exercise 2.15.9: Ishtar had arrived, so Minerva welcomed her, with the three steps of her plan.  The commitment strategy defaults to open-minded, which suits most agents, and can be given with `:commitment`.
+The expansion is the code you'd have written by hand, with the agent's parts quoted, and the agent it makes behaves as in Exercise 2.15.9: Ford had arrived, so Mary welcomed him, with the three steps of her plan.  The commitment strategy defaults to open-minded, which suits most agents, and can be given with `:commitment`.
 
 The form is a little longer than the `make-instance` it replaces, because of the actions.  They earn their place in the next exercise, where the macro uses them, and the rest of the description, to find mistakes in an agent before it ever runs.
 

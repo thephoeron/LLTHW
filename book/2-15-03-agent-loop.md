@@ -55,9 +55,9 @@ at the start of its turn.  Return the actions taken, as lists of the turn, the a
 
 (defparameter *house* (make-world 'temperature 18))
 
-(defparameter *minerva* (make-instance 'housekeeper :name "Minerva"))
+(defparameter *mary* (make-instance 'housekeeper :name "Mary"))
 
-(run (list *minerva*) *house* 8
+(run (list *mary*) *house* 8
      (list (list 4 (lambda (world) (decf (gethash 'temperature world) 6)))
            (list 7 (lambda (world) (decf (gethash 'temperature world) 1)))))
 
@@ -96,23 +96,23 @@ T
 * (defparameter *house* (make-world 'temperature 18))
 *HOUSE*
 
-* (defparameter *minerva* (make-instance 'housekeeper :name "Minerva"))
-*MINERVA*
+* (defparameter *mary* (make-instance 'housekeeper :name "Mary"))
+*MARY*
 
-* (run (list *minerva*) *house* 8
+* (run (list *mary*) *house* 8
        (list (list 4 (lambda (world) (decf (gethash 'temperature world) 6)))
              (list 7 (lambda (world) (decf (gethash 'temperature world) 1)))))
-((1 "Minerva" (HEAT 2)) (4 "Minerva" (HEAT 2)) (5 "Minerva" (HEAT 2))
- (6 "Minerva" (HEAT 2)) (7 "Minerva" (HEAT 2)))
+((1 "Mary" (HEAT 2)) (4 "Mary" (HEAT 2)) (5 "Mary" (HEAT 2))
+ (6 "Mary" (HEAT 2)) (7 "Mary" (HEAT 2)))
 
 * (gethash 'temperature *house*)
 21
 T
 ```
 
-Minerva heated the house on the first turn, then did nothing while it was warm.  On turn 4, Lazarus opened a window, an event, and the temperature dropped by six degrees; she noticed on the same turn, because events come before the agents' steps, and heated it back up over the next turns.  On turn 7, a smaller draught dropped it below twenty again, and she responded once more.  The loop and the events produced behaviour that no single function call describes: an agent keeping a condition true in a world that keeps disturbing it.
+Mary heated the house on the first turn, then did nothing while it was warm.  On turn 4, Lazarus opened a window, an event, and the temperature dropped by six degrees; she noticed on the same turn, because events come before the agents' steps, and heated it back up over the next turns.  On turn 7, a smaller draught dropped it below twenty again, and she responded once more.  The loop and the events produced behaviour that no single function call describes: an agent keeping a condition true in a world that keeps disturbing it.
 
-This `perceive` forgets every old temperature reading before believing the new one, which is a common pattern: some beliefs are about the current state of something, and should be replaced, not added to.  Other beliefs, such as "Ira is a guest", stay until something says otherwise.  Deciding which beliefs are which is part of designing an agent.
+This `perceive` forgets every old temperature reading before believing the new one, which is a common pattern: some beliefs are about the current state of something, and should be replaced, not added to.  Other beliefs, such as "Zaccur is a guest", stay until something says otherwise.  Deciding which beliefs are which is part of designing an agent.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-02-agents-as-objects/">&laquo; Previous</a></li>

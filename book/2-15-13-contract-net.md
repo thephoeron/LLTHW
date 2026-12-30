@@ -67,24 +67,24 @@ Here, each contractor bids its current load plus the task's size, so a busy agen
                      (list task hours) conversation)))
     (message-sender best)))
 
-(defparameter *minerva* (make-instance 'manager :name "Minerva"))
+(defparameter *mary* (make-instance 'manager :name "Mary"))
 
-(defparameter *contractors* (list (make-instance 'contractor :name "Athene")
-                                  (make-instance 'contractor :name "Ishtar" :load 3)))
+(defparameter *contractors* (list (make-instance 'contractor :name "Libby")
+                                  (make-instance 'contractor :name "Ford" :load 3)))
 
-(defparameter *threads* (mapcar #'start (cons *minerva* *contractors*)))
+(defparameter *threads* (mapcar #'start (cons *mary* *contractors*)))
 
 (loop for (task hours) in '((laundry 2) (dinner 3) (garden 4) (library 1))
       for conversation from 1
-      collect (list task (award *minerva* task hours '("Athene" "Ishtar") conversation)))
+      collect (list task (award *mary* task hours '("Libby" "Ford") conversation)))
 
 (sleep 0.2)
 
-(mapc #'stop (cons *minerva* *contractors*) *threads*)
+(mapc #'stop (cons *mary* *contractors*) *threads*)
 
 (mapcar #'contractor-load *contractors*)
 
-(sort (copy-list (results *minerva*)) #'string< :key #'first)
+(sort (copy-list (results *mary*)) #'string< :key #'first)
 ```
 
 ### What You Should See
@@ -149,35 +149,35 @@ T
       (message-sender best)))
 AWARD
 
-* (defparameter *minerva* (make-instance 'manager :name "Minerva"))
-*MINERVA*
+* (defparameter *mary* (make-instance 'manager :name "Mary"))
+*MARY*
 
-* (defparameter *contractors* (list (make-instance 'contractor :name "Athene")
-                                    (make-instance 'contractor :name "Ishtar" :load 3)))
+* (defparameter *contractors* (list (make-instance 'contractor :name "Libby")
+                                    (make-instance 'contractor :name "Ford" :load 3)))
 *CONTRACTORS*
 
-* (defparameter *threads* (mapcar #'start (cons *minerva* *contractors*)))
+* (defparameter *threads* (mapcar #'start (cons *mary* *contractors*)))
 *THREADS*
 
 * (loop for (task hours) in '((laundry 2) (dinner 3) (garden 4) (library 1))
         for conversation from 1
-        collect (list task (award *minerva* task hours '("Athene" "Ishtar") conversation)))
-((LAUNDRY "Athene") (DINNER "Athene") (GARDEN "Ishtar") (LIBRARY "Athene"))
+        collect (list task (award *mary* task hours '("Libby" "Ford") conversation)))
+((LAUNDRY "Libby") (DINNER "Libby") (GARDEN "Ford") (LIBRARY "Libby"))
 
 * (sleep 0.2)
 NIL
 
-* (mapc #'stop (cons *minerva* *contractors*) *threads*)
-(#<MANAGER Minerva> #<CONTRACTOR Athene> #<CONTRACTOR Ishtar>)
+* (mapc #'stop (cons *mary* *contractors*) *threads*)
+(#<MANAGER Mary> #<CONTRACTOR Libby> #<CONTRACTOR Ford>)
 
 * (mapcar #'contractor-load *contractors*)
 (6 7)
 
-* (sort (copy-list (results *minerva*)) #'string< :key #'first)
-((DINNER "Athene") (GARDEN "Ishtar") (LAUNDRY "Athene") (LIBRARY "Athene"))
+* (sort (copy-list (results *mary*)) #'string< :key #'first)
+((DINNER "Libby") (GARDEN "Ford") (LAUNDRY "Libby") (LIBRARY "Libby"))
 ```
 
-The laundry and the dinner went to Athene, whose bids were lower, since she started with no work; by then her load made the garden cheaper for Ishtar; and the small job in the library went back to Athene.  Each award changed a contractor's load, and so its next bids, and the work came out nearly even, six hours and seven, without the manager knowing anything about the contractors except their bids.  Every task was reported done.
+The laundry and the dinner went to Libby, whose bids were lower, since he started with no work; by then his load made the garden cheaper for Ford; and the small job in the library went back to Libby.  Each award changed a contractor's load, and so its next bids, and the work came out nearly even, six hours and seven, without the manager knowing anything about the contractors except their bids.  Every task was reported done.
 
 `award` runs in the REPL's thread, as the manager's planning, while the manager's own thread only collects the proposals into a queue, from which `award` takes exactly as many as it asked for, waiting until they've all arrived.  In a real system, the manager couldn't count on every contractor answering, and would wait for bids only until a deadline, which FIPA's version of the protocol includes.
 

@@ -46,25 +46,25 @@ Add to the end of `agents.lisp`:
 ```lisp
 (load "agents.lisp")
 
-(defparameter *minerva*
+(defparameter *mary*
   (make-instance 'bdi-agent
-                 :name "Minerva"
+                 :name "Mary"
                  :desires '(((welcomed ?who) (guest ?who) (arrived ?who))
                             ((warm ?place) (cold ?place) (room ?anyone ?place)))))
 
-(perceive-facts *minerva* '((guest ira) (guest ishtar) (arrived ira)
-                            (room ira library) (cold library) (cold cellar))
+(perceive-facts *mary* '((guest zaccur) (guest ford) (arrived zaccur)
+                            (room zaccur library) (cold library) (cold cellar))
                 '())
 
-(options *minerva*)
+(options *mary*)
 
-(believe *minerva* '(welcomed ira))
+(believe *mary* '(welcomed zaccur))
 
-(options *minerva*)
+(options *mary*)
 
-(push (list '(warm library) '() '()) (intentions *minerva*))
+(push (list '(warm library) '() '()) (intentions *mary*))
 
-(options *minerva*)
+(options *mary*)
 ```
 
 ### What You Should See
@@ -73,35 +73,35 @@ Add to the end of `agents.lisp`:
 * (load "agents.lisp")
 T
 
-* (defparameter *minerva*
+* (defparameter *mary*
     (make-instance 'bdi-agent
-                   :name "Minerva"
+                   :name "Mary"
                    :desires '(((welcomed ?who) (guest ?who) (arrived ?who))
                               ((warm ?place) (cold ?place) (room ?anyone ?place)))))
-*MINERVA*
+*MARY*
 
-* (perceive-facts *minerva* '((guest ira) (guest ishtar) (arrived ira)
-                              (room ira library) (cold library) (cold cellar))
+* (perceive-facts *mary* '((guest zaccur) (guest ford) (arrived zaccur)
+                              (room zaccur library) (cold library) (cold cellar))
                   '())
 NIL
 
-* (options *minerva*)
-((WELCOMED IRA) (WARM LIBRARY))
+* (options *mary*)
+((WELCOMED ZACCUR) (WARM LIBRARY))
 
-* (believe *minerva* '(welcomed ira))
-(WELCOMED IRA)
+* (believe *mary* '(welcomed zaccur))
+(WELCOMED ZACCUR)
 
-* (options *minerva*)
+* (options *mary*)
 ((WARM LIBRARY))
 
-* (push (list '(warm library) '() '()) (intentions *minerva*))
+* (push (list '(warm library) '() '()) (intentions *mary*))
 (((WARM LIBRARY) NIL NIL))
 
-* (options *minerva*)
+* (options *mary*)
 NIL
 ```
 
-Minerva had two options: to welcome Ira, who has arrived, though not Ishtar, who hasn't; and to warm the library, which is cold and has someone in it, though not the cellar, which is cold but empty.  Once she believed Ira was welcomed, that option went, because it was achieved; and once she intended to warm the library, that option went too, because she was already committed to it.  An intention here is a list of the goal, the steps left, and the context, of which only the goal matters yet.
+Mary had two options: to welcome Zaccur, who has arrived, though not Ford, who hasn't; and to warm the library, which is cold and has someone in it, though not the cellar, which is cold but empty.  Once she believed Zaccur was welcomed, that option went, because it was achieved; and once she intended to warm the library, that option went too, because she was already committed to it.  An intention here is a list of the goal, the steps left, and the context, of which only the goal matters yet.
 
 Options are cheap to compute, and change with every change of belief; intentions are what the agent actually works on, and they shouldn't change so readily, or it would never finish anything.  Turning an option into an intention needs a plan for achieving it, which is the next exercise.
 

@@ -13,7 +13,7 @@
 
 An agent needs a place for its beliefs, a name, and a record of what it has done, and it needs three things done to it, over and over: *perceive* the world, updating its beliefs; *decide* what to do; and *act*.  Each is a generic function, from Chapter 2.5, so that different kinds of agent can do each step their own way, with methods, while one function, `step-agent`, runs the three in order.
 
-Beliefs are facts, lists like `(temperature 15)` or `(guest ira)`, kept in a hash table so that an agent can ask quickly whether it believes something.  The world the agents live in is a hash table too, from names to values, which the exercises change between steps.
+Beliefs are facts, lists like `(temperature 15)` or `(guest zaccur)`, kept in a hash table so that an agent can ask quickly whether it believes something.  The world the agents live in is a hash table too, from names to values, which the exercises change between steps.
 
 Make a folder called `agents`, and start your Lisp there.
 
@@ -104,17 +104,17 @@ Create `agents.lisp`:
 
 (defparameter *house* (make-world 'temperature 15))
 
-(defparameter *minerva* (make-instance 'housekeeper :name "Minerva"))
+(defparameter *mary* (make-instance 'housekeeper :name "Mary"))
 
-(step-agent *minerva* *house*)
+(step-agent *mary* *house*)
 
-(belief-list *minerva*)
+(belief-list *mary*)
 
-(loop repeat 4 collect (step-agent *minerva* *house*))
+(loop repeat 4 collect (step-agent *mary* *house*))
 
 (gethash 'temperature *house*)
 
-(history *minerva*)
+(history *mary*)
 ```
 
 ### What You Should See
@@ -149,27 +149,27 @@ T
 * (defparameter *house* (make-world 'temperature 15))
 *HOUSE*
 
-* (defparameter *minerva* (make-instance 'housekeeper :name "Minerva"))
-*MINERVA*
+* (defparameter *mary* (make-instance 'housekeeper :name "Mary"))
+*MARY*
 
-* (step-agent *minerva* *house*)
+* (step-agent *mary* *house*)
 (HEAT 2)
 
-* (belief-list *minerva*)
+* (belief-list *mary*)
 ((TEMPERATURE 15))
 
-* (loop repeat 4 collect (step-agent *minerva* *house*))
+* (loop repeat 4 collect (step-agent *mary* *house*))
 ((HEAT 2) (HEAT 2) NIL NIL)
 
 * (gethash 'temperature *house*)
 21
 T
 
-* (history *minerva*)
+* (history *mary*)
 ((HEAT 2) (HEAT 2) (HEAT 2))
 ```
 
-The first step saw 15 degrees, believed it, decided to heat by two degrees, and did.  Two more steps heated the house to 21, after which Minerva believed it was warm, and decided to do nothing.  Her beliefs held one fact about the temperature at a time, because `perceive` forgets the last reading before believing the new one, and her history recorded every action.
+The first step saw 15 degrees, believed it, decided to heat by two degrees, and did.  Two more steps heated the house to 21, after which Mary believed it was warm, and decided to do nothing.  Her beliefs held one fact about the temperature at a time, because `perceive` forgets the last reading before believing the new one, and her history recorded every action.
 
 Notice what each method knows.  `perceive` reads the world and writes beliefs; `decide` reads only beliefs, never the world; and `act` changes the world.  That separation is the core of the agent model: the agent decides from what it believes, which may be out of date or wrong, not from the world itself, which it can only observe.
 

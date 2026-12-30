@@ -11,7 +11,7 @@
 # Beliefs
 
 
-An agent's beliefs are facts, and the most useful thing to do with facts is ask questions with variables in them: who are the guests, which rooms are cold.  The matcher from Chapter 2.14's Datalog engine does exactly that: a pattern like `(guest ?who)` matches a fact like `(guest ira)` with `?who` bound to `ira`.  `beliefs-matching` returns the bindings for every belief that matches, and `holds` checks a list of patterns at once, as a rule's body, returning every set of bindings that makes them all believed.
+An agent's beliefs are facts, and the most useful thing to do with facts is ask questions with variables in them: who are the guests, which rooms are cold.  The matcher from Chapter 2.14's Datalog engine does exactly that: a pattern like `(guest ?who)` matches a fact like `(guest zaccur)` with `?who` bound to `zaccur`.  `beliefs-matching` returns the bindings for every belief that matches, and `holds` checks a list of patterns at once, as a rule's body, returning every set of bindings that makes them all believed.
 
 Beliefs also need revising.  Some come straight from perception and replace the last reading, as in the earlier exercises; others last until they're contradicted.  `perceive-facts` takes a list of facts the agent can see and the predicates whose facts it should replace, which is simple *belief revision*: new observations of those predicates replace old ones, and the rest are added.
 
@@ -64,21 +64,21 @@ Add to the end of `agents.lisp`:
 ```lisp
 (load "agents.lisp")
 
-(defparameter *minerva* (make-instance 'agent :name "Minerva"))
+(defparameter *mary* (make-instance 'agent :name "Mary"))
 
-(perceive-facts *minerva* '((guest ira) (guest ishtar) (room ira library) (room ishtar garden)
+(perceive-facts *mary* '((guest zaccur) (guest ford) (room zaccur library) (room ford garden)
                             (cold library))
                 '(room cold))
 
-(holds *minerva* '((guest ?who)))
+(holds *mary* '((guest ?who)))
 
-(holds *minerva* '((guest ?who) (room ?who ?where) (cold ?where)))
+(holds *mary* '((guest ?who) (room ?who ?where) (cold ?where)))
 
-(perceive-facts *minerva* '((room ira garden) (room ishtar garden)) '(room cold))
+(perceive-facts *mary* '((room zaccur garden) (room ford garden)) '(room cold))
 
-(belief-list *minerva*)
+(belief-list *mary*)
 
-(holds *minerva* '((guest ?who) (room ?who ?where) (cold ?where)))
+(holds *mary* '((guest ?who) (room ?who ?where) (cold ?where)))
 ```
 
 ### What You Should See
@@ -87,31 +87,31 @@ Add to the end of `agents.lisp`:
 * (load "agents.lisp")
 T
 
-* (defparameter *minerva* (make-instance 'agent :name "Minerva"))
-*MINERVA*
+* (defparameter *mary* (make-instance 'agent :name "Mary"))
+*MARY*
 
-* (perceive-facts *minerva* '((guest ira) (guest ishtar) (room ira library) (room ishtar garden)
+* (perceive-facts *mary* '((guest zaccur) (guest ford) (room zaccur library) (room ford garden)
                               (cold library))
                   '(room cold))
 NIL
 
-* (holds *minerva* '((guest ?who)))
-(((?WHO . IRA)) ((?WHO . ISHTAR)))
+* (holds *mary* '((guest ?who)))
+(((?WHO . FORD)) ((?WHO . ZACCUR)))
 
-* (holds *minerva* '((guest ?who) (room ?who ?where) (cold ?where)))
-(((?WHERE . LIBRARY) (?WHO . IRA)))
+* (holds *mary* '((guest ?who) (room ?who ?where) (cold ?where)))
+(((?WHERE . LIBRARY) (?WHO . ZACCUR)))
 
-* (perceive-facts *minerva* '((room ira garden) (room ishtar garden)) '(room cold))
+* (perceive-facts *mary* '((room zaccur garden) (room ford garden)) '(room cold))
 NIL
 
-* (belief-list *minerva*)
-((GUEST IRA) (GUEST ISHTAR) (ROOM IRA GARDEN) (ROOM ISHTAR GARDEN))
+* (belief-list *mary*)
+((GUEST FORD) (GUEST ZACCUR) (ROOM FORD GARDEN) (ROOM ZACCUR GARDEN))
 
-* (holds *minerva* '((guest ?who) (room ?who ?where) (cold ?where)))
+* (holds *mary* '((guest ?who) (room ?who ?where) (cold ?where)))
 NIL
 ```
 
-The first query found both guests; the second found the guest who's in a cold room, which took three beliefs joined by their shared variables, the same join a Datalog rule does.  Then Minerva perceived again: the guests' rooms and the cold rooms are current-state predicates, so the new observations replaced the old ones, while the guests, who weren't replaced, stayed believed.  Ira had moved to the garden, nothing was cold any more, and the query found no one.
+The first query found both guests; the second found the guest who's in a cold room, which took three beliefs joined by their shared variables, the same join a Datalog rule does.  Then Mary perceived again: the guests' rooms and the cold rooms are current-state predicates, so the new observations replaced the old ones, while the guests, who weren't replaced, stayed believed.  Zaccur had moved to the garden, nothing was cold any more, and the query found no one.
 
 `instantiate` is a little more general than Chapter 2.14's: it walks a whole tree, not just a flat list, because the plans of the next exercises have actions nested inside them.  With beliefs that can be queried, an agent can have goals that depend on what it believes, which is the next step.
 

@@ -48,26 +48,26 @@ The helper here agrees to a request, does the work, and reports that it's done, 
         (append (gethash (message-conversation message) (conversations agent)) (list performative)))
   nil)
 
-(defparameter *minerva* (make-instance 'client :name "Minerva"))
+(defparameter *mary* (make-instance 'client :name "Mary"))
 
-(defparameter *athene* (make-instance 'worker :name "Athene" :abilities '(clean)))
+(defparameter *libby* (make-instance 'worker :name "Libby" :abilities '(clean)))
 
-(defparameter *threads* (list (start *minerva*) (start *athene*)))
+(defparameter *threads* (list (start *mary*) (start *libby*)))
 
-(send (message 'request "Minerva" "Athene" '(clean library) 1))
+(send (message 'request "Mary" "Libby" '(clean library) 1))
 
-(send (message 'request "Minerva" "Athene" '(cook dinner) 2))
+(send (message 'request "Mary" "Libby" '(cook dinner) 2))
 
-(send (message 'request "Minerva" "Athene" '(clean everything) 3))
+(send (message 'request "Mary" "Libby" '(clean everything) 3))
 
 (sleep 0.5)
 
-(stop *athene* (second *threads*))
+(stop *libby* (second *threads*))
 
-(stop *minerva* (first *threads*))
+(stop *mary* (first *threads*))
 
 (loop for conversation from 1 to 3
-      collect (list conversation (gethash conversation (conversations *minerva*))))
+      collect (list conversation (gethash conversation (conversations *mary*))))
 ```
 
 ### What You Should See
@@ -109,36 +109,36 @@ T
     nil)
 #<STANDARD-METHOD HANDLE (CLIENT T T) {120814F2F3}>
 
-* (defparameter *minerva* (make-instance 'client :name "Minerva"))
-*MINERVA*
+* (defparameter *mary* (make-instance 'client :name "Mary"))
+*MARY*
 
-* (defparameter *athene* (make-instance 'worker :name "Athene" :abilities '(clean)))
-*ATHENE*
+* (defparameter *libby* (make-instance 'worker :name "Libby" :abilities '(clean)))
+*LIBBY*
 
-* (defparameter *threads* (list (start *minerva*) (start *athene*)))
+* (defparameter *threads* (list (start *mary*) (start *libby*)))
 *THREADS*
 
-* (send (message 'request "Minerva" "Athene" '(clean library) 1))
+* (send (message 'request "Mary" "Libby" '(clean library) 1))
 
-* (send (message 'request "Minerva" "Athene" '(cook dinner) 2))
+* (send (message 'request "Mary" "Libby" '(cook dinner) 2))
 
-* (send (message 'request "Minerva" "Athene" '(clean everything) 3))
+* (send (message 'request "Mary" "Libby" '(clean everything) 3))
 
 * (sleep 0.5)
 NIL
 
-* (stop *athene* (second *threads*))
+* (stop *libby* (second *threads*))
 NIL
 
-* (stop *minerva* (first *threads*))
+* (stop *mary* (first *threads*))
 NIL
 
 * (loop for conversation from 1 to 3
-        collect (list conversation (gethash conversation (conversations *minerva*))))
+        collect (list conversation (gethash conversation (conversations *mary*))))
 ((1 (AGREE DONE)) (2 (REFUSE)) (3 (AGREE FAILURE)))
 ```
 
-Each conversation ended the way the protocol allows: the first with an agreement and a report that the library was clean, the second with a refusal, since Athene can't cook, and the third with an agreement and then a failure, since cleaning everything turned out to be too much.  The replies of each conversation arrived in order, because Athene handles one request at a time and sends its replies in order, and they were sorted out by their identifiers, whatever order the conversations interleaved in.
+Each conversation ended the way the protocol allows: the first with an agreement and a report that the library was clean, the second with a refusal, since Libby can't cook, and the third with an agreement and then a failure, since cleaning everything turned out to be too much.  The replies of each conversation arrived in order, because Libby handles one request at a time and sends its replies in order, and they were sorted out by their identifiers, whatever order the conversations interleaved in.
 
 A protocol is a contract between agents about which messages may follow which, and it's what makes agents written separately able to work together.  Here it's only in the code's habits; a stricter system would describe each protocol as a state machine, and refuse messages that break it, much as Hexapod, the chapter's language, refuses, later, plans that use actions an agent doesn't have.
 

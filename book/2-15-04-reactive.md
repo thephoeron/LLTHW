@@ -43,7 +43,7 @@ Here the rules are data: a list of pairs of a function of the agent, which tests
 
 (defparameter *door-keeper*
   (make-instance 'reactive-agent
-                 :name "Minerva"
+                 :name "Mary"
                  :rules (list (list (lambda (agent) (and (reading agent 'visitor) (not (reading agent 'door-open))))
                                     '(set door-open t))
                               (list (lambda (agent) (and (not (reading agent 'visitor)) (reading agent 'door-open)))
@@ -54,7 +54,7 @@ Here the rules are data: a list of pairs of a function of the agent, which tests
 (defparameter *house* (make-world 'visitor nil 'door-open nil 'dark nil 'lights nil))
 
 (run (list *door-keeper*) *house* 6
-     (list (list 2 (lambda (world) (setf (gethash 'visitor world) 'ira)))
+     (list (list 2 (lambda (world) (setf (gethash 'visitor world) 'zaccur)))
            (list 3 (lambda (world) (setf (gethash 'dark world) t)))
            (list 4 (lambda (world) (setf (gethash 'visitor world) nil)))))
 ```
@@ -93,7 +93,7 @@ READING
 
 * (defparameter *door-keeper*
     (make-instance 'reactive-agent
-                   :name "Minerva"
+                   :name "Mary"
                    :rules (list (list (lambda (agent) (and (reading agent 'visitor) (not (reading agent 'door-open))))
                                       '(set door-open t))
                                 (list (lambda (agent) (and (not (reading agent 'visitor)) (reading agent 'door-open)))
@@ -106,16 +106,16 @@ READING
 *HOUSE*
 
 * (run (list *door-keeper*) *house* 6
-       (list (list 2 (lambda (world) (setf (gethash 'visitor world) 'ira)))
+       (list (list 2 (lambda (world) (setf (gethash 'visitor world) 'zaccur)))
              (list 3 (lambda (world) (setf (gethash 'dark world) t)))
              (list 4 (lambda (world) (setf (gethash 'visitor world) nil)))))
-((2 "Minerva" (SET DOOR-OPEN T)) (3 "Minerva" (SET LIGHTS T))
- (4 "Minerva" (SET DOOR-OPEN NIL)))
+((2 "Mary" (SET DOOR-OPEN T)) (3 "Mary" (SET LIGHTS T))
+ (4 "Mary" (SET DOOR-OPEN NIL)))
 ```
 
-When Ira arrived, Minerva opened the door; when it got dark, she turned the lights on, one rule per turn; and when Ira had gone in, she closed the door again.  Each step, she did the one thing her first applicable rule said, with no memory of what she had done before, and no plan: the right behaviour came from the rules and the order they're tried in.
+When Zaccur arrived, Mary opened the door; when it got dark, she turned the lights on, one rule per turn; and when Zaccur had gone in, she closed the door again.  Each step, she did the one thing her first applicable rule said, with no memory of what she had done before, and no plan: the right behaviour came from the rules and the order they're tried in.
 
-The order matters, because only the first applicable rule fires: if a visitor arrived just as it got dark, Minerva would open the door first, and see to the lights only on the next turn, and if something kept the first rule's condition true, the lights would never come on.  Purely reactive agents are fast, simple and robust, but they can't pursue goals that take several steps, or weigh one need against another, which is where the rest of this chapter goes.  The next exercise shows a better way of combining reactive behaviours than one flat list.
+The order matters, because only the first applicable rule fires: if a visitor arrived just as it got dark, Mary would open the door first, and see to the lights only on the next turn, and if something kept the first rule's condition true, the lights would never come on.  Purely reactive agents are fast, simple and robust, but they can't pursue goals that take several steps, or weigh one need against another, which is where the rest of this chapter goes.  The next exercise shows a better way of combining reactive behaviours than one flat list.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-03-agent-loop/">&laquo; Previous</a></li>

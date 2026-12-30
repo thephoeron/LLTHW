@@ -13,7 +13,7 @@
 
 An object, in Chapter 2.5's sense, has state and methods, and does something only when one of its methods is called.  In 1993, Yoav Shoham proposed a specialization: an *agent* is an object whose state is described in mental terms, as *beliefs* about the world, *capabilities*, the things it can do, and *commitments*, the things it has undertaken to do, and which runs on its own, deciding what to do next from its own state, rather than waiting to be called.  He called programming with such objects *agent-oriented programming*.
 
-The difference is where control lives.  A thermostat object that's told "the temperature is 15 degrees" and returns "turn on the heat" is an object; a thermostat agent that watches the temperature, believes the house is cold, has the goal of keeping it warm, and turns on the heat itself, is an agent.  Minerva, who runs Lazarus Long's household on Secundus, is the second kind.
+The difference is where control lives.  A thermostat object that's told "the temperature is 15 degrees" and returns "turn on the heat" is an object; a thermostat agent that watches the temperature, believes the house is cold, has the goal of keeping it warm, and turns on the heat itself, is an agent.  Mary, who runs the household aboard the *New Frontiers*, is the second kind.
 
 ### In the REPL
 
@@ -31,7 +31,7 @@ The difference is where control lives.  A thermostat object that's told "the tem
 (defparameter *temperature* 15
   "The temperature in Lazarus Long's house.")
 
-(defparameter *minerva*
+(defparameter *mary*
   (let ((believes-cold nil) (actions '()))
     (lambda ()
       (setf believes-cold (< *temperature* 20))
@@ -41,11 +41,11 @@ The difference is where control lives.  A thermostat object that's told "the tem
       (reverse actions)))
   "A very small agent: each time it runs, it looks at the temperature, forms a belief, and acts on it.")
 
-(loop repeat 8 do (funcall *minerva*))
+(loop repeat 8 do (funcall *mary*))
 
 *temperature*
 
-(funcall *minerva*)
+(funcall *mary*)
 ```
 
 ### What You Should See
@@ -68,7 +68,7 @@ The difference is where control lives.  A thermostat object that's told "the tem
     "The temperature in Lazarus Long's house.")
 *TEMPERATURE*
 
-* (defparameter *minerva*
+* (defparameter *mary*
     (let ((believes-cold nil) (actions '()))
       (lambda ()
         (setf believes-cold (< *temperature* 20))
@@ -77,15 +77,15 @@ The difference is where control lives.  A thermostat object that's told "the tem
           (push :heat actions))
         (reverse actions)))
     "A very small agent: each time it runs, it looks at the temperature, forms a belief, and acts on it.")
-*MINERVA*
+*MARY*
 
-* (loop repeat 8 do (funcall *minerva*))
+* (loop repeat 8 do (funcall *mary*))
 NIL
 
 * *temperature*
 20
 
-* (funcall *minerva*)
+* (funcall *mary*)
 (:HEAT :HEAT :HEAT :HEAT :HEAT)
 ```
 

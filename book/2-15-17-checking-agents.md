@@ -68,22 +68,22 @@ desires with no plan, and classes that aren't kinds of BDI-AGENT."
 (defclass housekeeper (bdi-agent) ()
   (:documentation "A BDI agent that looks after a house."))
 
-(macroexpand-1 '(agent housekeeper "Minerva"
+(macroexpand-1 '(agent housekeeper "Mary"
                   :actions (open-door greet)
                   :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
 
-(macroexpand-1 '(agent housekeeper "Minerva"
+(macroexpand-1 '(agent housekeeper "Mary"
                   :actions (open-door greet close-door)
                   :desires (((welcomed ?who) (guest ?who) (arrived ?who)) ((warm ?place) (cold ?place)))
                   :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
 
-(macroexpand-1 '(agent housekeeper "Minerva"
+(macroexpand-1 '(agent housekeeper "Mary"
                   :actions (greet)
                   :plans (((welcomed ?who) ((arrived ?who)) ((greet ?guest))))))
 
-(macroexpand-1 '(agent messenger "Minerva" :actions (greet)))
+(macroexpand-1 '(agent messenger "Mary" :actions (greet)))
 
-(agent-name (agent housekeeper "Minerva"
+(agent-name (agent housekeeper "Mary"
               :actions (open-door greet close-door)
               :desires (((welcomed ?who) (guest ?who) (arrived ?who)))
               :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
@@ -102,38 +102,38 @@ T
     (:documentation "A BDI agent that looks after a house."))
 #<STANDARD-CLASS HOUSEKEEPER>
 
-* (macroexpand-1 '(agent housekeeper "Minerva"
+* (macroexpand-1 '(agent housekeeper "Mary"
                     :actions (open-door greet)
                     :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
 ;; Error (SIMPLE-ERROR): The plan for (WELCOMED ?WHO) uses CLOSE-DOOR, which isn't one of the agent's actions, OPEN-DOOR, GREET.
 
-* (macroexpand-1 '(agent housekeeper "Minerva"
+* (macroexpand-1 '(agent housekeeper "Mary"
                     :actions (open-door greet close-door)
                     :desires (((welcomed ?who) (guest ?who) (arrived ?who)) ((warm ?place) (cold ?place)))
                     :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
 ;; Error (SIMPLE-ERROR): The agent desires (WARM ?PLACE), but has no plan for it.
 
-* (macroexpand-1 '(agent housekeeper "Minerva"
+* (macroexpand-1 '(agent housekeeper "Mary"
                     :actions (greet)
                     :plans (((welcomed ?who) ((arrived ?who)) ((greet ?guest))))))
 ;; Error (SIMPLE-ERROR): In the plan for (WELCOMED ?WHO), the step (GREET ?GUEST) uses ?GUEST, which neither the goal nor the context binds.
 
-* (macroexpand-1 '(agent messenger "Minerva" :actions (greet)))
+* (macroexpand-1 '(agent messenger "Mary" :actions (greet)))
 ;; Error (SIMPLE-ERROR): MESSENGER isn't a kind of BDI-AGENT, so it can't have desires and plans.
 
-* (agent-name (agent housekeeper "Minerva"
+* (agent-name (agent housekeeper "Mary"
                 :actions (open-door greet close-door)
                 :desires (((welcomed ?who) (guest ?who) (arrived ?who)))
                 :plans (((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who))))))
-"Minerva"
+"Mary"
 ```
 
 Each of the four mistakes was refused while the macro expanded: the step `close-door`, which wasn't listed as an action; the desire to warm a place, with no plan; the step that greets `?guest`, a variable nothing binds, where `?who` was meant; and `messenger`, which isn't a BDI agent.  The correct agent was made as before.
 
-The desire check tries matching both ways, the plan's goal against the desire's and the desire's against the plan's, so that a general plan, `(welcomed ?who)`, covers a specific desire, `(welcomed ira)`, and a specific plan still counts for a general desire, which it covers some of the time.  The class check uses `find-class` and `subtypep` at macroexpansion time, so the class has to be defined before the form is compiled, which is the usual situation for classes and the agents made from them.  Like the languages of the earlier chapters, this one catches what it can know from the description, and leaves the rest, such as whether a plan actually achieves its goal, to running and testing.
+The desire check tries matching both ways, the plan's goal against the desire's and the desire's against the plan's, so that a general plan, `(welcomed ?who)`, covers a specific desire, `(welcomed zaccur)`, and a specific plan still counts for a general desire, which it covers some of the time.  The class check uses `find-class` and `subtypep` at macroexpansion time, so the class has to be defined before the form is compiled, which is the usual situation for classes and the agents made from them.  Like the languages of the earlier chapters, this one catches what it can know from the description, and leaves the rest, such as whether a plan actually achieves its goal, to running and testing.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-16-agent-language/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
-  <li class="next"><a href="/book/2-15-18-secundus/">Next &raquo;</a><li>
+  <li class="next"><a href="/book/2-15-18-new-frontiers/">Next &raquo;</a><li>
 </ul>

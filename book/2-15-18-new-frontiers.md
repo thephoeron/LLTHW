@@ -3,15 +3,15 @@
   <li><a href="/book/">Book</a></li>
   <li><a href="/book/2-0-0-overview/">Part Two: The Suffusion of Blue</a></li>
   <li><a href="/book/2-15-00-agent-oriented/">Agent-Oriented Programming</a></li>
-  <li class="active">Secundus</li>
+  <li class="active">The New Frontiers</li>
 </ol>
 
 ## Exercise 2.15.18
 
-# Secundus
+# The New Frontiers
 
 
-The chapter's pieces come together in a household on Secundus.  Three agents, Minerva, Athene and Ishtar, each described with the `agent` form, share a world of facts.  Tasks arrive over time, each of a kind, cooking or cleaning; each agent believes which kinds of work it can do.  At the start of every turn, a contract net, run synchronously here, allocates each new task to the capable agent with the lightest load, counted as the steps left in its intentions, by adding an `(assigned task agent)` fact to the world.  Then each agent perceives the world, and, as a BDI agent with a desire to finish the tasks assigned to it, adopts an intention and carries out its plan.
+The chapter's pieces come together in the household aboard the *New Frontiers*.  Three agents, Mary, Libby and Ford, each described with the `agent` form, share a world of facts.  Tasks arrive over time, each of a kind, cooking or cleaning; each agent believes which kinds of work it can do.  At the start of every turn, a contract net, run synchronously here, allocates each new task to the capable agent with the lightest load, counted as the steps left in its intentions, by adding an `(assigned task agent)` fact to the world.  Then each agent perceives the world, and, as a BDI agent with a desire to finish the tasks assigned to it, adopts an intention and carries out its plan.
 
 ### In the REPL
 
@@ -41,9 +41,9 @@ The chapter's pieces come together in a household on Secundus.  Three agents, Mi
       (believe agent (list 'can ability)))))
 
 (defparameter *household*
-  (list (make-household-agent "Minerva" 'minerva '(cook clean))
-        (make-household-agent "Athene" 'athene '(clean))
-        (make-household-agent "Ishtar" 'ishtar '(cook))))
+  (list (make-household-agent "Mary" 'mary '(cook clean))
+        (make-household-agent "Libby" 'libby '(clean))
+        (make-household-agent "Ford" 'ford '(cook))))
 
 (defun load-of (agent)
   "Return the number of steps left in AGENT's intentions."
@@ -65,7 +65,7 @@ The chapter's pieces come together in a household on Secundus.  Three agents, Mi
           (push (list 'assigned (second fact) (cdr (assoc '?me (first (holds winner '((self ?me)))))))
                 (gethash 'facts world)))))))
 
-(defparameter *secundus* (make-world 'facts '((task dinner cook) (task laundry clean))))
+(defparameter *new-frontiers* (make-world 'facts '((task dinner cook) (task laundry clean))))
 
 (defparameter *events*
   (append (list (list 2 (lambda (world) (push '(task garden clean) (gethash 'facts world))))
@@ -73,9 +73,9 @@ The chapter's pieces come together in a household on Secundus.  Three agents, Mi
           (loop for turn from 1 to 6 collect (list turn #'allocate)))
   "New tasks on turns 2 and 3, and the contract net at the start of every turn, after them.")
 
-(run *household* *secundus* 6 *events*)
+(run *household* *new-frontiers* 6 *events*)
 
-(sort (loop for fact in (gethash 'facts *secundus*)
+(sort (loop for fact in (gethash 'facts *new-frontiers*)
             when (eq (first fact) 'done) collect (second fact))
       #'string<)
 ```
@@ -114,9 +114,9 @@ T
 MAKE-HOUSEHOLD-AGENT
 
 * (defparameter *household*
-    (list (make-household-agent "Minerva" 'minerva '(cook clean))
-          (make-household-agent "Athene" 'athene '(clean))
-          (make-household-agent "Ishtar" 'ishtar '(cook))))
+    (list (make-household-agent "Mary" 'mary '(cook clean))
+          (make-household-agent "Libby" 'libby '(clean))
+          (make-household-agent "Ford" 'ford '(cook))))
 *HOUSEHOLD*
 
 * (defun load-of (agent)
@@ -141,8 +141,8 @@ LOAD-OF
                   (gethash 'facts world)))))))
 ALLOCATE
 
-* (defparameter *secundus* (make-world 'facts '((task dinner cook) (task laundry clean))))
-*SECUNDUS*
+* (defparameter *new-frontiers* (make-world 'facts '((task dinner cook) (task laundry clean))))
+*NEW-FRONTIERS*
 
 * (defparameter *events*
     (append (list (list 2 (lambda (world) (push '(task garden clean) (gethash 'facts world))))
@@ -151,19 +151,19 @@ ALLOCATE
     "New tasks on turns 2 and 3, and the contract net at the start of every turn, after them.")
 *EVENTS*
 
-* (run *household* *secundus* 6 *events*)
-((1 "Athene" (START LAUNDRY)) (1 "Ishtar" (START DINNER))
- (2 "Minerva" (START GARDEN)) (2 "Athene" (FINISH LAUNDRY))
- (2 "Ishtar" (FINISH DINNER)) (3 "Minerva" (FINISH GARDEN))
- (3 "Ishtar" (START PIE)) (4 "Ishtar" (FINISH PIE)))
+* (run *household* *new-frontiers* 6 *events*)
+((1 "Libby" (START LAUNDRY)) (1 "Ford" (START DINNER))
+ (2 "Mary" (START GARDEN)) (2 "Libby" (FINISH LAUNDRY))
+ (2 "Ford" (FINISH DINNER)) (3 "Mary" (FINISH GARDEN)) (3 "Ford" (START PIE))
+ (4 "Ford" (FINISH PIE)))
 
-* (sort (loop for fact in (gethash 'facts *secundus*)
+* (sort (loop for fact in (gethash 'facts *new-frontiers*)
               when (eq (first fact) 'done) collect (second fact))
         #'string<)
 (DINNER GARDEN LAUNDRY PIE)
 ```
 
-Read the actions turn by turn.  The dinner went to Ishtar, who can cook and, of the two idle cooks, comes first by name; the laundry went to Athene, who comes before Minerva among the idle cleaners.  When the garden arrived on turn 2, Athene still had a step of the laundry left, so it went to Minerva, who was idle; and when the pie arrived on turn 3, Ishtar had finished the dinner while Minerva was still busy with the garden, so it went to Ishtar.  Every task was done, by an agent that could do it, with nobody telling any agent what to do except through the facts the contract net added to the world.
+Read the actions turn by turn.  The dinner went to Ford, who can cook and, of the two idle cooks, comes first by name; the laundry went to Libby, who comes before Mary among the idle cleaners.  When the garden arrived on turn 2, Libby still had a step of the laundry left, so it went to Mary, who was idle; and when the pie arrived on turn 3, Ford had finished the dinner while Mary was still busy with the garden, so it went to Ford.  Every task was done, by an agent that could do it, with nobody telling any agent what to do except through the facts the contract net added to the world.
 
 `allocate` is an event, run at the start of every turn, before the agents step, and it's the only part of the system that looks at more than one agent.  Each agent sees only its own beliefs, and its desire for its assigned tasks to be done, and the plan library does the rest.  This is the shape of most multi-agent systems: simple, local decisions, and a mechanism, here a market, that coordinates them.
 

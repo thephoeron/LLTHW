@@ -40,9 +40,9 @@ and the rounds, each the price and the names of those still willing."
                             (values (agent-name (first bidders)) (- price step) (nreverse rounds))))))
 
 (defparameter *bidders*
-  (list (make-instance 'bidder :name "Hamadryad" :valuation 340)
-        (make-instance 'bidder :name "Dora" :valuation 525)
-        (make-instance 'bidder :name "Andy J" :valuation 410)))
+  (list (make-instance 'bidder :name "Zaccur" :valuation 340)
+        (make-instance 'bidder :name "Lazarus" :valuation 525)
+        (make-instance 'bidder :name "Libby" :valuation 410)))
 
 (multiple-value-list (english-auction *bidders* 300 50))
 ```
@@ -78,18 +78,18 @@ and the rounds, each the price and the names of those still willing."
 ENGLISH-AUCTION
 
 * (defparameter *bidders*
-    (list (make-instance 'bidder :name "Hamadryad" :valuation 340)
-          (make-instance 'bidder :name "Dora" :valuation 525)
-          (make-instance 'bidder :name "Andy J" :valuation 410)))
+    (list (make-instance 'bidder :name "Zaccur" :valuation 340)
+          (make-instance 'bidder :name "Lazarus" :valuation 525)
+          (make-instance 'bidder :name "Libby" :valuation 410)))
 *BIDDERS*
 
 * (multiple-value-list (english-auction *bidders* 300 50))
-("Dora" 450
- ((300 ("Hamadryad" "Dora" "Andy J")) (350 ("Dora" "Andy J"))
-  (400 ("Dora" "Andy J")) (450 ("Dora"))))
+("Lazarus" 450
+ ((300 ("Zaccur" "Lazarus" "Libby")) (350 ("Lazarus" "Libby"))
+  (400 ("Lazarus" "Libby")) (450 ("Lazarus"))))
 ```
 
-At 300, all three ships' agents were willing; at 350, the *Hamadryad*'s dropped out; at 450, only the *Dora*'s was left, so it won, at 450, a little above the *Andy J*'s valuation of 410, the second highest.  No bidder ever said what its valuation was; each only answered whether it would pay the current price.
+At 300, all three bidders were willing; at 350, Zaccur dropped out; at 450, only Lazarus was left, so he won, at 450, a little above Libby's valuation of 410, the second highest.  No bidder ever said what its valuation was; each only answered whether it would pay the current price.
 
 When the last two bidders drop out at the same step, there's no single winner at that price, and the auction falls back to the last price at which someone was still willing, and the first of the bidders left then; a real auctioneer would use smaller steps, or ask the last bidders again.  Auctions are one of the main tools of multi-agent systems, because they allocate resources efficiently among agents that don't trust each other, using only what each agent is willing to reveal, and the field of *mechanism design* studies which auctions give bidders a reason to bid honestly.
 

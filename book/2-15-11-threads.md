@@ -83,23 +83,23 @@ Add to the end of `agents.lisp`:
   (believe agent (list performative (message-sender message) (message-content message)))
   nil)
 
-(defparameter *minerva* (make-instance 'listener :name "Minerva"))
+(defparameter *mary* (make-instance 'listener :name "Mary"))
 
-(defparameter *ishtar* (make-instance 'helper :name "Ishtar" :abilities '(heat cook)))
+(defparameter *ford* (make-instance 'helper :name "Ford" :abilities '(heat cook)))
 
-(defparameter *threads* (list (start *minerva*) (start *ishtar*)))
+(defparameter *threads* (list (start *mary*) (start *ford*)))
 
-(send (message 'request "Minerva" "Ishtar" '(cook dinner)))
+(send (message 'request "Mary" "Ford" '(cook dinner)))
 
-(send (message 'request "Minerva" "Ishtar" '(fly ship)))
+(send (message 'request "Mary" "Ford" '(fly ship)))
 
 (sleep 0.2)
 
-(stop *ishtar* (second *threads*))
+(stop *ford* (second *threads*))
 
-(stop *minerva* (first *threads*))
+(stop *mary* (first *threads*))
 
-(belief-list *minerva*)
+(belief-list *mary*)
 
 (length *log*)
 ```
@@ -134,38 +134,38 @@ T
     nil)
 #<STANDARD-METHOD HANDLE (LISTENER T T) {1206E20303}>
 
-* (defparameter *minerva* (make-instance 'listener :name "Minerva"))
-*MINERVA*
+* (defparameter *mary* (make-instance 'listener :name "Mary"))
+*MARY*
 
-* (defparameter *ishtar* (make-instance 'helper :name "Ishtar" :abilities '(heat cook)))
-*ISHTAR*
+* (defparameter *ford* (make-instance 'helper :name "Ford" :abilities '(heat cook)))
+*FORD*
 
-* (defparameter *threads* (list (start *minerva*) (start *ishtar*)))
+* (defparameter *threads* (list (start *mary*) (start *ford*)))
 *THREADS*
 
-* (send (message 'request "Minerva" "Ishtar" '(cook dinner)))
+* (send (message 'request "Mary" "Ford" '(cook dinner)))
 
-* (send (message 'request "Minerva" "Ishtar" '(fly ship)))
+* (send (message 'request "Mary" "Ford" '(fly ship)))
 
 * (sleep 0.2)
 NIL
 
-* (stop *ishtar* (second *threads*))
+* (stop *ford* (second *threads*))
 NIL
 
-* (stop *minerva* (first *threads*))
+* (stop *mary* (first *threads*))
 NIL
 
-* (belief-list *minerva*)
-((AGREE "Ishtar" (COOK DINNER)) (REFUSE "Ishtar" (FLY SHIP)))
+* (belief-list *mary*)
+((AGREE "Ford" (COOK DINNER)) (REFUSE "Ford" (FLY SHIP)))
 
 * (length *log*)
 4
 ```
 
-Minerva's two requests went into Ishtar's mailbox, and Ishtar, in her own thread, agreed to cook and refused to fly, sending each reply back to Minerva's mailbox, where Minerva's thread recorded it as a belief.  The REPL only sent the requests and waited a moment; everything else happened in the agents' threads.  The log has four lines, the two requests and the two replies; their order can vary, because two threads write to it, which is why the transcript shows only the count.
+Mary's two requests went into Ford's mailbox, and Ford, in his own thread, agreed to cook and refused to fly, sending each reply back to Mary's mailbox, where Mary's thread recorded it as a belief.  The REPL only sent the requests and waited a moment; everything else happened in the agents' threads.  The log has four lines, the two requests and the two replies; their order can vary, because two threads write to it, which is why the transcript shows only the count.
 
-`stop` sends `:stop` after any waiting messages, so each agent finishes its mailbox before it ends, and Ishtar is stopped first, so that her replies reach Minerva while Minerva is still running.  An agent in a thread is an object with its own flow of control, which is exactly Shoham's idea: the agent decides what to do with each message, when it gets to it, and nobody calls its methods but itself.
+`stop` sends `:stop` after any waiting messages, so each agent finishes its mailbox before it ends, and Ford is stopped first, so that his replies reach Mary while Mary is still running.  An agent in a thread is an object with its own flow of control, which is exactly Shoham's idea: the agent decides what to do with each message, when it gets to it, and nobody calls its methods but itself.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-15-10-speech-acts/">&laquo; Previous</a></li>

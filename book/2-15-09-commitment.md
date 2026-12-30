@@ -69,18 +69,18 @@ Replace `next-step` in `agents.lisp` with:
             (greet (progn (believe agent (list 'welcomed (second action))) facts))))))
 
 (defun make-housekeeper (name commitment)
-  "Return a housekeeper called NAME, with COMMITMENT, who welcomes Ira when he arrives."
+  "Return a housekeeper called NAME, with COMMITMENT, who welcomes Zaccur when he arrives."
   (let ((agent (make-instance 'housekeeper
                               :name name
                               :commitment commitment
                               :desires '(((welcomed ?who) (guest ?who) (arrived ?who)))
                               :plans '(((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who)))))))
-    (believe agent '(guest ira))
+    (believe agent '(guest zaccur))
     agent))
 
 (defparameter *events*
-  (list (list 1 (lambda (world) (push '(arrived ira) (gethash 'facts world))))
-        (list 2 (lambda (world) (setf (gethash 'facts world) (remove '(arrived ira) (gethash 'facts world) :test #'equal))))))
+  (list (list 1 (lambda (world) (push '(arrived zaccur) (gethash 'facts world))))
+        (list 2 (lambda (world) (setf (gethash 'facts world) (remove '(arrived zaccur) (gethash 'facts world) :test #'equal))))))
 
 (run (list (make-housekeeper "Blind" :blind)) (make-world 'facts '()) 4 *events*)
 
@@ -113,23 +113,23 @@ T
 #<STANDARD-METHOD ACT (HOUSEKEEPER T T) {1203450CC3}>
 
 * (defun make-housekeeper (name commitment)
-    "Return a housekeeper called NAME, with COMMITMENT, who welcomes Ira when he arrives."
+    "Return a housekeeper called NAME, with COMMITMENT, who welcomes Zaccur when he arrives."
     (let ((agent (make-instance 'housekeeper
                                 :name name
                                 :commitment commitment
                                 :desires '(((welcomed ?who) (guest ?who) (arrived ?who)))
                                 :plans '(((welcomed ?who) ((arrived ?who)) ((open-door) (close-door) (greet ?who)))))))
-      (believe agent '(guest ira))
+      (believe agent '(guest zaccur))
       agent))
 MAKE-HOUSEKEEPER
 
 * (defparameter *events*
-    (list (list 1 (lambda (world) (push '(arrived ira) (gethash 'facts world))))
-          (list 2 (lambda (world) (setf (gethash 'facts world) (remove '(arrived ira) (gethash 'facts world) :test #'equal))))))
+    (list (list 1 (lambda (world) (push '(arrived zaccur) (gethash 'facts world))))
+          (list 2 (lambda (world) (setf (gethash 'facts world) (remove '(arrived zaccur) (gethash 'facts world) :test #'equal))))))
 *EVENTS*
 
 * (run (list (make-housekeeper "Blind" :blind)) (make-world 'facts '()) 4 *events*)
-((1 "Blind" (OPEN-DOOR)) (2 "Blind" (CLOSE-DOOR)) (3 "Blind" (GREET IRA)))
+((1 "Blind" (OPEN-DOOR)) (2 "Blind" (CLOSE-DOOR)) (3 "Blind" (GREET ZACCUR)))
 
 * (let ((world (make-world 'facts '())))
     (list (run (list (make-housekeeper "Open" :open)) world 4 *events*)
@@ -137,7 +137,7 @@ MAKE-HOUSEKEEPER
 (((1 "Open" (OPEN-DOOR))) ((DOOR-OPEN)))
 ```
 
-Ira arrived on turn 1 and left again on turn 2, after the door had opened.  The blindly committed housekeeper carried on with the plan regardless: it closed the door, and greeted Ira, who was no longer there.  The open-minded one noticed that the plan's context, Ira having arrived, no longer held, dropped the intention, and did nothing more; and it left the door open, because closing it was part of the plan it abandoned.
+Zaccur arrived on turn 1 and left again on turn 2, after the door had opened.  The blindly committed housekeeper carried on with the plan regardless: it closed the door, and greeted Zaccur, who was no longer there.  The open-minded one noticed that the plan's context, Zaccur having arrived, no longer held, dropped the intention, and did nothing more; and it left the door open, because closing it was part of the plan it abandoned.
 
 Neither strategy is right everywhere, which is the lesson.  Blind commitment wastes effort when the world changes, and open-mindedness can leave things half done, as the open door shows; a better plan library would include a plan for tidying up after an abandoned intention.  Real BDI systems, such as the Procedural Reasoning System and its successors, let each plan say what to do when it fails or is dropped, and let the programmer choose how often to reconsider, which is a trade between how quickly the agent responds and how much it gets done.
 

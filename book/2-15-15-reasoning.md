@@ -40,15 +40,15 @@ Add to the end of `agents.lisp`:
     ((family ?a ?c) (family ?a ?b) (family ?b ?c))
     ((welcome-warmly ?who) (guest ?who) (family lazarus ?who))))
 
-(defparameter *minerva* (make-instance 'agent :name "Minerva"))
+(defparameter *mary* (make-instance 'agent :name "Mary"))
 
-(perceive-facts *minerva* '((parent lazarus ira) (parent ira galahad) (guest galahad) (guest ishtar)) '())
+(perceive-facts *mary* '((parent lazarus zaccur) (parent zaccur justin) (guest justin) (guest ford)) '())
 
-(conclude *minerva* *rules*)
+(conclude *mary* *rules*)
 
-(holds *minerva* '((welcome-warmly ?who)))
+(holds *mary* '((welcome-warmly ?who)))
 
-(length (holds *minerva* '((family ?a ?b))))
+(length (holds *mary* '((family ?a ?b))))
 ```
 
 ### What You Should See
@@ -64,26 +64,26 @@ T
       ((welcome-warmly ?who) (guest ?who) (family lazarus ?who))))
 *RULES*
 
-* (defparameter *minerva* (make-instance 'agent :name "Minerva"))
-*MINERVA*
+* (defparameter *mary* (make-instance 'agent :name "Mary"))
+*MARY*
 
-* (perceive-facts *minerva* '((parent lazarus ira) (parent ira galahad) (guest galahad) (guest ishtar)) '())
+* (perceive-facts *mary* '((parent lazarus zaccur) (parent zaccur justin) (guest justin) (guest ford)) '())
 NIL
 
-* (conclude *minerva* *rules*)
-((FAMILY IRA GALAHAD) (FAMILY LAZARUS IRA) (FAMILY GALAHAD IRA)
- (FAMILY IRA LAZARUS) (FAMILY GALAHAD GALAHAD) (FAMILY GALAHAD LAZARUS)
- (FAMILY IRA IRA) (FAMILY LAZARUS GALAHAD) (FAMILY LAZARUS LAZARUS)
- (WELCOME-WARMLY GALAHAD))
+* (conclude *mary* *rules*)
+((FAMILY ZACCUR JUSTIN) (FAMILY LAZARUS ZACCUR) (FAMILY JUSTIN ZACCUR)
+ (FAMILY ZACCUR LAZARUS) (FAMILY JUSTIN JUSTIN) (FAMILY JUSTIN LAZARUS)
+ (FAMILY ZACCUR ZACCUR) (FAMILY LAZARUS JUSTIN) (FAMILY LAZARUS LAZARUS)
+ (WELCOME-WARMLY JUSTIN))
 
-* (holds *minerva* '((welcome-warmly ?who)))
-(((?WHO . GALAHAD)))
+* (holds *mary* '((welcome-warmly ?who)))
+(((?WHO . JUSTIN)))
 
-* (length (holds *minerva* '((family ?a ?b))))
+* (length (holds *mary* '((family ?a ?b))))
 9
 ```
 
-From two facts about parents, Minerva concluded who's family to whom, both ways and through other family, and then that Galahad, a guest who is Lazarus's descendant, should be welcomed warmly, while Ishtar, who isn't family, gets the ordinary welcome.  Her new beliefs include some odd ones, such as each person being family to themselves, through a path there and back; the rules don't exclude it, and for this question it doesn't matter.
+From two facts about parents, Mary concluded who's family to whom, both ways and through other family, and then that Justin, a guest who is Lazarus's descendant, should be welcomed warmly, while Ford, who isn't family, gets the ordinary welcome.  Her new beliefs include some odd ones, such as each person being family to themselves, through a path there and back; the rules don't exclude it, and for this question it doesn't matter.
 
 Rules give an agent a way to turn perception into understanding, and they're the classic connection between agents and logic programming: an agent's plans can test derived beliefs in their contexts, as easily as perceived ones.  Some agent languages, such as AgentSpeak, the language of Jason, are built on exactly this mix of BDI and logic programming.  The chapter's own language, in the next exercise, describes the BDI side.
 

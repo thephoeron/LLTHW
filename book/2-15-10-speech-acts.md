@@ -11,7 +11,7 @@
 # Speech Acts
 
 
-Agents talk to each other, and agent communication languages borrow their structure from the philosophy of language, from John Austin's and John Searle's theory of *speech acts*: saying something is also doing something, such as informing, requesting, promising or refusing.  A message between agents names the act, its *performative*, separately from its *content*: `(inform athene (guest ira))` tells Athene a fact, while `(request athene (heat library))` asks her to do something.  KQML, in the early 1990s, and then FIPA's Agent Communication Language, standardized lists of performatives and what they mean, so that agents written by different people could understand each other.
+Agents talk to each other, and agent communication languages borrow their structure from the philosophy of language, from John Austin's and John Searle's theory of *speech acts*: saying something is also doing something, such as informing, requesting, promising or refusing.  A message between agents names the act, its *performative*, separately from its *content*: `(inform libby (guest zaccur))` tells Libby a fact, while `(request libby (heat library))` asks him to do something.  KQML, in the early 1990s, and then FIPA's Agent Communication Language, standardized lists of performatives and what they mean, so that agents written by different people could understand each other.
 
 A message here is a structure with a performative, a sender, a receiver, its content, and a conversation identifier, which Exercise 2.15.12 uses.  `message` checks the performative against a fixed list, and `handle`, a generic function with a method for each performative, decides what an agent does with a message it receives.  `eql` specializers, from Chapter 2.5, select the method by the performative's value.
 
@@ -48,13 +48,13 @@ Add to the end of `agents.lisp`:
 ```lisp
 (load "agents.lisp")
 
-(defparameter *athene* (make-instance 'agent :name "Athene"))
+(defparameter *libby* (make-instance 'agent :name "Libby"))
 
-(handle *athene* 'inform (message 'inform "Minerva" "Athene" '(guest ira)))
+(handle *libby* 'inform (message 'inform "Mary" "Libby" '(guest zaccur)))
 
-(belief-list *athene*)
+(belief-list *libby*)
 
-(defparameter *refusal* (handle *athene* 'request (message 'request "Minerva" "Athene" '(heat library))))
+(defparameter *refusal* (handle *libby* 'request (message 'request "Mary" "Libby" '(heat library))))
 
 (list (message-performative *refusal*) (message-receiver *refusal*) (message-content *refusal*))
 
@@ -69,13 +69,13 @@ Add to the end of `agents.lisp`:
                (message 'agree (agent-name agent) (message-sender message) action))
         (call-next-method))))
 
-(defparameter *ishtar* (make-instance 'helper :name "Ishtar" :abilities '(heat cook)))
+(defparameter *ford* (make-instance 'helper :name "Ford" :abilities '(heat cook)))
 
-(message-performative (handle *ishtar* 'request (message 'request "Minerva" "Ishtar" '(heat library))))
+(message-performative (handle *ford* 'request (message 'request "Mary" "Ford" '(heat library))))
 
-(message-performative (handle *ishtar* 'request (message 'request "Minerva" "Ishtar" '(fly ship))))
+(message-performative (handle *ford* 'request (message 'request "Mary" "Ford" '(fly ship))))
 
-(message 'demand "Minerva" "Ishtar" '(cook dinner))
+(message 'demand "Mary" "Ford" '(cook dinner))
 ```
 
 ### What You Should See
@@ -84,20 +84,20 @@ Add to the end of `agents.lisp`:
 * (load "agents.lisp")
 T
 
-* (defparameter *athene* (make-instance 'agent :name "Athene"))
-*ATHENE*
+* (defparameter *libby* (make-instance 'agent :name "Libby"))
+*LIBBY*
 
-* (handle *athene* 'inform (message 'inform "Minerva" "Athene" '(guest ira)))
+* (handle *libby* 'inform (message 'inform "Mary" "Libby" '(guest zaccur)))
 NIL
 
-* (belief-list *athene*)
-((GUEST IRA))
+* (belief-list *libby*)
+((GUEST ZACCUR))
 
-* (defparameter *refusal* (handle *athene* 'request (message 'request "Minerva" "Athene" '(heat library))))
+* (defparameter *refusal* (handle *libby* 'request (message 'request "Mary" "Libby" '(heat library))))
 *REFUSAL*
 
 * (list (message-performative *refusal*) (message-receiver *refusal*) (message-content *refusal*))
-(REFUSE "Minerva" (HEAT LIBRARY))
+(REFUSE "Mary" (HEAT LIBRARY))
 
 * (defclass helper (agent)
     ((abilities :initarg :abilities :reader abilities :documentation "The actions the agent can do."))
@@ -112,20 +112,20 @@ NIL
           (call-next-method))))
 #<STANDARD-METHOD HANDLE (HELPER (EQL REQUEST) T) {12044746C3}>
 
-* (defparameter *ishtar* (make-instance 'helper :name "Ishtar" :abilities '(heat cook)))
-*ISHTAR*
+* (defparameter *ford* (make-instance 'helper :name "Ford" :abilities '(heat cook)))
+*FORD*
 
-* (message-performative (handle *ishtar* 'request (message 'request "Minerva" "Ishtar" '(heat library))))
+* (message-performative (handle *ford* 'request (message 'request "Mary" "Ford" '(heat library))))
 AGREE
 
-* (message-performative (handle *ishtar* 'request (message 'request "Minerva" "Ishtar" '(fly ship))))
+* (message-performative (handle *ford* 'request (message 'request "Mary" "Ford" '(fly ship))))
 REFUSE
 
-* (message 'demand "Minerva" "Ishtar" '(cook dinner))
+* (message 'demand "Mary" "Ford" '(cook dinner))
 ;; Error (SIMPLE-ERROR): DEMAND isn't a performative; the performatives are INFORM, REQUEST, AGREE, REFUSE, DONE, FAILURE, CFP, PROPOSE, ACCEPT, REJECT.
 ```
 
-Informing Athene made her believe the content, and nothing came back.  An ordinary agent refuses any request, through the default method, which handles every performative without a method of its own by refusing.  Ishtar, a `helper`, agreed to heat the library, which she can do, and refused to fly the ship, which she can't, by calling the next method, the default refusal.  A made-up performative, `demand`, was refused by `message` itself, before any agent saw it.
+Informing Libby made him believe the content, and nothing came back.  An ordinary agent refuses any request, through the default method, which handles every performative without a method of its own by refusing.  Ford, a `helper`, agreed to heat the library, which he can do, and refused to fly the ship, which he can't, by calling the next method, the default refusal.  A made-up performative, `demand`, was refused by `message` itself, before any agent saw it.
 
 Separating the performative from the content is what lets agents understand messages they've never seen before: an agent that doesn't know what `(heat library)` involves still knows that a `request` wants an `agree` or a `refuse` in return.  The next exercise puts each agent in a thread of its own, so that messages are really sent, rather than handed over by a function call.
 

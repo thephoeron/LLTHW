@@ -40,7 +40,7 @@ Here, planning a dinner for Lazarus's guests is split among three sources: one d
         (source '((need ?ingredient) (not-in-pantry ?ingredient)) '(buy ?ingredient))))
 
 (defparameter *board*
-  (make-blackboard '(guest ira) '(guest ishtar) '(likes ira steak) '(likes ishtar salad)
+  (make-blackboard '(guest zaccur) '(guest ford) '(likes zaccur steak) '(likes ford salad)
                    '(recipe steak beef) '(recipe steak salt) '(recipe salad lettuce) '(recipe salad salt)
                    '(not-in-pantry beef) '(not-in-pantry lettuce)))
 
@@ -81,7 +81,7 @@ SOURCE
 *SOURCES*
 
 * (defparameter *board*
-    (make-blackboard '(guest ira) '(guest ishtar) '(likes ira steak) '(likes ishtar salad)
+    (make-blackboard '(guest zaccur) '(guest ford) '(likes zaccur steak) '(likes ford salad)
                      '(recipe steak beef) '(recipe steak salt) '(recipe salad lettuce) '(recipe salad salt)
                      '(not-in-pantry beef) '(not-in-pantry lettuce)))
 *BOARD*
@@ -90,7 +90,7 @@ SOURCE
         for added = (loop for source in (reverse *sources*) nconc (funcall source *board*))
         while added
         collect (list round added))
-((1 ((SERVE STEAK) (SERVE SALAD))) (2 ((NEED LETTUCE) (NEED SALT) (NEED BEEF)))
+((1 ((SERVE SALAD) (SERVE STEAK))) (2 ((NEED LETTUCE) (NEED SALT) (NEED BEEF)))
  (3 ((BUY BEEF) (BUY LETTUCE))))
 
 * (holds *board* '((buy ?ingredient)))

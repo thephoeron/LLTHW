@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Methuselah's Children</em>, "A committee is the only known form of life" (chapter unknown).
 > <footer>Robert A. Heinlein, <em>Methuselah's Children</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Ira Weatheral, Minerva, Athene, Ishtar, Galahad, and the planet Secundus), the family relations used in Exercise 2.15.15, and the ship names in Exercise 2.15.20 (the Andy J is a guess),, have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Methuselah's Children, written from memory: Lazarus Long, Mary Sperling, Andrew Jackson Libby, Slayton Ford, Zaccur Barstow, Justin Foote, the Howard Families, and the starship New Frontiers. The household aboard her, the family relations used in Exercise 2.15.15 (Zaccur as Lazarus's child, and Justin as Zaccur's), and the auction for a landing slot in Exercise 2.15.20 are invented for the examples. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  Agents built on large language models are left to Chapter 3.22.  Exercises 2.15.1 to 2.15.19 are regular; 2.15.20 and 2.15.21 are Extra Credit, and build only on this chapter. -->
 
@@ -20,7 +20,7 @@ In 1993, Yoav Shoham proposed *agent-oriented programming* as a specialization o
 
 This chapter builds agents from the parts of earlier chapters: CLOS from Chapter 2.5 for the agents themselves, threads and queues from Chapter 2.9 for agents that run at the same time and send each other messages, and rules from Chapter 2.14 for agents that reason about what they believe.  It covers the classic designs: reactive agents that map situations to actions, the *belief-desire-intention* (BDI) model that most agent languages follow, and multi-agent systems that share out work, as the *contract net* does, with bids.  Agents built on large language models are a different story, which Chapter 3.22 tells.
 
-The examples come from *Time Enough for Love*, where Minerva, the computer that runs the planet Secundus, and her fellow computers look after Lazarus Long and his family.  The chapter's language is called Hexapod, in honour of the committee, with its six or more legs, but every agent described in it comes with a brain of its own.  It has an `agent` form that describes an agent's beliefs and plans in one place, and checks at macroexpansion time that every plan's actions are ones the agent can perform, and that every goal it might adopt has a plan.
+The examples come from *Methuselah's Children*: the agents are Mary Sperling, Andrew Jackson Libby and Slayton Ford, who look after Lazarus Long and the Howard Families aboard the starship *New Frontiers*.  The chapter's language is called Hexapod, in honour of the committee, with its six or more legs, but every agent described in it comes with a brain of its own.  It has an `agent` form that describes an agent's beliefs and plans in one place, and checks at macroexpansion time that every plan's actions are ones the agent can perform, and that every goal it might adopt has a plan.
 
 This chapter contains:
 
@@ -41,7 +41,7 @@ This chapter contains:
 * [Agents That Reason](/book/2-15-15-reasoning/)
 * [Hexapod: A Language of Agents](/book/2-15-16-agent-language/)
 * [Checking Agents](/book/2-15-17-checking-agents/)
-* [Secundus](/book/2-15-18-secundus/)
+* [The New Frontiers](/book/2-15-18-new-frontiers/)
 * [What Agents Cost](/book/2-15-19-costs/)
 * Extra Credit: [Auctions](/book/2-15-20-auctions/)
 * Extra Credit: [Learning from Experience](/book/2-15-21-learning/)
