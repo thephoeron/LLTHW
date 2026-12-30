@@ -9,49 +9,45 @@
 
 # Quantum Computing
 
-> "Who taught me that the world is not only stranger than we imagine but stranger than we <em>can</em> imagine? Who has already taken me into two universes that are <em>not</em> this one... and brought me safely home?"
-> <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
+> TODO(epigraph): <em>The Cat Who Walks Through Walls</em>, Ch. 28, p. 364, "Quantum mechanics and Schrödinger's cat".
+> <footer>Robert A. Heinlein, <em>The Cat Who Walks Through Walls</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). OPEN-BLACKFIRE is the chapter's framework, and quilc and the QVM are only mentioned as alternatives (decided by the Phoeron, 2026-12-30). Described from the README of OPEN-BLACKFIRE 0.8.0; its language for circuits is still to come, so check every name against the current release when drafting, and again at 1.0.0, together with Exercise 1.28.24. -->
 
-Quantum Computing is built on functional programming.  Since the release of Selinger's seminal paper on the Quantum Lambda Calculus in 2007, the progress within the field shifted suddenly from puttering along like the earliest steam-engines, to a rocket blasting off into space; and along with it, the *circuit* model of quantum computation, that reformulates the gate model in terms of the actual quantum circuits that would be needed to build these gates, has allowed for concise expression and simulation of quantum hardware in a classical computer program.
+A quantum computer isn't just a faster version of the computer on your desk.  A *qubit* can be in a superposition of 0 and 1 until you measure it, and several qubits can be *entangled*, so that no description of each one on its own tells you everything about all of them together.  A quantum algorithm is a circuit of gates that takes advantage of both, by making the wrong answers cancel each other out, so that when you finally measure your qubits, a right answer is the likely one.
 
-Meanwhile, a team in Vancouver was working on another model of quantum computation, that utilized quantum annealing on a chimera graph of superconducting flux qubits to solve *energy problems*; this work resulted in the first commercial adiabatic quantum computer, the D-Wave One, purpose-built for solving computationally expensive optimization problems efficiently. And its operating system was written entirely in Common Lisp, compiled with SBCL.  We are now on the eve of the release of the D-Wave Three, built on the Washington adiabatic processor---giving quantum hackers a full 2,048 physical qubits to play with.  With recent announcements from Google, and a handfull of VC-funded startups all announcing their upcoming quantum hardware, it is an exciting time in quantum computing---particularly for Lisp Hackers.
+In principle, you can simulate any quantum computer on an ordinary one.  In practice, a simulator that writes down the whole state of its qubits needs a complex number for every combination of zeros and ones that they could be in, so each qubit that you add doubles the memory it takes.  At double precision, thirty qubits take sixteen gibibytes, and fifty would take sixteen pebibytes.  That's one of the reasons that people build quantum computers in the first place, and it's also why some simulators look for better ways to store a state than writing all of it down.
 
-Naturally, there are limitations to what can be simulated on a classical computer; on a quad-core processor with hyperthreading, the most you can simulate in realtime is a 4-qubit system---anything more than this has to be time-lagged to compensate for the inherent limitations of classical computing.  As the number of qubits grows, the number of simultaneous operations computable in a quantum system grows exponentially---and very quickly you get to a hard wall, where a quantum algorithm is no longer computable on classical hardware within the estimated lifespan of the universe.  This problem can be mitigated by simply adding more classical cores, such as is done when building supercomputer labs, but this is extremely inefficient and expensive. When running quantum algorithms, you need to be able to exploit the quantum phenomena directly, to get meaningful and timely results.
-
-That being said, time on D-Wave hardware is not exactly available to the general public; and the institutions which have made time available on the D-Wave One and Two to researchers and specialists are completely booked up.  At present, the average Lisp Hacker with an interest in quantum computer programming has no means to test any quantum algorithms they may write---and this is a problem.  Quantum Computing is the future of computing as a whole, so it needs to be accessible to everyone with an interest in it.
-
-With that aim in mind, in this chapter we will review the basic theory of quantum computing, including important phenomena such as superposition of states, entanglement, teleportation, and various models of quantum computing such as the Gate Model, the Circuit Model, the Adiabatic Model, and Quantum Turing Machines; the programming paradigms needed and used, such as quantum energy programming and the quantum lambda calculus; and write basic simulators in Common Lisp for the different models of quantum computers that are either being built or already commercially available, forcefully time-lagged to simulate superpositioning, and time-limited to the maximum number of qubits that can be handled by your system within a customizeable unit of classical computer time in seconds.
-
-Additional material for specialization in Quantum Computer Science will be listed under the Resources section of this site.
+You don't need one of those computers to learn how to program them, though.  In this chapter, you'll write a quantum computer simulator of your own, starting with a single qubit, and working your way up through measurement, superposition and entanglement to registers of qubits, and the gates that act on them.  Then you'll run the same circuits on OPEN-BLACKFIRE, a quantum computing framework for Common Lisp that isn't tied to any one vendor's hardware, compare its answers with yours, and draw your circuits as diagrams with LaTeX.
 
 This chapter contains:
 
 * Case Study 3.14.1: Lisp in the Quantum Computing Industry
-* Project 3.14.1: A Quantum Computer Simulator
+* Project 3.14.2: A Quantum Computer Simulator
+* Example Implementation 3.14.3
 
 ## Case Study 3.14.1
 
 **Lisp in the Quantum Computing Industry**
 
-* The problem: compiling quantum programs for real, noisy hardware
-* Open source: quilc, the optimizing Quil compiler, and the QVM, both written in Common Lisp; MAGICL; Coalton
+* The problem: running the same quantum program on machines that are noisy, that are built in very different ways, and that each come with tools of their own
+* Open source: **OPEN-BLACKFIRE** (MIT), a vendor-agnostic quantum computing framework in Common Lisp, by the author of this book: registers of qubits with exact gates, measurement and noise, and back ends for other kinds of quantum computer, starting with photonic ones
+* Alternatives, also open source and written in Common Lisp: **quilc**, an optimizing compiler for the Quil language, and the **QVM**, which simulates the machine that it compiles for (licences checked when drafting)
 
-## Project 3.14.1
+## Project 3.14.2
 
 **A Quantum Computer Simulator**
 
 ### Requirements
 
 * Simulates qubits, gates and measurement
-* Runs standard circuits
+* Runs standard circuits, with the same results as OPEN-BLACKFIRE
 * Outputs circuit diagrams
 
 ### Tools
 
 * SBCL with Quicklisp, ocicl or Ultralisp
-* Open source: MAGICL; quilc and the QVM for comparison
+* Open source: OPEN-BLACKFIRE, from Ultralisp, to run your circuits and check your simulator against; MAGICL, for matrices
 
 ### Building It
 
@@ -67,11 +63,11 @@ This chapter contains:
 
 #### Quantum Gates: Hadamard, CNOT and T
 
-#### Running Your Programs Through quilc
+#### Running Your Circuits on OPEN-BLACKFIRE
 
 #### Outputting Circuit Diagrams with LaTeX
 
-### Example Implementation
+## Example Implementation 3.14.3
 
 *To be written with the chapter.*
 

@@ -19,18 +19,18 @@ To see the pretty printer in action, you'll need some pretty ugly code.  Normall
 In this case, type out this example all on one line in the REPL before you press <kbd>Enter</kbd>.
 
 ```lisp
-(pprint '(defun suit-check (helmet air radio) "Report on Oscar's systems." (let ((sealed t) (bottles 2) (channel 1)) (values (list helmet air radio) (list sealed bottles channel)))))
+(pprint '(defun link-check (tom pat relay) "Report on the twins' link." (let ((clear t) (delay 0) (channel 1)) (values (list tom pat relay) (list clear delay channel)))))
 ```
 
 ### What You Should See
 
 ```lisp
-* (pprint '(defun suit-check (helmet air radio) "Report on Oscar's systems." (let ((sealed t) (bottles 2) (channel 1)) (values (list helmet air radio) (list sealed bottles channel)))))
+* (pprint '(defun link-check (tom pat relay) "Report on the twins' link." (let ((clear t) (delay 0) (channel 1)) (values (list tom pat relay) (list clear delay channel)))))
 
-(DEFUN SUIT-CHECK (HELMET AIR RADIO)
-  "Report on Oscar's systems."
-  (LET ((SEALED T) (BOTTLES 2) (CHANNEL 1))
-    (VALUES (LIST HELMET AIR RADIO) (LIST SEALED BOTTLES CHANNEL))))
+(DEFUN LINK-CHECK (TOM PAT RELAY)
+  "Report on the twins' link."
+  (LET ((CLEAR T) (DELAY 0) (CHANNEL 1))
+    (VALUES (LIST TOM PAT RELAY) (LIST CLEAR DELAY CHANNEL))))
 ```
 
 Remember how quoting was introduced in the Common Lisp Bootcamp chapter?  It turns Lisp code into data, so the function definition above is never evaluated by Lisp.  It's *read*, but not *eval*'d.  Otherwise, don't worry too much about the function definition for now.  It's just illustrative, to show how the pretty printer splits a long line into multiple lines.

@@ -9,8 +9,10 @@
 
 # Printing, Strings, and Streams
 
-> "There is no such thing as luck; there is only adequate or inadequate preparation to cope with a statistical universe."
-> <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
+> TODO(epigraph): <em>Time for the Stars</em>, Ch. 2, "I was confused. I didn't feel telepathic".
+> <footer>Robert A. Heinlein, <em>Time for the Stars</em></footer>
+
+<!-- To be verified by the author (2026-12-30): the names taken from Time for the Stars, which were written from memory: the twins Tom and Pat Bartlett, Tom's first name Thomas, Maudie, and the ship Lewis and Clark, which Pat is aboard while Tom stays on Earth (Exercise 1.2.16). -->
 
 Now that you've got an idea of what Lisp is all about and you have your development environment configured to your liking, we can get moving on some real, practical code.
 

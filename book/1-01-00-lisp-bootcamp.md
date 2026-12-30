@@ -9,8 +9,10 @@
 
 # Common Lisp Bootcamp
 
-> "I made a very important discovery at Camp Currie.  Happiness consists in getting enough sleep.  Just that, nothing more.  All the wealthy, unhappy people you've ever met take sleeping pills; Mobile Infantrymen don't need them."
-> <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
+> TODO(epigraph): <em>Space Cadet</em>, Ch. 6, p. 71, "I sometimes think that modern education".
+> <footer>Robert A. Heinlein, <em>Space Cadet</em></footer>
+
+<!-- To be verified by the author (2026-12-30): the names taken from Space Cadet, which were written from memory: Matt Dodson, Tex, Oscar, Lieutenant Wong, the Randolph and the Astarte; that the Randolph is the cadets' ship, and that the cadets serve in the Space Patrol. -->
 
 It's time to dive head-first into Lisp, no mercy.  You'll need discipline to apply the five steps of learning the hard way, and this is where you'll get a feel for it.  But one thing you need to remember, which many programmers forget before working themselves to burn-out: the most important thing you need to learn is to get a good night's sleep, every night, on time, so you can wake up fully refreshed to tackle Lisp again the next day.  Make yourself a schedule, a strict one, and follow it like you have a Sergeant throwing you out of your cot every morning, screaming at you all day to push yourself harder.  Eat right, take regular breaks from the computer, work hard, and sleep, and you'll find the learning process far more successful and rewarding.
 

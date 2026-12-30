@@ -25,11 +25,11 @@ In a talk in 1920, published in 1924, Moses Schönfinkel showed that a few combi
       (lambda (z)
         (funcall (funcall x z) (funcall y z))))))
 
-(funcall *i* "Lazarus")
+(funcall *i* "Jacob")
 
-(funcall (funcall *k* "Lazarus") "Ira")
+(funcall (funcall *k* "Jacob") "Deety")
 
-(funcall (funcall (funcall *s* *k*) *k*) "Lazarus")
+(funcall (funcall (funcall *s* *k*) *k*) "Jacob")
 
 (defparameter *skk* (funcall (funcall *s* *k*) *k*))
 
@@ -56,14 +56,14 @@ In a talk in 1920, published in 1924, Moses Schönfinkel showed that a few combi
           (funcall (funcall x z) (funcall y z))))))
 *S*
 
-* (funcall *i* "Lazarus")
-"Lazarus"
+* (funcall *i* "Jacob")
+"Jacob"
 
-* (funcall (funcall *k* "Lazarus") "Ira")
-"Lazarus"
+* (funcall (funcall *k* "Jacob") "Deety")
+"Jacob"
 
-* (funcall (funcall (funcall *s* *k*) *k*) "Lazarus")
-"Lazarus"
+* (funcall (funcall (funcall *s* *k*) *k*) "Jacob")
+"Jacob"
 
 * (defparameter *skk* (funcall (funcall *s* *k*) *k*))
 *SKK*
@@ -80,7 +80,7 @@ In a talk in 1920, published in 1924, Moses Schönfinkel showed that a few combi
 
 `*i*` and `*k*` are I and K, written as curried anonymous functions; the `declare` form in `*k*`, which you met with special declarations in Exercise 1.8.16, here declares `y` *ignored*, telling the compiler that ignoring it is deliberate, so SBCL doesn't print a style warning about an unused variable.  `*s*` takes `x`, `y` and `z` one at a time, and calls `x` on `z` and `y` on `z`, then calls the first result on the second.  Every argument needs its own `funcall`, which makes curried code in Common Lisp long-winded, but each step is simple.
 
-Now follow `S K K` applied to `"Lazarus"`.  S calls the first K on `"Lazarus"`, which gives a constant function that returns `"Lazarus"`, and calls the second K on `"Lazarus"`, giving another function.  Then it calls the constant function on that other function---which it ignores, returning `"Lazarus"`.  Whatever the argument, `S K K` returns it unchanged, so `*skk*` behaves exactly like I, and I isn't really needed.
+Now follow `S K K` applied to `"Jacob"`.  S calls the first K on `"Jacob"`, which gives a constant function that returns `"Jacob"`, and calls the second K on `"Jacob"`, giving another function.  Then it calls the constant function on that other function---which it ignores, returning `"Jacob"`.  Whatever the argument, `S K K` returns it unchanged, so `*skk*` behaves exactly like I, and I isn't really needed.
 
 The last form builds B, composition, from S and K alone, as `S (K S) K`: composed this way, `1+` and doubling turn 20 into 41.  In the same way, S and K can express every function that the lambda calculus can---anything computable---although the expressions grow very long very quickly.  Nobody writes real programs like this, but it's worth seeing once: functions alone, combined with nothing but function calls, are enough to compute anything.
 

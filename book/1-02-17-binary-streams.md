@@ -17,47 +17,47 @@ Working with binary streams in general is very similar to working with file stre
 ### In the REPL
 
 ```lisp
-(with-open-file (b "binary-oscar.txt" :direction :output
+(with-open-file (b "binary-twins.txt" :direction :output
                                       :element-type '(unsigned-byte 8)
                                       :if-exists :supersede)
-  (write-byte 79 b)
-  (write-byte 115 b)
-  (write-byte 99 b)
-  (write-byte 97 b)
-  (write-byte 114 b))
+  (write-byte 84 b)
+  (write-byte 119 b)
+  (write-byte 105 b)
+  (write-byte 110 b)
+  (write-byte 115 b))
 
-(with-open-file (s "binary-oscar.txt")
+(with-open-file (s "binary-twins.txt")
   (read-line s))
 ```
 
 ### What You Should See
 
 ```lisp
-* (with-open-file (b "binary-oscar.txt" :direction :output
+* (with-open-file (b "binary-twins.txt" :direction :output
                                         :element-type '(unsigned-byte 8)
                                         :if-exists :supersede)
-    (write-byte 79 b)
-    (write-byte 115 b)
-    (write-byte 99 b)
-    (write-byte 97 b)
-    (write-byte 114 b))
-114
+    (write-byte 84 b)
+    (write-byte 119 b)
+    (write-byte 105 b)
+    (write-byte 110 b)
+    (write-byte 115 b))
+115
 
-* (with-open-file (s "binary-oscar.txt")
+* (with-open-file (s "binary-twins.txt")
     (read-line s))
-"Oscar"
+"Twins"
 T
 ```
 
-Now go to the file `binary-oscar.txt` on your computer, and open it in a text editor.  What do you see?  Is it what you expected, or a complete surprise?
+Now go to the file `binary-twins.txt` on your computer, and open it in a text editor.  What do you see?  Is it what you expected, or a complete surprise?
 
-If all went well, you should have a file that just contains the word "Oscar", and that's what reading it back as text gives you, too.  Remember, everything in a computer is really stored and run in binary---everything else is just a representation for our benefit, to make working with computers easier and friendlier.  You won't normally want to read and write text files in binary, but for many other file formats and network protocols, this is the best way to work with them.
+If all went well, you should have a file that just contains the word "Twins", and that's what reading it back as text gives you, too.  Remember, everything in a computer is really stored and run in binary---everything else is just a representation for our benefit, to make working with computers easier and friendlier.  You won't normally want to read and write text files in binary, but for many other file formats and network protocols, this is the best way to work with them.
 
-Setting the element type of the file stream to `(unsigned-byte 8)` is what allowed you to use `write-byte` on the stream.  Each byte is just an integer, and the integers you wrote happen to be the character codes of the letters in "Oscar", so when the file is read back as text, those bytes spell out the word.  You could also have written the integers in hexadecimal, octal, or binary notation, as you saw in Exercise 1.2.8.  The second value from `read-line`, `T`, means the last line ended at the end of the file instead of with a newline, because you never wrote one.
+Setting the element type of the file stream to `(unsigned-byte 8)` is what allowed you to use `write-byte` on the stream.  Each byte is just an integer, and the integers you wrote happen to be the character codes of the letters in "Twins", so when the file is read back as text, those bytes spell out the word.  You could also have written the integers in hexadecimal, octal, or binary notation, as you saw in Exercise 1.2.8.  The second value from `read-line`, `T`, means the last line ended at the end of the file instead of with a newline, because you never wrote one.
 
 ### Extra Credit
 
-Rewrite the first example three times, using a `do` loop like the one in the previous exercise, and a list of the numbers 79, 115, 99, 97, and 114; write these integers in hexadecimal, octal, and binary notation, respectively.
+Rewrite the first example three times, using a `do` loop like the one in the previous exercise, and a list of the numbers 84, 119, 105, 110, and 115; write these integers in hexadecimal, octal, and binary notation, respectively.
 
 If you do it right, you should only have to call the `write-byte` function once in your `do` loop.
 

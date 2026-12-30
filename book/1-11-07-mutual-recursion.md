@@ -15,11 +15,11 @@ Functions are *mutually recursive* when they call each other.  The functions in 
 ### In the REPL
 
 ```lisp
-(labels ((laz-turn (n)
-           (if (zerop n) "Laz" (lor-turn (1- n))))
-         (lor-turn (n)
-           (if (zerop n) "Lor" (laz-turn (1- n)))))
-  (list (laz-turn 0) (laz-turn 1) (laz-turn 4) (laz-turn 7)))
+(labels ((zeb-turn (n)
+           (if (zerop n) "Zeb" (deety-turn (1- n))))
+         (deety-turn (n)
+           (if (zerop n) "Deety" (zeb-turn (1- n)))))
+  (list (zeb-turn 0) (zeb-turn 1) (zeb-turn 4) (zeb-turn 7)))
 
 (defun is-even (n)
   (if (zerop n) t (is-odd (1- n))))
@@ -35,12 +35,12 @@ Functions are *mutually recursive* when they call each other.  The functions in 
 ### What You Should See
 
 ```lisp
-* (labels ((laz-turn (n)
-             (if (zerop n) "Laz" (lor-turn (1- n))))
-           (lor-turn (n)
-             (if (zerop n) "Lor" (laz-turn (1- n)))))
-    (list (laz-turn 0) (laz-turn 1) (laz-turn 4) (laz-turn 7)))
-("Laz" "Lor" "Laz" "Lor")
+* (labels ((zeb-turn (n)
+             (if (zerop n) "Zeb" (deety-turn (1- n))))
+           (deety-turn (n)
+             (if (zerop n) "Deety" (zeb-turn (1- n)))))
+    (list (zeb-turn 0) (zeb-turn 1) (zeb-turn 4) (zeb-turn 7)))
+("Zeb" "Deety" "Zeb" "Deety")
 
 * (defun is-even (n)
     (if (zerop n) t (is-odd (1- n))))
@@ -57,7 +57,7 @@ T
 T
 ```
 
-Laz and Lor are twins who take turns.  `laz-turn` asks whose turn it is after `n` more turns, starting with Laz: if no turns are left, it's Laz's turn, and otherwise it's whatever `lor-turn` says after one fewer.  `lor-turn` is its mirror image.  Neither function can work without the other, and `labels` lets them see each other, as Exercise 1.11.4 promised.
+Zeb and Deety take turns telling the story.  `zeb-turn` asks whose turn it is after `n` more turns, starting with Zeb: if no turns are left, it's Zeb's turn, and otherwise it's whatever `deety-turn` says after one fewer.  `deety-turn` is its mirror image.  Neither function can work without the other, and `labels` lets them see each other, as Exercise 1.11.4 promised.
 
 `is-even` and `is-odd` are the same idea with `defun`.  When you define `is-even`, SBCL warns, in a style warning, that the function `is-odd` is undefined; it doesn't exist yet.  That's only a warning, because the function will exist by the time `is-even` actually calls it, and the warning doesn't come back once `is-odd` is defined.  You'll see this warning whenever you define mutually recursive global functions one at a time at the REPL; in a file compiled as a whole, it doesn't appear.
 

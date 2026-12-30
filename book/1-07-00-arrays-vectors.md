@@ -9,9 +9,7 @@
 
 # Arrays and Vectors
 
-<!-- To be verified by the author (2026-12-05): this epigraph's wording and its attribution to Friday have not been checked against the book. -->
-
-> "As with any tool, merit <em>or</em> demerit lies in how it is used."
+> TODO(epigraph): <em>Friday</em>, Ch. 4, p. 37, "Friday, don't despise assassins".
 > <footer>Robert A. Heinlein, <em>Friday</em></footer>
 
 When you need to squeeze extra efficiency out of your Lisp program, usually the first place to turn after minimizing consing-operations is to migrate your list data structures to arrays and vectors.  You will lose the flexibility of lists, but in practice you gain fast access to any element by its index---every major implementation makes it constant-time, though the Standard doesn't promise it---and arrays specialized for a single element-type can store their contents far more compactly than a list can.  Exactly how much faster and smaller your code becomes depends on your implementation, so measure before you migrate.

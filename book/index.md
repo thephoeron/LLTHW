@@ -130,48 +130,84 @@
         <i class="fa fa-code"></i>
       </li>
       <li>
-        Midterm Project:
-        <a href="1-12-00-text-adventure/">A Simple Text Adventure</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="1-13-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a>
+        <a href="1-12-00-namespaces/">Namespaces, Symbols, Packages, and Systems</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
         <i class="fa fa-code"></i>
       </li>
       <li>
+        <a href="1-13-00-conditionals/">Conditionals</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-14-00-hash-tables/">Hash Tables</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        Midterm Project:
+        <a href="1-15-00-text-adventure/">A Simple Text Adventure</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-16-00-map-loop/">Mapping and Looping</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-17-00-iterate/">Revisiting Loops with Iterate</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-18-00-format/">Format Strings</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-19-00-conditions/">Conditions and Error Handling</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-20-00-debugging-testing/">Debugging and Unit Testing</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-21-00-regex/">Regular Expressions and Pattern Matching</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
         Extra Credit:
-        <a href="1-14-00-simple-web-app/">A Simple Web Application</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="1-15-00-conditionals/">Conditionals</a>
+        <a href="1-22-00-simple-web-app/">A Simple Web Application</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Extra Credit:
-        <a href="1-16-00-command-line-utility/">Command-Line Utilities</a>
+        <a href="1-23-00-command-line-utility/">Command-Line Utilities</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-17-00-map-loop/">Mapping and Looping</a>
+        <a href="1-24-00-documentation-introspection/">Documentation and Introspection</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-18-00-iterate/">Revisiting Loops with Iterate</a>
+        <a href="1-25-00-binary-octets-bits/">Binary Streams, Octet-Vectors, and Bit-Vectors</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-19-00-format/">Format Strings</a>
+        <a href="1-26-00-essential-libraries/">Essential Lisp Libraries</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="1-20-00-dsl/">Domain-Specific Languages</a>
+        <a href="1-27-00-logic-and-more-math/">Logic and Advanced Math</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-28-00-number-theory/">Number Theory</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="1-29-00-dsl/">Domain-Specific Languages</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Term Project:
-        <a href="1-21-00-review/">Part One in Review</a>
+        <a href="1-30-00-review/">Part One in Review</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>
@@ -181,95 +217,127 @@
     <a href="2-0-0-overview/">The Suffusion of Blue</a>
     <ul>
       <li>
-        <a href="2-01-0-programming-paradigms/">Programming Paradigms</a>
+        <a href="2-01-00-programming-paradigms/">Programming Paradigms</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-02-0-regex/">Regular Expressions</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-03-0-objects-control/">Objects and Control Structures</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-04-0-data-persistence/">Persistence and Databases</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-05-0-extended-types/">Extended Types</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-06-0-series/">Series, Generators, and Gatherers</a>
+        <a href="2-02-00-imperative/">Imperative Programming</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="2-07-0-threads-memos-parallel/">Concurrency and Memoization</a>
+        <a href="2-03-00-structured/">Structured Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-08-0-logic-and-more-math/">Logic and Advanced Math</a>
+        <a href="2-04-00-pure-functional/">Pure Functional Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-09-0-number-theory/">Number Theory</a>
+        <a href="2-05-00-clos/">CLOS Object-Oriented Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-10-0-binary-octets-bits/">Binary Streams, Octet-Vectors, and Bit-Vectors</a>
+        <a href="2-06-00-extended-types/">Extended Types</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-07-00-metaprogramming/">Metaprogramming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-08-00-series/">Series, Generators, and Gatherers</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-09-00-concurrency/">Concurrency</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-10-00-cooperative/">Cooperative Programming</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-11-00-interactive/">Interactive Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-12-00-reactive/">Reactive Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-13-00-data-persistence/">Persistence and Databases</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-14-00-logic-programming/">Logic Programming</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-15-00-agent-oriented/">Agent-Oriented Programming</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Midterm Project:
-        <a href="2-11-0-improved-text-adventure-engine/">An Improved Text Adventure Engine</a>
+        <a href="2-16-00-improved-text-adventure-engine/">An Improved Text Adventure Engine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-12-0-conditions/">Conditions and Error Handling</a>
+        <a href="2-17-00-constraint/">Constraint Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-18-00-probabilistic/">Probabilistic Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-19-00-vector-lisps/">Vector Lisps</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-20-00-data-parallel-lisps/">Data-Parallel Lisps</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-21-00-mop/">The Metaobject Protocol</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-22-00-aspect-oriented/">Aspect-Oriented Programming</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="2-23-00-reflective/">Reflective Programming</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="2-24-00-compiler/">The Compiler</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Extra Credit:
-        <a href="2-13-0-2d-game/">Write a 2D Game</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-14-0-compiler/">The Compiler</a>
+        <a href="2-25-00-2d-game/">Write a 2D Game</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Extra Credit:
-        <a href="2-15-0-tree-shaker/">Write a Tree-Shaker</a>
+        <a href="2-26-00-tree-shaker/">Write a Tree-Shaker</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-16-0-docs-and-inspection/">Documentation and Inspection</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-17-0-foreign-libs/">Foreign Libraries in Lisp</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-18-0-debugging-testing/">Debugging and Unit Testing</a>
+        <a href="2-27-00-foreign-libs/">Foreign Libraries in Lisp</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
         Extra Credit:
-        <a href="2-19-0-ffi/">Write a Foreign Function Interface</a>
+        <a href="2-28-00-ffi/">Write a Foreign Function Interface</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-20-0-essential-libs/">Essential Lisp Libraries</a>
+        <a href="2-29-00-packaging-libs/">Packaging Lisp Libraries</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="2-21-0-packaging-libs/">Packaging Lisp Libraries</a>
-        <i class="glyphicon glyphicon-refresh text-warning"></i>
-      </li>
-      <li>
-        <a href="2-22-0-review/">Detailed Syntax Review</a>
+        <a href="2-30-00-review/">Term Project: Part Two in Review</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>
@@ -311,15 +379,15 @@
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-09-00-gaming/">Game Development</a>
+        <a href="3-09-00-audio/">Generative Audio: Music That Writes Itself</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-10-00-audio/">Audio and Music</a>
+        <a href="3-10-00-data/">Data Analysis and Statistics</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-11-00-data/">Data Analysis and Statistics</a>
+        <a href="3-11-00-vector-databases/">Vector Databases: More Like This One</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
@@ -351,23 +419,51 @@
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-19-00-planning/">Planning: A Day on Mars</a>
+        <a href="3-19-00-theorem-proving/">Theorem Proving: Every Case at Once</a>
         <i class="glyphicon glyphicon-remove text-danger"></i>
       </li>
       <li>
-        <a href="3-20-00-scheduling/">Scheduling: Lisp in Space</a>
+        <a href="3-20-00-planning/">Planning: A Day on Mars</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-21-00-scheduling/">Scheduling: Lisp in Space</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-21-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
+        <a href="3-22-00-ai/">Artificial Intelligence and Language: Language Models That Keep the Facts Straight</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-22-00-lispos/">A Simple LispOS</a>
+        <a href="3-23-00-production-systems/">Production Systems: The Rules Decide</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-24-00-gaming/">Game Development: Worlds From a Script</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
       <li>
-        <a href="3-23-00-lisp-machine/">Build Your Own Lisp Machine</a>
+        <a href="3-25-00-compilers/">Compilers: Having All the Data</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-26-00-lispos/">A Simple LispOS</a>
+        <i class="glyphicon glyphicon-refresh text-warning"></i>
+      </li>
+      <li>
+        <a href="3-27-00-text-interface/">A Text Interface for Your LispOS: Text That Knows What It Is</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-28-00-window-system/">A Window System for Your LispOS: Who Owns the Screen</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-29-00-editor/">An Editor for Your LispOS: Changing the Tool While You Use It</a>
+        <i class="glyphicon glyphicon-remove text-danger"></i>
+      </li>
+      <li>
+        <a href="3-30-00-lisp-machine/">Build Your Own Lisp Machine</a>
         <i class="glyphicon glyphicon-refresh text-warning"></i>
       </li>
     </ul>

@@ -17,49 +17,49 @@ To change the value of a key in a plist, or to add a new key, use `setf` with `g
 ### In the REPL
 
 ```lisp
-(defparameter *lorenzo* (list :name "Lorenzo" :city "Goddard City"))
+(defparameter *william* (list :name "William" :city "Leda"))
 
-(setf (getf *lorenzo* :language) "Common Lisp")
+(setf (getf *william* :language) "Common Lisp")
 
-*lorenzo*
+*william*
 
-(setf (getf *lorenzo* :city) "Goddard City, Mars")
+(setf (getf *william* :city) "Leda, Ganymede")
 
-*lorenzo*
+*william*
 
-(getf (list 'name "Lorenzo") 'name)
+(getf (list 'name "William") 'name)
 
-(getf (list "name" "Lorenzo") "name")
+(getf (list "name" "William") "name")
 ```
 
 ### What You Should See
 
 ```lisp
-* (defparameter *lorenzo* (list :name "Lorenzo" :city "Goddard City"))
-*LORENZO*
+* (defparameter *william* (list :name "William" :city "Leda"))
+*WILLIAM*
 
-* (setf (getf *lorenzo* :language) "Common Lisp")
+* (setf (getf *william* :language) "Common Lisp")
 "Common Lisp"
 
-* *lorenzo*
-(:LANGUAGE "Common Lisp" :NAME "Lorenzo" :CITY "Goddard City")
+* *william*
+(:LANGUAGE "Common Lisp" :NAME "William" :CITY "Leda")
 
-* (setf (getf *lorenzo* :city) "Goddard City, Mars")
-"Goddard City, Mars"
+* (setf (getf *william* :city) "Leda, Ganymede")
+"Leda, Ganymede"
 
-* *lorenzo*
-(:LANGUAGE "Common Lisp" :NAME "Lorenzo" :CITY "Goddard City, Mars")
+* *william*
+(:LANGUAGE "Common Lisp" :NAME "William" :CITY "Leda, Ganymede")
 
-* (getf (list 'name "Lorenzo") 'name)
-"Lorenzo"
+* (getf (list 'name "William") 'name)
+"William"
 
-* (getf (list "name" "Lorenzo") "name")
+* (getf (list "name" "William") "name")
 NIL
 ```
 
-`(setf (getf *lorenzo* :language) "Common Lisp")` adds a new key, and when you look at `*lorenzo*` again, you can see that SBCL put the new key and value on the *front* of the list; the Standard doesn't say where they go.  Setting `:city` changes its value in place, without moving it.  The order of keys in a plist doesn't matter to `getf`, so you shouldn't rely on it either.
+`(setf (getf *william* :language) "Common Lisp")` adds a new key, and when you look at `*william*` again, you can see that SBCL put the new key and value on the *front* of the list; the Standard doesn't say where they go.  Setting `:city` changes its value in place, without moving it.  The order of keys in a plist doesn't matter to `getf`, so you shouldn't rely on it either.
 
-Plain symbols work as keys too, as `(getf (list 'name "Lorenzo") 'name)` shows.  But strings don't: two strings typed separately are different objects, so `eq` says they don't match and `getf` returns `NIL`.  Unlike `member` in Exercise 1.4.14, `getf` doesn't take a `:test` argument, so when your keys are strings, use an alist instead.
+Plain symbols work as keys too, as `(getf (list 'name "William") 'name)` shows.  But strings don't: two strings typed separately are different objects, so `eq` says they don't match and `getf` returns `NIL`.  Unlike `member` in Exercise 1.4.14, `getf` doesn't take a `:test` argument, so when your keys are strings, use an alist instead.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-05-02-plists/">&laquo; Previous</a></li>

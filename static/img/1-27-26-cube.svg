@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+<title>A cube in perspective</title>
+<rect x="0.5" y="0.5" width="639" height="379" rx="6" fill="#262b33" stroke="#565e6b"/>
+<polyline points="199.092,294.484 282.91,207.393" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="199.092,294.484 170.495,118.96" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="199.092,294.484 376.795,350.869" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="282.91,207.393 276.639,67.181" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="282.91,207.393 421.934,238.436" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.495,118.96 276.639,67.181" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.495,118.96 392.952,155.791" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="276.639,67.181 441.532,84.977" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="376.795,350.869 421.934,238.436" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="376.795,350.869 392.952,155.791" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="421.934,238.436 441.532,84.977" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="392.952,155.791 441.532,84.977" fill="none" stroke="#4d9be8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="199.092" cy="294.484" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+<circle cx="282.91" cy="207.393" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+<circle cx="170.495" cy="118.96" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+<circle cx="276.639" cy="67.181" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+<circle cx="376.795" cy="350.869" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+<circle cx="421.934" cy="238.436" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+<circle cx="392.952" cy="155.791" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+<circle cx="441.532" cy="84.977" r="4.5" fill="#e0823d" stroke="#262b33" stroke-width="1.5"/>
+</svg>

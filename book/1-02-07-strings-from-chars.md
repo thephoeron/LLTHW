@@ -19,7 +19,7 @@ It's also easy to get a string from a list of characters.  Remember the `coerce`
 ```lisp
 (string #\greek_small_letter_lamda)
 
-(string 'mother-thing)
+(string 'lewis-and-clark)
 
 (string 42)
 
@@ -32,8 +32,8 @@ It's also easy to get a string from a list of characters.  Remember the `coerce`
 * (string #\greek_small_letter_lamda)
 "λ"
 
-* (string 'mother-thing)
-"MOTHER-THING"
+* (string 'lewis-and-clark)
+"LEWIS-AND-CLARK"
 
 * (string 42)
 ;; Error (SIMPLE-TYPE-ERROR): 42 is not a string designator.

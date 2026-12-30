@@ -15,11 +15,11 @@ Writing a macro's expansion with `list` and `cons` means describing the code you
 ### In the REPL
 
 ```lisp
-'(lazarus ira hamadryad)
+'(jacob deety hilda)
 
-`(lazarus ira hamadryad)
+`(jacob deety hilda)
 
-`(lazarus ira and hamadryad make ,(+ 1 1 1))
+`(jacob deety and hilda make ,(+ 1 1 1))
 
 (defmacro unless-zero (n &body body)
   `(if (zerop ,n) nil (progn ,@body)))
@@ -32,14 +32,14 @@ Writing a macro's expansion with `list` and `cons` means describing the code you
 ### What You Should See
 
 ```lisp
-* '(lazarus ira hamadryad)
-(LAZARUS IRA HAMADRYAD)
+* '(jacob deety hilda)
+(JACOB DEETY HILDA)
 
-* `(lazarus ira hamadryad)
-(LAZARUS IRA HAMADRYAD)
+* `(jacob deety hilda)
+(JACOB DEETY HILDA)
 
-* `(lazarus ira and hamadryad make ,(+ 1 1 1))
-(LAZARUS IRA AND HAMADRYAD MAKE 3)
+* `(jacob deety and hilda make ,(+ 1 1 1))
+(JACOB DEETY AND HILDA MAKE 3)
 
 * (defmacro unless-zero (n &body body)
     `(if (zerop ,n) nil (progn ,@body)))

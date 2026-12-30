@@ -9,10 +9,10 @@
 
 # Closures
 
-<!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to The Rolling Stones have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): the names and things taken from Beyond This Horizon, written from memory: Hamilton Felix, Phyllis, Mordan, the Monroe-Alpha family, the Survivors Club, the planning of families, and pistols carried in a polite, armed society. -->
 
-> "Everything is theoretically impossible, until it is done."
-> <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
+> TODO(epigraph): <em>Beyond This Horizon</em>, Ch. 15, p. 146, "You're mistaken, son. To believe".
+> <footer>Robert A. Heinlein, <em>Beyond This Horizon</em></footer>
 
 One of the neater features of Lisp that result from lexical scope is the *closure*.  You may well have met closures before, since many other languages have borrowed them, but they have always felt most at home in Lisp.  A closure is a function together with the lexical bindings of its *free variables*---the variables it uses but doesn't bind itself---captured at the moment the function is created.  For now, you can think of closures as a means to preserve state in functional programming.
 
@@ -34,7 +34,7 @@ This chapter contains:
 * [DEFUN and Closures](/book/1-10-10-defun-closures/)
 * [Closures and Objects](/book/1-10-11-closures-objects/)
 * [Partial Application](/book/1-10-12-partial-application/)
-* Extra Credit: [Continuation-Passing Style](/book/1-10-13-continuation-passing-style/)
+* [Continuation-Passing Style](/book/1-10-13-continuation-passing-style/)
 * Extra Credit: [The Y Combinator](/book/1-10-14-y-combinator/)
 
 <ul class="pager">

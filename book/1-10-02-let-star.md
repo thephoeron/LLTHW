@@ -42,7 +42,7 @@
 10
 ```
 
-Each initial value in the `let*` uses the variables above it: two flat cats have eight kittens, for a total of ten.  The nested `let` forms that follow do exactly the same thing, one binding per `let`, and that's precisely what `let*` means: its bindings behave like a series of nested `let` forms, each in the environment of the ones before it.
+Each initial value in the `let*` uses the variables above it: two cats have eight kittens, for a total of ten.  The nested `let` forms that follow do exactly the same thing, one binding per `let`, and that's precisely what `let*` means: its bindings behave like a series of nested `let` forms, each in the environment of the ones before it.
 
 Use `let` when the bindings are independent of each other, and `let*` when they build on each other.  Choosing `let` also tells the person reading your code that the order of the bindings doesn't matter---which is worth knowing at a glance.
 

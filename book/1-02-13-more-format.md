@@ -10,7 +10,7 @@
 
 # A Little Bit More on Format
 
-Now that you've seen how the `format` function works, we'll go through a few more directives that you might find useful.  Again, the full tour of control-string syntax won't be coming until Chapter 1.19, but this should give you enough to work with for now.
+Now that you've seen how the `format` function works, we'll go through a few more directives that you might find useful.  Again, the full tour of control-string syntax won't be coming until Chapter 1.18, but this should give you enough to work with for now.
 
 Try these examples out, and see if you can guess what these directives do.  They will be explained afterwards, but don't cheat---try them out, and see if you can guess what they do before you read on.
 
@@ -31,7 +31,7 @@ Try these examples out, and see if you can guess what these directives do.  They
 
 (format nil "~B" 10000)
 
-(format nil "~%Hello, ~A!" "Kip")
+(format nil "~%Hello, ~A!" "Tom")
 
 (format nil "~&I said, hello!")
 ```
@@ -60,9 +60,9 @@ Try these examples out, and see if you can guess what these directives do.  They
 * (format nil "~B" 10000)
 "10011100010000"
 
-* (format nil "~%Hello, ~A!" "Kip")
+* (format nil "~%Hello, ~A!" "Tom")
 "
-Hello, Kip!"
+Hello, Tom!"
 
 * (format nil "~&I said, hello!")
 "I said, hello!"

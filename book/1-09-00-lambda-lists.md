@@ -9,9 +9,7 @@
 
 # Lambda Lists
 
-<!-- To be verified by the author (2026-12-06): this epigraph is from a quotation site citing Farnham's Freehold, Chapter 15 (p. 221), and has not been checked against the book. -->
-
-> "We are all free---to walk our appointed paths.  Just as a stone is free to fall when you toss it into the air."
+> TODO(epigraph): <em>Farnham's Freehold</em>, Ch. 15, p. 221, "We are all free—to walk".
 > <footer>Robert A. Heinlein, <em>Farnham's Freehold</em></footer>
 
 In the last chapter, you learned that a function's parameters are variables, bound afresh on every call.  Now it's time to look at the other half of that bargain: the *lambda list*, the list of parameters that says exactly what a function will accept---how many arguments, in what order, which ones are optional, which ones are named---and what it will do with them.

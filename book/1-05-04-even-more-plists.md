@@ -17,64 +17,64 @@ Plists are also where the name "property list" comes from.  Every symbol in Comm
 ### In the REPL
 
 ```lisp
-(defparameter *lorenzo* (list :name "Lorenzo" :city "Goddard City" :language "Lisp"))
+(defparameter *william* (list :name "William" :city "Leda" :language "Lisp"))
 
-(remf *lorenzo* :city)
+(remf *william* :city)
 
-*lorenzo*
+*william*
 
-(remf *lorenzo* :country)
+(remf *william* :country)
 
-(setf (get 'lorenzo 'language) "Lisp")
+(setf (get 'william 'language) "Lisp")
 
-(get 'lorenzo 'language)
+(get 'william 'language)
 
-(get 'lorenzo 'city)
+(get 'william 'city)
 
-(symbol-plist 'lorenzo)
+(symbol-plist 'william)
 
-(remprop 'lorenzo 'language)
+(remprop 'william 'language)
 
-(get 'lorenzo 'language)
+(get 'william 'language)
 ```
 
 ### What You Should See
 
 ```lisp
-* (defparameter *lorenzo* (list :name "Lorenzo" :city "Goddard City" :language "Lisp"))
-*LORENZO*
+* (defparameter *william* (list :name "William" :city "Leda" :language "Lisp"))
+*WILLIAM*
 
-* (remf *lorenzo* :city)
+* (remf *william* :city)
 T
 
-* *lorenzo*
-(:NAME "Lorenzo" :LANGUAGE "Lisp")
+* *william*
+(:NAME "William" :LANGUAGE "Lisp")
 
-* (remf *lorenzo* :country)
+* (remf *william* :country)
 NIL
 
-* (setf (get 'lorenzo 'language) "Lisp")
+* (setf (get 'william 'language) "Lisp")
 "Lisp"
 
-* (get 'lorenzo 'language)
+* (get 'william 'language)
 "Lisp"
 
-* (get 'lorenzo 'city)
+* (get 'william 'city)
 NIL
 
-* (symbol-plist 'lorenzo)
+* (symbol-plist 'william)
 (LANGUAGE "Lisp")
 
-* (remprop 'lorenzo 'language)
+* (remprop 'william 'language)
 (LANGUAGE "Lisp")
 
-* (get 'lorenzo 'language)
+* (get 'william 'language)
 NIL
 ```
 
 `remf` finds `:city` and removes it along with its value, and returns `T`.  There's no `:country` to remove, so the second `remf` returns `NIL` and leaves the list alone.  Like `setf` with `getf`, `remf` changes the list stored in the place you give it.
 
-The rest of the exercise attaches a property to the symbol `lorenzo` itself, rather than to a list in a variable.  `get` reads it back, and returns `NIL` for a property the symbol doesn't have.  `symbol-plist` shows you the symbol's whole property list---it's an ordinary plist, keyed by symbols.  `remprop` removes a property and returns true if the property was there.  The Standard only promises a true value; SBCL returns the part of the property list it removed.
+The rest of the exercise attaches a property to the symbol `william` itself, rather than to a list in a variable.  `get` reads it back, and returns `NIL` for a property the symbol doesn't have.  `symbol-plist` shows you the symbol's whole property list---it's an ordinary plist, keyed by symbols.  `remprop` removes a property and returns true if the property was there.  The Standard only promises a true value; SBCL returns the part of the property list it removed.
 
 Symbol property lists are rarely used in new code, because they are global: any part of a program can change them.  But you will still come across them in older Lisp code, and now you'll know what they are.
 

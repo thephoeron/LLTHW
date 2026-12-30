@@ -29,13 +29,13 @@ There are a few ways to make streams of your own.  The simplest are *string stre
 
 (symbol-package (read (make-string-input-stream "hello!")))
 
-(with-input-from-string (s "It's the Mother Thing!")
+(with-input-from-string (s "It's your twin brother!")
   (list (read s) (read s) (read s) (read s) (read s)))
 
 (with-output-to-string (out)
   (with-input-from-string (in "\"Can I ask who's calling?\"")
     (let ((io (make-two-way-stream in out)))
-      (format io "~A It's the Mother Thing!" (read io)))))
+      (format io "~A It's your twin brother!" (read io)))))
 ```
 
 ### What You Should See
@@ -50,22 +50,22 @@ HELLO!
 * (symbol-package (read (make-string-input-stream "hello!")))
 #<PACKAGE "COMMON-LISP-USER">
 
-* (with-input-from-string (s "It's the Mother Thing!")
+* (with-input-from-string (s "It's your twin brother!")
     (list (read s) (read s) (read s) (read s) (read s)))
-(IT 'S THE MOTHER THING!)
+(IT 'S YOUR TWIN BROTHER!)
 
 * (with-output-to-string (out)
     (with-input-from-string (in "\"Can I ask who's calling?\"")
       (let ((io (make-two-way-stream in out)))
-        (format io "~A It's the Mother Thing!" (read io)))))
-"Can I ask who's calling? It's the Mother Thing!"
+        (format io "~A It's your twin brother!" (read io)))))
+"Can I ask who's calling? It's your twin brother!"
 ```
 
 Here you can see that it's pretty easy to create an input stream object from a string, but on its own all you get is the object itself returned, printed in an implementation-dependent way; the address at the end will be different for you.  What do you do with that?
 
 The next example wraps the `make-string-input-stream` in a `read` form.  You haven't seen this before, but basically it's the entry point to the *Lisp reader*, which you've met in the context of printing.  Remember printing things *readably*?  Since the input you gave it doesn't have any double quotes around it, `read` thinks it's seeing a *symbol*, and that's what you get back: the symbol `HELLO!`.  It's an ordinary symbol, too, interned in the current package, as the third example shows---the reader treats text from a stream exactly as it treats what you type at the REPL.
 
-You can see another side of this same point in the fourth example.  The `with-input-from-string` macro does a little bit more work for you than just creating an input stream---it also binds that stream to the local variable `s` for the body of the macro.  In this case, we `read` from the stream bound to `s` five times.  Since `read` treats the text as Lisp data, the first `read` returns the symbol `IT`, which ends at the single quote; the second sees the quote and returns the quoted symbol `'S`; and the rest return `THE`, `MOTHER`, and `THING!`.
+You can see another side of this same point in the fourth example.  The `with-input-from-string` macro does a little bit more work for you than just creating an input stream---it also binds that stream to the local variable `s` for the body of the macro.  In this case, we `read` from the stream bound to `s` five times.  Since `read` treats the text as Lisp data, the first `read` returns the symbol `IT`, which ends at the single quote; the second sees the quote and returns the quoted symbol `'S`; and the rest return `YOUR`, `TWIN`, and `BROTHER!`.
 
 Lastly, we create a bi-directional stream, writing to it and reading from it in a really silly way just because we can.  First, we create a string output stream and bind it to a local variable `out`.  Second, we create an input stream from the string `"\"Can I ask who's calling?\""` and bind it to a local variable `in`.  Third, we make a bi-directional stream from those bound to `in` and `out`, and bind it to the local variable `io`.  Fourth, we use the `format` function to print to the bi-directional stream, feeding the data read from its input side back out its output side.  All this is then returned as a string by the outermost macro, `with-output-to-string`.  Notice how this time you got the whole string?  That's because the input stream contained the string *readably*, with its double quotes, so `read` returned a string instead of a symbol.
 

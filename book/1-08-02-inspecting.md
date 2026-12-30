@@ -10,7 +10,7 @@
 
 # Inspecting Objects: DESCRIBE and INSPECT
 
-When you want to know what Lisp knows about an object, ask it.  `describe` prints a description of any object, and `inspect` opens an interactive browser on it, which you'll use again in Exercise 1.13.3.  `inspect` shows a numbered list of the object's parts and gives you a new prompt, `>`.  Type a number to inspect that part, `u` to go back up a level, and `q` to return to the REPL.  When you get to the `>` prompt, type `0`, then `u`, then `q`, one per line.
+When you want to know what Lisp knows about an object, ask it.  `describe` prints a description of any object, and `inspect` opens an interactive browser on it, which you'll use again in Exercise 1.12.3.  `inspect` shows a numbered list of the object's parts and gives you a new prompt, `>`.  Type a number to inspect that part, `u` to go back up a level, and `q` to return to the REPL.  When you get to the `>` prompt, type `0`, then `u`, then `q`, one per line.
 
 ### In the REPL
 

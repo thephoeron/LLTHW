@@ -30,7 +30,7 @@ Common Lisp gives you a handful of predicates to tell cons-cells apart from ever
 
 (consp 1)
 
-(consp "Hello, Pete!")
+(consp "Hello, Hugh!")
 
 (atom 1)
 
@@ -56,7 +56,7 @@ T
 * (consp 1)
 NIL
 
-* (consp "Hello, Pete!")
+* (consp "Hello, Hugh!")
 NIL
 
 * (atom 1)

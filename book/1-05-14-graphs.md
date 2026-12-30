@@ -12,14 +12,14 @@
 
 A tree only lets each node be reached from one parent.  A *graph* is more general: any node can be connected to any other.  A common way to represent a graph in Lisp is as an alist, where each entry's key is a node and the rest of the entry is the list of nodes it connects to, called its *neighbours*.  In a *directed* graph, each connection only goes one way, like travel routes from one place to another.
 
-This exercise uses a small graph of routes between Earth and the settlements on Mars and the Moon:
+This exercise uses a small graph of routes between Earth and the colonies on the Moon and Ganymede:
 
 ```mermaid
 flowchart LR
-    earth["Earth"] --> goddard_city["Goddard City"]
-    earth --> new_batavia["New Batavia"]
-    goddard_city --> old_town["Old Town"]
-    new_batavia --> lippershey_field["Lippershey Field"]
+    earth["Earth"] --> supra_new_york["Supra-New-York"]
+    earth --> luna["Luna"]
+    supra_new_york --> ganymede["Ganymede"]
+    luna --> luna_city["Luna City"]
 ```
 
 The graph is built with `copy-tree`, so that it can be changed safely in the next exercise.
@@ -28,39 +28,39 @@ The graph is built with `copy-tree`, so that it can be changed safely in the nex
 
 ```lisp
 (defparameter *routes*
-  (copy-tree '((earth goddard-city new-batavia)
-               (goddard-city old-town)
-               (new-batavia lippershey-field)
-               (lippershey-field)
-               (old-town))))
+  (copy-tree '((earth supra-new-york luna)
+               (supra-new-york ganymede)
+               (luna luna-city)
+               (luna-city)
+               (ganymede))))
 
 (defun neighbours (node graph)
   (cdr (assoc node graph)))
 
 (neighbours 'earth *routes*)
 
-(neighbours 'old-town *routes*)
+(neighbours 'ganymede *routes*)
 
-(neighbours 'new-paris *routes*)
+(neighbours 'callisto *routes*)
 
-(assoc 'old-town *routes*)
+(assoc 'ganymede *routes*)
 
-(assoc 'new-paris *routes*)
+(assoc 'callisto *routes*)
 
-(member 'new-batavia (neighbours 'earth *routes*))
+(member 'luna (neighbours 'earth *routes*))
 
-(member 'earth (neighbours 'new-batavia *routes*))
+(member 'earth (neighbours 'luna *routes*))
 ```
 
 ### What You Should See
 
 ```lisp
 * (defparameter *routes*
-    (copy-tree '((earth goddard-city new-batavia)
-                 (goddard-city old-town)
-                 (new-batavia lippershey-field)
-                 (lippershey-field)
-                 (old-town))))
+    (copy-tree '((earth supra-new-york luna)
+                 (supra-new-york ganymede)
+                 (luna luna-city)
+                 (luna-city)
+                 (ganymede))))
 *ROUTES*
 
 * (defun neighbours (node graph)
@@ -68,32 +68,32 @@ The graph is built with `copy-tree`, so that it can be changed safely in the nex
 NEIGHBOURS
 
 * (neighbours 'earth *routes*)
-(GODDARD-CITY NEW-BATAVIA)
+(SUPRA-NEW-YORK LUNA)
 
-* (neighbours 'old-town *routes*)
+* (neighbours 'ganymede *routes*)
 NIL
 
-* (neighbours 'new-paris *routes*)
+* (neighbours 'callisto *routes*)
 NIL
 
-* (assoc 'old-town *routes*)
-(OLD-TOWN)
+* (assoc 'ganymede *routes*)
+(GANYMEDE)
 
-* (assoc 'new-paris *routes*)
+* (assoc 'callisto *routes*)
 NIL
 
-* (member 'new-batavia (neighbours 'earth *routes*))
-(NEW-BATAVIA)
+* (member 'luna (neighbours 'earth *routes*))
+(LUNA)
 
-* (member 'earth (neighbours 'new-batavia *routes*))
+* (member 'earth (neighbours 'luna *routes*))
 NIL
 ```
 
-Each entry in `*routes*` is a proper list like `(EARTH GODDARD-CITY NEW-BATAVIA)`, so `neighbours` takes the `cdr` of the entry `assoc` finds: everywhere you can travel to directly from Earth.
+Each entry in `*routes*` is a proper list like `(EARTH SUPRA-NEW-YORK LUNA)`, so `neighbours` takes the `cdr` of the entry `assoc` finds: everywhere you can travel to directly from Earth.
 
-`neighbours` returns `NIL` for both Old Town and New Paris, but for different reasons: Old Town is in the graph and has no routes out, while New Paris isn't in the graph at all.  As you saw in Exercise 1.5.5, `assoc` tells them apart, returning the entry `(OLD-TOWN)` for one and `NIL` for the other.
+`neighbours` returns `NIL` for both Ganymede and Callisto, but for different reasons: Ganymede is in the graph and has no routes out, while Callisto isn't in the graph at all.  As you saw in Exercise 1.5.5, `assoc` tells them apart, returning the entry `(GANYMEDE)` for one and `NIL` for the other.
 
-`member` checks for a direct route.  There's one from Earth to New Batavia, but not the other way: in a directed graph, a connection from A to B says nothing about a connection from B to A.
+`member` checks for a direct route.  There's one from Earth to Luna, but not the other way: in a directed graph, a connection from A to B says nothing about a connection from B to A.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-05-13-trees-as-code/">&laquo; Previous</a></li>

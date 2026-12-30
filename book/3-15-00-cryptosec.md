@@ -9,23 +9,22 @@
 
 # Cryptography and Security
 
-> "An armed society is a polite society."
-> <footer>Robert A. Heinlein, <em>Beyond This Horizon</em></footer>
+> TODO(epigraph): <em>Sixth Column</em>, Ch. 9, p. 113, "Any cipher can be broken".
+> <footer>Robert A. Heinlein, <em>Sixth Column</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
-
-**Revision Note:** *Update chapter intro text to support more in-depth cryptography discussion.*
+<!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
 The tools available in the ANSI Common Lisp standard for handling binary data and advanced mathematics, among other more-or-less hidden features of Common Lisp compilers, make it an ideal environment for implementing robust cryptographic utilities and secure software.  Naturally, cryptography is a highly specialized subject, and requires deep exploration to grok fully. No general purpose programming language is a magic bullet that allows a layperson to write cryptographic software without extensive training; but *if* you are interested in cryptographic security as a specialization, this chapter will---hopefully---at least point you in the right direction.
 
-In this chapter we will review again the mathematics of cryptography, alongside the theory that makes it work and the code we have already written; we will take a deeper exploration of random and pseudo-random number generation; write a one-time pad cipher using CL-ISAAC, suitable for gaming; explore the use-cases of all the tools available to a developer using the Ironclad library; and try our hand at extending Ironclad to support more advanced cryptographic protocols.
+Most of the time, what breaks isn't the cipher.  It's a key that somebody could guess, a random number that wasn't random enough, or a message that was encrypted, but never checked to see whether it had been changed along the way.  Getting cryptography right mostly means taking your primitives from a library that other people have studied, and then being very careful about how you put them together.
 
-For a list of further readings on cryptography, please consult the Resources section of this site.
+In this chapter, you'll build a vault for your files, which encrypts them and detects any change to them, with a key that's derived from your password.  You'll review the mathematics that makes it work, and where to get cryptographically strong random numbers, before you put Ironclad's hashing, encryption and authentication to use, and follow the principles of secure coding throughout.  You'll finish with a look at post-quantum cryptography, and what changes once an attacker has one of the computers from Chapter 3.14.
 
 This chapter contains:
 
 * Case Study 3.15.1: Getting Cryptography Right
-* Project 3.15.1: An Encrypted File Vault
+* Project 3.15.2: An Encrypted File Vault
+* Example Implementation 3.15.3
 
 ## Case Study 3.15.1
 
@@ -34,7 +33,7 @@ This chapter contains:
 * The problem: protecting data in transit and at rest without rolling your own primitives
 * Open source: Ironclad; cl+ssl
 
-## Project 3.15.1
+## Project 3.15.2
 
 **An Encrypted File Vault**
 
@@ -67,7 +66,7 @@ This chapter contains:
 
 #### Post-Quantum Cryptography
 
-### Example Implementation
+## Example Implementation 3.15.3
 
 *To be written with the chapter.*
 

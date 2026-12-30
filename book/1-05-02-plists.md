@@ -17,13 +17,13 @@ Plists are the simpler of the two: keys and values, one after the other, with no
 ### In the REPL
 
 ```lisp
-(defparameter *lorenzo* (list :name "Lorenzo" :city "Goddard City"))
+(defparameter *william* (list :name "William" :city "Leda"))
 
-(getf *lorenzo* :name)
+(getf *william* :name)
 
-(getf *lorenzo* :country)
+(getf *william* :country)
 
-(getf *lorenzo* :country "Mars")
+(getf *william* :country "Ganymede")
 
 (defparameter *settings* (list :verbose nil :colour "teal"))
 
@@ -33,23 +33,23 @@ Plists are the simpler of the two: keys and values, one after the other, with no
 
 (getf *settings* :debug :missing)
 
-(getf (list :name "Lorenzo" :city) :city)
+(getf (list :name "William" :city) :city)
 ```
 
 ### What You Should See
 
 ```lisp
-* (defparameter *lorenzo* (list :name "Lorenzo" :city "Goddard City"))
-*LORENZO*
+* (defparameter *william* (list :name "William" :city "Leda"))
+*WILLIAM*
 
-* (getf *lorenzo* :name)
-"Lorenzo"
+* (getf *william* :name)
+"William"
 
-* (getf *lorenzo* :country)
+* (getf *william* :country)
 NIL
 
-* (getf *lorenzo* :country "Mars")
-"Mars"
+* (getf *william* :country "Ganymede")
+"Ganymede"
 
 * (defparameter *settings* (list :verbose nil :colour "teal"))
 *SETTINGS*
@@ -63,15 +63,15 @@ NIL
 * (getf *settings* :debug :missing)
 :MISSING
 
-* (getf (list :name "Lorenzo" :city) :city)
-;; Error (SIMPLE-TYPE-ERROR): malformed property list: (:NAME "Lorenzo" :CITY).
+* (getf (list :name "William" :city) :city)
+;; Error (SIMPLE-TYPE-ERROR): malformed property list: (:NAME "William" :CITY).
 ```
 
-`getf` finds `:name` and returns `"Lorenzo"`.  There is no `:country` in the list, so it returns `NIL`---or the default you supply, `"Mars"`.
+`getf` finds `:name` and returns `"William"`.  There is no `:country` in the list, so it returns `NIL`---or the default you supply, `"Ganymede"`.
 
 The next three forms show why the default is more useful than it might look.  In `*settings*`, the value of `:verbose` really is `nil`, so `(getf *settings* :verbose)` returns `NIL`---but so would asking for a key that isn't there at all.  Passing a default that can't be a real value, like `:missing`, tells the two cases apart: `:verbose` is present with the value `NIL`, while `:debug` is absent.
 
-The last form is a counterexample.  Every key in a plist needs a value after it, so the length of a plist is always even; `(:name "Lorenzo" :city)` is *malformed*, and SBCL's `getf` signals an error when it reaches the key with nothing after it.  The Standard leaves the consequences of a malformed plist undefined, so never rely on that error to catch your mistakes.
+The last form is a counterexample.  Every key in a plist needs a value after it, so the length of a plist is always even; `(:name "William" :city)` is *malformed*, and SBCL's `getf` signals an error when it reaches the key with nothing after it.  The Standard leaves the consequences of a malformed plist undefined, so never rely on that error to catch your mistakes.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-05-01-lookups/">&laquo; Previous</a></li>

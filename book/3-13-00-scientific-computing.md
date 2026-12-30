@@ -9,21 +9,22 @@
 
 # Scientific and Numerical Computing
 
-> "Behind every mystery lies another mystery. Infinite recession. But you don't need to know final answers---if there be such---and neither do I."
-> <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
+> TODO(epigraph): <em>Variable Star</em>, "They somehow managed to persuade themselves that computer models" (chapter unknown).
+> <footer>Robert A. Heinlein and Spider Robinson, <em>Variable Star</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
-Scientific computing, also known as Computational Science, is now considered a third mode of science in addition to the traditional two modes of observation/experimentation and theory, and is thus an essential basic skill for researchers of every scientific field.  Typically, computational scientists favour R, Mathematica, MATLAB, Python's SciPy and PDL libraries, C, or Fortran to implement highly optimized numerical simulations; but Common Lisp has significant advantages over all these technologies for implementing robust, optimized, distributed algorithms for modelling scientific problems, running simulations, and further optimizing scenarios.
+Scientific computing, also known as Computational Science, is often considered a third mode of science in addition to the traditional two modes of observation/experimentation and theory, and is thus an essential basic skill for researchers of every scientific field.  Typically, computational scientists favour R, Mathematica, MATLAB, Python, C, or Fortran to implement their simulations; but Common Lisp lets you develop a model interactively at the REPL, and then compile the same code to run at full speed, without rewriting the slow parts in another language.
 
-At the most basic level, computational science requires featureful and fast algebra and plotting libraries; but advanced use-cases and computationally expensive simulations require massive concurrency, and resource intensive floating-point calculations.  Using LParallel, CL-GPU, GSLL, CL-PLPlot, and the optimization techniques you've already learned, you can beat the performance of other platforms and technologies, and take advantage of all of Common Lisp's other intrinsic features, such as interactive programming at the REPL, for rapid prototyping of solutions to many of the most important problems in computational science.
+At the most basic level, computational science requires fast linear algebra, and a way to work on whole arrays of numbers at once.  MAGICL gives you the first, and Petalisp the second.  They leave the most important part to you, which is knowing whether the numbers that come out at the end are right, since a simulation that's wrong is every bit as fast, and draws graphs that are just as pretty.
 
-In this chapter we will review the Lisp syntax of the math necessary to model problems in computational science, translate a selection of problems in computational science from pseudo-code to Common Lisp, work heavily from the REPL to model systems interactively in real-time, graph and plot our results, and run exhaustive tests and benchmarks against other platforms as part of the optimization process, to prove to yourself and others that Common Lisp is the ideal platform for Scientific Computing.
+In this chapter, you'll review the Lisp syntax of the math that you need to model a physical system, and then use it to simulate two of them: the Ising model of a magnet, and a set of bodies that move under each other's gravity.  You'll measure and optimize your code, check your results against what the physics says that they have to be, and plot them.
 
 This chapter contains:
 
 * Case Study 3.13.1: Numerical Work in Lisp
-* Project 3.13.1: A Physics Simulation
+* Project 3.13.2: A Physics Simulation
+* Example Implementation 3.13.3
 
 ## Case Study 3.13.1
 
@@ -32,7 +33,7 @@ This chapter contains:
 * The problem: fast, correct numerical computation for science and engineering
 * Open source: MAGICL; Petalisp; numcl; GSLL (check status)
 
-## Project 3.13.1
+## Project 3.13.2
 
 **A Physics Simulation**
 
@@ -65,7 +66,7 @@ This chapter contains:
 
 #### Plotting Your Results
 
-### Example Implementation
+## Example Implementation 3.13.3
 
 *To be written with the chapter.*
 
