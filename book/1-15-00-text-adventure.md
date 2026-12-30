@@ -9,10 +9,10 @@
 
 # A Simple Text Adventure
 
-> TODO(epigraph): <em>Glory Road</em>, Ch. 3, "I wanted the hurtling moons of Barsoom".
-> <footer>Robert A. Heinlein, <em>Glory Road</em></footer>
+> TODO(epigraph): <em>Starship Troopers</em>, Ch. 1, p. 1, "I always get the shakes before a drop."
+> <footer>Robert A. Heinlein, <em>Starship Troopers</em></footer>
 
-<!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Starship Troopers have not been checked against the book. -->
+<!-- The epigraph stays with Starship Troopers, because the chapter's game is an homage to it (Epigraph Survey, 2026-12-30). -->
 
 Now that you're about half-way through Part One, it's time for your Midterm Project---and to have a little fun and write a game.  You now know how to write your own functions to extend the Lisp language, write macros that expand into the code you need at compile-time, choose between alternatives with conditionals, store your data in lists and hash tables, keep your names safe in packages, prompt your users for input, and do some fun stuff with math and strings---so now it's time to put it all together to write a classic console text-based Adventure game that you can share with your friends, family, and other L(&lambda;)THW students.
 
