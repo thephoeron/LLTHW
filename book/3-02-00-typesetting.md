@@ -12,11 +12,13 @@
 > "Engineering is the art of the practical and depends more on the total state of the art than it does on the individual engineer."
 > <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
-The Web and Plain Text aren't the only document formats you can target with Common Lisp.  You can generate code for any other programming language, including the TeX Typesetting System, it's variants and extensions LaTeX, ConTeXt, and XeTeX, such as with the CL-Docutils library; or you can typeset your documents as PDF natively from within Lisp using the CL-Typesetting and CL-PDF libraries.
+The Web and plain text aren't the only document formats you can target with Common Lisp.  You can generate code for the TeX typesetting system, and descendants of it such as LaTeX, and leave the hard work to them; or you can typeset your documents as PDF natively from within Lisp, using the `cl-typesetting` and `cl-pdf` libraries.
 
-In this chapter we will explore single-source documents with multiple output formats; structured text formats; native CL-Typesetting syntax; book design; fonts &amp; typography; in-line graphics; typesetting math; self-publishing your documents and books; and collect everything together in a library that will let you focus entirely on your writing while simultaneously publishing professional documents to every platform and medium.
+`cl-typesetting` already gives you a sound base for a typesetter of your own: boxes and glue, hyphenation, tables, and cross-references that are resolved over several passes.  Next to LaTeX, though, it's unfinished.  It breaks each line at the last place that fits, instead of looking for the best set of breaks for the whole paragraph, it only has the beginnings of a math mode, and it has no footnotes, floats, indexes or bibliographies at all.
+
+In this chapter, you'll finish it.  You'll work on your own fork of the library, one stage at a time, until it can typeset a whole book from a plain markup syntax, with the line breaking, typography, mathematics and references that you would expect from LaTeX, and collect everything together so that you can focus entirely on your writing.
 
 This chapter contains:
 
