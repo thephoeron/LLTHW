@@ -11,7 +11,7 @@
 
 <!-- To be verified by the author (2026-12-05): this epigraph's attribution to Red Planet has not been confirmed. -->
 
-> "Every law that was ever written opened up a new way to graft."
+> TODO(epigraph): <em>Red Planet</em>, Ch. 4, p. 49, "Every law that was ever written".
 > <footer>Robert A. Heinlein, <em>Red Planet</em></footer>
 
 As briefly introduced in previous chapters, Common Lisp is a Lisp-2: within any given package, you can use the same symbol to refer to both a function and a variable, if you like, because functions and variables have separate namespaces.  A symbol keeps track of both its value and its function itself, and every symbol lives in a package.
