@@ -9,8 +9,8 @@
 
 # Command-Line Utilities and Deployment
 
-> "Anyone who considers protocol unimportant has never dealt with a cat."
-> <footer>Robert A. Heinlein, <em>The Cat Who Walks Through Walls</em></footer>
+> TODO(epigraph): <em>Tunnel in the Sky</em>, Ch. 6, p. 93, "Shaving, the common cold, and taxes".
+> <footer>Robert A. Heinlein, <em>Tunnel in the Sky</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
