@@ -9,8 +9,8 @@
 
 # Mapping and Looping
 
-> TODO(epigraph): <em>&mdash;All You Zombies&mdash;</em>, "The Snake That Eats Its Own Tail".
-> <footer>Robert A. Heinlein, <em>&mdash;All You Zombies&mdash;</em></footer>
+> TODO(epigraph): "&mdash;All You Zombies&mdash;", "The Snake That Eats Its Own Tail".
+> <footer>Robert A. Heinlein, "&mdash;All You Zombies&mdash;"</footer>
 
 <!-- To be verified by the author (2026-12-12): this epigraph's wording and punctuation (the spaced ellipsis, and the em dash versus a comma before "but") have not been checked against the story; nor have the example names and years taken from it: Jane, the bartender, Pop's Place, and the years of the story's time jumps, 1945, 1963, 1964, 1970, 1985 and 1993. -->
 
