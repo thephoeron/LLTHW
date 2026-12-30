@@ -9,8 +9,8 @@
 
 # State-Space Search: Finding the Bug Testing Missed
 
-> "Everything in excess! To enjoy the flavor of life, take big bites. Moderation is for monks."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>The Puppet Masters</em>, Ch. 1, p. 7, "There is one thing no head of a country".
+> <footer>Robert A. Heinlein, <em>The Puppet Masters</em></footer>
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: state-space search only. Information retrieval is Chapter 3.12. Chapters 3.17 (Pathfinding), 3.18 (Logic Programming), 3.19 (Theorem Proving), 3.20 (Planning) and 3.21 (Scheduling) build on this chapter. -->
 
