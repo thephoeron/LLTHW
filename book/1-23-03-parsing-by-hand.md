@@ -19,7 +19,7 @@ You already know everything you need to write it.  `count-stream` reads a stream
 In your `cli` folder, create two files to count.  `radiogram.txt`:
 
 ```
-To Don Harvey.
+To Zeb Carter.
 Come home to Mars at once.
 Your passage is booked on the next ship.
 Love, Mother and Father.
@@ -31,10 +31,10 @@ And `packing-list.txt`, where the gap after `Spacesuit` is a single tab, and the
 Spacesuit	(rented)
 Two  shirts,  one jacket.
 
-Letters for Isobel.
+Letters for Deety.
 ```
 
-<!-- To be verified by the author (2026-12-11): Don Harvey, his parents on Mars, and Isobel are from Between Planets as Claude recalls it, and have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): Zeb Carter and Deety are from The Pursuit of the Pankera as Claude recalls it; the radiogram itself, from his parents on Mars, is invented for the example. -->
 
 Then create `lwc.lisp`:
 

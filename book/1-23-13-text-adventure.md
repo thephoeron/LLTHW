@@ -105,11 +105,11 @@ Build the game, copy it to your `cli` folder, and play it three times: once typi
 $ sbcl --noinform --non-interactive --eval '(ql:quickload "drop" :silent t)' --eval '(asdf:make "drop")'
 $ cp ~/quicklisp/local-projects/drop/kerrow-drop .
 $ ./kerrow-drop --help
-$ ./kerrow-drop --name Don
+$ ./kerrow-drop --name Zeb
 $ echo $?
-$ ./kerrow-drop -n Don
+$ ./kerrow-drop -n Zeb
 $ echo $?
-$ ./kerrow-drop -n Don
+$ ./kerrow-drop -n Zeb
 ```
 
 ### What You Should See
@@ -135,7 +135,7 @@ AUTHORS:
 LICENSE:
   MIT
 
-$ ./kerrow-drop --name Don
+$ ./kerrow-drop --name Zeb
 
 +--------------------------------------------------+
 |   *        .          *          .        *      |
@@ -155,18 +155,18 @@ two of you to bring her back.  Find Lind, patch her up, and get her to
 the ridge, where a flare will bring the shuttle down.  And watch out
 for bugs.
 
-Good luck, Don.
+Good luck, Zeb.
 
 == Landing Zone ==
 A scorched crater, still smoking where your drop capsule came
 down.  Sergeant Okafor's capsule lies split open beside yours.
 Exits: north, east.
 > status
-Don: health 3 of 3.
+Zeb: health 3 of 3.
 > quit
 $ echo $?
 0
-$ ./kerrow-drop -n Don
+$ ./kerrow-drop -n Zeb
 ...
 Exits: north, east.
 > go east
@@ -212,10 +212,10 @@ Here: Lind.
 The bugs close in.  Your mission ends here.
 $ echo $?
 1
-$ ./kerrow-drop -n Don
+$ ./kerrow-drop -n Zeb
 ...
 > status
-Don: health 3 of 3.
+Zeb: health 3 of 3.
 > 
 Mission aborted.
 ```

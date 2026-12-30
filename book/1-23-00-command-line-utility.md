@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>The Pursuit of the Pankera</em>, "Don't bang your head against a stone wall" (chapter unknown).
 > <footer>Robert A. Heinlein, <em>The Pursuit of the Pankera</em></footer>
 
-<!-- To be verified by the author (2026-12-11): this epigraph's wording and its attribution to Between Planets have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): the names taken from The Pursuit of the Pankera, written from memory: Zeb Carter and Deety (Exercises 1.23.3 and 1.23.13). -->
 
 Every modern operating system gives you a command-line, and long before there were windows and mice to point with, it was the only way to talk to a computer at all.  The graphical desktop isn't built on top of it---both are clients of the same operating system underneath---but the command-line is still the interface programmers come back to, because it's the one programs can use, too.  You can type a command, or put it in a script, or pipe its output into another command, and the same program works the same way in all three.
 
