@@ -34,7 +34,7 @@ Functions have types too.  `(function (integer integer) integer)` is the type of
   "Return the first letter of NAME."
   (char name 0))
 
-(initial "Lazarus")
+(initial "John Thomas")
 
 (typep #'initial '(function (string) character))
 ```
@@ -64,8 +64,8 @@ ADD-MASSES
     (char name 0))
 INITIAL
 
-* (initial "Lazarus")
-#\L
+* (initial "John Thomas")
+#\J
 
 * (typep #'initial '(function (string) character))
 ;; Error (SIMPLE-ERROR): Function types are not a legal argument to TYPEP: (FUNCTION (STRING) (VALUES CHARACTER &REST T))

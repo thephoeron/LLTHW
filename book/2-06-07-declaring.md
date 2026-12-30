@@ -46,9 +46,9 @@ SBCL's decision depends on the `safety` optimization quality.  At its default, s
   "Return the first letter of WORD."
   (char (the string word) 0))
 
-(first-letter "Lazarus")
+(first-letter "John Thomas")
 
-(first-letter 'lazarus)
+(first-letter 'john)
 ```
 
 ### What You Should See
@@ -90,11 +90,11 @@ DOUBLE-IT
     (char (the string word) 0))
 FIRST-LETTER
 
-* (first-letter "Lazarus")
-#\L
+* (first-letter "John Thomas")
+#\J
 
-* (first-letter 'lazarus)
-;; Error (TYPE-ERROR): The value LAZARUS is not of type STRING
+* (first-letter 'john)
+;; Error (TYPE-ERROR): The value JOHN is not of type STRING
 ```
 
 `average-mass` declares `total` an integer, so when a float turns up in the list, adding it makes `total` a float, and SBCL checks the declaration and signals a type error, naming the value it found.  Passing a string where the list was declared fails at the call, before any work is done.  `double-it` and `first-letter` show the same check on an argument and on `the`.

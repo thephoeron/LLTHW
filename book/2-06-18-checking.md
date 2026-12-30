@@ -81,7 +81,7 @@ last clause (otherwise body...) handles any other variant."
   (triangle base height))
 
 (defdata cargo
-  "Something Lazarus's ship carries."
+  "Something the ship that takes Lummox home carries."
   (crate contents mass)
   (passenger name))
 
@@ -108,7 +108,7 @@ last clause (otherwise body...) handles any other variant."
     ((crate contents mass) (declare (ignore contents)) mass)
     ((passenger name) (declare (ignore name)) 80)))
 
-(reduce #'+ (mapcar #'mass (list (crate "water" 400) (passenger "Ira") (crate "seeds" 3))))
+(reduce #'+ (mapcar #'mass (list (crate "water" 400) (passenger "Betty") (crate "seeds" 3))))
 ```
 
 ### What You Should See
@@ -128,7 +128,7 @@ T
 SHAPE
 
 * (defdata cargo
-    "Something Lazarus's ship carries."
+    "Something the ship that takes Lummox home carries."
     (crate contents mass)
     (passenger name))
 CARGO
@@ -161,7 +161,7 @@ CARGO
       ((passenger name) (declare (ignore name)) 80)))
 MASS
 
-* (reduce #'+ (mapcar #'mass (list (crate "water" 400) (passenger "Ira") (crate "seeds" 3))))
+* (reduce #'+ (mapcar #'mass (list (crate "water" 400) (passenger "Betty") (crate "seeds" 3))))
 483
 ```
 

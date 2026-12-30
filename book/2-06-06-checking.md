@@ -13,7 +13,7 @@
 
 There are three ways to check a type at run time, and they differ in what happens when the check fails.  `check-type` takes a place and a type, and signals a correctable error, with a `store-value` restart that asks for a new value and stores it in the place.  `assert` with a `typep` test signals an error with a message of your own.  `etypecase`, from Exercise 2.3.3, chooses a branch by type, and signals an error if none fits.
 
-Here they are guarding a function that loads cargo onto Lazarus's ship.
+Here they are guarding a function that loads cargo onto the ship that takes Lummox home.
 
 ### In the REPL
 

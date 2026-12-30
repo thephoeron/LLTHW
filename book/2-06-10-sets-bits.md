@@ -13,12 +13,12 @@
 
 When the possible members of a set are a small, fixed collection, each one can be a bit, and the whole set an integer: bit 0 for the first member, bit 1 for the second, and so on.  Then union is `logior`, intersection is `logand`, difference is `logandc2`, membership is `logbitp`, and the size of the set is `logcount`, all from Chapter 1.25, and each is a single machine instruction or close to it.  Bit vectors, with `bit-ior`, `bit-and` and `bit-andc2`, are the same idea for sets too large for one integer.
 
-Here's the watch rota on Lazarus's ship, with one bit for each member of the crew.
+Here's the watch rota on the ship that takes Lummox home, with one bit for each member of the crew.
 
 ### In the REPL
 
 ```lisp
-(defparameter *crew* #("Lazarus" "Ira" "Minerva" "Dora" "Hamadryad")
+(defparameter *crew* #("John Thomas" "Betty" "Lummox" "Ftaeml" "Greenberg")
   "The crew, in bit order.")
 
 (defun crew-set (&rest names)
@@ -33,9 +33,9 @@ Here's the watch rota on Lazarus's ship, with one bit for each member of the cre
         when (logbitp i set)
           collect (aref *crew* i)))
 
-(defparameter *morning* (crew-set "Lazarus" "Minerva"))
+(defparameter *morning* (crew-set "John Thomas" "Lummox"))
 
-(defparameter *evening* (crew-set "Minerva" "Dora" "Hamadryad"))
+(defparameter *evening* (crew-set "Lummox" "Ftaeml" "Greenberg"))
 
 (list *morning* *evening*)
 
@@ -53,7 +53,7 @@ Here's the watch rota on Lazarus's ship, with one bit for each member of the cre
 ### What You Should See
 
 ```lisp
-* (defparameter *crew* #("Lazarus" "Ira" "Minerva" "Dora" "Hamadryad")
+* (defparameter *crew* #("John Thomas" "Betty" "Lummox" "Ftaeml" "Greenberg")
     "The crew, in bit order.")
 *CREW*
 
@@ -71,23 +71,23 @@ CREW-SET
             collect (aref *crew* i)))
 CREW-NAMES
 
-* (defparameter *morning* (crew-set "Lazarus" "Minerva"))
+* (defparameter *morning* (crew-set "John Thomas" "Lummox"))
 *MORNING*
 
-* (defparameter *evening* (crew-set "Minerva" "Dora" "Hamadryad"))
+* (defparameter *evening* (crew-set "Lummox" "Ftaeml" "Greenberg"))
 *EVENING*
 
 * (list *morning* *evening*)
 (5 28)
 
 * (crew-names (logior *morning* *evening*))
-("Lazarus" "Minerva" "Dora" "Hamadryad")
+("John Thomas" "Lummox" "Ftaeml" "Greenberg")
 
 * (crew-names (logand *morning* *evening*))
-("Minerva")
+("Lummox")
 
 * (crew-names (logandc2 *evening* *morning*))
-("Dora" "Hamadryad")
+("Ftaeml" "Greenberg")
 
 * (list (logcount *evening*) (logbitp 0 *morning*) (logbitp 0 *evening*))
 (3 T NIL)
@@ -96,7 +96,7 @@ CREW-NAMES
 #*10111
 ```
 
-The morning watch is bits 0 and 2, which is the integer 5, and the evening watch is bits 2, 3 and 4, which is 28.  `logior` makes the union, everyone on either watch; `logand` the intersection, Minerva, the only one on both; and `logandc2` the difference, the evening watch without the morning's.  `logcount` counts the evening watch's members, and `logbitp` asks whether Lazarus, bit 0, is on each.
+The morning watch is bits 0 and 2, which is the integer 5, and the evening watch is bits 2, 3 and 4, which is 28.  `logior` makes the union, everyone on either watch; `logand` the intersection, Lummox, the only one on both; and `logandc2` the difference, the evening watch without the morning's.  `logcount` counts the evening watch's members, and `logbitp` asks whether John Thomas, bit 0, is on each.
 
 The bit vector at the end is the same union, written as two bit vectors with the first member on the left, which makes the order easier to read than the bits of an integer, whose first member is on the right.
 

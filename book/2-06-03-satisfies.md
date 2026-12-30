@@ -35,10 +35,10 @@ On its own, `satisfies` is risky, since the predicate will be called on anything
 (defun crew-name-p (object)
   "Return true if OBJECT is the name of one of the crew."
   (and (stringp object)
-       (member object '("Lazarus" "Ira" "Minerva") :test #'string=)
+       (member object '("John Thomas" "Betty" "Lummox") :test #'string=)
        t))
 
-(mapcar (lambda (name) (typep name '(satisfies crew-name-p))) '("Lazarus" "Dora" 42))
+(mapcar (lambda (name) (typep name '(satisfies crew-name-p))) '("John Thomas" "Ftaeml" 42))
 ```
 
 ### What You Should See
@@ -67,11 +67,11 @@ NIL
 * (defun crew-name-p (object)
     "Return true if OBJECT is the name of one of the crew."
     (and (stringp object)
-         (member object '("Lazarus" "Ira" "Minerva") :test #'string=)
+         (member object '("John Thomas" "Betty" "Lummox") :test #'string=)
          t))
 CREW-NAME-P
 
-* (mapcar (lambda (name) (typep name '(satisfies crew-name-p))) '("Lazarus" "Dora" 42))
+* (mapcar (lambda (name) (typep name '(satisfies crew-name-p))) '("John Thomas" "Ftaeml" 42))
 (T NIL NIL)
 ```
 

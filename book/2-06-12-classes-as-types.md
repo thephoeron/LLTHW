@@ -25,9 +25,9 @@ The types without classes are the ones that describe a set no class has as its i
 
 (defclass crewman ()
   ((name :initarg :name :reader name :documentation "What the crewman is called."))
-  (:documentation "Someone on Lazarus's ship."))
+  (:documentation "Someone on the ship that takes Lummox home."))
 
-(list (typep (make-crate) 'crate) (typep (make-instance 'crewman :name "Ira") 'crewman))
+(list (typep (make-crate) 'crate) (typep (make-instance 'crewman :name "Betty") 'crewman))
 
 (mapcar (lambda (type) (find-class type nil))
         '(integer string hash-table crate crewman))
@@ -41,7 +41,7 @@ The types without classes are the ones that describe a set no class has as its i
     (crewman "a member of the crew")
     (t "something else")))
 
-(mapcar #'classify (list 3 300 (make-crate) (make-instance 'crewman :name "Ira") "rope"))
+(mapcar #'classify (list 3 300 (make-crate) (make-instance 'crewman :name "Betty") "rope"))
 
 (defgeneric classify-by-method (thing)
   (:documentation "Return a word for THING, by class."))
@@ -62,10 +62,10 @@ CRATE
 
 * (defclass crewman ()
     ((name :initarg :name :reader name :documentation "What the crewman is called."))
-    (:documentation "Someone on Lazarus's ship."))
+    (:documentation "Someone on the ship that takes Lummox home."))
 #<STANDARD-CLASS CREWMAN>
 
-* (list (typep (make-crate) 'crate) (typep (make-instance 'crewman :name "Ira") 'crewman))
+* (list (typep (make-crate) 'crate) (typep (make-instance 'crewman :name "Betty") 'crewman))
 (T T)
 
 * (mapcar (lambda (type) (find-class type nil))
@@ -84,7 +84,7 @@ CRATE
       (t "something else")))
 CLASSIFY
 
-* (mapcar #'classify (list 3 300 (make-crate) (make-instance 'crewman :name "Ira") "rope"))
+* (mapcar #'classify (list 3 300 (make-crate) (make-instance 'crewman :name "Betty") "rope"))
 ("a small count" "a count" "a crate" "a member of the crew" "something else")
 
 * (defgeneric classify-by-method (thing)

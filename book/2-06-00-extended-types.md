@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>The Star Beast</em>, Ch. 3, "The law is whatever you can convince a court".
 > <footer>Robert A. Heinlein, <em>The Star Beast</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the names taken from the epigraph's book (Lazarus Long, and Minerva, the computer) have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from The Star Beast, written from memory: John Thomas, Betty, Lummox, Dr. Ftaeml and Greenberg. The ship that takes Lummox home, its crews and its cargo are invented for the examples. -->
 
 <!-- Revised by Claude (2026-12-24), keeping the old introduction's three paragraphs and their points.  The second paragraph now describes the type system instead of the specialized types themselves, since bytes, bit vectors and specialized arrays are covered in Chapters 1.7 and 1.25; a fourth paragraph introduces the chapter's language. -->
 

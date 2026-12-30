@@ -24,7 +24,7 @@ A *class* is something different: an object that describes the structure and beh
 
 (type-of 70000000000000000000)
 
-(type-of "Minerva")
+(type-of "Lummox")
 
 (type-of '(1 2 3))
 
@@ -49,8 +49,8 @@ A *class* is something different: an object that describes the structure and beh
 * (type-of 70000000000000000000)
 (INTEGER 4611686018427387904)
 
-* (type-of "Minerva")
-(SIMPLE-ARRAY CHARACTER (7))
+* (type-of "Lummox")
+(SIMPLE-ARRAY CHARACTER (6))
 
 * (type-of '(1 2 3))
 CONS

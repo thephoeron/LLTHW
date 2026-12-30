@@ -19,7 +19,7 @@ Three operators combine types as sets: `(and a b)` is the objects in both, `(or 
 
 ```lisp
 (defparameter *readings* '(98 103 -4 0.5 :offline 255 256 "n/a")
-  "Some readings from Minerva's sensors.")
+  "Some readings from the ship's sensors.")
 
 (mapcar (lambda (reading) (typep reading '(integer 0 100))) *readings*)
 
@@ -40,7 +40,7 @@ Three operators combine types as sets: `(and a b)` is the objects in both, `(or 
 
 ```lisp
 * (defparameter *readings* '(98 103 -4 0.5 :offline 255 256 "n/a")
-    "Some readings from Minerva's sensors.")
+    "Some readings from the ship's sensors.")
 *READINGS*
 
 * (mapcar (lambda (reading) (typep reading '(integer 0 100))) *readings*)
