@@ -11,7 +11,7 @@
 # A Prototype
 
 
-In *The Moon Is a Harsh Mistress*, Luna's catapult throws loads of grain down the gravity well to Earth, and Mike, the computer that runs it, works out every trajectory.  This chapter's program is a much smaller catapult: a simulator that throws a load at some speed and angle across Luna's surface, under Luna's gravity, with no air, and reports where it lands.  It steps the load's position and velocity forward in small steps of time, the simplest way to integrate the motion, which is called *Euler's method*, and stops at the first step that takes it below the ground.
+In *Space Cadet*, Matt Dodson and the other cadets of the Patrol learn to work out trajectories for themselves, on the training ship *Randolph*, because a ship's astrogator can't wait for anyone else to do it.  This chapter's program is a much smaller catapult: a simulator that throws a load at some speed and angle across Luna's surface, under Luna's gravity, with no air, and reports where it lands.  It steps the load's position and velocity forward in small steps of time, the simplest way to integrate the motion, which is called *Euler's method*, and stops at the first step that takes it below the ground.
 
 It's written the way the rest of the book has written programs: a state is a list of four numbers, position and velocity across and up; each step makes a new list; a flight is the list of every state; and arithmetic is generic, so the numbers can be integers, ratios or floats, and the time step defaults to the exact ratio 1/100 of a second.  It's correct, it's clear, and it's a prototype, which the rest of the chapter measures and makes fast.
 
@@ -115,7 +115,7 @@ Evaluation took:
 
 A load thrown at 100 metres per second, at 45 degrees, landed a little over six kilometres away, and the formula for a projectile on flat ground with no air, the speed squared over gravity, agrees to within a metre: the difference is Euler's method stepping past the moment of landing, and taking slightly long steps of the curve.  The flight was about eight thousand seven hundred states long, and 45 degrees was the best angle, as the formula says it should be.
 
-`time`, from Exercise 1.20.10, reported how long finding the best angle took, and how many bytes it consed: over a hundred million, for a computation whose answer is two numbers.  Each of the eighty-nine flights built a list of thousands of states, each state a list of four freshly boxed floats, all of it garbage the moment `range` had taken the last one.  The time is small enough not to matter once, and large enough to matter if Mike has to do it for every load, all day, which is the usual way a prototype becomes a product.
+`time`, from Exercise 1.20.10, reported how long finding the best angle took, and how many bytes it consed: over a hundred million, for a computation whose answer is two numbers.  Each of the eighty-nine flights built a list of thousands of states, each state a list of four freshly boxed floats, all of it garbage the moment `range` had taken the last one.  The time is small enough not to matter once, and large enough to matter if an astrogator has to do it for every load, all day, which is the usual way a prototype becomes a product.
 
 <ul class="pager">
   <li class="previous"><a href="/book/2-24-00-compiler/">&laquo; Previous</a></li>
