@@ -14,7 +14,7 @@
 
 <!-- Outline revised on 2026-12-05 (STYLE.md, Section 9). Scope: scheduling, as distinct from planning, which is Chapter 3.20; the Case Study stays on NASA projects (decided by the Phoeron). It builds on Chapters 3.16 (State-Space Search), 3.17 (Pathfinding), 3.18 (Logic Programming) and 3.20 (Planning). The Project may schedule the rover activities from Chapter 3.20, but doesn't have to. -->
 
-<!-- Epigraph to verify against the book: the wording is taken from the Goodreads quotations page for The Star Beast, not from the book, and the chapter and speaker have not been checked. It replaces the earlier Double Star epigraph, chosen before the rescoping. Code examples take their names from The Star Beast (STYLE.md, Section 4), for example Lummox, John Thomas Stuart and Mr. Kiku; the names are confirmed against the book when the chapter is drafted. -->
+<!-- Epigraph to verify against the book: the wording is taken from the Goodreads quotations page for The Star Beast, not from the book, and the chapter and speaker have not been checked. Code examples take their names from The Star Beast (STYLE.md, Section 4), for example Lummox, John Thomas Stuart and Mr. Kiku; the names are confirmed against the book when the chapter is drafted. -->
 
 A plan says what to do.  A schedule says when.  Once you know which activities have to happen, you still have to fit them into time: this one can't start until that one finishes, these two can't use the camera at once, nothing at all can happen while the battery is low, and the most important work has to get done even when there isn't room for everything.  Scheduling is constraint satisfaction with a clock in it, and it's one of the places where symbolic AI has earned its keep for decades.
 
