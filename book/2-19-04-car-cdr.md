@@ -41,7 +41,7 @@ Add to the end of `vel.lisp`:
 ```lisp
 (load "vel.lisp")
 
-(defparameter *names* (vector 'lazarus 'minerva 'lapis 'lorelei))
+(defparameter *names* (vector 'hazel 'lowell 'castor 'pollux))
 
 (vel-car *names*)
 
@@ -52,7 +52,7 @@ Add to the end of `vel.lisp`:
 (array-displacement (vel-cdr (vel-cdr (vel-cdr *names*))))
 
 (let ((rest (vel-cdr *names*)))
-  (setf (aref rest 0) 'athene)
+  (setf (aref rest 0) 'meade)
   *names*)
 
 (vel-null (vel-cdr (vel-cdr (vel-cdr (vel-cdr *names*)))))
@@ -66,26 +66,26 @@ Add to the end of `vel.lisp`:
 * (load "vel.lisp")
 T
 
-* (defparameter *names* (vector 'lazarus 'minerva 'lapis 'lorelei))
+* (defparameter *names* (vector 'hazel 'lowell 'castor 'pollux))
 *NAMES*
 
 * (vel-car *names*)
-LAZARUS
+HAZEL
 
 * (vel-cdr *names*)
-#(MINERVA LAPIS LORELEI)
+#(LOWELL CASTOR POLLUX)
 
 * (vel-cdr (vel-cdr (vel-cdr *names*)))
-#(LORELEI)
+#(POLLUX)
 
 * (array-displacement (vel-cdr (vel-cdr (vel-cdr *names*))))
-#(LAZARUS MINERVA LAPIS LORELEI)
+#(HAZEL LOWELL CASTOR POLLUX)
 3
 
 * (let ((rest (vel-cdr *names*)))
-    (setf (aref rest 0) 'athene)
+    (setf (aref rest 0) 'meade)
     *names*)
-#(LAZARUS ATHENE LAPIS LORELEI)
+#(HAZEL MEADE CASTOR POLLUX)
 
 * (vel-null (vel-cdr (vel-cdr (vel-cdr (vel-cdr *names*)))))
 T

@@ -13,7 +13,7 @@
 
 Vel's printer writes a vector the way Vel's reader reads one: its elements, printed in turn, between parentheses.  Anything else prints as Common Lisp would print it, with `prin1`, so symbols, numbers and strings come out readably.  A vector of `quote` and a form prints as a quote mark and the form, so that what the reader turns `'x` into prints as `'x` again.
 
-Strings are vectors too, in Common Lisp, so the printer has to check for them first, or it would print `"Lapis"` as a parenthesized list of characters.  The same check runs through the rest of the chapter: in Vel, a vector is a list unless it's a string.
+Strings are vectors too, in Common Lisp, so the printer has to check for them first, or it would print `"Castor"` as a parenthesized list of characters.  The same check runs through the rest of the chapter: in Vel, a vector is a list unless it's a string.
 
 Add to the end of `vel.lisp`:
 
@@ -43,13 +43,13 @@ Add to the end of `vel.lisp`:
 
 (vel-print-to-string (vel-read-from-string "(define (square x) (* x x))"))
 
-(vel-print-to-string (vel-read-from-string "(list 'lapis \"Lorelei\" 2.5 ())"))
+(vel-print-to-string (vel-read-from-string "(list 'castor \"Pollux\" 2.5 ())"))
 
 (vel-print-to-string #(1 #(2 #(3)) "four"))
 
 (vel-print-to-string (vel-read-from-string (vel-print-to-string (vel-read-from-string "(a 'b (c))"))))
 
-(vel-print (vel-read-from-string "(minerva (is a computer))"))
+(vel-print (vel-read-from-string "(lowell (is a computer))"))
 ```
 
 ### What You Should See
@@ -61,8 +61,8 @@ T
 * (vel-print-to-string (vel-read-from-string "(define (square x) (* x x))"))
 "(DEFINE (SQUARE X) (* X X))"
 
-* (vel-print-to-string (vel-read-from-string "(list 'lapis \"Lorelei\" 2.5 ())"))
-"(LIST 'LAPIS \"Lorelei\" 2.5 ())"
+* (vel-print-to-string (vel-read-from-string "(list 'castor \"Pollux\" 2.5 ())"))
+"(LIST 'CASTOR \"Pollux\" 2.5 ())"
 
 * (vel-print-to-string #(1 #(2 #(3)) "four"))
 "(1 (2 (3)) \"four\")"
@@ -70,9 +70,9 @@ T
 * (vel-print-to-string (vel-read-from-string (vel-print-to-string (vel-read-from-string "(a 'b (c))"))))
 "(A 'B (C))"
 
-* (vel-print (vel-read-from-string "(minerva (is a computer))"))
-(MINERVA (IS A COMPUTER))
-#(MINERVA #(IS A COMPUTER))
+* (vel-print (vel-read-from-string "(lowell (is a computer))"))
+(LOWELL (IS A COMPUTER))
+#(LOWELL #(IS A COMPUTER))
 ```
 
 What the reader reads, the printer writes back the same, down to the quote mark, the string in double quotes and the empty list, so printing and reading again gives an equal form: the fourth example goes through the reader twice and the printer twice, and comes out as it went in.  Symbols print in upper case, because the standard reader upcased them, as Common Lisp's reader does by default.

@@ -55,11 +55,11 @@ Create `vel.lisp`:
 
 (vel-read-from-string "(define (square x) (* x x))")
 
-(vel-read-from-string "'(lapis lorelei)")
+(vel-read-from-string "'(castor pollux)")
 
 (vel-read-from-string "()")
 
-(vel-read-from-string "\"Minerva\"")
+(vel-read-from-string "\"Lowell\"")
 
 (let ((form (vel-read-from-string "(a (b c) d)")))
   (list (type-of form) (length form) (aref (aref form 1) 0)))
@@ -79,14 +79,14 @@ T
 * (vel-read-from-string "(define (square x) (* x x))")
 #(DEFINE #(SQUARE X) #(* X X))
 
-* (vel-read-from-string "'(lapis lorelei)")
-#(QUOTE #(LAPIS LORELEI))
+* (vel-read-from-string "'(castor pollux)")
+#(QUOTE #(CASTOR POLLUX))
 
 * (vel-read-from-string "()")
 #()
 
-* (vel-read-from-string "\"Minerva\"")
-"Minerva"
+* (vel-read-from-string "\"Lowell\"")
+"Lowell"
 
 * (let ((form (vel-read-from-string "(a (b c) d)")))
     (list (type-of form) (length form) (aref (aref form 1) 0)))

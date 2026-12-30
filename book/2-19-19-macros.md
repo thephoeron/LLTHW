@@ -96,7 +96,7 @@ Replace `vel-eval` in `vel.lisp` with:
 
 (vel-read-from-string "`(if ,test () ,@body)")
 
-(run-vel "(begin (define crew '(lapis lorelei)) `(crew ,crew members ,@crew))")
+(run-vel "(begin (define crew '(castor pollux)) `(crew ,crew members ,@crew))")
 
 (run-vel "(define-macro (unless test then) `(if ,test () ,then))")
 
@@ -125,8 +125,8 @@ T
 * (vel-read-from-string "`(if ,test () ,@body)")
 #(QUASIQUOTE #(IF #(UNQUOTE TEST) #() #(UNQUOTE-SPLICING BODY)))
 
-* (run-vel "(begin (define crew '(lapis lorelei)) `(crew ,crew members ,@crew))")
-"(CREW (LAPIS LORELEI) MEMBERS LAPIS LORELEI)"
+* (run-vel "(begin (define crew '(castor pollux)) `(crew ,crew members ,@crew))")
+"(CREW (CASTOR POLLUX) MEMBERS CASTOR POLLUX)"
 
 * (run-vel "(define-macro (unless test then) `(if ,test () ,then))")
 "UNLESS"

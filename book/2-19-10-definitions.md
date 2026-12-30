@@ -50,7 +50,7 @@ Add to the end of `vel.lisp`:
 
 (run "(define (count-items list) (if (null list) 0 (+ 1 (count-items (cdr list)))))")
 
-(run "(count-items '(lazarus minerva lapis lorelei))")
+(run "(count-items '(hazel lowell castor pollux))")
 
 (run "(define (reverse-onto list done) (if (null list) done (reverse-onto (cdr list) (cons (car list) done))))")
 
@@ -93,7 +93,7 @@ RUN
 * (run "(define (count-items list) (if (null list) 0 (+ 1 (count-items (cdr list)))))")
 "COUNT-ITEMS"
 
-* (run "(count-items '(lazarus minerva lapis lorelei))")
+* (run "(count-items '(hazel lowell castor pollux))")
 "4"
 
 * (run "(define (reverse-onto list done) (if (null list) done (reverse-onto (cdr list) (cons (car list) done))))")

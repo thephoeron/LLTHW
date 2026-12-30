@@ -11,18 +11,18 @@
 # A Program in Vel
 
 
-Minerva keeps records of the family, as lists of a name and an age, and the household wants them sorted by age, and searchable.  In a vector Lisp, the natural algorithms are the ones that index: *selection sort*, which finds the smallest remaining record and swaps it into place, working along the list by position; and *binary search*, which finds a value in a sorted list by looking at the middle element and discarding the half that can't hold it, which needs to reach the middle of a list in one step, exactly what a vector gives.
+Hazel Stone keeps records of the family, as lists of a name and an age, flat cat included, and the family wants them sorted by age, and searchable.  In a vector Lisp, the natural algorithms are the ones that index: *selection sort*, which finds the smallest remaining record and swaps it into place, working along the list by position; and *binary search*, which finds a value in a sorted list by looking at the middle element and discarding the half that can't hold it, which needs to reach the middle of a list in one step, exactly what a vector gives.
 
 The program is one `vel` form in a Common Lisp file, so its definitions are checked and compiled together when the file is loaded, and refer to each other freely.  Vel has no `let`, so `swap!` binds its temporary by calling a `lambda`, which is what `let` means anyway.  The ages are this exercise's invention.
 
-Create `minerva.lisp`:
+Create `stones.lisp`:
 
 ```lisp
-;;;; minerva.lisp --- sorting and searching Minerva's records, in Vel
+;;;; stones.lisp --- sorting and searching Hazel's records, in Vel
 
 (vel "(define records
-        (list (list 'lazarus 2360) (list 'ira 212) (list 'hamadryad 31) (list 'galahad 104)
-              (list 'ishtar 97) (list 'lapis 19) (list 'lorelei 19) (list 'minerva 2)))"
+        (list (list 'hazel 92) (list 'roger 46) (list 'meade 18) (list 'edith 44)
+              (list 'flat-cat 3) (list 'castor 15) (list 'pollux 15) (list 'lowell 6)))"
 
      "(define (age record) (nth 1 record))"
 
@@ -66,15 +66,15 @@ Create `minerva.lisp`:
 
 (reset-vel)
 
-(load "minerva.lisp")
+(load "stones.lisp")
 
 (run-vel "records")
 
 (run-vel "(sort! records age)")
 
-(run-vel "(find-age records 104)")
+(run-vel "(find-age records 44)")
 
-(run-vel "(find-age records 19)")
+(run-vel "(find-age records 15)")
 
 (run-vel "(find-age records 50)")
 
@@ -93,20 +93,20 @@ T
 * (reset-vel)
 24
 
-* (load "minerva.lisp")
+* (load "stones.lisp")
 T
 
 * (run-vel "records")
-"((LAZARUS 2360) (IRA 212) (HAMADRYAD 31) (GALAHAD 104) (ISHTAR 97) (LAPIS 19) (LORELEI 19) (MINERVA 2))"
+"((HAZEL 92) (ROGER 46) (MEADE 18) (EDITH 44) (FLAT-CAT 3) (CASTOR 15) (POLLUX 15) (LOWELL 6))"
 
 * (run-vel "(sort! records age)")
-"((MINERVA 2) (LAPIS 19) (LORELEI 19) (HAMADRYAD 31) (ISHTAR 97) (GALAHAD 104) (IRA 212) (LAZARUS 2360))"
+"((FLAT-CAT 3) (LOWELL 6) (CASTOR 15) (POLLUX 15) (MEADE 18) (EDITH 44) (ROGER 46) (HAZEL 92))"
 
-* (run-vel "(find-age records 104)")
-"(GALAHAD 104)"
+* (run-vel "(find-age records 44)")
+"(EDITH 44)"
 
-* (run-vel "(find-age records 19)")
-"(LAPIS 19)"
+* (run-vel "(find-age records 15)")
+"(POLLUX 15)"
 
 * (run-vel "(find-age records 50)")
 "()"
@@ -115,7 +115,7 @@ T
 ;; Error (ERROR): The variable is neither bound nor defined: MAP-NAMES
 ```
 
-`sort!` sorted the records in place, by age, from Minerva, two years old as a person, to Lazarus; it returned the list it sorted, the same vector as `records`, so the global variable now holds the sorted records.  `find-age` found Galahad at 104 in three looks or fewer, found one of the twins at 19, whichever the middle landed on first, and returned the empty list for 50, which no one is.  The last form used a function nobody defined, and was refused when it expanded, before anything ran.
+`sort!` sorted the records in place, by age, from the flat cat, three years old, to Hazel; it returned the list it sorted, the same vector as `records`, so the global variable now holds the sorted records.  `find-age` found Edith at 44 in three looks or fewer, found one of the twins at 15, whichever the middle landed on first, and returned the empty list for 50, which no one is.  The last form used a function nobody defined, and was refused when it expanded, before anything ran.
 
 Both algorithms depend on reaching any element in one step: selection sort compares and swaps by index, and binary search jumps to the middle.  On a list of conses, binary search loses its point, since finding the middle means walking half the list; on a vector, it takes about log₂ n looks, three for eight records, twenty for a million.  Selection sort is quadratic in any Lisp, and fine for eight records; for more, Common Lisp's `sort`, on a vector, does better, and a larger Vel would borrow it as a primitive.
 

@@ -52,23 +52,23 @@ Add to the end of `vel.lisp`:
 ```lisp
 (load "vel.lisp")
 
-(define-global 'minerva 'computer)
+(define-global 'lowell 'computer)
 
-(define-global 'lazarus 2360)
+(define-global 'hazel 2360)
 
-(lookup 'lazarus *global*)
+(lookup 'hazel *global*)
 
-(defparameter *call* (make-frame #(lazarus age) (vector 'senior 23) *global*))
+(defparameter *call* (make-frame #(hazel age) (vector 'senior 23) *global*))
 
-(list (lookup 'lazarus *call*) (lookup 'age *call*) (lookup 'minerva *call*))
+(list (lookup 'hazel *call*) (lookup 'age *call*) (lookup 'lowell *call*))
 
-(lookup 'lazarus *global*)
+(lookup 'hazel *global*)
 
-(define-global 'lazarus 2361)
+(define-global 'hazel 2361)
 
-(lookup 'lazarus *global*)
+(lookup 'hazel *global*)
 
-(lookup 'galahad *call*)
+(lookup 'edith *call*)
 ```
 
 ### What You Should See
@@ -77,35 +77,35 @@ Add to the end of `vel.lisp`:
 * (load "vel.lisp")
 T
 
-* (define-global 'minerva 'computer)
-MINERVA
+* (define-global 'lowell 'computer)
+LOWELL
 
-* (define-global 'lazarus 2360)
-LAZARUS
+* (define-global 'hazel 2360)
+HAZEL
 
-* (lookup 'lazarus *global*)
+* (lookup 'hazel *global*)
 2360
 
-* (defparameter *call* (make-frame #(lazarus age) (vector 'senior 23) *global*))
+* (defparameter *call* (make-frame #(hazel age) (vector 'senior 23) *global*))
 *CALL*
 
-* (list (lookup 'lazarus *call*) (lookup 'age *call*) (lookup 'minerva *call*))
+* (list (lookup 'hazel *call*) (lookup 'age *call*) (lookup 'lowell *call*))
 (SENIOR 23 COMPUTER)
 
-* (lookup 'lazarus *global*)
+* (lookup 'hazel *global*)
 2360
 
-* (define-global 'lazarus 2361)
-LAZARUS
+* (define-global 'hazel 2361)
+HAZEL
 
-* (lookup 'lazarus *global*)
+* (lookup 'hazel *global*)
 2361
 
-* (lookup 'galahad *call*)
-;; Error (SIMPLE-ERROR): Vel: the variable GALAHAD has no value.
+* (lookup 'edith *call*)
+;; Error (SIMPLE-ERROR): Vel: the variable EDITH has no value.
 ```
 
-The frame for a call binds `lazarus` to something else, which *shadows* the global binding inside that frame and nothing outside it, so the global value is still there afterwards, and `minerva`, which the call's frame doesn't bind, is found in the global frame, its parent.  Defining `lazarus` again replaced its value instead of adding a second binding, because `define-global` looks for the name first.  An unbound variable is an error, with Vel's name in it.
+The frame for a call binds `hazel` to something else, which *shadows* the global binding inside that frame and nothing outside it, so the global value is still there afterwards, and `lowell`, which the call's frame doesn't bind, is found in the global frame, its parent.  Defining `hazel` again replaced its value instead of adding a second binding, because `define-global` looks for the name first.  An unbound variable is an error, with Vel's name in it.
 
 A frame of vectors is about as compact as an environment can be, and finding a name means scanning a short vector, which for the handful of parameters of a typical function is as fast as anything cleverer.  The global frame grows as definitions are added, and a scan of hundreds of names on every global reference would be slow; real Lisps keep global values in the symbols themselves, which is what Common Lisp's `symbol-value` does, and what Vel's compiler, later in the chapter, could do too.
 

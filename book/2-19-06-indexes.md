@@ -37,7 +37,7 @@ Add to the end of `vel.lisp`:
 ```lisp
 (load "vel.lisp")
 
-(defparameter *family* (vector 'lazarus 'ira 'hamadryad 'galahad 'ishtar 'lapis 'lorelei))
+(defparameter *family* (vector 'hazel 'roger 'meade 'edith 'flat-cat 'castor 'pollux))
 
 (vel-length *family*)
 
@@ -66,23 +66,23 @@ Add to the end of `vel.lisp`:
 * (load "vel.lisp")
 T
 
-* (defparameter *family* (vector 'lazarus 'ira 'hamadryad 'galahad 'ishtar 'lapis 'lorelei))
+* (defparameter *family* (vector 'hazel 'roger 'meade 'edith 'flat-cat 'castor 'pollux))
 *FAMILY*
 
 * (vel-length *family*)
 7
 
 * (vel-nth 4 *family*)
-ISHTAR
+FLAT-CAT
 
 * (vel-slice *family* 5)
-#(LAPIS LORELEI)
+#(CASTOR POLLUX)
 
 * (vel-slice *family* 1 3)
-#(IRA HAMADRYAD)
+#(ROGER MEADE)
 
 * (array-displacement (vel-slice (vel-slice *family* 2) 3 5))
-#(LAZARUS IRA HAMADRYAD GALAHAD ISHTAR LAPIS LORELEI)
+#(HAZEL ROGER MEADE EDITH FLAT-CAT CASTOR POLLUX)
 5
 
 * (defun nth-by-cdr (index list)
@@ -93,7 +93,7 @@ ISHTAR
 NTH-BY-CDR
 
 * (nth-by-cdr 4 *family*)
-ISHTAR
+FLAT-CAT
 
 * (vel-nth 9 *family*)
 ;; Error (TYPE-ERROR): Invalid index 9 for (SIMPLE-VECTOR 7), should be a non-negative integer below 7.

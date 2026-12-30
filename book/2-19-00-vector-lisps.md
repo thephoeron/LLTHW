@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>The Rolling Stones</em>, Ch. 4, "Every technology goes through three stages".
 > <footer>Robert A. Heinlein, <em>The Rolling Stones</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the epigraph, quoted from memory from Lazarus Long's notebooks, and the names taken from the book (Lazarus Long, Minerva, Lapis Lazuli and Lorelei Lee), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-30): the names taken from The Rolling Stones, written from memory: the Stone family, Hazel, Roger, Edith, Meade, the twins Castor and Pollux, and Lowell, and their flat cat. The family's ages in Exercise 2.19.16 are invented for the example. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the revision note.  The old outline placed displaced arrays in Chapter 2.6; they are taught in Exercise 1.7.8, Displaced Arrays, which this chapter builds on instead.  RLisp, Tomasz Węgrzanowski's Lisp on Ruby, is described from secondary sources, not run.  The chapter's language is called Vel, a name invented for it, to avoid VLISP, an existing Lisp from Vincennes.  Exercises 2.19.1 to 2.19.18 are regular; 2.19.19 and 2.19.20 are Extra Credit, and build only on this chapter. -->
 

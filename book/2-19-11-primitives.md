@@ -53,13 +53,13 @@ Add to the end of `vel.lisp`:
 
 (run-vel "(list 1 (+ 1 1) 'three)")
 
-(run-vel "(nth 2 (list 'lazarus 'minerva 'lapis 'lorelei))")
+(run-vel "(nth 2 (list 'hazel 'lowell 'castor 'pollux))")
 
 (run-vel "(slice '(a b c d e) 1 3)")
 
-(run-vel "(not (eq 'lapis 'lorelei))")
+(run-vel "(not (eq 'castor 'pollux))")
 
-(run-vel "(begin (print '(minerva says hello)) 'done)")
+(run-vel "(begin (print '(lowell says hello)) 'done)")
 
 (run-vel "(define squares (make-list 5))")
 
@@ -80,17 +80,17 @@ T
 * (run-vel "(list 1 (+ 1 1) 'three)")
 "(1 2 THREE)"
 
-* (run-vel "(nth 2 (list 'lazarus 'minerva 'lapis 'lorelei))")
-"LAPIS"
+* (run-vel "(nth 2 (list 'hazel 'lowell 'castor 'pollux))")
+"CASTOR"
 
 * (run-vel "(slice '(a b c d e) 1 3)")
 "(B C)"
 
-* (run-vel "(not (eq 'lapis 'lorelei))")
+* (run-vel "(not (eq 'castor 'pollux))")
 "T"
 
-* (run-vel "(begin (print '(minerva says hello)) 'done)")
-(MINERVA SAYS HELLO)
+* (run-vel "(begin (print '(lowell says hello)) 'done)")
+(LOWELL SAYS HELLO)
 "DONE"
 
 * (run-vel "(define squares (make-list 5))")
