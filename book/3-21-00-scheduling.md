@@ -9,7 +9,7 @@
 
 # Scheduling: Lisp in Space
 
-> "Everything ought to be turned upside down occasionally; it lets in air and light."
+> TODO(epigraph): <em>The Star Beast</em>, "Everything ought to be turned upside down".
 > <footer>Robert A. Heinlein, <em>The Star Beast</em></footer>
 
 <!-- Outline revised on 2026-12-05 (STYLE.md, Section 9). Scope: scheduling, as distinct from planning, which is Chapter 3.20; the Case Study stays on NASA projects (decided by the Phoeron). It builds on Chapters 3.16 (State-Space Search), 3.17 (Pathfinding), 3.18 (Logic Programming) and 3.20 (Planning). The Project may schedule the rover activities from Chapter 3.20, but doesn't have to. -->
