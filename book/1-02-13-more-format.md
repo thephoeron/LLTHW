@@ -31,7 +31,7 @@ Try these examples out, and see if you can guess what these directives do.  They
 
 (format nil "~B" 10000)
 
-(format nil "~%Hello, ~A!" "Kip")
+(format nil "~%Hello, ~A!" "Tom")
 
 (format nil "~&I said, hello!")
 ```
@@ -60,9 +60,9 @@ Try these examples out, and see if you can guess what these directives do.  They
 * (format nil "~B" 10000)
 "10011100010000"
 
-* (format nil "~%Hello, ~A!" "Kip")
+* (format nil "~%Hello, ~A!" "Tom")
 "
-Hello, Kip!"
+Hello, Tom!"
 
 * (format nil "~&I said, hello!")
 "I said, hello!"

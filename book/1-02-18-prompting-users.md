@@ -21,26 +21,26 @@ Both of these functions are similar in purpose, but `y-or-n-p` only expects the 
 When each prompt appears, answer `y` to the first, `yes` to the second, and `n` to the third.  Naturally, feel free to substitute your own name in the first example.
 
 ```lisp
-(y-or-n-p "Is your name Kip?")
+(y-or-n-p "Is your name Tom?")
 
 (yes-or-no-p "Are you sure?")
 
-(y-or-n-p "Are you a ~S?" 'wormface)
+(y-or-n-p "Are you a ~S?" 'telepath)
 ```
 
 ### What You Should See
 
 ```lisp
-* (y-or-n-p "Is your name Kip?")
-Is your name Kip? (y or n) y
+* (y-or-n-p "Is your name Tom?")
+Is your name Tom? (y or n) y
 T
 
 * (yes-or-no-p "Are you sure?")
 Are you sure? (yes or no) yes
 T
 
-* (y-or-n-p "Are you a ~S?" 'wormface)
-Are you a WORMFACE? (y or n) n
+* (y-or-n-p "Are you a ~S?" 'telepath)
+Are you a TELEPATH? (y or n) n
 NIL
 ```
 

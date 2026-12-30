@@ -12,6 +12,8 @@
 > TODO(epigraph): <em>Time for the Stars</em>, Ch. 2, "I was confused. I didn't feel telepathic".
 > <footer>Robert A. Heinlein, <em>Time for the Stars</em></footer>
 
+<!-- To be verified by the author (2026-12-30): the names taken from Time for the Stars, which were written from memory: the twins Tom and Pat Bartlett, Tom's first name Thomas, Maudie, and the ship Lewis and Clark, which Pat is aboard while Tom stays on Earth (Exercise 1.2.16). -->
+
 Now that you've got an idea of what Lisp is all about and you have your development environment configured to your liking, we can get moving on some real, practical code.
 
 At the end of the day, no matter what the program you're working on does, at some point you will have to give something back to the user.  The more interactive the program, the more data will be going back and forth between the user and your program.  And users love interactivity---they like to know just how long a set of tasks will take, they want to see updates to data in real-time, they want feedback.

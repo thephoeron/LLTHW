@@ -19,45 +19,45 @@ Like with string streams, you can create file streams manually, with `open`.  Bu
 ### In the REPL
 
 ```lisp
-(with-open-file (s "oscar.txt" :direction :output
+(with-open-file (s "twins.txt" :direction :output
                                :if-does-not-exist :create
                                :if-exists :supersede)
-  (format s "Helmet: sealed~%Air: two bottles~%Radio: on~%"))
+  (format s "Tom: Earth~%Pat: Lewis and Clark~%Signal: clear~%"))
 
-(with-open-file (s "oscar.txt" :direction :input)
+(with-open-file (s "twins.txt" :direction :input)
   (format t "~&;;; ~A" (read-line s)))
 
-(with-open-file (s "oscar.txt" :direction :input)
+(with-open-file (s "twins.txt" :direction :input)
   (do ((line (read-line s nil 'eof) (read-line s nil 'eof)))
-      ((eq line 'eof) "Oscar is ready.")
+      ((eq line 'eof) "The twins are in touch.")
     (format t "~&;;; ~A~%" line)))
 ```
 
 ### What You Should See
 
 ```lisp
-* (with-open-file (s "oscar.txt" :direction :output
+* (with-open-file (s "twins.txt" :direction :output
                                  :if-does-not-exist :create
                                  :if-exists :supersede)
-    (format s "Helmet: sealed~%Air: two bottles~%Radio: on~%"))
+    (format s "Tom: Earth~%Pat: Lewis and Clark~%Signal: clear~%"))
 NIL
 
-* (with-open-file (s "oscar.txt" :direction :input)
+* (with-open-file (s "twins.txt" :direction :input)
     (format t "~&;;; ~A" (read-line s)))
-;;; Helmet: sealed
+;;; Tom: Earth
 NIL
 
-* (with-open-file (s "oscar.txt" :direction :input)
+* (with-open-file (s "twins.txt" :direction :input)
     (do ((line (read-line s nil 'eof) (read-line s nil 'eof)))
-        ((eq line 'eof) "Oscar is ready.")
+        ((eq line 'eof) "The twins are in touch.")
       (format t "~&;;; ~A~%" line)))
-;;; Helmet: sealed
-;;; Air: two bottles
-;;; Radio: on
-"Oscar is ready."
+;;; Tom: Earth
+;;; Pat: Lewis and Clark
+;;; Signal: clear
+"The twins are in touch."
 ```
 
-First up, you might want to take this opportunity to browse your file system and verify that the file `oscar.txt` was actually created, in the folder you started Lisp from---the one `(truename ".")` returned in Exercise 1.2.14.  You should be able to open it with any text editor you want and see what you wrote to it.  Cool, eh?  Any time you're at the REPL and want to make a note of something, you can use this code to leave yourself a reminder.
+First up, you might want to take this opportunity to browse your file system and verify that the file `twins.txt` was actually created, in the folder you started Lisp from---the one `(truename ".")` returned in Exercise 1.2.14.  You should be able to open it with any text editor you want and see what you wrote to it.  Cool, eh?  Any time you're at the REPL and want to make a note of something, you can use this code to leave yourself a reminder.
 
 The first form opens the file for output, creating it if it doesn't exist, and replacing it if it does.  The second reads just the first line back with `read-line`.  The third reads every line, using a `do` loop: don't worry too much about `do` yet, but for now all you need to know is that it iterates over the lines in the file until `read-line` reaches the end of the file.  The arguments `nil 'eof` tell `read-line` not to signal an error at the end of the file, but to return the symbol `eof` instead, which is how the loop knows to stop.  Once it does, the loop returns whatever you asked for---which in this case is just a string.
 

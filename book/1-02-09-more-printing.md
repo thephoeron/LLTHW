@@ -17,40 +17,40 @@ As you saw in the previous exercise, Common Lisp has a lot of functions for prin
 ### In the REPL
 
 ```lisp
-(print "hello, Mother Thing!")
+(print "hello, Maudie!")
 
-(print "hello again, Mother Thing!" t)
+(print "hello again, Maudie!" t)
 
-(print "hello, Mother Thing, are you there?" nil)
+(print "hello, Maudie, are you there?" nil)
 
 (progn (terpri)
-       (write "hello, Mother Thing!" :escape t)
+       (write "hello, Maudie!" :escape t)
        (write-char #\Space))
 ```
 
 ### What You Should See
 
 ```lisp
-* (print "hello, Mother Thing!")
+* (print "hello, Maudie!")
 
-"hello, Mother Thing!"
-"hello, Mother Thing!"
+"hello, Maudie!"
+"hello, Maudie!"
 
-* (print "hello again, Mother Thing!" t)
+* (print "hello again, Maudie!" t)
 
-"hello again, Mother Thing!"
-"hello again, Mother Thing!"
+"hello again, Maudie!"
+"hello again, Maudie!"
 
-* (print "hello, Mother Thing, are you there?" nil)
+* (print "hello, Maudie, are you there?" nil)
 
-"hello, Mother Thing, are you there?"
-"hello, Mother Thing, are you there?"
+"hello, Maudie, are you there?"
+"hello, Maudie, are you there?"
 
 * (progn (terpri)
-         (write "hello, Mother Thing!" :escape t)
+         (write "hello, Maudie!" :escape t)
          (write-char #\Space))
 
-"hello, Mother Thing!"
+"hello, Maudie!"
 #\ 
 ```
 

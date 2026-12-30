@@ -23,45 +23,45 @@ What does "consumes an argument" mean, though?  Try these out and see.
 ### In the REPL
 
 ```lisp
-(format nil "Hello, my name is ~A." "Kip")
+(format nil "Hello, my name is ~A." "Tom")
 
-(format nil "My name is ~A ~A." "Clifford" "Russell")
+(format nil "My name is ~A ~A." "Thomas" "Bartlett")
 
-(format t "Hello, ~A!" "Peewee")
+(format t "Hello, ~A!" "Pat")
 
-(format t "Hello, ~S!" "Peewee")
+(format t "Hello, ~S!" "Pat")
 
-(format t "Hello, ~W!" "Peewee")
+(format t "Hello, ~W!" "Pat")
 
-(format nil "My name is ~A ~A." "Clifford")
+(format nil "My name is ~A ~A." "Thomas")
 ```
 
 ### What You Should See
 
 ```lisp
-* (format nil "Hello, my name is ~A." "Kip")
-"Hello, my name is Kip."
+* (format nil "Hello, my name is ~A." "Tom")
+"Hello, my name is Tom."
 
-* (format nil "My name is ~A ~A." "Clifford" "Russell")
-"My name is Clifford Russell."
+* (format nil "My name is ~A ~A." "Thomas" "Bartlett")
+"My name is Thomas Bartlett."
 
-* (format t "Hello, ~A!" "Peewee")
-Hello, Peewee!
+* (format t "Hello, ~A!" "Pat")
+Hello, Pat!
 NIL
 
-* (format t "Hello, ~S!" "Peewee")
-Hello, "Peewee"!
+* (format t "Hello, ~S!" "Pat")
+Hello, "Pat"!
 NIL
 
-* (format t "Hello, ~W!" "Peewee")
-Hello, "Peewee"!
+* (format t "Hello, ~W!" "Pat")
+Hello, "Pat"!
 NIL
 
-* (format nil "My name is ~A ~A." "Clifford")
+* (format nil "My name is ~A ~A." "Thomas")
 ;; Error (ERROR): error in FORMAT: No more arguments
 ```
 
-The first expression calls the `format` function, tells it to *return* the formatted string by passing `nil` as the destination, and gives it a control string with one `~A` directive, which consumes one argument and prints it aesthetically.  Following that is the one argument, the string `"Kip"`.  The second control string has *two* `~A` directives, so it consumes two arguments, and two arguments follow: a first name and a last name, as separate string objects.  The last expression gives the same control string only one argument, and the second `~A` finds nothing left to consume.  Strictly, the Standard leaves the consequences undefined when a directive runs out of arguments.  SBCL signals an error, but the Standard names no type for it, so the error line shows plain `ERROR`.
+The first expression calls the `format` function, tells it to *return* the formatted string by passing `nil` as the destination, and gives it a control string with one `~A` directive, which consumes one argument and prints it aesthetically.  Following that is the one argument, the string `"Tom"`.  The second control string has *two* `~A` directives, so it consumes two arguments, and two arguments follow: a first name and a last name, as separate string objects.  The last expression gives the same control string only one argument, and the second `~A` finds nothing left to consume.  Strictly, the Standard leaves the consequences undefined when a directive runs out of arguments.  SBCL signals an error, but the Standard names no type for it, so the error line shows plain `ERROR`.
 
 You should notice right away a few differences between `format` and the standard Lisp printer functions.  When you tell `format` to *return* the formatted string, you only get back one value: the string itself.  But when you give `format` the destination `t`, which for `format` means `*standard-output*`, you see that the formatted string is printed, and you get back a return value of `NIL` instead of another string object.
 
