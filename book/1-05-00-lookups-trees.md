@@ -11,8 +11,8 @@
 
 <!-- To be verified by the author (2026-12-05): this epigraph's attribution to Double Star has not been confirmed. -->
 
-> "Take sides! Always take sides! You will sometimes be wrong&mdash;but the man who refuses to take sides must <em>always</em> be wrong."
-> <footer>Robert A. Heinlein, <em>Double Star</em></footer>
+> TODO(epigraph): <em>Farmer in the Sky</em>, Ch. 9, pp. 90-91, "I looked it up later".
+> <footer>Robert A. Heinlein, <em>Farmer in the Sky</em></footer>
 
 In addition to the typical lists you saw throughout the exercises of the previous chapter, Lisp also has a couple special types of look-up lists that have more structure than just position.  They are called Association Lists and Property Lists, or `alists` and `plists` for short.  They are typically used for data and not code, because they both consist of key--value pairs; but this is Lisp, after all, so there are packages where these special data lists are repurposed as code, and later on you'll see how to do similar things yourself if you ever need or want to.
 
