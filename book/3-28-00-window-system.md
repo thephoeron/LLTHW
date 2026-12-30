@@ -9,12 +9,8 @@
 
 # A Window System for Your LispOS: Who Owns the Screen
 
-> "I think of it as a machine for living, a vital process..."
-> <footer>Robert A. Heinlein, <em>&mdash;And He Built a Crooked House&mdash;</em></footer>
-
-<div class="alert alert-danger">
-  <p><strong>BUTCHERED EPIGRAPH. DO NOT PUBLISH.</strong> Claude cut this sentence off partway through.  Restore it from the Phoeron's own copy of the book, or replace it with a quotation that is whole, and then delete this box.</p>
-</div>
+> TODO(epigraph): <em>Farmer in the Sky</em>, Ch. 16, p. 161, "For three hundred years the race".
+> <footer>Robert A. Heinlein, <em>Farmer in the Sky</em></footer>
 
 <!-- Outline written on 2026-12-25 (STYLE.md, Section 9), following Decisions 45 and 49, and approved by the Phoeron the same day. Scope: how several programs share one screen, one keyboard and one mouse; the Project puts overlapping windows of pixels underneath the programs of Chapter 3.27, which don't change. Requires Chapters 3.26 and 3.27. -->
 
