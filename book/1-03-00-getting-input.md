@@ -11,7 +11,7 @@
 
 <!-- To be verified by the author (2026-12-05): this epigraph is attributed to Waldo & Magic, Inc.; some sources place it in The Notebooks of Lazarus Long (Time Enough for Love). -->
 
-> "Never worry about theory as long as the machinery does what it's supposed to do."
+> TODO(epigraph): <em>Waldo &amp; Magic, Inc.</em>, "Never worry about theory as long as the machinery".
 > <footer>Robert A. Heinlein, <em>Waldo &amp; Magic, Inc.</em></footer>
 
 Often, as a programmer you'll need to handle unpredictable user input.  You have no way of knowing what a user might try to enter when you give them a prompt or a form, whether because of unfamiliarity with the system, ignorance of some arbitrary convention, or in the worst case, malicious intent.  Not all programs *need* a way to handle data entry or text commands---but when your program does, it's important to consider in advance how you will validate all user input before it is parsed, read, evaluated, or stored by Lisp---because as a programmer you have made certain assumptions about how your program will be used, and both your users and future-you will thank you for validating input and handling issues in a sensible and interactive way that can be easily understood.
