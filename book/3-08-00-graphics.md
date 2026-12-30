@@ -12,13 +12,13 @@
 > "If you happen to be one of the fretful minority who can do creative work, never force an idea... Be patient and you'll give birth to it when the time is ripe. Learn to wait."
 > <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
 
-<!-- Outline restructured on 2026-11-29 to the Case Study and Project format (STYLE.md, Section 9). The introduction predates the Part Three rescoping and is rewritten when the chapter is drafted. -->
+<!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
-Graphics rendering and generation is a fairly popular topic in Lisp, and as such there are a number of libraries already available to assist the developer, from vector art to procedurally generated 3D worlds.  Naturally, there are also libraries available for manipulating bitmap image formats, and converting between vector and bitmap images, so that you can process your images in a number of ways, such as with photo filters.
+Graphics rendering and generation is a fairly popular topic in Lisp, and as such there are a number of libraries already available to assist the developer, from vector art and charts to sketches that move while you change the code behind them.
 
 A natural extension to this topic is the visualization of data---you could simply plot your data on a graph, but sometimes you want something more dynamic and engaging.  Lisp is a very useful ally in this task.
 
-In this chapter we will explore various methods for generating both vector and bitmap image files; plotting complex data; and creating a simple paint application with a GUI.
+In this chapter, you'll draw vector graphics with Vecto, which is written entirely in Common Lisp, and then with Cairo, through `cl-cairo2`, and turn them into both vector and bitmap image files.  You'll use what you've learned to build a service that takes data over HTTP and sends back a chart, on top of a web server from Chapter 3.1, and then try your hand at generative art, with Sketch.
 
 This chapter contains:
 
