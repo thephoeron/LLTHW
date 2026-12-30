@@ -168,11 +168,11 @@ The same paper gives a mechanical translation from M-Expressions into S-Expressi
   (cond ((atom x) x)
         (t (ff (car x)))))
 
-(ff '((rico . zim) . currie))
+(ff '((matt . wong) . randolph))
 
-(ff 'currie)
+(ff 'randolph)
 
-(defparameter *drill* '(ff '((rico . zim) . currie)))
+(defparameter *drill* '(ff '((matt . wong) . randolph)))
 
 (car *drill*)
 
@@ -187,20 +187,20 @@ The same paper gives a mechanical translation from M-Expressions into S-Expressi
           (t (ff (car x)))))
 FF
 
-* (ff '((rico . zim) . currie))
-RICO
+* (ff '((matt . wong) . randolph))
+MATT
 
-* (ff 'currie)
-CURRIE
+* (ff 'randolph)
+RANDOLPH
 
-* (defparameter *drill* '(ff '((rico . zim) . currie)))
+* (defparameter *drill* '(ff '((matt . wong) . randolph)))
 *DRILL*
 
 * (car *drill*)
 FF
 
 * (eval *drill*)
-RICO
+MATT
 ```
 
 Look closely at `*drill*`.  It's a quoted list---data---whose `car` is the symbol `FF`, and yet `eval` runs that very same list as code.  That is the property McCarthy needed: to define his universal function `eval`, which can interpret any Lisp function, the functions themselves had to be written as S-Expressions.  S.R. Russell, a programmer on McCarthy's team, noticed that `eval` could serve as an interpreter for Lisp, and hand-coded it for the IBM 704.  Once there was an interpreter that ran S-Expressions, programmers wrote their programs in S-Expressions directly; the plan to define M-Expressions precisely, McCarthy later wrote in his *History of Lisp*, was "neither finalized nor explicitly abandoned."

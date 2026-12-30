@@ -98,34 +98,34 @@ The end of a chain of cons-cells normally terminates in `nil`, but you can have 
 ### In the REPL
 
 ```lisp
-(defvar *commanders* '((rico . zim)
-                      (jelal . rasczak)))
+(defvar *postings* '((matt . randolph)
+                    (oscar . astarte)))
 
-(assoc 'jelal *commanders*)
+(assoc 'oscar *postings*)
 
-(cdr (assoc 'rico *commanders*))
+(cdr (assoc 'matt *postings*))
 
-(assoc 'zim *commanders*)
+(assoc 'randolph *postings*)
 ```
 
 ### What You Should See
 
 ```lisp
-* (defvar *commanders* '((rico . zim)
-                        (jelal . rasczak)))
-*COMMANDERS*
+* (defvar *postings* '((matt . randolph)
+                      (oscar . astarte)))
+*POSTINGS*
 
-* (assoc 'jelal *commanders*)
-(JELAL . RASCZAK)
+* (assoc 'oscar *postings*)
+(OSCAR . ASTARTE)
 
-* (cdr (assoc 'rico *commanders*))
-ZIM
+* (cdr (assoc 'matt *postings*))
+RANDOLPH
 
-* (assoc 'zim *commanders*)
+* (assoc 'randolph *postings*)
 NIL
 ```
 
-`assoc` looks up a key in an alist, comparing it against the `car` of each pair, and returns the first pair it finds; the `cdr` of that pair is the value.  `ZIM` appears in the alist, but only as a value, never as a key, so looking it up returns `NIL`.
+`assoc` looks up a key in an alist, comparing it against the `car` of each pair, and returns the first pair it finds; the `cdr` of that pair is the value.  `RANDOLPH` appears in the alist, but only as a value, never as a key, so looking it up returns `NIL`.
 
 A common focal-point of Lisp source code optimization centers on minimizing the number of conses performed by your application.  Note how a dotted pair only conses once, while a two item list that contains the same information conses twice.  That saving doesn't carry over to whole tables, though: each entry in an `alist` takes two conses---one for the dotted pair, and one to hold that pair in the list---and each entry in a `plist` takes two as well, one for the key and one for the value.
 

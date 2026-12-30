@@ -99,10 +99,10 @@ Every other Alive command is in the command palette, under names starting with "
 Add a call to the end of `roll-call.lisp`, below the function definition, and save the file:
 
 ```lisp
-(roll-call (list "Rico" "Zim" "Jelal"))
+(roll-call (list "Matt" "Tex" "Oscar"))
 ```
 
-Load the file with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>.  Loading runs the call at the end of the file, so the same three lines you saw at the command line in the previous exercise---`Rico, present!`, `Zim, present!` and `Jelal, present!`---appear in the REPL view.  Then put your cursor on the new line and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> to evaluate just that form, and the three lines appear again.  Exactly how Alive lays out its REPL view, and how it shows return values such as the `NIL` from `roll-call`, depends on the version you have installed.
+Load the file with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>.  Loading runs the call at the end of the file, so the same three lines you saw at the command line in the previous exercise---`Matt, present!`, `Tex, present!` and `Oscar, present!`---appear in the REPL view.  Then put your cursor on the new line and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> to evaluate just that form, and the three lines appear again.  Exactly how Alive lays out its REPL view, and how it shows return values such as the `NIL` from `roll-call`, depends on the version you have installed.
 
 That is the whole workflow: edit, save, load or evaluate, and check the result, without leaving VS Code.  Alive is not the only Common Lisp extension for VS Code---the Common Lisp Cookbook lists others, including OLIVE, a newer extension that talks to Lisp through Swank, the same server SLIME uses.
 

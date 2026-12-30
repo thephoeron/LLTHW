@@ -265,20 +265,20 @@ You should also avoid the temptation to use the Tab character inside a form or l
 
 ```lisp
 ;; a badly formatted class definition
-(defclass trooper ()
-  ((name  :type string  :initarg :name  :initform "Juan Rico"             :accessor name)
-   (rank  :type string  :initarg :rank  :initform "Recruit"               :accessor rank)
-   (unit  :type string  :initarg :unit  :initform "Rasczak's Roughnecks"  :accessor unit)))
+(defclass cadet ()
+  ((name  :type string  :initarg :name  :initform "Matt Dodson"  :accessor name)
+   (rank  :type string  :initarg :rank  :initform "Cadet"        :accessor rank)
+   (ship  :type string  :initarg :ship  :initform "Randolph"     :accessor ship)))
 
 ;; the right way
-(defclass trooper ()
-  ((name :type string :initarg :name :initform "Juan Rico" :accessor name
-         :documentation "The trooper's name.")
-   (rank :type string :initarg :rank :initform "Recruit" :accessor rank
-         :documentation "The trooper's current rank.")
-   (unit :type string :initarg :unit :initform "Rasczak's Roughnecks" :accessor unit
-         :documentation "The unit the trooper serves in."))
-  (:documentation "A soldier of the Mobile Infantry."))
+(defclass cadet ()
+  ((name :type string :initarg :name :initform "Matt Dodson" :accessor name
+         :documentation "The cadet's name.")
+   (rank :type string :initarg :rank :initform "Cadet" :accessor rank
+         :documentation "The cadet's current rank.")
+   (ship :type string :initarg :ship :initform "Randolph" :accessor ship
+         :documentation "The ship the cadet serves on."))
+  (:documentation "A cadet of the Space Patrol."))
 ```
 
 ## Comments and Documentation

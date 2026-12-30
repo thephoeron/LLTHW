@@ -200,7 +200,7 @@ Start SBCL from that same folder, so it can find the file by name, then load the
 ```lisp
 (load "roll-call.lisp")
 
-(roll-call (list "Rico" "Zim" "Jelal"))
+(roll-call (list "Matt" "Tex" "Oscar"))
 ```
 
 ### What You Should See
@@ -209,10 +209,10 @@ Start SBCL from that same folder, so it can find the file by name, then load the
 * (load "roll-call.lisp")
 T
 
-* (roll-call (list "Rico" "Zim" "Jelal"))
-Rico, present!
-Zim, present!
-Jelal, present!
+* (roll-call (list "Matt" "Tex" "Oscar"))
+Matt, present!
+Tex, present!
+Oscar, present!
 NIL
 ```
 
@@ -238,7 +238,7 @@ That loads `roll-call.lisp` and exits, printing nothing---because the file only 
   (dolist (name names)
     (format t "~a, present!~%" name)))
 
-(roll-call (list "Rico" "Zim" "Jelal"))
+(roll-call (list "Matt" "Tex" "Oscar"))
 ```
 
 The first line is a *shebang* line: on macOS and Linux it tells the shell which program should run the file, and SBCL skips it when it loads a script.  If `which sbcl` shows SBCL somewhere other than `/usr/local/bin/sbcl`, change the line to match.  Then make the file executable and run it:
@@ -253,9 +253,9 @@ On Windows, which ignores shebang lines, run `sbcl --script muster.lisp` instead
 ### What You Should See
 
 ```
-Rico, present!
-Zim, present!
-Jelal, present!
+Matt, present!
+Tex, present!
+Oscar, present!
 ```
 
 `--script` turns off SBCL's init files---so Quicklisp is not loaded automatically---and its interactive debugger, so a script that hits an error prints a message and exits instead of waiting for you.  When you want your init file, and a file loaded before you start working, combine `--load` and `--eval` instead:
@@ -267,7 +267,7 @@ $ rlwrap sbcl --load roll-call.lisp
 loads the file and leaves you at the REPL, ready to call `roll-call`, while
 
 ```sh
-$ sbcl --non-interactive --load roll-call.lisp --eval '(roll-call (list "Rico"))'
+$ sbcl --non-interactive --load roll-call.lisp --eval '(roll-call (list "Matt"))'
 ```
 
 loads the file, evaluates the form, and quits.  Shells differ in how they quote, and the single quotes above suit macOS and Linux; on Windows, the simplest route is to put the form at the end of a file and run it with `--script`.

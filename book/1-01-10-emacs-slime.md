@@ -81,12 +81,12 @@ Open `roll-call.lisp` from Exercise 1.1.8 with `C-x C-f`.  Make sure it ends wit
   (dolist (name names)
     (format t "~a, present!~%" name)))
 
-(roll-call (list "Rico" "Zim" "Jelal"))
+(roll-call (list "Matt" "Tex" "Oscar"))
 ```
 
 Then try each of these in turn:
 
-1. Press `C-c C-k` to compile and load the file.  Switch to the REPL with `C-c C-z`: the three lines `Rico, present!`, `Zim, present!` and `Jelal, present!` are there, printed by the call at the end of the file.
+1. Press `C-c C-k` to compile and load the file.  Switch to the REPL with `C-c C-z`: the three lines `Matt, present!`, `Tex, present!` and `Oscar, present!` are there, printed by the call at the end of the file.
 2. Switch back with `C-x o`.  Put the cursor just after the closing parenthesis of the last line and press `C-x C-e`.  The three lines appear in the REPL again, and `NIL`, the return value, appears at the bottom of the window.
 3. Put the cursor on `dolist` and press `C-c C-d h`.  Your browser opens the HyperSpec's entry for `dolist`.
 4. Put the cursor on `roll-call` in the last line and press `M-.`.  The cursor jumps to the `defun`.
