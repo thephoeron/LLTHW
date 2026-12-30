@@ -11,7 +11,7 @@
 
 <!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Have Space Suit---Will Travel have not been checked against the book. -->
 
-> "In a dilemma, it is helpful to change any variable, then reexamine the problem."
+> TODO(epigraph): <em>Have Space Suit&mdash;Will Travel</em>, Ch. 5, "Daddy says that, in a dilemma".
 > <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 
 By this point, you've been binding and assigning variables for quite a while---`defparameter` and `let` have turned up in nearly every chapter since Chapter 1.1---without looking too closely at what they actually do.  Whenever you want to use or re-use data---say, a string, number, list, or whatever else your program might need to pass around---you *bind* a symbol and *assign* a value to it.  Now it's time to find out exactly what that means.
