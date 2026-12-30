@@ -9,7 +9,7 @@
 
 # Planning: A Day on Mars
 
-> "The thin air of Montana was chill but not really cold."
+> TODO(epigraph): <em>Red Planet</em>, Ch. 2, "The thin air of Montana".
 > <footer>Robert A. Heinlein, <em>Red Planet</em></footer>
 
 <!-- Outline written on 2026-12-05 (STYLE.md, Section 9). Scope: automated planning, STRIPS/PDDL-style and hierarchical task network (HTN) planning, with HTN as the main focus; every major approach in the history of planners gets at least an honourable mention, as do the tracks of the International Planning Competition. It builds on Chapters 3.16 (State-Space Search) and 3.18 (Logic Programming). Chapter 3.21 may reuse the rover domain but doesn't have to. No commercial general-purpose planner was found, so the commercial variant runs SHOP3 on LispWorks Enterprise with its domain knowledge in KnowledgeWorks (decided by the Phoeron). -->
