@@ -19,10 +19,10 @@ Regexes are for text.  Once your text has become lists and numbers, you'll still
 ```lisp
 (ql:quickload "trivia" :silent t)
 
-(defpackage :hired-girl
+(defpackage :acolyte
   (:use :cl :trivia))
 
-(in-package :hired-girl)
+(in-package :acolyte)
 
 (defun obey (order)
   (match order
@@ -70,12 +70,12 @@ Regexes are for text.  Once your text has become lists and numbers, you'll still
 * (ql:quickload "trivia" :silent t)
 ("trivia")
 
-* (defpackage :hired-girl
+* (defpackage :acolyte
     (:use :cl :trivia))
-#<PACKAGE "HIRED-GIRL">
+#<PACKAGE "ACOLYTE">
 
-* (in-package :hired-girl)
-#<PACKAGE "HIRED-GIRL">
+* (in-package :acolyte)
+#<PACKAGE "ACOLYTE">
 
 * (defun obey (order)
     (match order

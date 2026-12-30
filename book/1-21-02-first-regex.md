@@ -17,24 +17,24 @@ A *regular expression*, or *regex*, is a pattern for text, written as a string i
 ```lisp
 (ql:quickload "cl-ppcre" :silent t)
 
-(ppcre:scan "1970" "Hired Girl, patented in 1970.")
+(ppcre:scan "1970" "Mota Staff, patented in 1970.")
 
-(ppcre:scan "1971" "Hired Girl, patented in 1970.")
+(ppcre:scan "1971" "Mota Staff, patented in 1970.")
 
-(ppcre:scan "[0-9][0-9][0-9][0-9]" "Hired Girl, patented in 1970.")
+(ppcre:scan "[0-9][0-9][0-9][0-9]" "Mota Staff, patented in 1970.")
 
 (ppcre:scan-to-strings "[0-9][0-9][0-9][0-9]"
-                       "Hired Girl, patented in 1970.")
+                       "Mota Staff, patented in 1970.")
 
-(ppcre:scan "Pete" "Where is Pete?")
+(ppcre:scan "Jeff" "Where is Jeff?")
 
-(ppcre:scan "^Pete" "Where is Pete?")
+(ppcre:scan "^Jeff" "Where is Jeff?")
 
-(ppcre:scan "^Pete" "Pete hates snow.")
+(ppcre:scan "^Jeff" "Jeff hates snow.")
 
-(ppcre:scan "^Pete$" "Pete hates snow.")
+(ppcre:scan "^Jeff$" "Jeff hates snow.")
 
-(ppcre:scan "^Pete$" "Pete")
+(ppcre:scan "^Jeff$" "Jeff")
 ```
 
 ### What You Should See
@@ -43,45 +43,45 @@ A *regular expression*, or *regex*, is a pattern for text, written as a string i
 * (ql:quickload "cl-ppcre" :silent t)
 ("cl-ppcre")
 
-* (ppcre:scan "1970" "Hired Girl, patented in 1970.")
+* (ppcre:scan "1970" "Mota Staff, patented in 1970.")
 24
 28
 #()
 #()
 
-* (ppcre:scan "1971" "Hired Girl, patented in 1970.")
+* (ppcre:scan "1971" "Mota Staff, patented in 1970.")
 NIL
 
-* (ppcre:scan "[0-9][0-9][0-9][0-9]" "Hired Girl, patented in 1970.")
+* (ppcre:scan "[0-9][0-9][0-9][0-9]" "Mota Staff, patented in 1970.")
 24
 28
 #()
 #()
 
 * (ppcre:scan-to-strings "[0-9][0-9][0-9][0-9]"
-                         "Hired Girl, patented in 1970.")
+                         "Mota Staff, patented in 1970.")
 "1970"
 #()
 
-* (ppcre:scan "Pete" "Where is Pete?")
+* (ppcre:scan "Jeff" "Where is Jeff?")
 9
 13
 #()
 #()
 
-* (ppcre:scan "^Pete" "Where is Pete?")
+* (ppcre:scan "^Jeff" "Where is Jeff?")
 NIL
 
-* (ppcre:scan "^Pete" "Pete hates snow.")
+* (ppcre:scan "^Jeff" "Jeff hates snow.")
 0
 4
 #()
 #()
 
-* (ppcre:scan "^Pete$" "Pete hates snow.")
+* (ppcre:scan "^Jeff$" "Jeff hates snow.")
 NIL
 
-* (ppcre:scan "^Pete$" "Pete")
+* (ppcre:scan "^Jeff$" "Jeff")
 0
 4
 #()

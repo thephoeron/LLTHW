@@ -23,15 +23,15 @@ Two languages use the backslash here, and they get in each other's way.  In a re
 
 (write-line "\\$\\d+\\.\\d{2}")
 
-(ppcre:scan-to-strings "\\$\\d+\\.\\d{2}" "One robot: $350.00")
+(ppcre:scan-to-strings "\\$\\d+\\.\\d{2}" "One staff: $350.00")
 
-(ppcre:scan-to-strings "\$\d+\.\d{2}" "One robot: $350.00")
+(ppcre:scan-to-strings "\$\d+\.\d{2}" "One staff: $350.00")
 
 (defun find-text (text lines)
   (remove-if-not (lambda (line) (ppcre:scan text line)) lines))
 
 (defparameter *notes*
-  '("Ask Belle about the stock." "Pete (the cat) needs a vet."
+  '("Ask Scheer about the stock." "Jeff (the scout) needs a map."
     "The motor costs $18.50."))
 
 (find-text "stock." *notes*)
@@ -68,11 +68,11 @@ Two languages use the backslash here, and they get in each other's way.  In a re
 \$\d+\.\d{2}
 "\\$\\d+\\.\\d{2}"
 
-* (ppcre:scan-to-strings "\\$\\d+\\.\\d{2}" "One robot: $350.00")
+* (ppcre:scan-to-strings "\\$\\d+\\.\\d{2}" "One staff: $350.00")
 "$350.00"
 #()
 
-* (ppcre:scan-to-strings "\$\d+\.\d{2}" "One robot: $350.00")
+* (ppcre:scan-to-strings "\$\d+\.\d{2}" "One staff: $350.00")
 NIL
 
 * (defun find-text (text lines)
@@ -80,12 +80,12 @@ NIL
 FIND-TEXT
 
 * (defparameter *notes*
-    '("Ask Belle about the stock." "Pete (the cat) needs a vet."
+    '("Ask Scheer about the stock." "Jeff (the scout) needs a map."
       "The motor costs $18.50."))
 *NOTES*
 
 * (find-text "stock." *notes*)
-("Ask Belle about the stock.")
+("Ask Scheer about the stock.")
 
 * (find-text "$18.50" *notes*)
 NIL
@@ -107,7 +107,7 @@ FIND-TEXT
 ("The motor costs $18.50.")
 
 * (find-text "(the" *notes*)
-("Pete (the cat) needs a vet.")
+("Jeff (the scout) needs a map.")
 ```
 
 `"\d"` is a string of one character, the letter `d`.  The reader took the backslash as an instruction to itself, and threw it away.  To get a backslash into the string, you have to type two.  Printing a regex with `write-line` shows you what `cl-ppcre` will see, and it's the first thing to try when one of your regexes doesn't match.

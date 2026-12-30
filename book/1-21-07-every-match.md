@@ -17,10 +17,10 @@
 ```lisp
 (ql:quickload "cl-ppcre" :silent t)
 
-(defparameter *log* "1970-11-02 Belle: bought 3 motors
-1970-11-05 Dan: sold 2 robots
-1970-11-09 Belle: bought 12 switches
-1970-12-03 Miles: sold 5 robots")
+(defparameter *log* "1970-11-02 Scheer: bought 3 motors
+1970-11-05 Ardmore: sold 2 staffs
+1970-11-09 Scheer: bought 12 switches
+1970-12-03 Graham: sold 5 staffs")
 
 (ppcre:all-matches-as-strings "\\d{4}-\\d{2}-\\d{2}" *log*)
 
@@ -43,7 +43,7 @@
         ("(?m)(\\d+) (\\w+)$" log totals)
       (incf (gethash thing totals 0) count))))
 
-(gethash "robots" (count-things *log*))
+(gethash "staffs" (count-things *log*))
 ```
 
 ### What You Should See
@@ -52,10 +52,10 @@
 * (ql:quickload "cl-ppcre" :silent t)
 ("cl-ppcre")
 
-* (defparameter *log* "1970-11-02 Belle: bought 3 motors
-1970-11-05 Dan: sold 2 robots
-1970-11-09 Belle: bought 12 switches
-1970-12-03 Miles: sold 5 robots")
+* (defparameter *log* "1970-11-02 Scheer: bought 3 motors
+1970-11-05 Ardmore: sold 2 staffs
+1970-11-09 Scheer: bought 12 switches
+1970-12-03 Graham: sold 5 staffs")
 *LOG*
 
 * (ppcre:all-matches-as-strings "\\d{4}-\\d{2}-\\d{2}" *log*)
@@ -65,29 +65,29 @@
 2
 
 * (ppcre:all-matches "sold" *log*)
-(50 54 119 123)
+(55 59 126 130)
 
 * (ppcre:do-matches-as-strings (name "[A-Z][a-z]+" *log*)
     (format t "~A was here.~%" name))
-Belle was here.
-Dan was here.
-Belle was here.
-Miles was here.
+Scheer was here.
+Ardmore was here.
+Scheer was here.
+Graham was here.
 NIL
 
 * (ppcre:do-register-groups (thing) ("(\\w+)$" *log*)
     (print thing))
 
-"robots"
+"staffs"
 NIL
 
 * (ppcre:do-register-groups (thing) ("(?m)(\\w+)$" *log*)
     (print thing))
 
 "motors"
-"robots"
+"staffs"
 "switches"
-"robots"
+"staffs"
 NIL
 
 * (defun count-things (log)
@@ -97,7 +97,7 @@ NIL
         (incf (gethash thing totals 0) count))))
 COUNT-THINGS
 
-* (gethash "robots" (count-things *log*))
+* (gethash "staffs" (count-things *log*))
 7
 T
 ```

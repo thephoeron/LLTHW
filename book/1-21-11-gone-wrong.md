@@ -39,11 +39,11 @@ A regex is a sharp tool, and there are three good ways to cut yourself with it: 
   (and (ppcre:scan "[A-Z]{2}-\\d{4}" text) t))
 
 (5am:test part-numbers
-  (5am:is-true (part-number-p "HG-1970"))
-  (5am:is-false (part-number-p "hg-1970"))
-  (5am:is-false (part-number-p "HG-197"))
-  (5am:is-false (part-number-p "HG-19700"))
-  (5am:is-false (part-number-p "HG-1970; drop everything")))
+  (5am:is-true (part-number-p "MS-1970"))
+  (5am:is-false (part-number-p "ms-1970"))
+  (5am:is-false (part-number-p "MS-197"))
+  (5am:is-false (part-number-p "MS-19700"))
+  (5am:is-false (part-number-p "MS-1970; drop everything")))
 
 (5am:run! 'part-numbers)
 
@@ -89,11 +89,11 @@ SECONDS-TO-FAIL
 PART-NUMBER-P
 
 * (5am:test part-numbers
-    (5am:is-true (part-number-p "HG-1970"))
-    (5am:is-false (part-number-p "hg-1970"))
-    (5am:is-false (part-number-p "HG-197"))
-    (5am:is-false (part-number-p "HG-19700"))
-    (5am:is-false (part-number-p "HG-1970; drop everything")))
+    (5am:is-true (part-number-p "MS-1970"))
+    (5am:is-false (part-number-p "ms-1970"))
+    (5am:is-false (part-number-p "MS-197"))
+    (5am:is-false (part-number-p "MS-19700"))
+    (5am:is-false (part-number-p "MS-1970; drop everything")))
 PART-NUMBERS
 
 * (5am:run! 'part-numbers)
@@ -107,11 +107,11 @@ Running test PART-NUMBERS ...ff
  Failure Details:
  --------------------------------
  PART-NUMBERS []:
-      (PART-NUMBER-P "HG-19700") returned the value T, which is true
+      (PART-NUMBER-P "MS-19700") returned the value T, which is true
  --------------------------------
  --------------------------------
  PART-NUMBERS []:
-      (PART-NUMBER-P "HG-1970; drop everything") returned the value T, which is true
+      (PART-NUMBER-P "MS-1970; drop everything") returned the value T, which is true
  --------------------------------
 
 NIL

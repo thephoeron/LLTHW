@@ -22,19 +22,19 @@ The last few pieces of the language let you group things together, choose betwee
 
 (matching "^(ha)+$" "ha" "hahaha" "haa")
 
-(matching "^Hired Girl|Flexible Frank$"
-          "Hired Girl" "Flexible Frank" "Hired Girl Mark II")
+(matching "^Mota Staff|Mota Temple$"
+          "Mota Staff" "Mota Temple" "Mota Staff Mark II")
 
-(matching "^(Hired Girl|Flexible Frank)$"
-          "Hired Girl" "Flexible Frank" "Hired Girl Mark II")
+(matching "^(Mota Staff|Mota Temple)$"
+          "Mota Staff" "Mota Temple" "Mota Staff Mark II")
 
-(ppcre:scan-to-strings "'.+'" "'Hired Girl' and 'Flexible Frank'")
+(ppcre:scan-to-strings "'.+'" "'Mota Staff' and 'Mota Temple'")
 
-(ppcre:scan-to-strings "'.+?'" "'Hired Girl' and 'Flexible Frank'")
+(ppcre:scan-to-strings "'.+?'" "'Mota Staff' and 'Mota Temple'")
 
-(ppcre:scan-to-strings "'[^']+'" "'Hired Girl' and 'Flexible Frank'")
+(ppcre:scan-to-strings "'[^']+'" "'Mota Staff' and 'Mota Temple'")
 
-(matching "(?i)^pete$" "Pete" "PETE" "Peter")
+(matching "(?i)^jeff$" "Jeff" "JEFF" "Jeffrey")
 
 (defparameter *date*
   "(?x)
@@ -44,7 +44,7 @@ The last few pieces of the language let you group things together, choose betwee
    - \\d{2}    # the day
    \\b")
 
-(ppcre:scan-to-strings *date* "Signed on 1970-12-03 by D. B. Davis.")
+(ppcre:scan-to-strings *date* "Signed on 1970-12-03 by W. Ardmore.")
 ```
 
 ### What You Should See
@@ -60,28 +60,28 @@ MATCHING
 * (matching "^(ha)+$" "ha" "hahaha" "haa")
 ("ha" "hahaha")
 
-* (matching "^Hired Girl|Flexible Frank$"
-            "Hired Girl" "Flexible Frank" "Hired Girl Mark II")
-("Hired Girl" "Flexible Frank" "Hired Girl Mark II")
+* (matching "^Mota Staff|Mota Temple$"
+            "Mota Staff" "Mota Temple" "Mota Staff Mark II")
+("Mota Staff" "Mota Temple" "Mota Staff Mark II")
 
-* (matching "^(Hired Girl|Flexible Frank)$"
-            "Hired Girl" "Flexible Frank" "Hired Girl Mark II")
-("Hired Girl" "Flexible Frank")
+* (matching "^(Mota Staff|Mota Temple)$"
+            "Mota Staff" "Mota Temple" "Mota Staff Mark II")
+("Mota Staff" "Mota Temple")
 
-* (ppcre:scan-to-strings "'.+'" "'Hired Girl' and 'Flexible Frank'")
-"'Hired Girl' and 'Flexible Frank'"
+* (ppcre:scan-to-strings "'.+'" "'Mota Staff' and 'Mota Temple'")
+"'Mota Staff' and 'Mota Temple'"
 #()
 
-* (ppcre:scan-to-strings "'.+?'" "'Hired Girl' and 'Flexible Frank'")
-"'Hired Girl'"
+* (ppcre:scan-to-strings "'.+?'" "'Mota Staff' and 'Mota Temple'")
+"'Mota Staff'"
 #()
 
-* (ppcre:scan-to-strings "'[^']+'" "'Hired Girl' and 'Flexible Frank'")
-"'Hired Girl'"
+* (ppcre:scan-to-strings "'[^']+'" "'Mota Staff' and 'Mota Temple'")
+"'Mota Staff'"
 #()
 
-* (matching "(?i)^pete$" "Pete" "PETE" "Peter")
-("Pete" "PETE")
+* (matching "(?i)^jeff$" "Jeff" "JEFF" "Jeffrey")
+("Jeff" "JEFF")
 
 * (defparameter *date*
     "(?x)
@@ -92,12 +92,12 @@ MATCHING
    \\b")
 *DATE*
 
-* (ppcre:scan-to-strings *date* "Signed on 1970-12-03 by D. B. Davis.")
+* (ppcre:scan-to-strings *date* "Signed on 1970-12-03 by W. Ardmore.")
 "1970-12-03"
 #()
 ```
 
-Parentheses make a *group*, which a quantifier treats as a single thing: `(ha)+` is one or more `ha`s.  A vertical bar means "or".  It has the lowest precedence of anything in the language, so `^Hired Girl|Flexible Frank$` means "either `Hired Girl` at the beginning, or `Flexible Frank` at the end", and that lets the Mark II through.  When you use a bar, put parentheses around the choices.
+Parentheses make a *group*, which a quantifier treats as a single thing: `(ha)+` is one or more `ha`s.  A vertical bar means "or".  It has the lowest precedence of anything in the language, so `^Mota Staff|Mota Temple$` means "either `Mota Staff` at the beginning, or `Mota Temple` at the end", and that lets the Mark II through.  When you use a bar, put parentheses around the choices.
 
 Quantifiers are *greedy*.  They take as much as they can, and only give some back if the rest of the regex can't match without it.  So `'.+'` runs from the first quotation mark all the way to the last.  A `?` after a quantifier makes it *non-greedy*, and it stops as soon as it can.  The third version does the same by saying what it really means: a quotation mark, then anything that isn't one, and then another.  It's usually the better choice, because it can't go past the next quotation mark, whatever comes after.
 

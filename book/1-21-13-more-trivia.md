@@ -17,15 +17,15 @@ Shape isn't always enough.  Sometimes it matters what the values are, or there a
 ```lisp
 (ql:quickload "trivia" :silent t)
 
-(defpackage :flexible-frank
+(defpackage :citadel
   (:use :cl :trivia))
 
-(in-package :flexible-frank)
+(in-package :citadel)
 
 (defun check-order (order)
   (match order
     ((plist :item item :count (guard count (and count (> count 100))))
-     (format nil "~D of the ~A?  Ask Dan first." count item))
+     (format nil "~D of the ~A?  Ask Ardmore first." count item))
     ((plist :item item :count (type integer))
      (format nil "One order of the ~A, coming up." item))
     ((plist :item item)
@@ -53,7 +53,7 @@ Shape isn't always enough.  Sometimes it matters what the values are, or there a
 (handler-case (seconds -90)
   (match-error () :nonsense))
 
-(match '((:name . "Frank") (:weight . 110) (:owner . "Dan"))
+(match '((:name . "Temple") (:weight . 110) (:owner . "Ardmore"))
   ((alist (:owner . owner) (:name . name))
    (list owner name)))
 
@@ -69,17 +69,17 @@ Shape isn't always enough.  Sometimes it matters what the values are, or there a
 * (ql:quickload "trivia" :silent t)
 ("trivia")
 
-* (defpackage :flexible-frank
+* (defpackage :citadel
     (:use :cl :trivia))
-#<PACKAGE "FLEXIBLE-FRANK">
+#<PACKAGE "CITADEL">
 
-* (in-package :flexible-frank)
-#<PACKAGE "FLEXIBLE-FRANK">
+* (in-package :citadel)
+#<PACKAGE "CITADEL">
 
 * (defun check-order (order)
     (match order
       ((plist :item item :count (guard count (and count (> count 100))))
-       (format nil "~D of the ~A?  Ask Dan first." count item))
+       (format nil "~D of the ~A?  Ask Ardmore first." count item))
       ((plist :item item :count (type integer))
        (format nil "One order of the ~A, coming up." item))
       ((plist :item item)
@@ -87,7 +87,7 @@ Shape isn't always enough.  Sometimes it matters what the values are, or there a
 CHECK-ORDER
 
 * (check-order '(:item "motor" :count 500))
-"500 of the motor?  Ask Dan first."
+"500 of the motor?  Ask Ardmore first."
 
 * (check-order '(:count 5 :item "motor"))
 "One order of the motor, coming up."
@@ -116,10 +116,10 @@ SECONDS
     (match-error () :nonsense))
 :NONSENSE
 
-* (match '((:name . "Frank") (:weight . 110) (:owner . "Dan"))
+* (match '((:name . "Temple") (:weight . 110) (:owner . "Ardmore"))
     ((alist (:owner . owner) (:name . name))
      (list owner name)))
-("Dan" "Frank")
+("Ardmore" "Temple")
 
 * (match '(1 2 3)
     ((plist :item item) item))

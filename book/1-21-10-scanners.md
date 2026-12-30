@@ -32,8 +32,8 @@ Before `cl-ppcre` can use a regex, it has to parse it, and turn it into somethin
 (time (count-with *date* 100000))
 
 (ppcre:scan-to-strings
- (ppcre:create-scanner "hired girl" :case-insensitive-mode t)
- "The Hired Girl does windows.")
+ (ppcre:create-scanner "mota staff" :case-insensitive-mode t)
+ "The Mota Staff does windows.")
 ```
 
 ### What You Should See
@@ -80,9 +80,9 @@ Evaluation took:
 100000
 
 * (ppcre:scan-to-strings
-   (ppcre:create-scanner "hired girl" :case-insensitive-mode t)
-   "The Hired Girl does windows.")
-"Hired Girl"
+   (ppcre:create-scanner "mota staff" :case-insensitive-mode t)
+   "The Mota Staff does windows.")
+"Mota Staff"
 #()
 ```
 

@@ -30,15 +30,15 @@ One thing will look odd.  In a regex, `\d` means any digit, but in a Lisp string
 
 (matching "^\\d\\d$" "42" "4" "4a" "421")
 
-(matching "^\\w+$" "Pete" "cat_no_1" "two words" "")
+(matching "^\\w+$" "Jeff" "cat_no_1" "two words" "")
 
-(matching "^\\w+\\s\\w+$" "Hired Girl" "HiredGirl" "Hired  Girl")
+(matching "^\\w+\\s\\w+$" "Mota Staff" "MotaStaff" "Mota  Staff")
 
 (matching "^purr*$" "pur" "purr" "purrrrrr" "pu")
 
 (matching "^purr+$" "pur" "purr" "purrrrrr")
 
-(matching "^robots?$" "robot" "robots" "robotss")
+(matching "^staffs?$" "staff" "staffs" "staffss")
 
 (matching "^\\d{4}$" "1970" "197" "19700")
 
@@ -69,11 +69,11 @@ MATCHING
 * (matching "^\\d\\d$" "42" "4" "4a" "421")
 ("42")
 
-* (matching "^\\w+$" "Pete" "cat_no_1" "two words" "")
-("Pete" "cat_no_1")
+* (matching "^\\w+$" "Jeff" "cat_no_1" "two words" "")
+("Jeff" "cat_no_1")
 
-* (matching "^\\w+\\s\\w+$" "Hired Girl" "HiredGirl" "Hired  Girl")
-("Hired Girl")
+* (matching "^\\w+\\s\\w+$" "Mota Staff" "MotaStaff" "Mota  Staff")
+("Mota Staff")
 
 * (matching "^purr*$" "pur" "purr" "purrrrrr" "pu")
 ("pur" "purr" "purrrrrr")
@@ -81,8 +81,8 @@ MATCHING
 * (matching "^purr+$" "pur" "purr" "purrrrrr")
 ("purr" "purrrrrr")
 
-* (matching "^robots?$" "robot" "robots" "robotss")
-("robot" "robots")
+* (matching "^staffs?$" "staff" "staffs" "staffss")
+("staff" "staffs")
 
 * (matching "^\\d{4}$" "1970" "197" "19700")
 ("1970")

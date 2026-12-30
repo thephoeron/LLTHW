@@ -19,7 +19,7 @@ A regex is a program, in a language with no spaces, no names and hardly any word
 
 (ppcre:parse-string "\\d{4}-\\d{2}")
 
-(ppcre:parse-string "^(Hired Girl|Frank)?$")
+(ppcre:parse-string "^(Mota Staff|Temple)?$")
 
 (ppcre:scan-to-strings
  '(:sequence (:greedy-repetition 4 4 :digit-class) "-"
@@ -38,14 +38,14 @@ A regex is a program, in a language with no spaces, no names and hardly any word
   `(:sequence (:register (:alternation ,@names))
               " " iso-date))
 
-(product-regex '("Hired Girl" "Frank (Mark II)"))
+(product-regex '("Mota Staff" "Temple (Mark II)"))
 
 (ppcre:register-groups-bind (product year)
-    ((product-regex '("Hired Girl" "Frank (Mark II)"))
-     "Shipped: Frank (Mark II) 2001-01-15")
+    ((product-regex '("Mota Staff" "Temple (Mark II)"))
+     "Shipped: Temple (Mark II) 2001-01-15")
   (list product year))
 
-(ppcre:scan (digits 4) "Hired Girl, 1970")
+(ppcre:scan (digits 4) "Mota Staff, 1970")
 ```
 
 ### What You Should See
@@ -58,9 +58,9 @@ A regex is a program, in a language with no spaces, no names and hardly any word
 (:SEQUENCE (:GREEDY-REPETITION 4 4 :DIGIT-CLASS) #\-
  (:GREEDY-REPETITION 2 2 :DIGIT-CLASS))
 
-* (ppcre:parse-string "^(Hired Girl|Frank)?$")
+* (ppcre:parse-string "^(Mota Staff|Temple)?$")
 (:SEQUENCE :START-ANCHOR
- (:GREEDY-REPETITION 0 1 (:REGISTER (:ALTERNATION "Hired Girl" "Frank")))
+ (:GREEDY-REPETITION 0 1 (:REGISTER (:ALTERNATION "Mota Staff" "Temple")))
  :END-ANCHOR)
 
 * (ppcre:scan-to-strings
@@ -87,17 +87,17 @@ DIGITS
                 " " iso-date))
 PRODUCT-REGEX
 
-* (product-regex '("Hired Girl" "Frank (Mark II)"))
-(:SEQUENCE (:REGISTER (:ALTERNATION "Hired Girl" "Frank (Mark II)")) " "
+* (product-regex '("Mota Staff" "Temple (Mark II)"))
+(:SEQUENCE (:REGISTER (:ALTERNATION "Mota Staff" "Temple (Mark II)")) " "
  ISO-DATE)
 
 * (ppcre:register-groups-bind (product year)
-      ((product-regex '("Hired Girl" "Frank (Mark II)"))
-       "Shipped: Frank (Mark II) 2001-01-15")
+      ((product-regex '("Mota Staff" "Temple (Mark II)"))
+       "Shipped: Temple (Mark II) 2001-01-15")
     (list product year))
-("Frank (Mark II)" "2001")
+("Temple (Mark II)" "2001")
 
-* (ppcre:scan (digits 4) "Hired Girl, 1970")
+* (ppcre:scan (digits 4) "Mota Staff, 1970")
 12
 16
 #()
@@ -108,7 +108,7 @@ PRODUCT-REGEX
 
 It's longer, but it's Lisp, and that changes what you can do with it.  `digits` is a function that returns a piece of a regex, and `product-regex` uses backquote, from Exercise 1.11.15, to put a list of names into one.  `define-parse-tree-synonym` gives a piece a name, and you can use that name in any other parse tree.  Try doing that with strings.
 
-Look at `Frank (Mark II)`.  In a string, those parentheses would have made a group, and you'd have needed `quote-meta-chars`.  In a parse tree, a string always means exactly what it says, so there's nothing to escape, and the problem that you fixed in Exercise 1.21.5 can't happen at all.  When a regex has to be built from parts, and above all from parts that come from someone else, build it out of lists.
+Look at `Temple (Mark II)`.  In a string, those parentheses would have made a group, and you'd have needed `quote-meta-chars`.  In a parse tree, a string always means exactly what it says, so there's nothing to escape, and the problem that you fixed in Exercise 1.21.5 can't happen at all.  When a regex has to be built from parts, and above all from parts that come from someone else, build it out of lists.
 
 For a short regex that never changes, the string is still easier to read.  Use whichever makes your code clearer.
 

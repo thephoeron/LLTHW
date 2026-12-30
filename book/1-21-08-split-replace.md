@@ -27,9 +27,9 @@ Two more jobs turn up again and again: cutting a string into pieces, and changin
 
 (ppcre:split "\\s*,\\s*" "motors,,wire," :limit 10)
 
-(ppcre:regex-replace "robot" "A robot that builds robots" "machine")
+(ppcre:regex-replace "priest" "A priest who trains priests" "soldier")
 
-(ppcre:regex-replace-all "robot" "A robot that builds robots" "machine")
+(ppcre:regex-replace-all "priest" "A priest who trains priests" "soldier")
 
 (ppcre:regex-replace-all "(\\d{4})-(\\d{2})-(\\d{2})"
                          "From 1970-12-03 to 2000-12-15"
@@ -63,12 +63,12 @@ Two more jobs turn up again and again: cutting a string into pieces, and changin
 * (ppcre:split "\\s*,\\s*" "motors,,wire," :limit 10)
 ("motors" "" "wire" "")
 
-* (ppcre:regex-replace "robot" "A robot that builds robots" "machine")
-"A machine that builds robots"
+* (ppcre:regex-replace "priest" "A priest who trains priests" "soldier")
+"A soldier who trains priests"
 T
 
-* (ppcre:regex-replace-all "robot" "A robot that builds robots" "machine")
-"A machine that builds machines"
+* (ppcre:regex-replace-all "priest" "A priest who trains priests" "soldier")
+"A soldier who trains soldiers"
 T
 
 * (ppcre:regex-replace-all "(\\d{4})-(\\d{2})-(\\d{2})"

@@ -15,9 +15,9 @@ Your programs will have to read text that was written for people: a log, a lette
 ### In the REPL
 
 ```lisp
-(search "1970" "Hired Girl, patented in 1970.")
+(search "1970" "Mota Staff, patented in 1970.")
 
-(position-if #'digit-char-p "Hired Girl, patented in 1970.")
+(position-if #'digit-char-p "Mota Staff, patented in 1970.")
 
 (defun find-year (text)
   (loop for start from 0 to (- (length text) 4)
@@ -25,9 +25,9 @@ Your programs will have to read text that was written for people: a log, a lette
         when (every #'digit-char-p candidate)
           return candidate))
 
-(find-year "Hired Girl, patented in 1970.")
+(find-year "Mota Staff, patented in 1970.")
 
-(find-year "Dan slept from 1970 to 2000.")
+(find-year "Ardmore hid from 1970 to 2000.")
 
 (find-year "Nobody remembers when.")
 
@@ -37,10 +37,10 @@ Your programs will have to read text that was written for people: a log, a lette
 ### What You Should See
 
 ```lisp
-* (search "1970" "Hired Girl, patented in 1970.")
+* (search "1970" "Mota Staff, patented in 1970.")
 24
 
-* (position-if #'digit-char-p "Hired Girl, patented in 1970.")
+* (position-if #'digit-char-p "Mota Staff, patented in 1970.")
 24
 
 * (defun find-year (text)
@@ -50,10 +50,10 @@ Your programs will have to read text that was written for people: a log, a lette
             return candidate))
 FIND-YEAR
 
-* (find-year "Hired Girl, patented in 1970.")
+* (find-year "Mota Staff, patented in 1970.")
 "1970"
 
-* (find-year "Dan slept from 1970 to 2000.")
+* (find-year "Ardmore hid from 1970 to 2000.")
 "1970"
 
 * (find-year "Nobody remembers when.")
