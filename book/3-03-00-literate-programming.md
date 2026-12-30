@@ -9,7 +9,7 @@
 
 # Literate Programming
 
-> "Language itself shapes a man's basic ideas."
+> TODO(epigraph): <em>Stranger in a Strange Land</em>, Ch. 21, "Language itself shapes".
 > <footer>Robert A. Heinlein, <em>Stranger in a Strange Land</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
