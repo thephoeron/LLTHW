@@ -12,7 +12,7 @@
 > TODO(epigraph): "&mdash;All You Zombies&mdash;", "The Snake That Eats Its Own Tail".
 > <footer>Robert A. Heinlein, "&mdash;All You Zombies&mdash;"</footer>
 
-<!-- To be verified by the author (2026-12-12): this epigraph's wording and punctuation (the spaced ellipsis, and the em dash versus a comma before "but") have not been checked against the story; nor have the example names and years taken from it: Jane, the bartender, Pop's Place, and the years of the story's time jumps, 1945, 1963, 1964, 1970, 1985 and 1993. -->
+<!-- To be verified by the author (2026-12-12): the example names and years taken from the story: Jane, the bartender, Pop's Place, and the years of the story's time jumps, 1945, 1963, 1964, 1970, 1985 and 1993. -->
 
 Chapter 1.13 was about choosing one thing to do out of many.  This chapter is about the opposite: doing the same thing---or very nearly the same thing---to every item in a list, a vector, or a string.  You've been doing that since Chapter 1.1, when you first wrote a `dolist`, and you've met `dotimes`, `mapcar` and `apply` along the way, too.  Now it's time to look at all of Common Lisp's tools for repetition side by side, learn the ones you haven't seen yet, and work out which one fits which job.
 

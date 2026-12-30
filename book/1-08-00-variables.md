@@ -9,8 +9,6 @@
 
 # Variables, Parameters, and Constants
 
-<!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Have Space Suit---Will Travel have not been checked against the book. -->
-
 > TODO(epigraph): <em>Have Space Suit&mdash;Will Travel</em>, Ch. 5, "Daddy says that, in a dilemma".
 > <footer>Robert A. Heinlein, <em>Have Space Suit&mdash;Will Travel</em></footer>
 

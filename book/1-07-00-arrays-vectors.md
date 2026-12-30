@@ -9,8 +9,6 @@
 
 # Arrays and Vectors
 
-<!-- To be verified by the author (2026-12-05): this epigraph's wording and its attribution to Friday have not been checked against the book. -->
-
 > TODO(epigraph): <em>Friday</em>, Ch. 4, p. 37, "Friday, don't despise assassins".
 > <footer>Robert A. Heinlein, <em>Friday</em></footer>
 

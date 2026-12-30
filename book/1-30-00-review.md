@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Farmer in the Sky</em>, Ch. 18, p. 187, "Horses can manufacture more horses".
 > <footer>Robert A. Heinlein, <em>Farmer in the Sky</em></footer>
 
-<!-- To be verified by the author (2026-12-13): this epigraph's wording and its attribution to Farmer in the Sky have not been checked against the book. Quotepark places it in Chapter 18, "Pioneer Party" (p. 187, edition unknown). Example names come from the novel (the Lerner household: Bill, his father George, his stepmother Molly and his stepsister Peggy) along with its ration points; each is to be checked against the Heinlein Society concordance. The diets given to them in the examples are invented, not taken from the book. -->
+<!-- To be verified by the author (2026-12-13): example names come from the novel (the Lerner household: Bill, his father George, his stepmother Molly and his stepsister Peggy) along with its ration points; each is to be checked against the Heinlein Society concordance. The diets given to them in the examples are invented, not taken from the book. -->
 
 You've reached the end of Part One.  You can write your own functions and macros, keep your data in lists, trees, arrays and hash tables, ask your users for input and answer them with `format`, organize your code into packages and systems, loop in three different ways, handle conditions and test your code, read text with regular expressions and binary files octet by octet, find your way around libraries and their documentation, put mathematics and number theory to work, and design small languages of your own.  In Chapter 1.15 you put the first half of that to work in your Midterm Project.  Now it's time to put all of it to work at once.
 

@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Citizen of the Galaxy</em>, Ch. 15, p. 164, "I'm not lazy, I'm efficient.".
 > <footer>Robert A. Heinlein, <em>Citizen of the Galaxy</em></footer>
 
-<!-- To be verified by the author (2026-12-12): this epigraph is taken from Wikiquote, which cites Citizen of the Galaxy, Chapter 15, p. 164; its wording and its speaker have not been checked against the book. Citizen of the Galaxy is also the source of the epigraphs of Chapters 1.6 and 1.27. Example names will come from the novel (Thorby, Baslim, the Sisu, Jubbul and others), checked against the Heinlein Society concordance when the chapter is drafted. -->
+<!-- To be verified by the author (2026-12-12): example names will come from the novel (Thorby, Baslim, the Sisu, Jubbul and others), checked against the Heinlein Society concordance when the chapter is drafted. -->
 
 <!-- Outline revised on 2026-12-12, and reviewed in Step A on 2026-12-24 (Decision 36: Series is the chapter's language; the PRODUCING exercise points back to Chapter 2.2 instead of an Extra Credit exercise). Libraries: series 2.2.11 (Quicklisp release series-20131111-git) and cl-transducers 1.7.0 (system transducers, Quicklisp release cl-transducers-20261129-git), both loaded and checked in SBCL 2.6.11. -->
 

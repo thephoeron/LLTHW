@@ -9,8 +9,6 @@
 
 # Namespaces, Symbols, Packages, and Systems
 
-<!-- To be verified by the author (2026-12-05): this epigraph's attribution to Red Planet has not been confirmed. -->
-
 > TODO(epigraph): <em>Red Planet</em>, Ch. 4, p. 49, "Every law that was ever written".
 > <footer>Robert A. Heinlein, <em>Red Planet</em></footer>
 

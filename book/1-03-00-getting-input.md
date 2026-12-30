@@ -9,8 +9,6 @@
 
 # Getting Input From Users
 
-<!-- To be verified by the author (2026-12-05): this epigraph is attributed to Waldo & Magic, Inc.; some sources place it in The Notebooks of Lazarus Long (Time Enough for Love). -->
-
 > TODO(epigraph): <em>Waldo &amp; Magic, Inc.</em>, "Never worry about theory as long as the machinery".
 > <footer>Robert A. Heinlein, <em>Waldo &amp; Magic, Inc.</em></footer>
 

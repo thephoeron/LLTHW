@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>The Moon Is a Harsh Mistress</em>, "Oratory is a null program.".
 > <footer>Robert A. Heinlein, <em>The Moon Is a Harsh Mistress</em></footer>
 
-<!-- To be verified by the author (2026-12-24): this epigraph's wording, and the names my game borrows from the book (Luna, Mike, the warrens), have not been checked against it. -->
+<!-- To be verified by the author (2026-12-24): the names the game borrows from the book (Luna, Mike, the warrens), have not been checked against it. -->
 
 <!-- Revised by Claude (2026-12-24), keeping the old introduction's points: a reward after hard work; an engine that builds games from plain-text scripts, general enough to extend later; a world in which everything is interactive and built dynamically; tracking the player's journey and what changed since a visit, and who changed it; puzzles; NPCs that can do what the player can, deciding for themselves; saved games; and CLOS for the engine.  Corrected: the old last paragraph said this isn't a book on AI and would use techniques without explanation; Chapter 2.15 now teaches the agents the NPCs are built from, so the chapter explains them.  As the Writing Plan records, the engine's own concepts become fully first-class here, taking Chapter 1.15's defcommand all the way (the Phoeron, 2026-12-23), and Extra Credit Exercises 2.16.22 and 2.16.23 cover their web material in full rather than build on Chapter 1.22, which is Extra Credit (Decision 28).  The old Extra Credit title "An Asynchronous Web App and Database" is now "A Web App and a Database", since Hunchentoot is threaded, as Chapter 2.9 explains; marked for the author's review. -->
 

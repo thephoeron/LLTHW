@@ -9,8 +9,6 @@
 
 # Lambda Lists
 
-<!-- To be verified by the author (2026-12-06): this epigraph is from a quotation site citing Farnham's Freehold, Chapter 15 (p. 221), and has not been checked against the book. -->
-
 > TODO(epigraph): <em>Farnham's Freehold</em>, Ch. 15, p. 221, "We are all free—to walk".
 > <footer>Robert A. Heinlein, <em>Farnham's Freehold</em></footer>
 
