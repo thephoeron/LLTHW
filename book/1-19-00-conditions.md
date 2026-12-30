@@ -9,7 +9,7 @@
 
 # Conditions and Error Handling
 
-> "The death rate is the same for us as for anybody... one person, one death, sooner or later."
+> TODO(epigraph): <em>Tunnel in the Sky</em>, Ch. 2, p. 38, "The death rate is the same".
 > <footer>Robert A. Heinlein, <em>Tunnel in the Sky</em></footer>
 
 <!-- To be verified by the author (2026-12-23): this epigraph's wording, and the names taken from the book (Rod, Jack, Jimmy, and the stobor), have not been checked against it. -->
