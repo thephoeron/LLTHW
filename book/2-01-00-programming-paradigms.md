@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Podkayne of Mars</em>, Ch. 10, p. 118, "Oh, sure, I learned about other systems".
 > <footer>Robert A. Heinlein, <em>Podkayne of Mars</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the epigraph's wording, and any names taken from the book, have not been checked against it. -->
+<!-- The chapter's examples take no names from the book, so changing the epigraph to Podkayne of Mars (2026-12-30) changed none of them. -->
 
 Every way of writing a program lets you say some things easily and makes other things hard, and the choice you make before you write the first line decides which is which.  The usual name for those choices is *programming paradigms*: imperative, functional, object-oriented, logic, and a few dozen more.  Part Two is organized around them, so this chapter starts by asking what a paradigm actually is, because the people who study programming languages don't agree.
 
