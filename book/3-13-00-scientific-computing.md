@@ -9,8 +9,8 @@
 
 # Scientific and Numerical Computing
 
-> "Behind every mystery lies another mystery. Infinite recession. But you don't need to know final answers---if there be such---and neither do I."
-> <footer>Robert A. Heinlein, <em>Job: A Comedy of Justice</em></footer>
+> TODO(epigraph): <em>Variable Star</em>, "They somehow managed to persuade themselves that computer models" (chapter unknown).
+> <footer>Robert A. Heinlein and Spider Robinson, <em>Variable Star</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
