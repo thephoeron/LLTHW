@@ -30,7 +30,7 @@ Lisp's garbage collector manages Lisp's heap, and knows nothing about memory C a
   (setf (cffi:mem-aref buffer :char 7) 0)
   (cffi:foreign-string-to-lisp buffer))
 
-(defparameter *name* (cffi:foreign-string-alloc "Alec"))
+(defparameter *name* (cffi:foreign-string-alloc "Zeb"))
 
 (cffi:foreign-funcall "strlen" :pointer *name* :size)
 
@@ -62,16 +62,16 @@ Lisp's garbage collector manages Lisp's heap, and knows nothing about memory C a
 "xxxxxxx"
 7
 
-* (defparameter *name* (cffi:foreign-string-alloc "Alec"))
+* (defparameter *name* (cffi:foreign-string-alloc "Zeb"))
 *NAME*
 
 * (cffi:foreign-funcall "strlen" :pointer *name* :size)
-4
+3
 
 * (cffi:with-foreign-object (copy :char 16)
     (cffi:foreign-funcall "strncpy" :pointer copy :pointer *name* :size 16 :pointer)
     (cffi:foreign-string-to-lisp copy))
-"Alec"
+"Zeb"
 4
 
 * (cffi:foreign-free *name*)

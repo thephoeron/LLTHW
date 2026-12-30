@@ -36,17 +36,17 @@ A database connection and a prepared statement are foreign objects, allocated by
 (handler-case
     (sqlite:with-open-database (db *journey*)
       (sqlite:with-transaction db
-        (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Alec'")
-        (sqlite:execute-non-query db "insert into travellers values ('Margrethe', 'Denmark', 13)")))
+        (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Zeb'")
+        (sqlite:execute-non-query db "insert into travellers values ('Dejah', 'Barsoom', 13)")))
   (sqlite:sqlite-error (condition) (type-of condition)))
 
 (sqlite:with-open-database (db *journey*)
-  (sqlite:execute-to-list db "select name, worlds from travellers where name in ('Alec', 'Margrethe')"))
+  (sqlite:execute-to-list db "select name, worlds from travellers where name in ('Zeb', 'Dejah')"))
 
 (sqlite:with-open-database (db *journey*)
   (sqlite:with-transaction db
-    (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Alec'"))
-  (sqlite:execute-single db "select worlds from travellers where name = 'Alec'"))
+    (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Zeb'"))
+  (sqlite:execute-single db "select worlds from travellers where name = 'Zeb'"))
 ```
 
 ### What You Should See
@@ -74,23 +74,23 @@ WITH-STATEMENT
 * (handler-case
       (sqlite:with-open-database (db *journey*)
         (sqlite:with-transaction db
-          (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Alec'")
-          (sqlite:execute-non-query db "insert into travellers values ('Margrethe', 'Denmark', 13)")))
+          (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Zeb'")
+          (sqlite:execute-non-query db "insert into travellers values ('Dejah', 'Barsoom', 13)")))
     (sqlite:sqlite-error (condition) (type-of condition)))
 SQLITE:SQLITE-CONSTRAINT-ERROR
 
 * (sqlite:with-open-database (db *journey*)
-    (sqlite:execute-to-list db "select name, worlds from travellers where name in ('Alec', 'Margrethe')"))
-(("Alec" 12) ("Margrethe" 12))
+    (sqlite:execute-to-list db "select name, worlds from travellers where name in ('Zeb', 'Dejah')"))
+(("Zeb" 12) ("Dejah" 12))
 
 * (sqlite:with-open-database (db *journey*)
     (sqlite:with-transaction db
-      (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Alec'"))
-    (sqlite:execute-single db "select worlds from travellers where name = 'Alec'"))
+      (sqlite:execute-non-query db "update travellers set worlds = worlds + 1 where name = 'Zeb'"))
+    (sqlite:execute-single db "select worlds from travellers where name = 'Zeb'"))
 13
 ```
 
-The count came back through a statement that was finalized as soon as it had been read.  The transaction that added a world to Alec and then tried to insert a second Margrethe failed on the second statement, since the name is the table's primary key, and SQLite signalled its error through the binding as a Lisp condition; the transaction was rolled back, so Alec's count, read afterwards, hadn't changed.  The transaction with only the update committed, and the count went up by one.
+The count came back through a statement that was finalized as soon as it had been read.  The transaction that added a world to Zeb and then tried to insert a second Dejah failed on the second statement, since the name is the table's primary key, and SQLite signalled its error through the binding as a Lisp condition; the transaction was rolled back, so Zeb's count, read afterwards, hadn't changed.  The transaction with only the update committed, and the count went up by one.
 
 Every connection here was closed, and every statement finalized, by the macros, even the ones whose bodies failed, and that's the whole discipline of foreign resources: decide who owns each one, and give it a scope it can't outlive.
 

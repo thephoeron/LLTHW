@@ -22,7 +22,7 @@ The C library itself, `libc`, is already loaded into every Lisp process, since t
 ```lisp
 (ql:quickload "cffi" :silent t)
 
-(cffi:foreign-funcall "strlen" :string "Margrethe" :size)
+(cffi:foreign-funcall "strlen" :string "Dejah" :size)
 
 (cffi:foreign-funcall "abs" :int -42 :int)
 
@@ -41,8 +41,8 @@ The C library itself, `libc`, is already loaded into every Lisp process, since t
 * (ql:quickload "cffi" :silent t)
 ("cffi")
 
-* (cffi:foreign-funcall "strlen" :string "Margrethe" :size)
-9
+* (cffi:foreign-funcall "strlen" :string "Dejah" :size)
+5
 
 * (cffi:foreign-funcall "abs" :int -42 :int)
 42

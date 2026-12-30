@@ -22,11 +22,11 @@ A separate process is slower for each call, since everything crosses between the
 
 (py4cl2:pyeval "1 + 2")
 
-(py4cl2:pyeval "'Margrethe'.upper()")
+(py4cl2:pyeval "'Dejah'.upper()")
 
 (py4cl2:pyeval "[n * n for n in range(5)]")
 
-(py4cl2:pyexec "travellers = {'Alec': 12, 'Margrethe': 12}")
+(py4cl2:pyexec "travellers = {'Zeb': 12, 'Dejah': 12}")
 
 (py4cl2:pyeval "sum(travellers.values())")
 
@@ -45,13 +45,13 @@ A separate process is slower for each call, since everything crosses between the
 * (py4cl2:pyeval "1 + 2")
 3
 
-* (py4cl2:pyeval "'Margrethe'.upper()")
-"MARGRETHE"
+* (py4cl2:pyeval "'Dejah'.upper()")
+"DEJAH"
 
 * (py4cl2:pyeval "[n * n for n in range(5)]")
 #(0 1 4 9 16)
 
-* (py4cl2:pyexec "travellers = {'Alec': 12, 'Margrethe': 12}")
+* (py4cl2:pyexec "travellers = {'Zeb': 12, 'Dejah': 12}")
 
 * (py4cl2:pyeval "sum(travellers.values())")
 24

@@ -28,9 +28,9 @@ SQLite is a database engine in a library: no server, no network, no administrato
 
 (sqlite:execute-non-query *db* "create table travellers (name text primary key, home text, worlds integer)")
 
-(sqlite:execute-non-query *db* "insert into travellers values ('Alec', 'Kansas', 12)")
+(sqlite:execute-non-query *db* "insert into travellers values ('Zeb', 'Earth', 12)")
 
-(sqlite:execute-non-query *db* "insert into travellers values ('Margrethe', 'Denmark', 12)")
+(sqlite:execute-non-query *db* "insert into travellers values ('Dejah', 'Barsoom', 12)")
 
 (sqlite:execute-to-list *db* "select name, home from travellers order by name")
 
@@ -59,14 +59,14 @@ NIL
 * (sqlite:execute-non-query *db* "create table travellers (name text primary key, home text, worlds integer)")
 NIL
 
-* (sqlite:execute-non-query *db* "insert into travellers values ('Alec', 'Kansas', 12)")
+* (sqlite:execute-non-query *db* "insert into travellers values ('Zeb', 'Earth', 12)")
 NIL
 
-* (sqlite:execute-non-query *db* "insert into travellers values ('Margrethe', 'Denmark', 12)")
+* (sqlite:execute-non-query *db* "insert into travellers values ('Dejah', 'Barsoom', 12)")
 NIL
 
 * (sqlite:execute-to-list *db* "select name, home from travellers order by name")
-(("Alec" "Kansas") ("Margrethe" "Denmark"))
+(("Dejah" "Barsoom") ("Zeb" "Earth"))
 
 * (sqlite:execute-single *db* "select sqlite_version()")
 "3.45.1"

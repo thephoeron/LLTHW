@@ -24,7 +24,7 @@ Every SQL statement SQLite runs is first *prepared*, compiled into a program for
 
 (defparameter *insert* (sqlite:prepare-statement *db* "insert into travellers values (?, ?, ?)"))
 
-(loop for (name home worlds) in '(("Ada" "Denmark" 3) ("Tom" "Kansas" 1) ("Lee" "Kansas" 0))
+(loop for (name home worlds) in '(("Ada" "Barsoom" 3) ("Tom" "Earth" 1) ("Lee" "Earth" 0))
       do (sqlite:bind-parameter *insert* 1 name)
          (sqlite:bind-parameter *insert* 2 home)
          (sqlite:bind-parameter *insert* 3 worlds)
@@ -34,7 +34,7 @@ Every SQL statement SQLite runs is first *prepared*, compiled into a program for
 (sqlite:finalize-statement *insert*)
 
 (let ((select (sqlite:prepare-statement *db* "select name, worlds from travellers where home = ? order by worlds desc")))
-  (sqlite:bind-parameter select 1 "Kansas")
+  (sqlite:bind-parameter select 1 "Earth")
   (prog1 (loop while (sqlite:step-statement select)
                collect (list (sqlite:statement-column-value select 0) (sqlite:statement-column-value select 1)))
     (sqlite:finalize-statement select)))
@@ -58,7 +58,7 @@ Every SQL statement SQLite runs is first *prepared*, compiled into a program for
 * (defparameter *insert* (sqlite:prepare-statement *db* "insert into travellers values (?, ?, ?)"))
 *INSERT*
 
-* (loop for (name home worlds) in '(("Ada" "Denmark" 3) ("Tom" "Kansas" 1) ("Lee" "Kansas" 0))
+* (loop for (name home worlds) in '(("Ada" "Barsoom" 3) ("Tom" "Earth" 1) ("Lee" "Earth" 0))
         do (sqlite:bind-parameter *insert* 1 name)
            (sqlite:bind-parameter *insert* 2 home)
            (sqlite:bind-parameter *insert* 3 worlds)
@@ -70,11 +70,11 @@ NIL
 #<SQLITE:SQLITE-STATEMENT {12079CE693}>
 
 * (let ((select (sqlite:prepare-statement *db* "select name, worlds from travellers where home = ? order by worlds desc")))
-    (sqlite:bind-parameter select 1 "Kansas")
+    (sqlite:bind-parameter select 1 "Earth")
     (prog1 (loop while (sqlite:step-statement select)
                  collect (list (sqlite:statement-column-value select 0) (sqlite:statement-column-value select 1)))
       (sqlite:finalize-statement select)))
-(("Alec" 12) ("Tom" 1) ("Lee" 0))
+(("Zeb" 12) ("Tom" 1) ("Lee" 0))
 
 * (sqlite:execute-to-list *db* "select name from travellers where name = ?" "Robert'); drop table travellers; --")
 NIL

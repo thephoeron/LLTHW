@@ -31,11 +31,11 @@ The conversion works both ways, by value: what comes back is a Lisp copy of Pyth
 (py4cl2:pycall "json.dumps" (list 1 "two" 3.5d0))
 
 (let ((table (make-hash-table :test 'equal)))
-  (setf (gethash "Alec" table) 12
-        (gethash "Margrethe" table) 12)
+  (setf (gethash "Zeb" table) 12
+        (gethash "Dejah" table) 12)
   (py4cl2:pycall "len" table))
 
-(py4cl2:pyexec "worlds = sorted({'Kansas': 3, 'Denmark': 2, 'Hell': 1}.items(), key=lambda item: item[1])")
+(py4cl2:pyexec "worlds = sorted({'Earth': 3, 'Barsoom': 2, 'Oz': 1}.items(), key=lambda item: item[1])")
 
 (py4cl2:pyeval "worlds")
 
@@ -63,15 +63,15 @@ The conversion works both ways, by value: what comes back is a Lisp copy of Pyth
 "[1, \"two\", 3.5]"
 
 * (let ((table (make-hash-table :test 'equal)))
-    (setf (gethash "Alec" table) 12
-          (gethash "Margrethe" table) 12)
+    (setf (gethash "Zeb" table) 12
+          (gethash "Dejah" table) 12)
     (py4cl2:pycall "len" table))
 2
 
-* (py4cl2:pyexec "worlds = sorted({'Kansas': 3, 'Denmark': 2, 'Hell': 1}.items(), key=lambda item: item[1])")
+* (py4cl2:pyexec "worlds = sorted({'Earth': 3, 'Barsoom': 2, 'Oz': 1}.items(), key=lambda item: item[1])")
 
 * (py4cl2:pyeval "worlds")
-#(("Hell" 1) ("Denmark" 2) ("Kansas" 3))
+#(("Oz" 1) ("Barsoom" 2) ("Earth" 3))
 
 * (py4cl2:pystop)
 0

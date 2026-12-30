@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>The Pursuit of the Pankera</em>, "Take a simple pocket pen" (chapter unknown).
 > <footer>Robert A. Heinlein, <em>The Pursuit of the Pankera</em></footer>
 
-<!-- To be verified by the author (2026-12-24): the existing epigraph, unchanged, and the names the chapter's examples take from the book (Alec, Margrethe). -->
+<!-- To be verified by the author (2026-12-30): the names taken from The Pursuit of the Pankera, written from memory: Zeb, his wife Deety, Dejah Thoris, and the worlds Earth, Barsoom and Oz; I am least sure of Oz. The travellers' counts of worlds are invented for the examples. -->
 
 <!-- Outlined by Claude (2026-12-24), replacing the old exercise stubs, and revising the old introduction; the author's review of the revised introduction is requested.  Corrected: the old introduction said the term "Foreign Function Interface" was introduced for Common Lisp, a claim Wikipedia makes and its own talk page disputes, since the ANSI standard defines no FFI; and it said Chapter 2.13's database libraries were foreign, though Postmodern is pure Lisp.  Replaced: cl-collider (it talks to SuperCollider over the network, by OSC, not through an FFI, and needs a SuperCollider server this book can't run in its transcripts), GSLL (unmaintained since 2018, and it fails to load against GSL 2.7 here), and burgled-batteries (unmaintained since 2016) as main subjects; SQLite through the sqlite system, libyaml through cl-yaml, and Python through py4cl2 take their places, and the replaced libraries appear in Extra Credit.  Exercises 2.27.1 to 2.27.16 are regular; 2.27.17 and 2.27.18 are Extra Credit, and build only on this chapter. -->
 
