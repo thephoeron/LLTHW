@@ -9,8 +9,8 @@
 
 # Typesetting
 
-> "Engineering is the art of the practical and depends more on the total state of the art than it does on the individual engineer."
-> <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
+> TODO(epigraph): <em>Sixth Column</em>, Ch. 5, p. 68, "They made a good team.".
+> <footer>Robert A. Heinlein, <em>Sixth Column</em></footer>
 
 <!-- Outline current as of 2026-12-30, in the Case Study and Project format (STYLE.md, Section 9). -->
 
