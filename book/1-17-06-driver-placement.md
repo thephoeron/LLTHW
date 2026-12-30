@@ -15,21 +15,21 @@ In a `loop`, the order of the clauses is part of the grammar.  The Standard's sy
 ### In the REPL
 
 ```lisp
-(iter (for name in '(mike jill :stop ben))
+(iter (for name in '(oscar star :stop rufo))
       (until (eq name :stop))
       (for count from 1)
       (finally (return count)))
 
 (iter (for count from 1)
-      (for name in '(mike jill :stop ben))
+      (for name in '(oscar star :stop rufo))
       (until (eq name :stop))
       (finally (return count)))
 
 (iter (for i from 1 to 3)
-      (for name in '(mike jill ben jubal))
+      (for name in '(oscar star rufo jocko))
       (finally (return name)))
 
-(iter (for name in '(mike jill ben jubal))
+(iter (for name in '(oscar star rufo jocko))
       (for i from 1 to 3)
       (finally (return name)))
 ```
@@ -37,32 +37,32 @@ In a `loop`, the order of the clauses is part of the grammar.  The Standard's sy
 ### What You Should See
 
 ```lisp
-* (iter (for name in '(mike jill :stop ben))
+* (iter (for name in '(oscar star :stop rufo))
         (until (eq name :stop))
         (for count from 1)
         (finally (return count)))
 2
 
 * (iter (for count from 1)
-        (for name in '(mike jill :stop ben))
+        (for name in '(oscar star :stop rufo))
         (until (eq name :stop))
         (finally (return count)))
 3
 
 * (iter (for i from 1 to 3)
-        (for name in '(mike jill ben jubal))
+        (for name in '(oscar star rufo jocko))
         (finally (return name)))
-BEN
+RUFO
 
-* (iter (for name in '(mike jill ben jubal))
+* (iter (for name in '(oscar star rufo jocko))
         (for i from 1 to 3)
         (finally (return name)))
-JUBAL
+JOCKO
 ```
 
 The first two forms count the names before a `:stop` marker.  In the first one, the counter comes after the `until` test, so it only steps on iterations that get past the test.  When `name` reaches `:stop`, the iteration ends before `count` steps, and `count` is 2, the number of names before the marker.  In the second one, the counter comes first, so it has already stepped to 3 when the test ends the iteration.  Neither answer is wrong, but only one of them is the answer you wanted, and the place you put the driver decides which.
 
-The last two forms show the same thing from the other side.  Each driver also tests whether it has run out, at the point where it steps.  In the third form, `i` steps first; when it passes 3, the iteration ends before `name` steps again, so `name` is still `BEN`.  In the fourth, `name` steps to `JUBAL` first, and then `i` runs out.
+The last two forms show the same thing from the other side.  Each driver also tests whether it has run out, at the point where it steps.  In the third form, `i` steps first; when it passes 3, the iteration ends before `name` steps again, so `name` is still `RUFO`.  In the fourth, `name` steps to `JOCKO` first, and then `i` runs out.
 
 You can't write the first form as a conforming `loop`, because it puts a `for` clause after an `until` clause.  Some implementations accept it anyway---SBCL does, and gives the same answer as Iterate---but the Standard doesn't promise that, so a portable program can't rely on it.  In Iterate, it's an ordinary way to write an iteration.
 

@@ -15,73 +15,73 @@
 ### In the REPL
 
 ```lisp
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (always (symbolp name)))
 
-(every #'symbolp '(mike jill ben))
+(every #'symbolp '(oscar star rufo))
 
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (always (length (string name))))
 
-(loop for name in '(mike jill ben)
+(loop for name in '(oscar star rufo)
       always (length (string name)))
 
-(iter (for name in '(mike jill ben))
-      (never (eq name 'duke)))
+(iter (for name in '(oscar star rufo))
+      (never (eq name 'igli)))
 
-(iter (for name in '(mike jill ben))
-      (thereis (position #\L (string name))))
+(iter (for name in '(oscar star rufo))
+      (thereis (position #\U (string name))))
 
-(some (lambda (name) (position #\L (string name))) '(mike jill ben))
+(some (lambda (name) (position #\U (string name))) '(oscar star rufo))
 
 (iter (for name in '())
       (always nil))
 
-(iter (for name in '(mike jill))
+(iter (for name in '(oscar star))
       (collect name)
-      (thereis (eq name 'jill)))
+      (thereis (eq name 'star)))
 ```
 
 ### What You Should See
 
 ```lisp
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (always (symbolp name)))
 T
 
-* (every #'symbolp '(mike jill ben))
+* (every #'symbolp '(oscar star rufo))
 T
 
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (always (length (string name))))
-3
+4
 
-* (loop for name in '(mike jill ben)
+* (loop for name in '(oscar star rufo)
         always (length (string name)))
 T
 
-* (iter (for name in '(mike jill ben))
-        (never (eq name 'duke)))
+* (iter (for name in '(oscar star rufo))
+        (never (eq name 'igli)))
 T
 
-* (iter (for name in '(mike jill ben))
-        (thereis (position #\L (string name))))
-2
+* (iter (for name in '(oscar star rufo))
+        (thereis (position #\U (string name))))
+1
 
-* (some (lambda (name) (position #\L (string name))) '(mike jill ben))
-2
+* (some (lambda (name) (position #\U (string name))) '(oscar star rufo))
+1
 
 * (iter (for name in '())
         (always nil))
 T
 
-* (iter (for name in '(mike jill))
+* (iter (for name in '(oscar star))
         (collect name)
-        (thereis (eq name 'jill)))
-;; Error (SIMPLE-ERROR): Iterate, in (THEREIS (EQ NAME 'JILL)): Attempt to do IF-EXISTS accumulation into a variable already being used for COLLECT accumulation.
+        (thereis (eq name 'star)))
+;; Error (SIMPLE-ERROR): Iterate, in (THEREIS (EQ NAME 'STAR)): Attempt to do IF-EXISTS accumulation into a variable already being used for COLLECT accumulation.
 ```
 
-The first pair asks whether every name is a symbol, with Iterate and with `every`; they agree.  The next pair shows a difference from `loop`.  When Iterate's `always` succeeds, it returns the *last value* of its expression, here the length of `"BEN"`, while `loop`'s `always` returns `T` no matter what.  That makes Iterate's version a little more useful, since any value other than `NIL` is true, as you learned in Exercise 1.13.1.  `never` is true here because Duke isn't in the list.  `thereis` returns the first true value, not just `T`: `JILL` is the first name with an `L` in it, and `position` finds it at index 2, so that's the answer, just as `some` returns the value it found, not `T`.
+The first pair asks whether every name is a symbol, with Iterate and with `every`; they agree.  The next pair shows a difference from `loop`.  When Iterate's `always` succeeds, it returns the *last value* of its expression, here the length of `"RUFO"`, while `loop`'s `always` returns `T` no matter what.  That makes Iterate's version a little more useful, since any value other than `NIL` is true, as you learned in Exercise 1.13.1.  `never` is true here because Igli isn't in the list.  `thereis` returns the first true value, not just `T`: `STAR` is the first name with an `L` in it, and `position` finds it at index 2, so that's the answer, just as `some` returns the value it found, not `T`.
 
 The empty list is the boundary case.  `always` is true when there's nothing to test, even though its test is `nil`, because none of the values it saw made it false.  That's the same answer `every` gives for an empty sequence, and it's the usual convention in logic, too.
 

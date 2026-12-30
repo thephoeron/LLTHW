@@ -15,32 +15,32 @@ You now have three ways to write most iterations: the mapping functions, `loop`,
 ### In the REPL
 
 ```lisp
-(mapcar #'string-capitalize '(mike jill ben))
+(mapcar #'string-capitalize '(oscar star rufo))
 
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (collect (string-capitalize name)))
 
-(loop for name in '(mike jill ben jubal anne)
+(loop for name in '(oscar star rufo jocko muri)
       for i from 0
       when (evenp i)
         collect name)
 
-(iter (for name in '(mike jill ben jubal anne))
+(iter (for name in '(oscar star rufo jocko muri))
       (for i from 0)
       (when (evenp i)
         (collect name)))
 
-(loop for name in '(mike jill ben jubal anne)
+(loop for name in '(oscar star rufo jocko muri)
       for i from 1
-      when (member name '(jill ben))
+      when (member name '(star rufo))
         collect (list i name) into brothers
       else
         count t into others
       finally (return (values brothers others)))
 
-(iter (for name in '(mike jill ben jubal anne))
+(iter (for name in '(oscar star rufo jocko muri))
       (for i from 1)
-      (if (member name '(jill ben))
+      (if (member name '(star rufo))
           (collect (list i name) into brothers)
           (counting t into others))
       (finally (return (values brothers others))))
@@ -49,42 +49,42 @@ You now have three ways to write most iterations: the mapping functions, `loop`,
 ### What You Should See
 
 ```lisp
-* (mapcar #'string-capitalize '(mike jill ben))
-("Mike" "Jill" "Ben")
+* (mapcar #'string-capitalize '(oscar star rufo))
+("Oscar" "Star" "Rufo")
 
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (collect (string-capitalize name)))
-("Mike" "Jill" "Ben")
+("Oscar" "Star" "Rufo")
 
-* (loop for name in '(mike jill ben jubal anne)
+* (loop for name in '(oscar star rufo jocko muri)
         for i from 0
         when (evenp i)
           collect name)
-(MIKE BEN ANNE)
+(OSCAR RUFO MURI)
 
-* (iter (for name in '(mike jill ben jubal anne))
+* (iter (for name in '(oscar star rufo jocko muri))
         (for i from 0)
         (when (evenp i)
           (collect name)))
-(MIKE BEN ANNE)
+(OSCAR RUFO MURI)
 
-* (loop for name in '(mike jill ben jubal anne)
+* (loop for name in '(oscar star rufo jocko muri)
         for i from 1
-        when (member name '(jill ben))
+        when (member name '(star rufo))
           collect (list i name) into brothers
         else
           count t into others
         finally (return (values brothers others)))
-((2 JILL) (3 BEN))
+((2 STAR) (3 RUFO))
 3
 
-* (iter (for name in '(mike jill ben jubal anne))
+* (iter (for name in '(oscar star rufo jocko muri))
         (for i from 1)
-        (if (member name '(jill ben))
+        (if (member name '(star rufo))
             (collect (list i name) into brothers)
             (counting t into others))
         (finally (return (values brothers others))))
-((2 JILL) (3 BEN))
+((2 STAR) (3 RUFO))
 3
 ```
 
@@ -96,7 +96,7 @@ The third job is where the differences start to show.  The `loop` needs its own 
 
 A few habits make a long `iter` easier to read.  Put the drivers first, where a reader looks for them, unless you need one after a test, as in Exercise 1.17.6, and then say why in a comment.  Put each clause on its own line.  Give accumulation variables names that say what they hold, like `brothers` and `others`.  And when you find yourself writing the same few clauses in several places, that's your cue to write a clause of your own.
 
-In the end, the choice is the one in this chapter's epigraph: two things you want, when you can't have both in one form.  `loop` is built into every Common Lisp and every Lisper can read it; Iterate is more Lisp-like and you can extend it, but it's one more library to load.  Many Lispers use both, and choose for each job.  In Chapter 2.8 you'll meet Series, which takes a different approach to the same problem.
+In the end, the choice is the one in this chapter's epigraph: a better way, or the way everyone already knows.  `loop` is built into every Common Lisp and every Lisper can read it; Iterate is more Lisp-like and you can extend it, but it's one more library to load.  Many Lispers use both, and choose for each job.  In Chapter 2.8 you'll meet Series, which takes a different approach to the same problem.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-17-22-own-drivers/">&laquo; Previous</a></li>

@@ -15,30 +15,30 @@ Some code belongs outside the body of an iteration: before it starts, after it e
 ### In the REPL
 
 ```lisp
-(iter (for name in '(mike jill))
+(iter (for name in '(oscar star))
       (initially (print :start))
       (print name)
       (finally (print :end)))
 
 (with-output-to-string (*standard-output*)
-  (iter (for name in '(mike jill ben))
+  (iter (for name in '(oscar star rufo))
         (princ name)
         (after-each (princ ";"))))
 
-(iter (for name in '(mike jill ben))
-      (when (eq name 'duke)
+(iter (for name in '(oscar star rufo))
+      (when (eq name 'igli)
         (collect name)
-        (else (return :no-duke))))
+        (else (return :no-igli))))
 
 (block outer
-  (iter (for name in '(mike jill))
-        (when (eq name 'jill)
+  (iter (for name in '(oscar star))
+        (when (eq name 'star)
           (return-from outer name))
         (finally (print :cleaned-up))))
 
 (block outer
-  (iter (for name in '(mike jill))
-        (when (eq name 'jill)
+  (iter (for name in '(oscar star))
+        (when (eq name 'star)
           (return-from outer name))
         (finally-protected (print :cleaned-up))))
 
@@ -51,44 +51,44 @@ Some code belongs outside the body of an iteration: before it starts, after it e
 ### What You Should See
 
 ```lisp
-* (iter (for name in '(mike jill))
+* (iter (for name in '(oscar star))
         (initially (print :start))
         (print name)
         (finally (print :end)))
 
 :START 
-MIKE 
-JILL 
+OSCAR 
+STAR 
 :END 
 NIL
 
 * (with-output-to-string (*standard-output*)
-    (iter (for name in '(mike jill ben))
+    (iter (for name in '(oscar star rufo))
           (princ name)
           (after-each (princ ";"))))
-"MIKE;JILL;BEN;"
+"OSCAR;STAR;RUFO;"
 
-* (iter (for name in '(mike jill ben))
-        (when (eq name 'duke)
+* (iter (for name in '(oscar star rufo))
+        (when (eq name 'igli)
           (collect name)
-          (else (return :no-duke))))
-:NO-DUKE
+          (else (return :no-igli))))
+:NO-IGLI
 
 * (block outer
-    (iter (for name in '(mike jill))
-          (when (eq name 'jill)
+    (iter (for name in '(oscar star))
+          (when (eq name 'star)
             (return-from outer name))
           (finally (print :cleaned-up))))
-JILL
+STAR
 
 * (block outer
-    (iter (for name in '(mike jill))
-          (when (eq name 'jill)
+    (iter (for name in '(oscar star))
+          (when (eq name 'star)
             (return-from outer name))
           (finally-protected (print :cleaned-up))))
 
 :CLEANED-UP 
-JILL
+STAR
 
 * (block outer
     (unwind-protect
@@ -101,7 +101,7 @@ JILL
 
 The first form prints `:START` before the first iteration and `:END` after the last, wherever you write the two clauses.  `after-each` runs its forms at the end of every pass through the body, so each name gets a semicolon after it.  The `with-output-to-string` from Chapter 1.2 binds `*standard-output*` to a string stream for a moment, so everything `princ` writes ends up in the string it returns.
 
-`else` is the odd one out, and the name doesn't help.  Its forms run at the end of the iteration only if the `else` clause *itself* was never reached.  Put it inside a branch that might never run, and you have a way to do something when that branch was never taken.  Here, nobody is named Duke, so the `when` never succeeds, the `else` inside it is never reached, and its `return` runs at the end.  Like `finally`, it only runs when the iteration ends normally.
+`else` is the odd one out, and the name doesn't help.  Its forms run at the end of the iteration only if the `else` clause *itself* was never reached.  Put it inside a branch that might never run, and you have a way to do something when that branch was never taken.  Here, nobody is named Igli, so the `when` never succeeds, the `else` inside it is never reached, and its `return` runs at the end.  Like `finally`, it only runs when the iteration ends normally.
 
 The last three forms are about leaving early.  In Exercise 1.11.2 you learned that `return-from` leaves a named `block` at once, from anywhere inside it.  When it leaves an `iter` that way, the iteration never ends normally, so the `finally` code in the fourth form doesn't run.  That's a problem when the `finally` code has to run, because it closes a file or releases something else you were holding.
 

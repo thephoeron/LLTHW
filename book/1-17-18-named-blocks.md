@@ -21,19 +21,19 @@ An `iter` can have a name, written as a symbol right after `iter`, before any cl
             (when (and (= a 2) (eq b 'y))
               (return-from outer (list a b)))))
 
-(iter (for a in '(mike jill))
-      (collect (iter (for b in '(mike jill ben))
+(iter (for a in '(oscar star))
+      (collect (iter (for b in '(oscar star rufo))
                      (unless (eq a b)
                        (collect (list a b))))))
 
 (iter outer
-      (for a in '(mike jill))
-      (iter (for b in '(mike jill ben))
+      (for a in '(oscar star))
+      (iter (for b in '(oscar star rufo))
             (unless (eq a b)
               (in outer (collect (list a b))))))
 
 (iter outer
-      (for name in '(mike jill))
+      (for name in '(oscar star))
       (iter (for c in-string (string name))
             (in outer (collect c))))
 ```
@@ -48,29 +48,29 @@ An `iter` can have a name, written as a symbol right after `iter`, before any cl
                 (return-from outer (list a b)))))
 (2 Y)
 
-* (iter (for a in '(mike jill))
-        (collect (iter (for b in '(mike jill ben))
+* (iter (for a in '(oscar star))
+        (collect (iter (for b in '(oscar star rufo))
                        (unless (eq a b)
                          (collect (list a b))))))
-(((MIKE JILL) (MIKE BEN)) ((JILL MIKE) (JILL BEN)))
+(((OSCAR STAR) (OSCAR RUFO)) ((STAR OSCAR) (STAR RUFO)))
 
 * (iter outer
-        (for a in '(mike jill))
-        (iter (for b in '(mike jill ben))
+        (for a in '(oscar star))
+        (iter (for b in '(oscar star rufo))
               (unless (eq a b)
                 (in outer (collect (list a b))))))
-((MIKE JILL) (MIKE BEN) (JILL MIKE) (JILL BEN))
+((OSCAR STAR) (OSCAR RUFO) (STAR OSCAR) (STAR RUFO))
 
 * (iter outer
-        (for name in '(mike jill))
+        (for name in '(oscar star))
         (iter (for c in-string (string name))
               (in outer (collect c))))
-(#\M #\I #\K #\E #\J #\I #\L #\L)
+(#\O #\S #\C #\A #\R #\S #\T #\A #\R)
 ```
 
 The first form is the same search you wrote with nested `loop`s in Exercise 1.16.21.  The inner `iter` has no name, so its name is `NIL`, but the outer one is named `outer`, and `return-from outer` leaves both of them at once.
 
-The next two forms pair every water brother with every other one.  In the second form, each `collect` belongs to the nearest `iter`, so the inner `iter` builds a list for each name, and the outer one collects those lists.  You get a list of lists, which may be what you want, but usually isn't.
+The next two forms pair every companion with every other one.  In the second form, each `collect` belongs to the nearest `iter`, so the inner `iter` builds a list for each name, and the outer one collects those lists.  You get a list of lists, which may be what you want, but usually isn't.
 
 The third form uses `in`.  `(in outer ...)` takes the clauses inside it and gives them to the `iter` named `outer`, as if you'd written them there, even though they're inside the inner `iter`, where they can see `b`.  So every pair goes into one flat list.  Without `in`, you'd have to build that list yourself, with a variable, `push` and `nreverse`, or use `mapcan` as you did in Exercise 1.16.10.  The last form uses the same trick to collect every character of every name in one list.
 

@@ -16,10 +16,10 @@ This is the exercise that `loop` can't match.  Because Iterate walks through its
 
 ```lisp
 (defmacro collect-long (name)
-  `(when (> (length (string ,name)) 3)
+  `(when (> (length (string ,name)) 4)
      (collect ,name)))
 
-(iter (for name in '(mike jill ben jubal))
+(iter (for name in '(oscar star rufo jocko))
       (collect-long name))
 
 (defmacro-clause (joining expr &optional by separator into var)
@@ -31,13 +31,13 @@ This is the exercise that `loop` can't match.  Because Iterate walks through its
                         next))
                into ,var))
 
-(iter (for name in '("Mike" "Jill" "Ben"))
+(iter (for name in '("Oscar" "Star" "Rufo"))
       (joining name))
 
-(iter (for name in '("Mike" "Jill" "Ben"))
+(iter (for name in '("Oscar" "Star" "Rufo"))
       (joining name by " and "))
 
-(iter (for name in '("Mike" "Jill"))
+(iter (for name in '("Oscar" "Star"))
       (joining name into names)
       (finally (return (string-upcase names))))
 
@@ -45,7 +45,7 @@ This is the exercise that `loop` can't match.  Because Iterate walks through its
 
 (defsynonym gathering collect)
 
-(iter (for name in '(mike jill))
+(iter (for name in '(oscar star))
       (gathering name))
 ```
 
@@ -53,13 +53,13 @@ This is the exercise that `loop` can't match.  Because Iterate walks through its
 
 ```lisp
 * (defmacro collect-long (name)
-    `(when (> (length (string ,name)) 3)
+    `(when (> (length (string ,name)) 4)
        (collect ,name)))
 COLLECT-LONG
 
-* (iter (for name in '(mike jill ben jubal))
+* (iter (for name in '(oscar star rufo jocko))
         (collect-long name))
-(MIKE JILL JUBAL)
+(OSCAR JOCKO)
 
 * (defmacro-clause (joining expr &optional by separator into var)
     "Join strings into one string, separated by a comma or SEPARATOR"
@@ -71,18 +71,18 @@ COLLECT-LONG
                  into ,var))
 (JOINING EXPR &OPTIONAL BY SEPARATOR INTO VAR)
 
-* (iter (for name in '("Mike" "Jill" "Ben"))
+* (iter (for name in '("Oscar" "Star" "Rufo"))
         (joining name))
-"Mike, Jill, Ben"
+"Oscar, Star, Rufo"
 
-* (iter (for name in '("Mike" "Jill" "Ben"))
+* (iter (for name in '("Oscar" "Star" "Rufo"))
         (joining name by " and "))
-"Mike and Jill and Ben"
+"Oscar and Star and Rufo"
 
-* (iter (for name in '("Mike" "Jill"))
+* (iter (for name in '("Oscar" "Star"))
         (joining name into names)
         (finally (return (string-upcase names))))
-"MIKE, JILL"
+"OSCAR, STAR"
 
 * (display-iterate-clauses 'joining)
 JOINING &OPTIONAL BY INTO     Join strings into one string, separated by a comma or SEPARATOR
@@ -91,9 +91,9 @@ T
 * (defsynonym gathering collect)
 COLLECT
 
-* (iter (for name in '(mike jill))
+* (iter (for name in '(oscar star))
         (gathering name))
-(MIKE JILL)
+(OSCAR STAR)
 ```
 
 `collect-long` is an ordinary macro, and it works inside `iter` because Iterate expands every macro it finds in its body before it looks for clauses.  Its expansion is a `when` with a `collect` inside, which you could have written by hand; now you don't have to.
@@ -102,7 +102,7 @@ COLLECT
 
 A string at the start of the body is the clause's documentation, and `display-iterate-clauses` from Exercise 1.17.1 shows it, along with the clause's words.
 
-Two pieces of advice from Iterate's manual go with writing clauses.  First, the code your clause returns may be joined destructively with other code, so always return freshly made lists, never a quoted constant---the same rule you learned for `mapcan` in Exercise 1.16.10.  Backquote, as in these examples, builds the parts with commas in them fresh each time.  Second, Iterate recognizes a clause by the identity of its first word, as you saw in Exercise 1.17.1, so `joining` belongs to the package you defined it in, `water-brothers`; another package that wants to use it has to import it, or write `water-brothers::joining`.
+Two pieces of advice from Iterate's manual go with writing clauses.  First, the code your clause returns may be joined destructively with other code, so always return freshly made lists, never a quoted constant---the same rule you learned for `mapcan` in Exercise 1.16.10.  Backquote, as in these examples, builds the parts with commas in them fresh each time.  Second, Iterate recognizes a clause by the identity of its first word, as you saw in Exercise 1.17.1, so `joining` belongs to the package you defined it in, `companions`; another package that wants to use it has to import it, or write `companions::joining`.
 
 `defsynonym` is the smallest extension of all.  It makes a new first word for an existing clause; here, `gathering` means `collect`.  Only first words can have synonyms.
 

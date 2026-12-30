@@ -31,10 +31,10 @@ A clause that gives a variable a new value on each iteration, and ends the itera
       (collect i))
 
 (iter (repeat 3)
-      (collect 'grok))
+      (collect 'nevia))
 
 (iter (for i from 1)
-      (for name in '(mike jill ben))
+      (for name in '(oscar star rufo))
       (collect (list i name)))
 ```
 
@@ -62,13 +62,13 @@ A clause that gives a variable a new value on each iteration, and ends the itera
 NIL
 
 * (iter (repeat 3)
-        (collect 'grok))
-(GROK GROK GROK)
+        (collect 'nevia))
+(NEVIA NEVIA NEVIA)
 
 * (iter (for i from 1)
-        (for name in '(mike jill ben))
+        (for name in '(oscar star rufo))
         (collect (list i name)))
-((1 MIKE) (2 JILL) (3 BEN))
+((1 OSCAR) (2 STAR) (3 RUFO))
 ```
 
 `from` gives the first value, which is 0 if you leave it out, and `to` gives the last one; `below` stops one short of its limit, like `dotimes` in Exercise 1.16.2, and `above` does the same when you count down.  `upfrom` is another way to write `from`.  `by` sets the step, and Iterate's manual says it should always be a positive number, even when you count down: the direction comes from `downto`, `above` or `downfrom`, not from the sign of the step.

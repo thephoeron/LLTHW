@@ -15,7 +15,7 @@ In Extra Credit Exercise 1.16.24 you expanded a `do` form and found `block`, `ta
 ### In the REPL
 
 ```lisp
-(macroexpand-1 '(iter (for name in '(mike jill))
+(macroexpand-1 '(iter (for name in '(oscar star))
                       (initially (print :start))
                       (collect name)
                       (finally (print :end))))
@@ -24,11 +24,11 @@ In Extra Credit Exercise 1.16.24 you expanded a `do` form and found `block`, `ta
 ### What You Should See
 
 ```lisp
-* (macroexpand-1 '(iter (for name in '(mike jill))
+* (macroexpand-1 '(iter (for name in '(oscar star))
                         (initially (print :start))
                         (collect name)
                         (finally (print :end))))
-(LET* ((#:LIST1 '(MIKE JILL))
+(LET* ((#:LIST1 '(OSCAR STAR))
        (NAME NIL)
        (#:RESULT0 NIL)
        (#:END-POINTER2 NIL)

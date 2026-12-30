@@ -15,11 +15,11 @@ In Exercise 1.16.21 you saw that `loop` can step variables *in parallel*, with `
 ### In the REPL
 
 ```lisp
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (for before previous name)
       (collect (list before name)))
 
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (for before previous name initially :nobody)
       (collect (list before name)))
 
@@ -41,15 +41,15 @@ In Exercise 1.16.21 you saw that `loop` can step variables *in parallel*, with `
 ### What You Should See
 
 ```lisp
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (for before previous name)
         (collect (list before name)))
-((NIL MIKE) (MIKE JILL) (JILL BEN))
+((NIL OSCAR) (OSCAR STAR) (STAR RUFO))
 
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (for before previous name initially :nobody)
         (collect (list before name)))
-((:NOBODY MIKE) (MIKE JILL) (JILL BEN))
+((:NOBODY OSCAR) (OSCAR STAR) (STAR RUFO))
 
 * (loop for x = 0 then y
         and y = 1 then (+ x y)

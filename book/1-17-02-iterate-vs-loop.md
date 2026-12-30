@@ -15,79 +15,79 @@ The quickest way to see what Iterate changes is to take a few `loop`s like the o
 ### In the REPL
 
 ```lisp
-(loop for name in '(mike jill ben)
+(loop for name in '(oscar star rufo)
       collect (string-capitalize name))
 
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (collect (string-capitalize name)))
 
-(loop for name in '(mike jill ben jubal)
-      when (> (length (string name)) 3)
+(loop for name in '(oscar star rufo jocko)
+      when (> (length (string name)) 4)
         collect name)
 
-(iter (for name in '(mike jill ben jubal))
-      (when (> (length (string name)) 3)
+(iter (for name in '(oscar star rufo jocko))
+      (when (> (length (string name)) 4)
         (collect name)))
 
-(loop for name in '(mike jill ben)
-      when (position #\I (string name))
+(loop for name in '(oscar star rufo)
+      when (position #\A (string name))
         collect it)
 
-(iter (for name in '(mike jill ben))
-      (for place = (position #\I (string name)))
+(iter (for name in '(oscar star rufo))
+      (for place = (position #\A (string name)))
       (when place
         (collect place)))
 
-(loop for name in '(mike jill ben)
-      when (eq name 'jill)
+(loop for name in '(oscar star rufo)
+      when (eq name 'star)
         return name)
 
-(iter (for name in '(mike jill ben))
-      (when (eq name 'jill)
+(iter (for name in '(oscar star rufo))
+      (when (eq name 'star)
         (return name)))
 ```
 
 ### What You Should See
 
 ```lisp
-* (loop for name in '(mike jill ben)
+* (loop for name in '(oscar star rufo)
         collect (string-capitalize name))
-("Mike" "Jill" "Ben")
+("Oscar" "Star" "Rufo")
 
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (collect (string-capitalize name)))
-("Mike" "Jill" "Ben")
+("Oscar" "Star" "Rufo")
 
-* (loop for name in '(mike jill ben jubal)
-        when (> (length (string name)) 3)
+* (loop for name in '(oscar star rufo jocko)
+        when (> (length (string name)) 4)
           collect name)
-(MIKE JILL JUBAL)
+(OSCAR JOCKO)
 
-* (iter (for name in '(mike jill ben jubal))
-        (when (> (length (string name)) 3)
+* (iter (for name in '(oscar star rufo jocko))
+        (when (> (length (string name)) 4)
           (collect name)))
-(MIKE JILL JUBAL)
+(OSCAR JOCKO)
 
-* (loop for name in '(mike jill ben)
-        when (position #\I (string name))
+* (loop for name in '(oscar star rufo)
+        when (position #\A (string name))
           collect it)
-(1 1)
+(3 2)
 
-* (iter (for name in '(mike jill ben))
-        (for place = (position #\I (string name)))
+* (iter (for name in '(oscar star rufo))
+        (for place = (position #\A (string name)))
         (when place
           (collect place)))
-(1 1)
+(3 2)
 
-* (loop for name in '(mike jill ben)
-        when (eq name 'jill)
+* (loop for name in '(oscar star rufo)
+        when (eq name 'star)
           return name)
-JILL
+STAR
 
-* (iter (for name in '(mike jill ben))
-        (when (eq name 'jill)
+* (iter (for name in '(oscar star rufo))
+        (when (eq name 'star)
           (return name)))
-JILL
+STAR
 ```
 
 In the first pair, the clauses are the same words, `for ... in` and `collect`, but in `iter` each one is a list of its own.  You can see where every clause begins and ends, and so can your editor, which indents an `iter` like any other Lisp form.

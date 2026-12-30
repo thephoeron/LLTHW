@@ -10,19 +10,19 @@
 
 # Loading Iterate and Setting Up Your Package
 
-Iterate is a library, so you load it with Quicklisp, as you learned in Exercise 1.12.17.  Its macro and all of its clause words live in a package named `ITERATE`.  The easiest way to use them is to define a package of your own that uses both `:cl` and `:iterate`, the way you defined packages in Exercise 1.12.6, and work in that.  You'll use a package called `water-brothers` for the rest of this chapter.
+Iterate is a library, so you load it with Quicklisp, as you learned in Exercise 1.12.17.  Its macro and all of its clause words live in a package named `ITERATE`.  The easiest way to use them is to define a package of your own that uses both `:cl` and `:iterate`, the way you defined packages in Exercise 1.12.6, and work in that.  You'll use a package called `companions` for the rest of this chapter.
 
 ### In the REPL
 
 ```lisp
 (ql:quickload "iterate" :silent t)
 
-(defpackage :water-brothers
+(defpackage :companions
   (:use :cl :iterate))
 
-(in-package :water-brothers)
+(in-package :companions)
 
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (collect name))
 
 (iterate (for i from 1 to 3)
@@ -30,13 +30,13 @@ Iterate is a library, so you load it with Quicklisp, as you learned in Exercise 
 
 (cl:in-package :cl-user)
 
-(iter:iter (iter:for name in '(jubal anne))
+(iter:iter (iter:for name in '(jocko muri))
            (iter:collect name))
 
 (iter:iter (iter:for i iter::from 1 iter::to 3)
            (iter:sum i))
 
-(in-package :water-brothers)
+(in-package :companions)
 
 (display-iterate-clauses '(for in))
 ```
@@ -47,16 +47,16 @@ Iterate is a library, so you load it with Quicklisp, as you learned in Exercise 
 * (ql:quickload "iterate" :silent t)
 ("iterate")
 
-* (defpackage :water-brothers
+* (defpackage :companions
     (:use :cl :iterate))
-#<PACKAGE "WATER-BROTHERS">
+#<PACKAGE "COMPANIONS">
 
-* (in-package :water-brothers)
-#<PACKAGE "WATER-BROTHERS">
+* (in-package :companions)
+#<PACKAGE "COMPANIONS">
 
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (collect name))
-(MIKE JILL BEN)
+(OSCAR STAR RUFO)
 
 * (iterate (for i from 1 to 3)
            (sum i))
@@ -65,16 +65,16 @@ Iterate is a library, so you load it with Quicklisp, as you learned in Exercise 
 * (cl:in-package :cl-user)
 #<PACKAGE "COMMON-LISP-USER">
 
-* (iter:iter (iter:for name in '(jubal anne))
+* (iter:iter (iter:for name in '(jocko muri))
              (iter:collect name))
-(JUBAL ANNE)
+(JOCKO MURI)
 
 * (iter:iter (iter:for i iter::from 1 iter::to 3)
              (iter:sum i))
 6
 
-* (in-package :water-brothers)
-#<PACKAGE "WATER-BROTHERS">
+* (in-package :companions)
+#<PACKAGE "COMPANIONS">
 
 * (display-iterate-clauses '(for in))
 FOR IN &OPTIONAL BY       Elements of a list
@@ -87,7 +87,7 @@ Back in `cl-user`, which doesn't use Iterate, you can still call it with package
 
 `display-iterate-clauses` is Iterate's on-line help.  Give it a list of a clause's first words, and it prints every clause that starts with those words, with the clause's optional words and a short description.  Call it with no arguments to see every clause there is---the list is long, so try it when you have a moment.
 
-Every exercise from here to the end of the chapter assumes you've loaded Iterate and are in the `water-brothers` package.  If you start a new Lisp, run the first three forms in this exercise again before you go on.
+Every exercise from here to the end of the chapter assumes you've loaded Iterate and are in the `companions` package.  If you start a new Lisp, run the first three forms in this exercise again before you go on.
 
 <ul class="pager">
   <li class="previous"><a href="/book/1-17-00-iterate/">&laquo; Previous</a></li>

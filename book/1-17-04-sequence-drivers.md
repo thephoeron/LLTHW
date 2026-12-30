@@ -15,19 +15,19 @@
 ### In the REPL
 
 ```lisp
-(iter (for name in '(mike jill ben jubal) by #'cddr)
+(iter (for name in '(oscar star rufo jocko) by #'cddr)
       (collect name))
 
-(iter (for tail on '(mike jill ben))
+(iter (for tail on '(oscar star rufo))
       (collect tail))
 
-(iter (for name in-vector #(mike jill ben))
+(iter (for name in-vector #(oscar star rufo))
       (collect name))
 
-(iter (for c in-string "grok")
+(iter (for c in-string "nevia")
       (collect c))
 
-(iter (for i index-of-string "grok")
+(iter (for i index-of-string "nevia")
       (collect i))
 
 (iter (for x in-sequence '(1 2 3))
@@ -36,11 +36,11 @@
 (iter (for x in-sequence #(1 2 3))
       (sum x))
 
-(with-input-from-string (stream "mike jill ben")
+(with-input-from-string (stream "oscar star rufo")
   (iter (for name in-stream stream)
         (collect name)))
 
-(with-input-from-string (stream (format nil "Mike~%Jill~%"))
+(with-input-from-string (stream (format nil "Oscar~%Star~%"))
   (iter (for line in-stream stream using #'read-line)
         (collect line)))
 
@@ -49,11 +49,11 @@
 
 (defparameter *books-read* (make-hash-table))
 
-(setf (gethash 'mike *books-read*) 9)
+(setf (gethash 'oscar *books-read*) 9)
 
-(setf (gethash 'jill *books-read*) 4)
+(setf (gethash 'star *books-read*) 4)
 
-(setf (gethash 'ben *books-read*) 6)
+(setf (gethash 'rufo *books-read*) 6)
 
 (sort (iter (for (name books) in-hashtable *books-read*)
             (collect (list name books)))
@@ -66,25 +66,25 @@
 ### What You Should See
 
 ```lisp
-* (iter (for name in '(mike jill ben jubal) by #'cddr)
+* (iter (for name in '(oscar star rufo jocko) by #'cddr)
         (collect name))
-(MIKE BEN)
+(OSCAR RUFO)
 
-* (iter (for tail on '(mike jill ben))
+* (iter (for tail on '(oscar star rufo))
         (collect tail))
-((MIKE JILL BEN) (JILL BEN) (BEN))
+((OSCAR STAR RUFO) (STAR RUFO) (RUFO))
 
-* (iter (for name in-vector #(mike jill ben))
+* (iter (for name in-vector #(oscar star rufo))
         (collect name))
-(MIKE JILL BEN)
+(OSCAR STAR RUFO)
 
-* (iter (for c in-string "grok")
+* (iter (for c in-string "nevia")
         (collect c))
-(#\g #\r #\o #\k)
+(#\n #\e #\v #\i #\a)
 
-* (iter (for i index-of-string "grok")
+* (iter (for i index-of-string "nevia")
         (collect i))
-(0 1 2 3)
+(0 1 2 3 4)
 
 * (iter (for x in-sequence '(1 2 3))
         (sum x))
@@ -94,15 +94,15 @@
         (sum x))
 6
 
-* (with-input-from-string (stream "mike jill ben")
+* (with-input-from-string (stream "oscar star rufo")
     (iter (for name in-stream stream)
           (collect name)))
-(MIKE JILL BEN)
+(OSCAR STAR RUFO)
 
-* (with-input-from-string (stream (format nil "Mike~%Jill~%"))
+* (with-input-from-string (stream (format nil "Oscar~%Star~%"))
     (iter (for line in-stream stream using #'read-line)
           (collect line)))
-("Mike" "Jill")
+("Oscar" "Star")
 
 * (iter (for symbol in-package :iterate external-only t)
         (counting t))
@@ -111,19 +111,19 @@
 * (defparameter *books-read* (make-hash-table))
 *BOOKS-READ*
 
-* (setf (gethash 'mike *books-read*) 9)
+* (setf (gethash 'oscar *books-read*) 9)
 9
 
-* (setf (gethash 'jill *books-read*) 4)
+* (setf (gethash 'star *books-read*) 4)
 4
 
-* (setf (gethash 'ben *books-read*) 6)
+* (setf (gethash 'rufo *books-read*) 6)
 6
 
 * (sort (iter (for (name books) in-hashtable *books-read*)
               (collect (list name books)))
         #'< :key #'second)
-((JILL 4) (BEN 6) (MIKE 9))
+((STAR 4) (RUFO 6) (OSCAR 9))
 
 * (iter (for (nil books) in-hashtable *books-read*)
         (sum books))

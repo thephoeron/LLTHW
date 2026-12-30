@@ -19,11 +19,11 @@ Not every iteration steps through numbers or a sequence.  For everything else, I
       (repeat 5)
       (collect x))
 
-(iter (for name in '(mike jill ben))
+(iter (for name in '(oscar star rufo))
       (for size = (length (string name)))
       (collect size))
 
-(let ((guests (list 'mike 'jill 'ben)))
+(let ((guests (list 'oscar 'star 'rufo)))
   (iter (for name next (if guests (pop guests) (terminate)))
         (collect name)))
 
@@ -40,15 +40,15 @@ Not every iteration steps through numbers or a sequence.  For everything else, I
         (collect x))
 (1 2 4 8 16)
 
-* (iter (for name in '(mike jill ben))
+* (iter (for name in '(oscar star rufo))
         (for size = (length (string name)))
         (collect size))
-(4 4 3)
+(5 4 4)
 
-* (let ((guests (list 'mike 'jill 'ben)))
+* (let ((guests (list 'oscar 'star 'rufo)))
     (iter (for name next (if guests (pop guests) (terminate)))
           (collect name)))
-(MIKE JILL BEN)
+(OSCAR STAR RUFO)
 
 * (iter (for x = 1 then (* x 2))
         (repeat 5)

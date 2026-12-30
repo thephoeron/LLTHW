@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>Glory Road</em>, Ch. 22, "I explained the improvement".
 > <footer>Robert A. Heinlein, <em>Glory Road</em></footer>
 
-<!-- To be verified by the author (2026-12-12): this epigraph's wording and punctuation (the em dashes and the unspaced ellipsis) have not been checked against the novel; nor have the example names taken from it: Mike, Jill, Ben, Jubal (and his surname, Harshaw), Anne, Duke, Miriam and Dorcas; the roles given them (Mike martian, Jill nurse, Ben reporter, Jubal lawyer, Anne witness, Duke engineer); the description of Anne, Miriam and Dorcas as Jubal's three secretaries (Exercise 1.17.22); Jill and Ben as Mike's water brothers and Duke as not yet one (Exercise 1.17.9); and the coined words grok and water brother. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Glory Road, written from memory: Oscar (and his surname, Gordon), Star, Rufo, Jocko, Muri, Letva and Igli; the roles given them (Oscar hero, Star empress, Rufo squire, Jocko host, Muri daughter, Igli golem); Star and Rufo as Oscar's companions and Igli as not one of them (Exercise 1.17.9); and Nevia, the world where the quest begins (Exercises 1.17.3, 1.17.4 and 1.17.22). -->
 
 In Chapter 1.16 you learned the `loop` macro, and you saw what Lispers like and dislike about it.  It covers almost every kind of iteration in a single form, but its clauses aren't Lisp forms: they're keywords strung together in a little language of their own, without parentheses to show where one clause ends and the next begins.  And you can't portably add clauses of your own to it.
 

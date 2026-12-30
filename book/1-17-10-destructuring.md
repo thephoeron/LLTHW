@@ -16,7 +16,7 @@ Wherever a driver or `with` takes a variable, you can give it a pattern of varia
 
 ```lisp
 (defparameter *roles*
-  '((mike . martian) (jill . nurse) (ben . reporter) (jubal . lawyer)))
+  '((oscar . hero) (star . empress) (rufo . squire) (jocko . host)))
 
 (iter (for (name . role) in *roles*)
       (collect name))
@@ -24,16 +24,16 @@ Wherever a driver or `with` takes a variable, you can give it a pattern of varia
 (iter (for (nil . role) in *roles*)
       (collect role))
 
-(iter (for (name role) in '((anne witness) (duke engineer)))
+(iter (for (name role) in '((muri daughter) (igli golem)))
       (collect (list role name)))
 
-(iter (for ((first . last) role) in '(((jubal . harshaw) lawyer)))
+(iter (for ((first . last) role) in '(((oscar . gordon) hero)))
       (collect (list first last role)))
 
 (iter (with (name role))
       (for pair in *roles*)
       (dsetq (name . role) pair)
-      (when (eq role 'nurse)
+      (when (eq role 'empress)
         (collect name)))
 ```
 
@@ -41,31 +41,31 @@ Wherever a driver or `with` takes a variable, you can give it a pattern of varia
 
 ```lisp
 * (defparameter *roles*
-    '((mike . martian) (jill . nurse) (ben . reporter) (jubal . lawyer)))
+    '((oscar . hero) (star . empress) (rufo . squire) (jocko . host)))
 *ROLES*
 
 * (iter (for (name . role) in *roles*)
         (collect name))
-(MIKE JILL BEN JUBAL)
+(OSCAR STAR RUFO JOCKO)
 
 * (iter (for (nil . role) in *roles*)
         (collect role))
-(MARTIAN NURSE REPORTER LAWYER)
+(HERO EMPRESS SQUIRE HOST)
 
-* (iter (for (name role) in '((anne witness) (duke engineer)))
+* (iter (for (name role) in '((muri daughter) (igli golem)))
         (collect (list role name)))
-((WITNESS ANNE) (ENGINEER DUKE))
+((DAUGHTER MURI) (GOLEM IGLI))
 
-* (iter (for ((first . last) role) in '(((jubal . harshaw) lawyer)))
+* (iter (for ((first . last) role) in '(((oscar . gordon) hero)))
         (collect (list first last role)))
-((JUBAL HARSHAW LAWYER))
+((OSCAR GORDON HERO))
 
 * (iter (with (name role))
         (for pair in *roles*)
         (dsetq (name . role) pair)
-        (when (eq role 'nurse)
+        (when (eq role 'empress)
           (collect name)))
-(JILL)
+(STAR)
 ```
 
 `*roles*` is an alist, which you learned about in Chapter 1.5: a list of dotted pairs.  The pattern `(name . role)` matches each pair, so `name` gets its `car` and `role` its `cdr`.  When you don't need one of the pieces, put `nil` in its place, as in the second form, and Iterate won't bind a variable for it at all.
