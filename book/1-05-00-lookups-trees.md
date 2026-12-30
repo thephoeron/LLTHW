@@ -9,7 +9,7 @@
 
 # Look-up Lists and Trees
 
-<!-- To be verified by the author (2026-12-05): this epigraph's attribution to Double Star has not been confirmed. -->
+<!-- To be verified by the author (2026-12-30): the names taken from Farmer in the Sky, written from memory: William (Bill) Lerner, Peggy, Hank, Leda as a town on Ganymede, and Supra-New-York and Luna City on the route from Earth (Exercises 1.5.14 to 1.5.16). -->
 
 > TODO(epigraph): <em>Farmer in the Sky</em>, Ch. 9, pp. 90-91, "I looked it up later".
 > <footer>Robert A. Heinlein, <em>Farmer in the Sky</em></footer>

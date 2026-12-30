@@ -17,11 +17,11 @@ Because `assoc` returns the *first* matching pair, an alist has a useful propert
 ### In the REPL
 
 ```lisp
-(defparameter *phone-book* (list (cons "Dak" "555-0199") (cons "Penny" "555-0100")))
+(defparameter *phone-book* (list (cons "Hank" "555-0199") (cons "Peggy" "555-0100")))
 
-(assoc "Penny" *phone-book*)
+(assoc "Peggy" *phone-book*)
 
-(assoc "Penny" *phone-book* :test #'equal)
+(assoc "Peggy" *phone-book* :test #'equal)
 
 (rassoc "555-0199" *phone-book* :test #'equal)
 
@@ -37,17 +37,17 @@ Because `assoc` returns the *first* matching pair, an alist has a useful propert
 ### What You Should See
 
 ```lisp
-* (defparameter *phone-book* (list (cons "Dak" "555-0199") (cons "Penny" "555-0100")))
+* (defparameter *phone-book* (list (cons "Hank" "555-0199") (cons "Peggy" "555-0100")))
 *PHONE-BOOK*
 
-* (assoc "Penny" *phone-book*)
+* (assoc "Peggy" *phone-book*)
 NIL
 
-* (assoc "Penny" *phone-book* :test #'equal)
-("Penny" . "555-0100")
+* (assoc "Peggy" *phone-book* :test #'equal)
+("Peggy" . "555-0100")
 
 * (rassoc "555-0199" *phone-book* :test #'equal)
-("Dak" . "555-0199")
+("Hank" . "555-0199")
 
 * (defparameter *config* (list (cons :colour "teal") (cons :size 12)))
 *CONFIG*
@@ -62,7 +62,7 @@ NIL
 "teal"
 ```
 
-`assoc` doesn't find `"Penny"` with its default test, because two strings typed separately are different objects.  With `:test #'equal`, it compares their contents and finds the pair.  `rassoc` with the same test finds the pair whose value is `"555-0199"`.
+`assoc` doesn't find `"Peggy"` with its default test, because two strings typed separately are different objects.  With `:test #'equal`, it compares their contents and finds the pair.  `rassoc` with the same test finds the pair whose value is `"555-0199"`.
 
 Now look at `*config*`.  After pushing a new pair for `:colour`, the alist contains *two* entries for the same key.  `assoc` returns the first one it finds, so the value is now `"orange"`---but the old `"teal"` entry is still there, as the last form shows by searching past the first pair.  This makes it easy to change a setting temporarily and go back to the old value later, simply by taking the new pair off again; it's one reason alists are popular for keeping track of settings and environments.
 

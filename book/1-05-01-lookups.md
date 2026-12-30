@@ -17,9 +17,9 @@ Common Lisp gives you two simple ways to do this with lists.  An *association li
 ### In the REPL
 
 ```lisp
-(defparameter *alist* '((name . "Lorenzo") (city . "Goddard City") (language . "Lisp")))
+(defparameter *alist* '((name . "William") (city . "Leda") (language . "Lisp")))
 
-(defparameter *plist* '(:name "Lorenzo" :city "Goddard City" :language "Lisp"))
+(defparameter *plist* '(:name "William" :city "Leda" :language "Lisp"))
 
 (assoc 'city *alist*)
 
@@ -37,23 +37,23 @@ Common Lisp gives you two simple ways to do this with lists.  An *association li
 ### What You Should See
 
 ```lisp
-* (defparameter *alist* '((name . "Lorenzo") (city . "Goddard City") (language . "Lisp")))
+* (defparameter *alist* '((name . "William") (city . "Leda") (language . "Lisp")))
 *ALIST*
 
-* (defparameter *plist* '(:name "Lorenzo" :city "Goddard City" :language "Lisp"))
+* (defparameter *plist* '(:name "William" :city "Leda" :language "Lisp"))
 *PLIST*
 
 * (assoc 'city *alist*)
-(CITY . "Goddard City")
+(CITY . "Leda")
 
 * (cdr (assoc 'city *alist*))
-"Goddard City"
+"Leda"
 
 * (getf *plist* :city)
-"Goddard City"
+"Leda"
 
 * (fourth *plist*)
-"Goddard City"
+"Leda"
 
 * (assoc 'country *alist*)
 NIL
@@ -62,9 +62,9 @@ NIL
 NIL
 ```
 
-In `*alist*`, each element is a dotted pair, like `(city . "Goddard City")`, which you met in Exercise 1.4.3.  `assoc` finds the pair whose car is the key you asked for, and the `cdr` of that pair is the value.  In `*plist*`, the keys are keywords and each one is followed by its value; `getf` finds the key and returns the value right after it.
+In `*alist*`, each element is a dotted pair, like `(city . "Leda")`, which you met in Exercise 1.4.3.  `assoc` finds the pair whose car is the key you asked for, and the `cdr` of that pair is the value.  In `*plist*`, the keys are keywords and each one is followed by its value; `getf` finds the key and returns the value right after it.
 
-`(fourth *plist*)` also returns `"Goddard City"`, but only because you happen to know that the city is the fourth element.  Add another key to the front of the list and that code silently returns the wrong thing; `getf` would keep working.
+`(fourth *plist*)` also returns `"Leda"`, but only because you happen to know that the city is the fourth element.  Add another key to the front of the list and that code silently returns the wrong thing; `getf` would keep working.
 
 When a key isn't there at all, both `assoc` and `getf` return `NIL`.  Over the next few exercises, you'll see how to tell a missing key apart from a key whose value really is `nil`, and how to add, change, and remove entries in both kinds of list.
 
