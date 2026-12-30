@@ -9,8 +9,8 @@
 
 # Vector Databases: More Like This One
 
-> "A generation which ignores history has no past—and no future."
-> <footer>Robert A. Heinlein, <em>Time Enough for Love</em></footer>
+> TODO(epigraph): <em>The Door into Summer</em>, Ch. 1, "If you would know a man".
+> <footer>Robert A. Heinlein, <em>The Door into Summer</em></footer>
 
 <!-- The epigraph is whole. It was first quoted from memory; on 2026-12-25 its words were found to match several quotation sites, which punctuate it differently, some with a dash and some without. Still to be checked against the book, with the others. Names, where the chapter needs any, come from the same novel (STYLE.md, Section 4): Lazarus Long, Minerva, Ira Weatheral, Galahad, Ishtar and Hamadryad. -->
 
