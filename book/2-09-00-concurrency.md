@@ -9,8 +9,8 @@
 
 # Concurrency
 
-> "I think the major problem in growing up is to become sophisticated without becoming cynical."
-> <footer>Robert A. Heinlein, <em>I Will Fear No Evil</em></footer>
+> TODO(epigraph): <em>For Us, the Living</em>, "Every citizen is free to perform any act" (chapter unknown).
+> <footer>Robert A. Heinlein, <em>For Us, the Living</em></footer>
 
 <!-- To be verified by the author (2026-12-24): the names taken from the epigraph's book (Johann Sebastian Bach Smith, Eunice Branca and Jake Salomon) have not been checked against it. -->
 
