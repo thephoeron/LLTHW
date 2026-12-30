@@ -15,7 +15,7 @@ An unquote puts one value into a backquoted template.  When the value is a list 
 ### In the REPL
 
 ```lisp
-(defparameter *crew* '(laz lor athene))
+(defparameter *crew* '(zeb deety hilda))
 
 `(aboard ,*crew* today)
 
@@ -31,7 +31,7 @@ An unquote puts one value into a backquoted template.  When the value is a list 
 (macroexpand-1 '(my-when (> fuel 0) (print fuel) (burn fuel)))
 
 (my-when t
-  (format t "Hello, ~A.~%" "Minerva")
+  (format t "Hello, ~A.~%" "Gay Deceiver")
   :done)
 
 (defmacro my-when-wrong (test &body body)
@@ -43,17 +43,17 @@ An unquote puts one value into a backquoted template.  When the value is a list 
 ### What You Should See
 
 ```lisp
-* (defparameter *crew* '(laz lor athene))
+* (defparameter *crew* '(zeb deety hilda))
 *CREW*
 
 * `(aboard ,*crew* today)
-(ABOARD (LAZ LOR ATHENE) TODAY)
+(ABOARD (ZEB DEETY HILDA) TODAY)
 
 * `(aboard ,@*crew* today)
-(ABOARD LAZ LOR ATHENE TODAY)
+(ABOARD ZEB DEETY HILDA TODAY)
 
 * `(aboard ,@*crew*)
-(ABOARD LAZ LOR ATHENE)
+(ABOARD ZEB DEETY HILDA)
 
 * `(aboard ,@'() today)
 (ABOARD TODAY)
@@ -69,9 +69,9 @@ MY-WHEN
 T
 
 * (my-when t
-    (format t "Hello, ~A.~%" "Minerva")
+    (format t "Hello, ~A.~%" "Gay Deceiver")
     :done)
-Hello, Minerva.
+Hello, Gay Deceiver.
 :DONE
 
 * (defmacro my-when-wrong (test &body body)

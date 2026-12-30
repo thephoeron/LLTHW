@@ -29,11 +29,11 @@ A *recursive* function calls itself.  You've already met several, in Chapter 1.5
       0
       (1+ (count-elements (rest list)))))
 
-(count-elements '(lazarus ira hamadryad minerva))
+(count-elements '(jacob deety hilda gay-deceiver))
 
 (trace count-elements)
 
-(count-elements '(laz lor))
+(count-elements '(zeb deety))
 
 (untrace count-elements)
 ```
@@ -59,15 +59,15 @@ FACTORIAL
         (1+ (count-elements (rest list)))))
 COUNT-ELEMENTS
 
-* (count-elements '(lazarus ira hamadryad minerva))
+* (count-elements '(jacob deety hilda gay-deceiver))
 4
 
 * (trace count-elements)
 (COUNT-ELEMENTS)
 
-* (count-elements '(laz lor))
-  0: (COUNT-ELEMENTS (LAZ LOR))
-    1: (COUNT-ELEMENTS (LOR))
+* (count-elements '(zeb deety))
+  0: (COUNT-ELEMENTS (ZEB DEETY))
+    1: (COUNT-ELEMENTS (DEETY))
       2: (COUNT-ELEMENTS NIL)
       2: COUNT-ELEMENTS returned 0
     1: COUNT-ELEMENTS returned 1

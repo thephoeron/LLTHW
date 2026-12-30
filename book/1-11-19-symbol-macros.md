@@ -15,7 +15,7 @@ A *symbol macro* is a symbol that expands into a form wherever it's used as a va
 ### In the REPL
 
 ```lisp
-(let ((ship (list 100 :dora)))
+(let ((ship (list 100 :gay-deceiver)))
   (symbol-macrolet ((fuel (first ship)))
     (incf fuel 25)
     (list fuel ship)))
@@ -27,7 +27,7 @@ A *symbol macro* is a symbol that expands into a form wherever it's used as a va
 population
 
 (defun report-population ()
-  (format nil "~D settlers on Tertius" population))
+  (format nil "~D settlers on Barsoom" population))
 
 (report-population)
 
@@ -52,11 +52,11 @@ population
 ### What You Should See
 
 ```lisp
-* (let ((ship (list 100 :dora)))
+* (let ((ship (list 100 :gay-deceiver)))
     (symbol-macrolet ((fuel (first ship)))
       (incf fuel 25)
       (list fuel ship)))
-(125 (125 :DORA))
+(125 (125 :GAY-DECEIVER))
 
 * (setf (symbol-value '%population%) 1000)
 1000
@@ -68,21 +68,21 @@ POPULATION
 1000
 
 * (defun report-population ()
-    (format nil "~D settlers on Tertius" population))
+    (format nil "~D settlers on Barsoom" population))
 REPORT-POPULATION
 
 * (report-population)
-"1000 settlers on Tertius"
+"1000 settlers on Barsoom"
 
 * (setf population 1200)
 1200
 
 * (report-population)
-"1200 settlers on Tertius"
+"1200 settlers on Barsoom"
 
 * (let ((population 3))
     (report-population))
-"1200 settlers on Tertius"
+"1200 settlers on Barsoom"
 
 * (defparameter *settler-counter*
     (let ((population 0))

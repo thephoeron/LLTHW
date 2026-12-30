@@ -12,7 +12,7 @@
 > TODO(epigraph): <em>The Number of the Beast</em>, Ch. XVII, "'Magic,' I stated".
 > <footer>Robert A. Heinlein, <em>The Number of the Beast</em></footer>
 
-<!-- To be verified by the author (2026-12-06): this epigraph's wording and its attribution to Time Enough for Love have not been checked against the book. -->
+<!-- To be verified by the author (2026-12-30): the names taken from The Number of the Beast, written from memory: Jacob (Jake) Burroughs, his daughter Deety, Hilda, Zebadiah (Zeb) Carter, their car Gay Deceiver, and the travellers' visit to Barsoom; and that Zeb and Deety take turns telling the story (Exercise 1.11.7). -->
 
 At the end of the day, most of the Lisp code you write will probably be Function or Macro definitions; after all, not only will they finally enable you to start doing some interesting programming, they are---arguably---the core of Lambda Calculus, Functional Programming, and the Lisp-family of programming languages.  Even if you choose to favour Object-Oriented Programming as your go-to paradigm, you'll be using what you've learned here in this chapter.
 

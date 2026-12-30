@@ -32,7 +32,7 @@
              (if (zerop n)
                  '(liftoff)
                  (cons n (countdown (1- n))))))
-    (cons :dora (countdown from))))
+    (cons :gay-deceiver (countdown from))))
 
 (launch-sequence 3)
 ```
@@ -59,11 +59,11 @@
                (if (zerop n)
                    '(liftoff)
                    (cons n (countdown (1- n))))))
-      (cons :dora (countdown from))))
+      (cons :gay-deceiver (countdown from))))
 LAUNCH-SEQUENCE
 
 * (launch-sequence 3)
-(:DORA 3 2 1 LIFTOFF)
+(:GAY-DECEIVER 3 2 1 LIFTOFF)
 ```
 
 The first form counts down from 5 by calling `countdown` from inside `countdown`.  The second form is identical except for `flet`, and it fails: inside an `flet` definition, `countdown` means whatever it means outside the `flet`, and there's no global function by that name.  As in the last exercise, SBCL prints a style warning about the undefined function before the error.
