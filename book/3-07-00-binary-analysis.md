@@ -67,7 +67,7 @@ This chapter contains:
 *To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-06-00-cli-deployment/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-06-04-man-page-and-completions/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/3-08-00-graphics/">Next &raquo;</a><li>
 </ul>
