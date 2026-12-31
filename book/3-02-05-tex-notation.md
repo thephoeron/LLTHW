@@ -520,6 +520,7 @@ Running test suite TYPESETTING
  Running test FILL-TEMPLATE ..
  Running test EPUB-CONTAINER .....
  Running test PRINT-CHECKS ..
+ Running test MARGIN-BOX-FONTS-ARE-CHECKED .
  Running test EPUB-CHECK-WITHOUT-EPUBCHECK ..
  Running test MATH-CONSTANTS ..
  Running test FRACTIONS ...
@@ -531,8 +532,8 @@ Running test suite TYPESETTING
  Running test TEX-TO-MATHML .....
  Running test TEX-ERRORS ..
  Running test MATH-IN-MARKUP ..
- Did 126 checks.
-    Pass: 126 (100%)
+ Did 127 checks.
+    Pass: 127 (100%)
     Skip: 0 ( 0%)
     Fail: 0 ( 0%)
 

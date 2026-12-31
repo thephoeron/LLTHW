@@ -116,9 +116,10 @@ Running test suite TYPESETTING
  Running test FILL-TEMPLATE ..
  Running test EPUB-CONTAINER .....
  Running test PRINT-CHECKS ..
+ Running test MARGIN-BOX-FONTS-ARE-CHECKED .
  Running test EPUB-CHECK-WITHOUT-EPUBCHECK ..
- Did 104 checks.
-    Pass: 104 (100%)
+ Did 105 checks.
+    Pass: 105 (100%)
     Skip: 0 ( 0%)
     Fail: 0 ( 0%)
 

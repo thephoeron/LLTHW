@@ -3626,10 +3626,10 @@ At the start of `report.css`, after its first comment, add an `@font-face` rule 
 }
 ```
 
-Replace the `body` rule and the `h1, h2` rule, which use them, and set the type a size smaller, since DejaVu Serif is a large face for its size:
+Replace the `body` rule with an `html` rule, and replace the `h1, h2` rule, so that they use the new faces, and set the type a size smaller, since DejaVu Serif is a large face for its size.  The fonts go on `html`, the root element, rather than on `body`, because in Stage 6, the page numbers and running headers in the margins of each page will take their styles from the root element, which `body` is inside, and anything that isn't set there will fall back to the user agent's Times:
 
 ```css
-body {
+html {
   font-family: "DejaVu Serif", serif;
   font-size: 9.5pt;
   line-height: 1.3;
@@ -4997,7 +4997,7 @@ The Ledbetter Effect
 $ pdftotext -layout -f 2 -l 2 report.pdf - | tail -4
 
 
-                                  1
+                                 1
 
 ```
 
@@ -6927,7 +6927,7 @@ Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 
                                                    ii
-                                                           How the Effect Was Found
+                                                     How the Effect Was Found
 --
 9. Index
 apparatus, 1, 4            focusing, 2
@@ -7883,18 +7883,18 @@ $ unzip -l report.epub
 Archive:  report.epub
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-       20  2026-12-31 12:50   mimetype
-      244  2026-12-31 12:50   META-INF/container.xml
-     1233  2026-12-31 12:50   OEBPS/content.opf
-      896  2026-12-31 12:50   OEBPS/nav.xhtml
-    12094  2026-12-31 12:50   OEBPS/content.xhtml
-     2920  2026-12-31 12:50   OEBPS/report.css
-   380132  2026-12-31 12:50   OEBPS/fonts/DejaVuSerif.ttf
-   356088  2026-12-31 12:50   OEBPS/fonts/DejaVuSerif-Bold.ttf
-   345996  2026-12-31 12:50   OEBPS/fonts/DejaVuSerif-Italic.ttf
-   347460  2026-12-31 12:50   OEBPS/fonts/DejaVuSerif-BoldItalic.ttf
-   705684  2026-12-31 12:50   OEBPS/fonts/DejaVuSans-Bold.ttf
-   340712  2026-12-31 12:50   OEBPS/fonts/DejaVuSansMono.ttf
+       20  2026-12-31 14:17   mimetype
+      244  2026-12-31 14:17   META-INF/container.xml
+     1233  2026-12-31 14:17   OEBPS/content.opf
+      896  2026-12-31 14:17   OEBPS/nav.xhtml
+    12094  2026-12-31 14:17   OEBPS/content.xhtml
+     2920  2026-12-31 14:17   OEBPS/report.css
+   380132  2026-12-31 14:17   OEBPS/fonts/DejaVuSerif.ttf
+   356088  2026-12-31 14:17   OEBPS/fonts/DejaVuSerif-Bold.ttf
+   345996  2026-12-31 14:17   OEBPS/fonts/DejaVuSerif-Italic.ttf
+   347460  2026-12-31 14:17   OEBPS/fonts/DejaVuSerif-BoldItalic.ttf
+   705684  2026-12-31 14:17   OEBPS/fonts/DejaVuSans-Bold.ttf
+   340712  2026-12-31 14:17   OEBPS/fonts/DejaVuSansMono.ttf
 ---------                     -------
   2493479                     12 files
 
@@ -8066,14 +8066,29 @@ list, which every page of the PDF must have, or NIL not to check."))
 font it loads, and none of the PDF standard fonts."
   (typep (pdf::font-metrics font) 'pdf::ttu-font-metrics))
 
-(defun check-pages (pages trim-size)
+(defun margin-box-fonts (page root-style)
+  "The fonts that the margin boxes of PAGE set text in, whose styles
+inherit from ROOT-STYLE, as draw-margin-boxes draws them."
+  (loop for box-name in typeset-css::*margin-box-names*
+        for declarations = (typeset-css::margin-box-declarations
+                            (typeset-css::page-context page) box-name)
+        for style = (when declarations
+                      (typeset-css::style-from-declarations declarations root-style))
+        when (and style (typeset-css:style-value style "content"))
+          collect (typeset-css::resolve-font style)))
+
+(defun check-pages (pages trim-size &optional root-style)
   "Check PAGES as a print-on-demand service would, and return a list of
-problems, each a string: fonts that aren't embedded, and pages whose
-size isn't TRIM-SIZE, if it isn't NIL."
+problems, each a string: fonts that aren't embedded, in the pages' text
+or, if ROOT-STYLE is given, in their margin boxes, and pages whose size
+isn't TRIM-SIZE, if it isn't NIL."
   (let ((problems '()) (fonts '()))
     (dolist (page pages)
       (dolist (line (page-lines page))
         (dolist (font (line-fonts line))
+          (pushnew font fonts)))
+      (when root-style
+        (dolist (font (margin-box-fonts page root-style))
           (pushnew font fonts)))
       (when trim-size
         (let ((geometry (typeset-css::page-geometry (typeset-css::page-context page))))
@@ -8129,7 +8144,7 @@ strings, and EPUBCheck's verdict and report."
       (multiple-value-bind (pages root-style)
           (typeset-css::layout-pages html (book-bibliography book))
         (typeset-css::write-pages pages pdf root-style)
-        (let ((problems (check-pages pages (book-trim-size book))))
+        (let ((problems (check-pages pages (book-trim-size book) root-style)))
           (write-epub html css-files epub
                       :title (book-title book) :language (book-language book)
                       :identifier (book-identifier book) :creator (book-author book)
@@ -8138,7 +8153,7 @@ strings, and EPUBCheck's verdict and report."
             (values problems valid report)))))))
 ```
 
-A `book` holds everything `publish` needs to know, by name, relative to the book's folder.  `publish` lays out the pages once, with `layout-pages`, and uses them both to write the PDF and to check it, so that what it checks is exactly what it wrote.  `check-pages` collects the font of every line, including those in floats, columns and footnotes, and reports each one that isn't embedded, and each page whose size isn't the trim size.  `check-epub` runs EPUBCheck with UIOP's `run-program`, and returns its verdict, and if EPUBCheck can't be run at all, because Java isn't installed, say, it says so rather than signalling an error, since a missing tool doesn't mean that the book is wrong.
+A `book` holds everything `publish` needs to know, by name, relative to the book's folder.  `publish` lays out the pages once, with `layout-pages`, and uses them both to write the PDF and to check it, so that what it checks is exactly what it wrote.  `check-pages` collects the font of every line, including those in floats, columns and footnotes, and of every margin box, which `margin-box-fonts` styles exactly as `draw-margin-boxes` does, and reports each one that isn't embedded, and each page whose size isn't the trim size.  The margin boxes are easy to forget, since they're drawn after everything else, and they're where an unembedded font is most likely to hide: a page number styled from the root element, when the fonts were set on `body`, comes out in Times.  `check-epub` runs EPUBCheck with UIOP's `run-program`, and returns its verdict, and if EPUBCheck can't be run at all, because Java isn't installed, say, it says so rather than signalling an error, since a missing tool doesn't mean that the book is wrong.
 
 In `book/package.lisp`, export them, by replacing the `defpackage`:
 
@@ -8161,6 +8176,22 @@ In `cl-typesetting.asd`, add `(:file "book")` to the components of `cl-typesetti
     (is (equal '("The font times-roman isn't embedded.")
                (typeset-book:check-pages pages '(420 595))))
     (is (= 2 (length (typeset-book:check-pages pages '(432 648)))))))
+
+(test margin-box-fonts-are-checked
+  "The checks find a margin box set in a font that isn't embedded."
+  (let* ((typeset-css::*stylesheets*
+           (typeset-css::load-stylesheets
+            (list "@page { size: A5; @bottom-center { content: counter(page) } }")))
+         (typeset-css::*font-faces* '())
+         (typeset-css::*page-rules* (typeset-css::document-page-rules
+                                     typeset-css::*stylesheets*))
+         (document (plump:parse "<html><body><p>Text</p></body></html>"))
+         (pages (typeset-css::paginate
+                 (typeset-css::vertical-list (typeset-css::document-blocks document))))
+         (root-style (typeset-css::compute-style (typeset-css::html-element document)
+                                                 nil typeset-css::*stylesheets*)))
+    (is (equal '("The font times-roman isn't embedded.")
+               (typeset-book:check-pages pages '(420 595) root-style)))))
 
 (test epub-check-without-epubcheck
   "check-epub says so when it can't run EPUBCheck."
@@ -8484,9 +8515,10 @@ Running test suite TYPESETTING
  Running test FILL-TEMPLATE ..
  Running test EPUB-CONTAINER .....
  Running test PRINT-CHECKS ..
+ Running test MARGIN-BOX-FONTS-ARE-CHECKED .
  Running test EPUB-CHECK-WITHOUT-EPUBCHECK ..
- Did 104 checks.
-    Pass: 104 (100%)
+ Did 105 checks.
+    Pass: 105 (100%)
     Skip: 0 ( 0%)
     Fail: 0 ( 0%)
 

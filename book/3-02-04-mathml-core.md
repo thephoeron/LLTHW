@@ -1161,7 +1161,7 @@ T
 ("java" "-jar" "/home/you/epubcheck-5.4.0/epubcheck.jar")
 
 * (tt-css::read-math-constants "fonts/DejaVuMathTeXGyre.ttf")
-#<HASH-TABLE :TEST EQL :COUNT 56 {12056D24E3}>
+#<HASH-TABLE :TEST EQL :COUNT 56 {12086BB3D3}>
 
 * (let ((constants (tt-css::read-math-constants "fonts/DejaVuMathTeXGyre.ttf")))
     (list (gethash :axis-height constants)
@@ -1240,6 +1240,7 @@ Running test suite TYPESETTING
  Running test FILL-TEMPLATE ..
  Running test EPUB-CONTAINER .....
  Running test PRINT-CHECKS ..
+ Running test MARGIN-BOX-FONTS-ARE-CHECKED .
  Running test EPUB-CHECK-WITHOUT-EPUBCHECK ..
  Running test MATH-CONSTANTS ..
  Running test FRACTIONS ...
@@ -1247,8 +1248,8 @@ Running test suite TYPESETTING
  Running test LIMITS ...
  Running test TABLES .
  Running test EQUATION-REFERENCES .
- Did 116 checks.
-    Pass: 116 (100%)
+ Did 117 checks.
+    Pass: 117 (100%)
     Skip: 0 ( 0%)
     Fail: 0 ( 0%)
 
