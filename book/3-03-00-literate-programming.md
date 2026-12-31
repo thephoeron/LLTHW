@@ -66,7 +66,7 @@ This chapter contains:
 *To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-02-00-typesetting/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-02-05-tex-notation/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/3-04-00-gui/">Next &raquo;</a><li>
 </ul>
