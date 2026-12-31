@@ -68,7 +68,7 @@ This chapter contains:
 *To be written with the chapter.*
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-07-00-binary-analysis/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-07-04-recompiling-6502/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/3-09-00-audio/">Next &raquo;</a><li>
 </ul>
