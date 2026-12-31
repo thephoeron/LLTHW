@@ -40,7 +40,7 @@ Every library is in Quicklisp, and Stage 1 tells you where to put the project so
 
 In Lack's view of the world, a web application is a function: it takes a request, in the form of a property list called the *environment*, and returns a response, in the form of a list of three things, the status code, a property list of headers, and a list of strings for the body.  That's all there is to it, and you'll build every other stage of the notice board on top of that one idea.  Clack's job is to start a server, such as Hunchentoot, which turns each request that arrives over the network into an environment, calls your function on it, and turns the list your function returns into a response.
 
-Make a folder called `boondock` in `~/quicklisp/local-projects/`, where Quicklisp looks for your own projects, as you saw in Chapter 1.13, and a folder called `src` inside it.
+Make a folder called `boondock` in `~/quicklisp/local-projects/`, where Quicklisp looks for your own projects, as you saw in Chapter 1.12, and a folder called `src` inside it.
 
 ##### In the File
 
