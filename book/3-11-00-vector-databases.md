@@ -14,7 +14,7 @@
 
 <!-- Names, where the chapter needs any, come from The Door into Summer (STYLE.md, Section 4), for example Dan Davis, Ricky, Belle, Miles and Petronius the cat; these are from memory, and are confirmed against the book when the chapter is drafted (2026-12-30). -->
 
-<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), recasting the finished exercises that came from Part Two with this chapter (Decision 42). Approved by the Phoeron, "for now", the same day. Requires Chapters 1.27 (13) and 2.13. The finished exercises that it recasts are marked for the author's review, in 3-XX-01-vector-databases.md to 3-XX-20-hybrid.md. Their twelve sayings with vectors made by hand give way to real data; they may survive as the worked example of Stage 2.
+<!-- Outline written on 2026-12-25 (STYLE.md, Section 9), recasting the finished exercises that came from Part Two with this chapter (Decision 42). Approved by the Phoeron, "for now", the same day. Requires Chapters 1.27 (13), 2.13 and, since the revision of 2027-01-01, 3.10. The finished exercises that it recasts are marked for the author's review, in 3-XX-01-vector-databases.md to 3-XX-20-hybrid.md. Their twelve sayings with vectors made by hand give way to real data; they may survive as the worked example of Stage 2.
 
 pgvector: version 1.0.0 came out on 2026-12-08. The chapter needs 0.8.2 or later, which fixes CVE-2026-3172, a buffer overflow in parallel HNSW index builds, and every transcript is run on the current release.
 
@@ -23,6 +23,8 @@ Tested on 2026-12-25 with a prototype in SBCL 2.6.11, on systems.txt from the Qu
 An exact search of all 1,107 vectors of 512 numbers takes 0.44 milliseconds in Lisp. On pgvector 1.0.0 and PostgreSQL 16, exact search gives the same six neighbours for Drakma as the Lisp code, and an HNSW index with its default settings finds 94.7% of the true ten nearest neighbours, or all of them with hnsw.ef_search at 200. Vectors of 2,048 numbers are refused by the index, which stops at 2,000, and accepted as halfvec.
 
 Not tested: the vector-query language of Stage 7 on pgvector 1.0.0; LispWorks and Common SQL; Extra Credit Projects 3.11.4 and 3.11.5 on this data. -->
+
+<!-- Revised on 2027-01-01 (Step A), now that Chapter 3.10 is drafted: the chapter now builds on 3.10 as well, and Stage 4 judges the recommender as 3.10's Project judged the fix, with dependencies held out that tuning never sees, intervals on every hit rate, and a paired comparison with popularity on the same held-out dependencies; the prototype's figures above were measured the old way, on three splits without intervals, and are measured again in Step B.  Checked in the Quicklisp dist of 2026-12-26: Postmodern is there (release 2026-12-26), and the outline's claim that Quicklisp has no approximate search was wrong, since CLML's clml.nearest-search (LLGPL) has exact search by kd-tree and M-tree, and locality-sensitive hashing; it has no graph index and no database, so the Project still writes its own, and compares its random hyperplanes with CLML's hashing in Stage 5.  pgvector 0.8.2 fixed CVE-2026-3172 (announced 2026-02-26); the release of 1.0.0 is to be checked again in Step B, with the transcripts run on whatever is current then.  The names from The Door into Summer are still to be chosen in Step B, and verified by the author. -->
 
 You're using a library, and it doesn't quite do what you want.  What else is there?  You can't search for it by name, because you don't know its name.  You can't search for it by keyword either, because whoever wrote it described it in different words, or in none at all.  What you want to ask is "what's like this one?", and none of the databases in Chapter 2.13 can answer that, because none of them knows what *like* means.
 
@@ -49,7 +51,7 @@ This chapter contains:
 * Where the numbers come from: measured, counted, or learned.  *Embeddings* from machine-learning models, which Chapter 3.22 uses, are only the last kind, and the machinery is the same for all three.
 * Finding what's near: looking at everything, which is exact and slower the more you have; and looking at almost nothing, which is fast and sometimes wrong.  Random projections, and graphs that you can walk.
 * What it's used for: recommendations, search by meaning, finding duplicates, spotting what doesn't belong, and handing a language model something to read
-* Open source: **pgvector**, an extension for PostgreSQL (PostgreSQL Licence), and **Qdrant**, **Milvus** and **Weaviate**, databases built for nothing else (licences checked when drafting).  In Lisp: **Postmodern**, to talk to the first one.  There's no vector database or approximate-search library in Quicklisp, which is one reason to write the small one in this Project.
+* Open source: **pgvector**, an extension for PostgreSQL (PostgreSQL Licence), and **Qdrant**, **Milvus** and **Weaviate**, databases built for nothing else (licences checked when drafting).  In Lisp: **Postmodern**, to talk to the first one, and **CLML**'s nearest-search system (LLGPL), with kd-trees, M-trees and locality-sensitive hashing.  There's no vector database or graph index in Quicklisp, which is one reason to write the small one in this Project.
 * Commercial: **Pinecone**, and the vector search that's now part of most hosted databases; from Lisp, PostgreSQL through **LispWorks Common SQL** (part of LispWorks Enterprise; licensed per user)
 * In the first person, for the second half: where expertise matters, which isn't in the database.  It's in deciding what *alike* should mean, and in having a way to find out that you're wrong.  I'd start with the most boring answer possible, the ten most popular things, and not believe in anything cleverer until it beats that.  And I'd ask how many records there are before installing anything, because for a few thousand, the right vector database is a list.
 
@@ -64,7 +66,7 @@ A program that you can give the name of a library, or a list of the ones that yo
 * Reads the index of systems and dependencies that Quicklisp keeps on your computer
 * Gives every library a vector, worked out from who uses it, with nothing downloaded and no machine-learning model
 * Answers "what's like this one?", and "I'm using these; what am I missing?"
-* Says how good its answers are, by hiding dependencies that it should be able to guess, and beats the ten most popular libraries at it
+* Says how good its answers are, by hiding dependencies that it should be able to guess, with an interval, on dependencies that none of its tuning ever saw, and beats the ten most popular libraries at it, compared pair by pair on the same hidden dependencies
 * Filters: only libraries that at least so many projects use, and never one that you already have
 * Works in two ways, with the same answers: in memory, in plain Common Lisp, and in PostgreSQL with pgvector
 * Finds nearly the nearest without looking at everything, and says how often it misses
@@ -74,6 +76,8 @@ A program that you can give the name of a library, or a list of the ones that yo
 
 * SBCL with Quicklisp, whose own files are the data.  With ocicl or Ultralisp, the list is somewhere else, and Stage 1 shows where.
 * **CL-ISAAC**, for random numbers that come out the same on every implementation
+* **cl-falsify**, for Wilson's interval and the bootstrap, as in Chapter 3.10
+* **CLML**'s nearest-search system (LLGPL), to compare with in Stage 5
 * **Postmodern**, with PostgreSQL and **pgvector** 0.8.2 or later
 * Commercial variant, for Stages 6 and 7: **LispWorks Enterprise 8.1** with **Common SQL**, on the same database
 
@@ -100,9 +104,11 @@ A program that you can give the name of a library, or a list of the ones that yo
 
 #### Stage 4: Is It Any Good?
 
-* Taking one dependency away from each of a few hundred projects, and asking for it back
-* Beating the ten most popular libraries, which is harder than it sounds.  The obvious version doesn't.
-* What to change: longer vectors, projects that depend on everything counting for less, and a little respect for popularity
+* Taking one dependency away from each of a few hundred projects, and asking for it back: the *hit rate at ten*, a fraction, with Wilson's interval, as in Chapter 3.10's Stage 6
+* Splitting the projects three ways before looking at anything, as Chapter 3.10's Stage 9 promised: one set to build the vectors from, one to tune on, and one to test on once, at the end, so that tuning doesn't peek at the test and twenty settings aren't twenty comparisons
+* Beating the ten most popular libraries, which is harder than it sounds.  The obvious version doesn't.  Comparing the two on the same hidden dependencies, pair by pair, with a bootstrap interval for the difference, since a paired design needs far fewer of them (Chapter 3.10's Stage 5)
+* What to change, on the tuning set only: longer vectors, projects that depend on everything counting for less, and a little respect for popularity
+* How much of a difference is chance: the same recommender on several random splits, and the spread of its hit rates
 * What a program like this does to the world that it measures: the popular get more popular, and a new library has no users to be known by
 
 #### Stage 5: Nearly the Nearest
@@ -110,7 +116,8 @@ A program that you can give the name of a library, or a list of the ones that yo
 * Why this gets hard with more things and more numbers, on data that you generate, since Quicklisp isn't big enough to need it
 * Random hyperplanes: things that fall on the same side of enough of them are probably close
 * A graph of neighbours, and walking it: a small version of what most vector databases do
-* *Recall*, the share of the true answers that you found, against how little you looked at
+* *Recall*, the share of the true answers that you found, against how little you looked at, with an interval over many questions
+* The same on CLML's locality-sensitive hashing, and what a graph gives that hashing doesn't
 
 #### Stage 6: In the Database
 
@@ -118,6 +125,7 @@ A program that you can give the name of a library, or a list of the ones that yo
 * Asking for the nearest, and getting the same answers as Stage 3
 * An index, what it costs to build, and measuring its recall instead of trusting it
 * Its limits: an index that only works for the distance that it was made for, and one that won't take more than two thousand numbers
+* Filtering with an index: how a `WHERE` clause can leave too few answers, and pgvector's iterative index scans, which keep looking
 * Whether it was worth it: for a thousand libraries, your list is quicker than the trip to the database.  When that stops being true, and the other reasons to use one anyway.
 
 #### Stage 7: A Language for Asking
@@ -133,7 +141,10 @@ A program that you can give the name of a library, or a list of the ones that yo
 
 ## Example Implementation 3.11.3
 
-*To be written with the chapter.*
+* A walkthrough of the finished project
+* A table of the recommender's settings and their hit rates on the test set, with intervals, beside popularity's
+* Exact search in Lisp, the graph, and pgvector, measured side by side: time, memory and recall
+* Suggestions for improving it
 
 ## Extra Credit Project 3.11.4
 
@@ -150,7 +161,7 @@ A program that you can give the name of a library, or a list of the ones that yo
 * The library that nobody uses yet still has a description
 * Vectors from the words in it, made in the same way as the ones from its users
 * Two lists of answers, from two kinds of likeness, and joining them by rank instead of by score
-* Trying it on Stage 4's test, and on the libraries that Stage 8 had nothing to say about
+* Trying it on Stage 4's test set, compared pair by pair with Stage 4's recommender, and on the libraries that Stage 8 had nothing to say about
 
 <ul class="pager">
   <li class="previous"><a href="/book/3-10-04-resampling/">&laquo; Previous</a></li>
