@@ -315,6 +315,7 @@ A walkthrough of a complete, working solution to Project 3.2.2, followed by sugg
 - **Large Projects may be built in stages.** Within `### Building It`, use `#### Stage 1: ...`, `#### Stage 2: ...` so the reader has a working result at the end of each stage.
 - **The Example Implementation comes after its Project,** never before, so readers attempt the work first.  It must run as printed, and its output follows the transcript rules in Section 4.
 - **Guided steps still follow the house transcript form.** Where a step under a `####` heading has the reader type at the REPL, use `##### In the REPL` and `##### What You Should See`, or `##### In the File` for code that belongs in a file.
+- **A file appears in full only once.** *(decided by the Phoeron)* A Project prints a whole file the first time the reader creates it.  When a later stage changes that file, print only the definitions that are new or changed, each in full, and say where each one goes: which file, and which definition it replaces or follows.  The same holds for style sheets, HTML, markup and system definitions, where the unit is a rule, an element or a line range, and a small change, such as one new dependency, can be described in a sentence.  Never print a whole file again just because much of it changed.
 
 ### Implementations Other Than SBCL
 
