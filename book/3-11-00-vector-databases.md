@@ -153,7 +153,7 @@ A program that you can give the name of a library, or a list of the ones that yo
 * Trying it on Stage 4's test, and on the libraries that Stage 8 had nothing to say about
 
 <ul class="pager">
-  <li class="previous"><a href="/book/3-10-00-data/">&laquo; Previous</a></li>
+  <li class="previous"><a href="/book/3-10-04-resampling/">&laquo; Previous</a></li>
   <li><a href="/book/">Table of Contents</a></li>
   <li class="next"><a href="/book/3-12-00-information-retrieval/">Next &raquo;</a><li>
 </ul>
